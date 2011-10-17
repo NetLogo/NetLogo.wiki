@@ -6,7 +6,7 @@ This document describes the process of localizing NetLogo. Localization is the p
 
 Copy GUI_Strings_en.txt and Errors_en.txt to Copy GUI_Strings_ja.txt and Errors_ja.txt
 
-Notice that en is renamed to ja. ja is the language code for Japanse. Localizers will (instead of using ja) have to use the language code for their target language, obviously. Language codes can be found here: http://www.loc.gov/standards/iso639-2/php/code_list.php
+Notice that en is renamed to ja. ja is the language code for Japanese. Localizers will (instead of using ja) have to use the language code for their target language, obviously. Language codes can be found here: http://www.loc.gov/standards/iso639-2/php/code_list.php
 
 (We also support adding a country code, for example: GUI_Strings_ja_JP.txt. However, the reasons for doing that are more complicated and I'm not ready to explain them just yet.)
 
