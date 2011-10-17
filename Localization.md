@@ -1,6 +1,6 @@
 # Localization
 
-This document describes the process of localizing NetLogo. Localization is the process of translating strings in NetLogo to another language. This document assumes that you are using NetLogo 5.0beta3. 
+This document describes the process of localizing NetLogo. Localization is the process of translating strings in NetLogo to another language. This document assumes that you are using NetLogo 5.0. 
 
 ### 1. Copy the files
 
