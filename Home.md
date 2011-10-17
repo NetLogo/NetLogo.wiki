@@ -1,3 +1,3 @@
 Welcome to the NetLogo wiki!
 
- * [Localization](Localization)
+ * [Localization](wiki/Localization)
