@@ -10,6 +10,11 @@ cd NetLogo
 
 If this works, it will download stuff, build jars, and run automated tests. The full test suite takes about 20 minutes to run.
 
+To run the GUI:
+```
+bin/sbt go
+```
+
 ## Prerequisites
 
 ### Operating system
