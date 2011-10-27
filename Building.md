@@ -12,6 +12,7 @@ If this works, it will download stuff, build jars, and run automated tests. The 
 
 To run the GUI:
 ```
+make
 bin/sbt go
 ```
 
