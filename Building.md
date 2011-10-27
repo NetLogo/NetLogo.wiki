@@ -8,7 +8,7 @@ cd NetLogo
 ./nightly.sh
 ```
 
-If this works, it will download stuff, build jars, and run automated tests.
+If this works, it will download stuff, build jars, and run automated tests. The full test suite takes about 20 minutes to run.
 
 ## Prerequisites
 
@@ -33,6 +33,14 @@ The NetLogo build is currently in a transitional state.  Originally the whole bu
 You must run `make` once to get started. After that often you can just work in SBT. `bin/sbt` to start sbt, then `test`, `test-fast`, `go`, etc.
 
 A further complication is that various pieces of the full NetLogo package are kept in separate repositories.  So that the main repo contains only open-source code, the Models Library is kept in a separate public Git repo on Assembla.  And each bundled extension lives its in own repo, to make it easier for extension developers to build and fork them individually.  The Makefile will automatically pull down read-only copies of the external repos.  Or, `make repos` will attempt to pull down copies you can commit to directly, if you have the rights.
+
+### Incremental build
+
+After you've run `make` once, incremental builds can be done within SBT. Run `bin/sbt` to enter the SBT shell, then issue commands like `compile` (compile the main tree), `test-compile` (compile the tests too), `go` (launch the GUI), `test-fast` (run just those automated tests that run very quickly), `test-medium` (run just fast and medium-fast tests), `test` (run all the tests).
+
+## Tests
+
+All of our automated tests use the ScalaTest test framework. `nightly.sh` runs the whole test suite in several different ways (2D and 3D, bytecode generator on and off). `bin/sbt test-fast`
 
 ## IDEs
 
