@@ -1,8 +1,8 @@
-For benchmarking NetLogo's engine speed, we have a suite of benchmark models in models/test/benchmarks.
+For benchmarking NetLogo's engine speed, we have a suite of benchmark models in `models/test/benchmarks`.
 
 We also have a framework that runs each of our benchmark models repeatedly, discards the initial results during JIT warmup, and then keeps a running average of the remaining runs, stopping once sufficient data has been gathered for the results to be reliable within a percent or two.  We've been using this for many years now to work on speedups and catch performance regressions.
 
-In order to make a model usable with the benchmarking framework, you add `globals [result]` and a `to benchmark` procedure that does `random-seed` at the beginning (so there's no random variation in the results) and `set result` at the end. Then put the model in models/test/benchmarks.
+In order to make a model usable with the benchmarking framework, you add `globals [result]` and a `to benchmark` procedure that does `random-seed` at the beginning (so there's no random variation in the results) and `set result` at the end. Then put the model in `models/test/benchmarks`, with a name ending in ` Benchmark.nlogo`.
 
 Here's how to run it:
 ```
