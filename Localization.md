@@ -4,7 +4,7 @@ This document describes the process of localizing NetLogo. Localization is the p
 
 ### 1. Copy the files
 
-Copy GUI_Strings_en.txt and Errors_en.txt to Copy GUI_Strings_ja.txt and Errors_ja.txt
+Grab GUI_Strings_en.txt and Errors_en.txt from https://github.com/NetLogo/NetLogo/tree/master/dist/i18n, or from your clone of the NetLogo git repo, and copy them to Copy GUI_Strings_ja.txt and Errors_ja.txt
 
 Notice that en is renamed to ja. ja is the language code for Japanese. Localizers will (instead of using ja) have to use the language code for their target language, obviously. Language codes can be found here: http://www.loc.gov/standards/iso639-2/php/code_list.php
 
@@ -39,7 +39,9 @@ Once you're done translating, save the file in UTF-8. If you opened it in your t
 
 Java's built in internationalization library won't read the files in UTF-8. First, they must be converted to ascii.  To do this, use Java's native2ascii tool at the command line, like so:
 
-native2ascii -encoding UTF-8 GUI_Strings_ja.txt  > GUI_Strings_ja.properties
+```
+native2ascii -encoding UTF-8 GUI_Strings_ja.txt > GUI_Strings_ja.properties
+```
 
 This creates an ascii file called GUI_Strings_ja.properties that contains the same contents of the original file, except in an encoding that Java can read it in. 
 
@@ -48,23 +50,22 @@ Do the same thing for the Errors_ja.txt
 ### 5. Testing
 
 Currently, to test the localization, you must:
-unpack NetLogo.jar
-add the .properties files to it
-repack NetLogo.jar
-rerun the application
+ * unpack NetLogo.jar
+ * add the .properties files to it
+ * repack NetLogo.jar
+ * rerun the application
 See the attached script for the commands needed to do steps 1-3.
 
 If everything went well so far, you should be able to restart NetLogo as normal. Once it is restarted, type `__change-language` into the command center. A dialog will open showing a list of the available languages. Your new language should appear in the list. Select it, and restart NetLogo again. NetLogo should open in your new language. 
 
-There is another way to do this (it was how we used to have to do it before we implemented `__change-language`):
-
-Before rerunning NetLogo, you must make sure that your operating system's language is set to the target language. If your OS's language is English, then NetLogo will run in English. To run in Japanese, I have to first set my OS's language to Japanse. We plan to add better support for starting in a different language very soon.
+(Normally NetLogo would default to opening in whatever language your OS is set to. There is a bug in NetLogo 5.0RC3 preventing this from happening, forcing you to use `__change-language` instead. We will fix this bug in the next build.)
 
 ### 6. Automated support
 
-Attached is a script (called localize.sh) to handle step 4 and and the first parts of step 5 (recreating the jar file) automatically. The script should run on a mac or linux. It will not run on windows. Before running this script, I advise anyone to backup their NetLogo.jar file first. 
+There is a script https://github.com/NetLogo/NetLogo/blob/master/bin/localize.sh to handle step 4 and and the first parts of step 5 (recreating the jar file) automatically. The script works on Mac OS X or Linux. (It might work on Windows if you run it under Cygwin.) Before running this script, you'll want to back up your NetLogo.jar file first. 
 
-To run the script execute this command: ./localize.sh country-code
-with the appropriate language code. Example: ./localize.sh ja
-
-Finally, I've attached the two files that need translating (GUI_Strings_en.txt and Errors_en.txt) and just for the heck of it, I've also attached GUI_Strings_ja.txt.
+To run the script execute this command:
+```
+./localize.sh ja
+```
+substituting the appropriate language code for `ja`.
