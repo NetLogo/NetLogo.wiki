@@ -50,10 +50,12 @@ Do the same thing for the Errors_ja.txt
 ### 5. Testing
 
 Currently, to test the localization, you must:
+
  * unpack NetLogo.jar
  * add the .properties files to it
  * repack NetLogo.jar
  * rerun the application
+
 See the attached script for the commands needed to do steps 1-3.
 
 If everything went well so far, you should be able to restart NetLogo as normal. Once it is restarted, type `__change-language` into the command center. A dialog will open showing a list of the available languages. Your new language should appear in the list. Select it, and restart NetLogo again. NetLogo should open in your new language. 
