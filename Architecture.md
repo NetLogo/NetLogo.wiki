@@ -1,45 +1,26 @@
-= Architecture =
+NetLogo has three levels of functionality: headless, applet, and application.
 
-The NetLogo code is arranged in three broad layers of increasing functionality: headless, applet, and application.
+## Package structure
 
-== Packages ==
+NetLogo's package structure is shown in `devel/depend.graffle`, an OmniGraffle document. (OmniGraffle, a diagramming application for Mac OS X, has a free viewing mode. Editing costs money.) We call this diagram "the graffle" for short. It's our bible. If you're not on a Mac, ask Seth for a PDF version.
 
-NetLogo's packages are arranged in ascending levels of increasing functionality.
-Packages from a lower level are not allowed to have any compile-time dependencies
-on packages at a higher level.
+The package structure also exists in textual form in `project/build/Depend.scala`, so that `sbt depend` can detect and report illegal dependencies using Classycle.
 
-Note that the dependencies are transitive, so if A may depend on B and
-B may depend on C, then it's implicitly allowed for A to depend on C, too.
+The packages are arranged in ascending layers of increasing functionality. Lower packages may not have compile-time dependencies on higher packages.
 
-The real structure is more detailed than that.  The full list of what packages are
-allowed to depend on what other packages is in Subversion in devel/depend.graffle
-(view/edit with the Mac application OmniGraffle; ask a Mac developer for a PDF if
-you need one). The same structure in text form is in bin/Build.scala (the structure
-is also used at build time to determine what packages need recompiling, based
-on which source files are dirty).
+Dependencies are transitive, so if A may depend on B and B may depend on C, then it's implicitly allowed for A to depend on C, too.
 
-=== checking dependencies ===
+## Dependency injection
 
-If you run "make depend", a Classycle script will check the source tree
-against the allowable dependencies listed in bin/Build.scala and make sure
-that it complies.  You can use this to double-check your code for violations
-before committing.
+In the graffle, you'll see that many packages are dependency "roots", that is, they have no packages depending on them at compile-time. That's because some dependencies that exist at runtime happen via dependency injection, where the underlying technique used is Java reflection.
 
-=== dependency injection ===
+We use PicoContainer for dependency injection in high level packages like app and headless.
 
-In the graffle, you'll see that many packages have no packages depending on them
-at compile-time. That's because some dependencies that exist at runtime are 
-assembled using dependency injection, where the underlying technique used is
-Java reflection. We use PicoContainer for dependency injection in high level packages
-like app and headless. For jar size reasons we don't want the applet to depend on
-PicoContainer though, so in lower packages we use a class called Femto that we wrote
-ourselves for doing very basic, simple DI.
+For jar size reasons we don't want the applet to depend on PicoContainer though, so in lower packages we use a simple class called `Femto` that we wrote ourselves for doing elementary DI.
 
-== Directory structure ==
+## Package guide
 
-The directory structure under src/org/nlogo is as follows.
-This is a lot more illuminating if you use it as a key to the
-dependency graffle, rather than trying to read it in alphabetical order.
+This is a lot more illuminating if you use it as a key to the graffle, rather than trying to read it in alphabetical order.
 
 === agent ===
 agents (observer, turtles, and patches) and agentsets, as well as the World object which is a class that collects a lot of agent-related functionality in one place
