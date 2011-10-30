@@ -1,4 +1,4 @@
-In descending order of importance:
+Individual variation is allowed, but there are rules, too.
 
 ## Indentation
 
@@ -19,7 +19,6 @@ Up to 100 characters is OK.
 Some old files are wrapped around 80.
 
 More than about 120 is to be shunned.
-
 
 ## Editor config
 
