@@ -1,5 +1,3 @@
-= NetLogo coding standards =
-
 In descending order of importance:
 
 == TABS ==
