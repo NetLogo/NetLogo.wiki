@@ -20,96 +20,139 @@ For jar size reasons we don't want the applet to depend on PicoContainer though,
 
 ## Package guide
 
-This is a lot more illuminating if you use it as a key to the graffle, rather than trying to read it in alphabetical order.
+This is most illuminating if used as a key to the graffle, rather than read in order.
 
-=== agent ===
+### `agent`
+
 agents (observer, turtles, and patches) and agentsets, as well as the World object which is a class that collects a lot of agent-related functionality in one place
-=== api ===
-the extensions API that lets users write their own commands and reporters in Java. also includes lots of "APIs" that are only used internally — typically interfaces that are declared here but implemented in other packages
 
-  app
-    The parts of the NetLogo GUI that are used only in the
-    full application, not the applet -- menus, tabs, toolbars
-    & their buttons, and so on.
-  awt
-    GUI code that isn't NetLogo-specific.  There's also a swing
-    directory for similar code that references Swing.
-  compiler
-    Compiles NetLogo source to NetLogo byte code.  Also has
-    the routines that parse Logo constant syntax and return
-    Logo objects (e.g. to support "read" and "read-from-string").
-  editor
-    The syntax-highlighting code editor. Doesn't know NetLogo
-    language details; those get added in org.nlogo.colorize.
-  generator
-    Bytecode generator — generates JVM byte code from parsed
-    and assembled NetLogo code.
-  gl.view,gl.render
-    Code for the 3D view. gl.render depends only on JOGL not on
-    Swing; gl.view integrates with Swing.
-  headless
-    top-level classes of headless (command line, no GUI) support
-  hubnet
-    Code for computer HubNet. The GUI portions are divided into hubnet.client
-    and hubnet.server, both of which depend on the low-level connection,
-    mirroring, and protocol packages.
-  job
-    Classes for scheduling and executing "jobs" (of running NetLogo code)
-  lab, lab.gui
-    The BehaviorSpace tool.
-  lex
-    The part of the compiler that only lexes (that is, tokenizes) NetLogo
-    code. This package is used for syntax highlighting as well as during
-    compilation.
-  lite
-    classes used only in applets or the embedded interface tab
-  log
-    support for logging of end-user actions in the application (or embedded component) for research purposes
-  nvm
-    Stands for "NetLogo Virtual Machine" -- this is the execution
-    engine; main classes Job, Context, and Activation;
-    Context represents the current state of execution of a particular
-    agent on a particular job. see also org.nlogo.job
-  plot
+### `api`
+
+the extensions API that lets users write their own commands and reporters in Java. also includes lots of "API"s that are only used internally — typically interfaces that are declared here but implemented in other packages
+
+### `app`
+
+The parts of the NetLogo GUI that are used only in the full application, not the applet -- menus, tabs, toolbars & their buttons, and so on.
+
+### `awt`
+
+GUI code that isn't NetLogo-specific, depending only on `java.awt`.  There's also a `swing` directory for similar code that uses `javax.swing`.
+
+### `compiler`
+
+Compiles NetLogo source to NetLogo byte code.  Also has the routines that parse Logo constant syntax and return Logo objects (e.g. to support `read` and `read-from-string`).
+
+### `editor`
+
+The syntax-highlighting code editor. Doesn't know NetLogo language details; those are added from `org.nlogo.window`.
+
+### `generator`
+
+Bytecode generator — generates JVM byte code from parsed and assembled NetLogo code.
+
+### `gl.render` and `gl.view`
+
+Code for the 3D view. `gl.render` depends only on JOGL; `gl.view` uses Swing too.
+
+### `headless`
+
+top-level classes of headless (command line, no GUI) support
+
+### `hubnet`
+
+HubNet. The GUI portions are divided into `hubnet.client` and `hubnet.server`, both of which depend on the low-level `connection`, `mirroring`, and `protocol` packages.
+
+### `job`
+
+classes for scheduling and executing "jobs" (of running NetLogo code)
+
+### `lab` and `lab.gui`
+
+BehaviorSpace
+
+### `lex`
+
+The part of the compiler that only lexes (that is, tokenizes) NetLogo code. This package is used for syntax highlighting as well as during compilation.
+
+### `lite`
+
+classes used only in applets or the embedded interface tab
+
+### `log`
+
+support for logging of end-user actions in the application (or embedded component) for research purposes
+
+### `nvm`
+
+Stands for "NetLogo Virtual Machine". This is the model execution engine. Important classes include Job, Context, and Activation. Context represents the current state of execution of a particular agent on a particular job. See also `org.nlogo.job`.
+
+### `plot`
+
     Plotting subsystem. Includes drawing code (which works under the
     headless AWT).
+
   prim
+
     primitives which don't fall into any other categories, and which
     other classes have compile-time dependencies on. if a prim is
     here instead of prim.etc, it's because the compiler knows about
     it specifically and handles it specially somehow.
+
   prim.dead
+
     primitives not in the language anymore, but still exist in stub form
     in order to support opening and converting models from old releases
+
   prim.etc
+
     "normal" primitives that nothing has any compile-time dependencies on
+
   prim.gui
+
     Primitives that depend on GUI classes.
+
   prim.hubnet,prim.plot,prim.threed
+
     more primitives
+
   properties
+
     code for editing items in the Interface tab (buttons and
     sliders and so forth)
+
   render
+
     code for rendering turtles & patches in 2D
+
   sdm, sdm.gui
+
     NetLogo's system dynamics (aka "aggregate" modeling tool. The top
     level classes are HeadlessAggregateManager and GUIAggregateManager.
+
   shape, shape.editor
+
     Vector turtle shapes and the editor for creating them.
+
   swing
+
     GUI code that isn't NetLogo-specific, but uses Swing.  There's also
     an awt directory for similar code that doesn't use Swing.
+
   util
+
     Grab bag of misc non-GUI utility code -- nothing in here is
     supposed to be NetLogo-specific (nothing about models, agents,
     Logo, etc.). Don't put code here unless it's used from multiple
     packages.
+
   window
+
     the parts of NetLogo's GUI that are used in both the applet
     and the full-blown application -- basically, the contents of
     the Interface tab
+
   workspace
+
     holds the AbstractWorkspace class and related classes --
     AbstractWorkspace implements the Workspace interface from the
     nvm package -- Workspace is
@@ -122,13 +165,9 @@ the extensions API that lets users write their own commands and reporters in Jav
     objects associated with a model, so it's kind of a central point
     for getting references to objects.
 
-== Main classes ==
+## Main classes
 
-NetLogo can run as an application (org.nlogo.app.App), or as an embedded
-component (org.nlogo.lite.InterfaceComponent),
-or in a saved applet (org.nlogo.lite.Applet),
-or headlessly (org.nlogo.headless.Main, org.nlogo.headless.Workspace,
-and the undocumented org.nlogo.headless.Shell).
+NetLogo can run as an application (org.nlogo.app.App), or as an embedded component (org.nlogo.lite.InterfaceComponent), or in a saved applet (org.nlogo.lite.Applet), or headlessly (org.nlogo.headless.Main, org.nlogo.headless.Workspace, and the undocumented org.nlogo.headless.Shell).
 
 The reduced set of classes needed by the applet are in NetLogoLite.jar
 -- this is a subset of what's in NetLogo.jar.  NetLogoLite.jar is what
@@ -141,7 +180,7 @@ run without the application classes.  Two techniques are used:
 # interfaces and dependency injection (see DI section above)
 # events (see EVENT SYSTEM section below)
 
-== Event system ==
+## Events
 
 NetLogo has its own event system, which is totally separate from the
 AWT event system.  It serves a different purpose than AWT events:
@@ -186,7 +225,7 @@ implements to it to its "link children".
 Event handlers cannot find out who raised an event.  This helps
 enforce that events have clean semantics.
 
-== Threads ==
+## Threads
 
 All NetLogo code runs in the job thread (org.nlogo.job.JobThread).  Never,
 never, never run NetLogo code in any other thread.  That includes even
@@ -215,7 +254,7 @@ Most other code runs in the event thread.  (There are various places
 in NetLogo that locally create other, temporary threads but these 
 usages are rare and localized.)
 
-== Strict math ==
+## Strict math
 
 To ensure that floating point operations always give the same results,
 # never ever use java.lang.Math, always use java.lang.StrictMath instead
@@ -227,14 +266,15 @@ in the engine code, but it's easier to simply enforce these rules 100%
 violations] than it is to have to decide on a case by case basis whether
 it's important to use strict math in that context or not.)
 
-== Collections ==
+## Collections
 
 Don't use java.util.Hashtable, java.util.Vector, or
 java.util.Enumeration; they are obsolete.  Use the Java Collections
 API instead (http://java.sun.com/docs/books/tutorial/collections/).
 (bin/findbadcollections.pl checks this)
 
-== System Dynamics Modeler ==
+## System Dynamics Modeler
+
 The System Dynamics Modeler lives in two packages:
 
 `org.nlogo.sdm` holds the classes that represent the system dynamics diagram (Binding, Converter, etc.) and the code that translates the diagram into NetLogo code. 
@@ -282,12 +322,14 @@ the diagram, since it's only important when displaying or editing the
 diagram, which you can't do headless or in the applet.  The custom
 deserialization code is in org.nlogo.sdm.HeadlessAggregateManager.
 
-== Logging ==
+## Logging
+
 We use log4j for logging.  We never researched using java.util.logging as Reuven requested log4j.
 The log package has a compile-time dependency on log4j, but does not have a runtime dependency
 on it unless logging is actually enabled.
 
-== Renderer ==
+## Renderer
+
 The main rendering class is `org.nlogo.render.AbstractRenderer` it controls the rendering.  There are two subclasses of `AbstractRenderer`, `org.nlogo.hubnet.client.ClientRenderer` and `org.nlogo.render.Renderer`.  As may be obvious from the names `ClientRenderer` is used on HubNet clients and `Renderer` is used in the application (a single renderer object for all views).  The rendering subclasses primarily manage the interaction of the renderer with Agentsets, the order to draw the turtles, and etc.  Neither the `AbstractRenderer` nor any of it's helper renderers can see the agent package, they only deal with "Renderable" objects (`org.nlogo.api.Renderable*').
 
 The AbstractRenderer has several helper renderers, `TopologyRenderer` and the "drawers", turtle, link, trail (drawing), and spotlight.  
@@ -296,9 +338,7 @@ The AbstractRenderer has several helper renderers, `TopologyRenderer` and the "d
 
 '''Coordinate Conversions''' - Variables that are NetLogo coordinates should be named `xcor` and `ycor` variables that are screen coordinates should be named `x` and `y`.  The individual topology renderers (box, torus, etc) convert coordinates from NetLogo to screen coordinates.  Everything above the topo renderer should only use NetLogo coordinates and everything below should only use screen coordinates.  At the same time that we convert to screen coordinates we should also convert to pixel sizes instead of patch sizes.
 
-
-
-= Testing =
+## Testing
 
 We use JUnit 4 as a framework for including automated tests in our code.  There
 is a nice intro to JUnit at http://junit.sourceforge.net/doc/testinfected/testing.htm.
@@ -308,7 +348,7 @@ A few tests use ScalaCheck. ScalaCheck is like QuickCheck in Haskell; it automat
 large numbers of random and/or borderline test cases. The ScalaCheck tests are bundled as JUnit
 tests so they don't need to be run separately, the JUnit runner runs them.
 
-== Where tests live ==
+### Where tests live
 
 The org.nlogo.AllTests class lists all of the packages which have tests.
 If you add a test to a package that didn't have any before, you must add
@@ -334,7 +374,7 @@ Within each test, you use methods like `assertEquals` and
 with Java's built-in assertions mechanism.  (Currently, we make
 very little use of Java assertions in NetLogo.) See the JUnit API doc.
 
-== Our tests ==
+### Our tests
 
 There are many examples of how to write Test classes in the NetLogo
 code base.
@@ -348,7 +388,7 @@ test the NetLogo language; the Java source for these classes is autogenerated
 (by some Python scripts) from autogen/tests/commands/*.txt and
 autogen/tests/reporters/*.txt.
 
-== When to add tests ==
+### When to add tests
 
 Whenever you add a new (non-GUI) primitive to the language, you should add
 tests for it to the language tests.
@@ -366,7 +406,7 @@ The GUI that goes on top of that logic is separate, and lives in the org.nlogo.l
 This approach to structuring code has many other benefits besides just facilitating
 testing.
 
-== Running tests ==
+### Running tests
 
 "make test" runs just the fast unit tests.
 
@@ -384,17 +424,18 @@ you can also run just one porition of the command or reporter tests, for example
  make tc TEST=Ticks
  make tr TEST=Numbers
 
-= Adding primitives =
+## Adding primitives
 
-How to create a Java file describing a primitive for the NetLogo
-modeling environment.
+The first law of adding primitives is: **DON'T**. The language is much too big already. In the name of all that is holy, write an extension instead.
 
-== Before you start ==
+### Before you start
+
 These instructions are for adding a prim to the core language.
 Nearly all new primitives should be in extensions instead, so as not to
 clutter the source tree and bloat our jars.
 
-== Basics ==
+### Basics
+
 Adding a new command or reporter to NetLogo is fairly straightforward.
 The system has been designed for modular addition of primitives.  Just
 drop your prim into the src/org/nlogo/prim/ directory (or
@@ -403,7 +444,7 @@ src/org/nlogo/prim/gui/ if it's a primitive that requires the GUI
 resources/system/tokens.txt.  (Unless it's a secret or internal
 primitive, don't forget to add it to the User Manual, too!)
 
-== Creating the File ==
+### Creating the file
 
 We have adopted certain naming conventions for primitive file names.
 * all primitive file names begin with an underscore character "_"
@@ -418,7 +459,7 @@ Some examples:
 The easiest way to make a new primitive is to use an old primitive as
 a template.
 
-== Coding Notes ==
+### Coding notes
 
 NOTE: sorry, this section is out of date [[User:SethTisue|SethTisue]] 15:47, 4 Apr 2008 (CDT)
 
@@ -433,7 +474,8 @@ implementing the getSyntax() method lets you specify what argument
 types your prim takes, and if it's a reporter, what type it
 returns
 
-==== commands ====
+### Commands
+
 NOTE: sorry, this section is out of date [[User:SethTisue|SethTisue]] 15:47, 4 Apr 2008 (CDT)
 
 the "false" or "true" in a Command's constructor says
