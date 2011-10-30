@@ -1,5 +1,7 @@
 # Building
 
+If you're going to hack on NetLogo, you'll need to know the following.
+
 ## Quick start
 
 ```
@@ -31,6 +33,16 @@ Building on Windows isn't currently supported. If you're on Windows, you might t
 You'll need a Java 6 JDK, GNU Make, and a Git client.
 
 You don't need to install Scala or SBT.  The build will pull them down for you and use them, without installing them systemwide.
+
+## Java version
+
+We still support Java 5. Be careful not to use API calls or language features from Java 6 or 7. If you can, configure your development environment to help you.
+
+Increasing the minimum Java version to 6 for NetLogo 5.1 is a possibility. Mac OS X 10.6 is the oldest Mac OS to have a usable Java 6, so we'd be dropping support for 10.4 and 10.5.
+
+## Scala version
+
+We use Scala 2.9.1.
 
 ## About the build
 
@@ -77,3 +89,50 @@ The Makefile has a `profile` target that will run NetLogo with profiling enabled
 Before running the release script, you may want to build sample model preview images first using `sbt previews`, if you want the images to be included in the release bundles.
 
 Copious detail on the whole release process is in `devel/building.txt`. We keep the instructions in version control rather than on the devel wiki because the instructions can be different for different branches.
+
+## Source tree
+
+Sources are in the `src` directory, split into `main` and `test`. Java and Scala are mixed the same directories rather than segregated.
+
+A few Java sources are automatically generated using JFlex, a lexer generator, or using custom Scala code. The input files for this are in `project/build/autogen`. The generated code is not kept in version control.
+
+## Other repositories
+
+`models` comes from a Git repository on Assembla. The various subdirectories of `extensions` come from individual GitHub repositories. `Mathematica-Link` comes from a GitHub repo too.
+
+There are standard solutions for building a project up out of sub-repositories with shared versioning, but we aren't using one yet. We should be. For now, there are Makefile targets for cloning the external repositories. One target pulls down read-only clones, the other target pulls down clones you can commit to if you have the rights.
+
+## Other directories
+
+The following directories are accessed when you run the application:
+ * `resources/images` and `resources/system`
+ * `docs` -- User Manual in HTML
+ * `models` -- Models Library
+ * `lib` -- native libraries for those libraries that use JNI
+
+These directories are not accessed by the application:
+ * `project` -- SBT build
+ * `devel` -- documentation for developers, plus some useful Java code
+ * `dist` -- files associated with distributing NetLogo to end users
+
+Plus there are some extra files and directories at the root:
+ * `Makefile` -- pieces of the build we haven't moved to SBT yet
+ * `bin`, `models/bin` -- executables (some binaries, some scripts) used during development
+ * `tmp` -- the Makefile puts temporary stuff here
+
+Some useful SBT commands in the Makefile include:
+
+ * netlogo  (the default target) : builds NetLogo
+ * go : runs NetLogo
+ * golite : runs the NetLogo applet (although actually it runs it as an application, not an actual applet, but nonetheless this is useful for testing)
+ * gohubnet : runs the HubNet client
+ * goshell : runs an interactive shell where you can type NetLogo commands and see the results
+ * bench : runs the engine benchmarks
+ * test : runs just the JUnit tests that run quickly
+ * integrate: runs all the JUnit tests including the long slow ones
+ * tc: runs org.nlogo.headless.TestCommands (optionally set TEST to run one file, e.g. `make tc TEST=Generator`)
+ * tr: runs org.nlogo.headless.TestReporters (optionally set TEST to run one file, e.g. `make tr TEST=Lists`)
+ * test1: runs a particular set of JUnit tests, for example:<br>`make test1 TEST=compiler.AllTests` (note you omit the org.nlogo, to save typing)
+ * profile : runs NetLogo with profiling enabled, then after you quit NetLogo, launches a profiler data analyzer
+ * depend : looks for dependencies between packages that aren't supposed to depend on each other; see below for a list of what dependencies are and aren't allowed
+ * pmd : run PMD to check Java source files for flawed/suspicious code
