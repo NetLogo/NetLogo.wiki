@@ -118,7 +118,9 @@ Plus there are some extra files and directories at the root:
  * `bin`, `models/bin` -- executables (some binaries, some scripts) used during development
  * `tmp` -- the Makefile puts temporary stuff here
 
-Some useful SBT commands in the Makefile include:
+## SBT and Makefile stuff
+
+Here's an out-of-date list of commands and targets that may or may not still exist in either SBT or the Makefile.
 
  * netlogo  (the default target) : builds NetLogo
  * go : runs NetLogo
@@ -126,11 +128,12 @@ Some useful SBT commands in the Makefile include:
  * gohubnet : runs the HubNet client
  * goshell : runs an interactive shell where you can type NetLogo commands and see the results
  * bench : runs the engine benchmarks
- * test : runs just the JUnit tests that run quickly
- * integrate: runs all the JUnit tests including the long slow ones
+ * test : runs just the ScalaTest tests that run quickly
+ * integrate: runs all the ScalaTest tests including the long slow ones
  * tc: runs org.nlogo.headless.TestCommands (optionally set TEST to run one file, e.g. `make tc TEST=Generator`)
  * tr: runs org.nlogo.headless.TestReporters (optionally set TEST to run one file, e.g. `make tr TEST=Lists`)
- * test1: runs a particular set of JUnit tests, for example:<br>`make test1 TEST=compiler.AllTests` (note you omit the org.nlogo, to save typing)
+ * te: runs org.nlogo.headless.TestExtensions (optionally set TEST to run one file, e.g. `make tr TEST=Lists`)
+ * tm: runs org.nlogo.headless.TestModels (optionally set TEST to run one file, e.g. `make tr TEST=Lists`)
  * profile : runs NetLogo with profiling enabled, then after you quit NetLogo, launches a profiler data analyzer
- * depend : looks for dependencies between packages that aren't supposed to depend on each other; see below for a list of what dependencies are and aren't allowed
+ * depend : looks for dependencies between packages that aren't supposed to depend on each other; see Architecture for a list of what dependencies are and aren't allowed
  * pmd : run PMD to check Java source files for flawed/suspicious code
