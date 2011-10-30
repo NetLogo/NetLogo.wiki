@@ -25,7 +25,7 @@ More than about 120 is to be shunned.
 ### Emacs
 
 For your `.emacs.el`:
-```
+```elisp
 (defun my-java-mode-hook ()
   (setq tab-width 2)
   (setq indent-tabs-mode nil)
