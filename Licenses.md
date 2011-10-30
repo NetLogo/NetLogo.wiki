@@ -2,7 +2,7 @@ For full copyright and license information on NetLogo, including third party com
 
 ### In this repository
 
-NetLogo itself is free, open source software under the [GPL (GNU General Public License), version 2](http://www.gnu.org/licenses/gpl-2.0.html).
+NetLogo itself is free, open source software under the [GPL (GNU General Public License), version 2](http://www.gnu.org/licenses/gpl-2.0.html), or (at your option) any later version.
 
 The User Manual is published under the Creative Commons Attribution-ShareAlike license ([CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)).
 
