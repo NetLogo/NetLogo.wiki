@@ -8,4 +8,4 @@ We are only partly way through migrating our existing documentation here. Watch 
  * [Localization](wiki/Localization)
  * [Benchmarking](wiki/Benchmarking)
 
-This site is for NetLogo developers. The site for users is http://ccl.northwestern.edu/netlogo/.
+This wiki is for NetLogo developers. The site for users is http://ccl.northwestern.edu/netlogo/.
