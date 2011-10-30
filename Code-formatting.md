@@ -4,7 +4,7 @@ Individual variation is allowed, but there are rules, too.
 
 No tab characters in source code, _**ever**_.
 
-In both Scala and Java, indent in increments of two spaces.
+In both Scala and Java, indent two spaces at a time.
 
 ## Braces
 
