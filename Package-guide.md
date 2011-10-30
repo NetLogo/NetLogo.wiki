@@ -1,5 +1,3 @@
-## Package guide
-
 This is most illuminating if used as a key to the graffle, rather than read in order.
 
 ### `agent`
@@ -68,79 +66,56 @@ Stands for "NetLogo Virtual Machine". This is the model execution engine. Import
 
 ### `plot`
 
-    Plotting subsystem. Includes drawing code (which works under the
-    headless AWT).
+Plotting subsystem. Includes drawing code (which works under the headless AWT).
 
-  prim
+### `prim`
 
-    primitives which don't fall into any other categories, and which
-    other classes have compile-time dependencies on. if a prim is
-    here instead of prim.etc, it's because the compiler knows about
-    it specifically and handles it specially somehow.
+primitives which don't fall into any other categories, and which other classes have compile-time dependencies on. if a prim is here instead of prim.etc, it's because the compiler knows about it specifically and handles it specially somehow.
 
-  prim.dead
+### `prim.dead`
 
-    primitives not in the language anymore, but still exist in stub form
-    in order to support opening and converting models from old releases
+primitives not in the language anymore, but still exist in stub form in order to support opening and converting models from old releases
 
-  prim.etc
+### `prim.etc`
 
-    "normal" primitives that nothing has any compile-time dependencies on
+"normal" primitives that nothing has any compile-time dependencies on
 
-  prim.gui
+### `prim.gui`
 
-    Primitives that depend on GUI classes.
+Primitives that depend on GUI classes.
 
-  prim.hubnet,prim.plot,prim.threed
+### `prim.hubnet`, `prim.plot`, `prim.threed`
 
-    more primitives
+more primitives
 
-  properties
+### `properties`
 
-    code for editing items in the Interface tab (buttons and
-    sliders and so forth)
+code for editing items in the Interface tab (buttons and sliders and so forth)
 
-  render
+### `render`
 
-    code for rendering turtles & patches in 2D
+code for rendering turtles & patches in 2D
 
-  sdm, sdm.gui
+### `sdm`, `sdm.gui`
 
-    NetLogo's system dynamics (aka "aggregate" modeling tool. The top
-    level classes are HeadlessAggregateManager and GUIAggregateManager.
+NetLogo's system dynamics (aka "aggregate" modeling tool. The top level classes are HeadlessAggregateManager and GUIAggregateManager.
 
-  shape, shape.editor
+### `shape`, `shape.editor`
 
-    Vector turtle shapes and the editor for creating them.
+Vector turtle shapes and the editor for creating them.
 
-  swing
+### `swing`
 
-    GUI code that isn't NetLogo-specific, but uses Swing.  There's also
-    an awt directory for similar code that doesn't use Swing.
+GUI code that isn't NetLogo-specific, but uses Swing.  There's also an awt directory for similar code that doesn't use Swing.
 
-  util
+### `util`
 
-    Grab bag of misc non-GUI utility code -- nothing in here is
-    supposed to be NetLogo-specific (nothing about models, agents,
-    Logo, etc.). Don't put code here unless it's used from multiple
-    packages.
+Grab bag of misc non-GUI utility code -- nothing in here is supposed to be NetLogo-specific (nothing about models, agents, Logo, etc.). Don't put code here unless it's used from multiple packages.
 
-  window
+### `window`
 
-    the parts of NetLogo's GUI that are used in both the applet
-    and the full-blown application -- basically, the contents of
-    the Interface tab
+the parts of NetLogo's GUI that are used in both the applet and the full-blown application -- basically, the contents of the Interface tab
 
-  workspace
+### `workspace`
 
-    holds the AbstractWorkspace class and related classes --
-    AbstractWorkspace implements the Workspace interface from the
-    nvm package -- Workspace is
-    supposed to represent a model that is open -- currently we can
-    only have one open at a time so there's only one Workspace object,
-    but eventually we plan to support multiple open models.
-    GUIWorkspace (in the window package) and HeadlessWorkspace
-    (in the headless package) both subclass AbstractWorkspace.
-    Workspace has methods for retrieving many of the
-    objects associated with a model, so it's kind of a central point
-    for getting references to objects.
+holds the AbstractWorkspace class and related classes -- AbstractWorkspace implements the Workspace interface from the nvm package -- Workspace is supposed to represent a model that is open -- currently we can only have one open at a time so there's only one Workspace object, but eventually we plan to support multiple open models. GUIWorkspace (in the window package) and HeadlessWorkspace (in the headless package) both subclass AbstractWorkspace. Workspace has methods for retrieving many of the objects associated with a model, so it's kind of a central point for getting references to objects.
