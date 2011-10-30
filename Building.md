@@ -1,6 +1,4 @@
-# Building
-
-If you're going to hack on NetLogo, you'll need to know the following.
+To hack on NetLogo, you'll need to know the following.
 
 ## Quick start
 
