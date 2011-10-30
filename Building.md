@@ -103,17 +103,20 @@ There are standard solutions for building a project up out of sub-repositories w
 ## Other directories
 
 The following directories are accessed when you run the application:
+
  * `resources/images` and `resources/system`
  * `docs` -- User Manual in HTML
  * `models` -- Models Library
  * `lib` -- native libraries for those libraries that use JNI
 
 These directories are not accessed by the application:
+
  * `project` -- SBT build
  * `devel` -- documentation for developers, plus some useful Java code
  * `dist` -- files associated with distributing NetLogo to end users
 
 Plus there are some extra files and directories at the root:
+
  * `Makefile` -- pieces of the build we haven't moved to SBT yet
  * `bin`, `models/bin` -- executables (some binaries, some scripts) used during development
  * `tmp` -- the Makefile puts temporary stuff here
