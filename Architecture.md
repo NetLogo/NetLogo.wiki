@@ -10,6 +10,8 @@ The packages are arranged in ascending layers of increasing functionality. Lower
 
 Dependencies are transitive, so if A may depend on B and B may depend on C, then it's implicitly allowed for A to depend on C, too.
 
+The [Package guide](wiki/Package guide) says what each package does.
+
 ## Dependency injection
 
 In the graffle, you'll see that many packages are dependency "roots", that is, they have no packages depending on them at compile-time. That's because some dependencies that exist at runtime happen via dependency injection, where the underlying technique used is Java reflection.
