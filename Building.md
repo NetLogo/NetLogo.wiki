@@ -75,3 +75,5 @@ The Makefile has a `profile` target that will run NetLogo with profiling enabled
 `bin/release.sh` handles this.  To build Windows installers you'll need to buy a license for Install4J, which is a commercial product.  The release script will ask you if you want to skip this step and just build a Mac disk image and Linux tarball.
 
 Before running the release script, you may want to build sample model preview images first using `sbt previews`, if you want the images to be included in the release bundles.
+
+Copious detail on the whole release process is in `devel/building.txt`. We keep the instructions in version control rather than on the devel wiki because the instructions can be different for different branches.
