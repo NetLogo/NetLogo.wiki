@@ -5,3 +5,5 @@ Documentation for NetLogo developers lives here. We are only partly way through 
  * [Building](wiki/Building)
  * [Localization](wiki/Localization)
  * [Benchmarking](wiki/Benchmarking)
+
+This site is for NetLogo developers. The site for users is http://ccl.northwestern.edu/netlogo/.
