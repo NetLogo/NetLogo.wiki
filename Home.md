@@ -6,7 +6,8 @@ We are only partly way through migrating our existing documentation here. Watch 
  * [Contributing](wiki/Contributing)
  * [Building](wiki/Building)
  * [Localization](wiki/Localization)
- * [Benchmarking](wiki/Benchmarking)
+ * [Architecture](wiki/Architecture)
  * [Code formatting](wiki/Code-formatting)
+ * [Benchmarking](wiki/Benchmarking)
 
 This wiki is for NetLogo developers. The site for users is http://ccl.northwestern.edu/netlogo/.
