@@ -7,7 +7,7 @@ We are only partly way through migrating our existing documentation here. Watch 
  * [Localization](wiki/Localization)
  * [Building](wiki/Building)
  * [Architecture](wiki/Architecture)
-  * [Package guide)[wiki/Package-guide)
+  * [Package guide][wiki/Package-guide)
  * [Code formatting](wiki/Code-formatting)
  * [Benchmarking](wiki/Benchmarking)
 
