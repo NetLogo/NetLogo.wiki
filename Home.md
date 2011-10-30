@@ -1,4 +1,6 @@
-Documentation for NetLogo developers lives here. We are only partly way through migrating our existing documentation here. Watch this space!
+Documentation for NetLogo developers lives here.
+
+We are only partly way through migrating our existing documentation here. Watch this space!
 
  * [Licenses](wiki/Licenses)
  * [Contributing](wiki/Contributing)
