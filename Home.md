@@ -4,8 +4,8 @@ We are only partly way through migrating our existing documentation here. Watch 
 
  * [Licenses](wiki/Licenses)
  * [Contributing](wiki/Contributing)
- * [Building](wiki/Building)
  * [Localization](wiki/Localization)
+ * [Building](wiki/Building)
  * [Architecture](wiki/Architecture)
  * [Code formatting](wiki/Code-formatting)
  * [Benchmarking](wiki/Benchmarking)
