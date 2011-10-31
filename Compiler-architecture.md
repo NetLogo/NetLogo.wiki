@@ -1,6 +1,6 @@
-The compiler is in the org.nlogo.compiler, org.nlogo.generator, and org.nlogo.lex packages.
+The compiler is in the `org.nlogo.compiler`, `org.nlogo.generator`, and `org.nlogo.lex` packages.
 
-== Entry points ==
+## Entry points
 
 The primary class is Compiler, which implements CompilerInterfae. The main entry points  are compileProgram() and compileMoreCode().
 These correspond to two different modes of operation: we're either compiling the entire Procedures tab, or we're compiling an additional snippet of code (e.g. code in a button, or typed into the Command Center) that is interpreted in the context of an already-compiled Procedures tab.
@@ -9,13 +9,13 @@ compileProgram() returns a Program object, which may contain multiple Procedure 
 
 Some additional entry points support things like syntax highlighting, syntax checking, etc.
 
-== Phases ==
+## Phases
 
 Compilation proceeds in phases. Each phase is implemented by a different class. If you read through Compiler.compile(), you will see each phase in order. The phases are: Tokenizer, StructureParser, IdentifierParser, ExpressionParser, Visitors, Optimizer, TypeParser, ArgumentStuffer, Assembler, Generator.
 
 The phases are described individually below.
 
-== Tokenizer ==
+### Tokenizer
 
 '''''input:''''' ''String containing program text''
 
@@ -25,7 +25,8 @@ The entry points are in Tokenizer, which uses the TokenLexer class automatically
 
 Tokenizing NetLogo isn't very different from tokenizing any other language.  One odd thing we do is distinguish between different kinds of identifiers (command primitives, reporter primitives, built-in variables, etc.) at tokenization time (using a helper class called TokenMapper); you might have expected that would be handled by IdentifierParser.  (I'm not aware of any special reason we do it here instead of there.)
 
-== StructureParser ==
+### StructureParser
+
 '''''input:''''' ''TokenVector''
 
 '''''output:''''' ''Map containing Procedure objects''
@@ -34,21 +35,24 @@ Tokenizing NetLogo isn't very different from tokenizing any other language.  One
 
 StructureParser breaks the code up into declarations and procedures.  The information in the declarations (such as globals, breeds, etc.) causes the Program object to be altered. Each procedure is identified and gets its own TokenVector.
 
-== IdentifierParser ==
+### IdentifierParser
+
 '''''input:''''' ''TokenVector for a procedure body, Procedure''
 
 '''''side effects:''''' ''alters TokenVector''
 
 IdentifierParser resolves named references in the program.  For example it connects procedure calls to the Procedure objects they call and connects variable references to the variables they refer to (be they observer, patch, turtle, breed, parameters, locals, or let).
 
-== ExpressionParser ==
+### ExpressionParser
+
 '''''input:''''' ''TokenVector for a procedure body''
 
 '''''output:''''' ''parse tree as Statements object''
 
 Converts tokens to parse trees. This is what is usually meant by "parsing". It involves figuring out which reporters are inputs for which other reporters and commands, and interpreting brackets and parentheses, while taking operator precedence into account.
 
-== Visitors ==
+### Visitors
+
 '''''input:''''' ''parse tree for a procedure as Statements object''
 
 '''''side effects:''''' ''alters Statements object''
@@ -58,12 +62,13 @@ This is actually several classes, each of which could be considered a distinct p
 Each visitor implements the AstVisitor interface.  This use of the "Visitor" design pattern makes it very easy to write new classes that do some kind of processing of the parse tree.
 
 At present there are four visitors:
-* SetVariableVisitor: make _set calls more specific, e.g. _setobservervariable
-* LetToLocalsVisitor: change let variables into Procedure-level local variables (slots in the Activation) where possible
-* CarefullyVisitor: connect _errormessage reporters to their enclosing _carefully commands
-* TemplateVisitor:  resolve references to template variables to actual slots in the Activation
+ * SetVariableVisitor: make _set calls more specific, e.g. _setobservervariable
+ * LetToLocalsVisitor: change let variables into Procedure-level local variables (slots in the Activation) where possible
+ * CarefullyVisitor: connect _errormessage reporters to their enclosing _carefully commands
+ * TemplateVisitor:  resolve references to template variables to actual slots in the Activation
 
-== Optimizer ==
+### Optimizer
+
 '''''input:''''' ''parse tree for a procedure as Object[]''
 
 '''''side effects:''''' ''alters parse tree''
@@ -76,16 +81,18 @@ Another example is the replacing of "_with(_patches,_equal(_patchvariable:PXCOR,
 
 Each prim, if it is optimizable, knows how to optimize itself, using an optimize0(), optimize1(), or optimize2() method depending on how many inputs it takes.
 
-== TypeParser ==
+### TypeParser
+
 '''''input:''''' ''iterator over Procedure objects''
 
 '''''side effects:''''' ''alters Procedure objects''
 
 This phase is unique to NetLogo. It involves figuring out what is observer code, what is turtle code, and what is patch code.  Code can be runnable by all three, or just by two, or just by one.  If it isn't runnable by any agent type, a compiler error occurs.
 
-== ArgumentStuffer ==
+### ArgumentStuffer
 
-== Assembler ==
+### Assembler
+
 '''''input:''''' ''parse tree for a procedure as Object[]''
 
 '''''output:''''' ''Command[]''
@@ -94,11 +101,10 @@ No real action happens in this phase.  Mainly we're just discarding the "scaffol
 
 Exception: optimization of some types of tail recursion happens here, though. (Perhaps that could be reimplemented as a Visitor?)
 
-== Generator ==
+### Generator
+
 '''''input:''''' ''Procedure''
 
 '''''side effects:''''' ''alters Procedure object''
 
 Generator translates NetLogo directly into Java byte code.  It replaces Command and Reporter instances with instances of built-on-the-fly custom subclasses of GeneratedCommand and GeneratedReporter.
-
-see also [[Generator to do]]
