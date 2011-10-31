@@ -379,3 +379,7 @@ that's for primitives that can take a single turtle as input.  Examples include
 _turtlevariableof, _follow, _ask, and so on.  Whenever you use reportObject(),
 reportAgent(), or reportTurtle(), consider whether you need to add an explicit
 check to see if the result is a dead turtle.
+
+## Compiler
+
+see (Compiler Phases)[wiki/Compiler-phases]
