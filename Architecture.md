@@ -382,4 +382,4 @@ check to see if the result is a dead turtle.
 
 ## Compiler
 
-see (Compiler Phases)[wiki/Compiler-phases]
+see [Compiler architecture](wiki/Compiler-architecture)
