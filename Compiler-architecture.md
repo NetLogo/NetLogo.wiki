@@ -2,8 +2,7 @@ The compiler is in the `org.nlogo.compiler`, `org.nlogo.generator`, and `org.nlo
 
 ## Entry points
 
-The primary class is Compiler, which implements CompilerInterfae. The main entry points  are compileProgram() and compileMoreCode().
-These correspond to two different modes of operation: we're either compiling the entire Procedures tab, or we're compiling an additional snippet of code (e.g. code in a button, or typed into the Command Center) that is interpreted in the context of an already-compiled Procedures tab.
+The primary class is Compiler, which implements CompilerInterface. The main entry points  are compileProgram() and compileMoreCode(). These correspond to two different modes of operation: we're either compiling the entire Procedures tab, or we're compiling an additional snippet of code (e.g. code in a button, or typed into the Command Center) that is interpreted in the context of an already-compiled Procedures tab.
 
 compileProgram() returns a Program object, which may contain multiple Procedure objects.  compileMoreCode() returns a single Procedure object. If the code can't be compiled, a CompilerException is raised.
 
