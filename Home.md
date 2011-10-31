@@ -1,4 +1,4 @@
-Documentation for NetLogo developers lives in this wiki.
+Documentation for NetLogo developers lives in this wiki. Please help us keep it accurate and current.
 
 The site for users is http://ccl.northwestern.edu/netlogo/.
 
