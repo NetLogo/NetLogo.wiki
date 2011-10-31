@@ -7,6 +7,7 @@ We are only partly way through migrating our existing documentation here. Watch 
  * [[Licenses]]
  * [[Contributing]]
  * [[Localization]]
+ * [[Model file format]]
  * [[Building]]
  * [[Architecture]]
   * [[Package guide]]
