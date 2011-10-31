@@ -312,7 +312,8 @@ for most Commands, the perform() method ends by incrementing the
 instruction pointer; some control-flow commands like _if do special
 things instead with the instruction pointer
 
-==== reporters ====
+### Reporters
+
 NOTE: sorry, this section is out of date [[User:SethTisue|SethTisue]] 15:47, 4 Apr 2008 (CDT)
 
 to define what a Reporter does, define the report() method, which
@@ -328,7 +329,7 @@ Reporters should implement the Pure interface if they are either:
 
 The main point here is that this distinction allows us to compute some values at compile-time, rather than run-time.<br/>The result of "Pure" reporters must not depend on the state of the "context", "workspace", or "world".
 
-=== Exceptions ===
+#### Exceptions
 
 NetLogo runtime exceptions are represented by the LogoException class,
 and EngineException which is a subclass of LogoException.  LogoException
@@ -367,7 +368,8 @@ the methods in org.nlogo.agent throw AgentException; code in org.nlogo.prim
 that invokes those methods should catch AgentException, and, if appropriate,
 throw an EngineException instead.
 
-=== Dead turtles ===
+#### Dead turtles
+
 The engine already ensures that a dead turtle never executes code, so you
 don't need to worry that your new primitive might be run by a dead turtle.
 
