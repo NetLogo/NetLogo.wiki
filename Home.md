@@ -10,6 +10,7 @@ We are only partly way through migrating our existing documentation here. Watch 
  * [Building](wiki/Building)
  * [Architecture](wiki/Architecture)
   * [Package guide](wiki/Package-guide)
+  * [Primitives](wiki/Primitives)
   * [Compiler architecture](wiki/Compiler-architecture)
  * [Code formatting](wiki/Code-formatting)
  * [Benchmarking](wiki/Benchmarking)
