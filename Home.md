@@ -1,4 +1,6 @@
-Documentation for NetLogo developers lives here.
+Documentation for NetLogo developers lives in this wiki.
+
+The site for users is http://ccl.northwestern.edu/netlogo/.
 
 We are only partly way through migrating our existing documentation here. Watch this space!
 
@@ -11,5 +13,3 @@ We are only partly way through migrating our existing documentation here. Watch 
   * [Compiler architecture](wiki/Compiler-architecture)
  * [Code formatting](wiki/Code-formatting)
  * [Benchmarking](wiki/Benchmarking)
-
-This wiki is for NetLogo developers. The site for users is http://ccl.northwestern.edu/netlogo/.
