@@ -32,8 +32,8 @@ applets on the web.
 There are a number of places in the code where we need to do something
 special to decouple classes from each other in so that the applet can
 run without the application classes.  Two techniques are used:
-# interfaces and dependency injection (see DI section above)
-# events (see EVENT SYSTEM section below)
+ * interfaces and dependency injection (see DI section above)
+ * events (see EVENT SYSTEM section below)
 
 ## Events
 
@@ -112,8 +112,8 @@ usages are rare and localized.)
 ## Strict math
 
 To ensure that floating point operations always give the same results,
-# never ever use java.lang.Math, always use java.lang.StrictMath instead
-# *every* new class and interface you write must be declared "strictfp"
+ * never ever use java.lang.Math, always use java.lang.StrictMath instead
+ * *every* new class and interface you write must be declared "strictfp"
 
 (It's admittedly overkill to follow these rules everywhere, and not just
 in the engine code, but it's easier to simply enforce these rules 100%
@@ -137,13 +137,11 @@ The System Dynamics Modeler lives in two packages:
 You'll notice that the class names of diagram elements don't match the names presented to the user. We changed the public names after building the tool. We can't change (at least, it's not trivial to change) the internal names without breaking compatibility with old models (the serialization uses reflection on the class names), so the two are different. 
 To translate: 
 
-  ( internal name => public name )
-  
-  stock => stock
-  converter => variable
-  flow => rate
-  link => binding
-
+  * internal name => public name
+   * stock => stock
+   * converter => variable
+   * flow => rate
+   * link => binding
 
 `org.nlogo.sdm.gui` holds the GUI for the SDM. The diagram editor is based on JHotDraw, an amazing framework for structured drawing editors. See http://www.jhotdraw.org . `StockFigure` holds the JHotDraw component that represents the `Stock` figure element, etc.
 
@@ -179,9 +177,7 @@ deserialization code is in org.nlogo.sdm.HeadlessAggregateManager.
 
 ## Logging
 
-We use log4j for logging.  We never researched using java.util.logging as Reuven requested log4j.
-The log package has a compile-time dependency on log4j, but does not have a runtime dependency
-on it unless logging is actually enabled.
+We use log4j for logging.  (java.util.logging was a possibility as well, but Reuven requested log4j.) The log package has a compile-time dependency on log4j, but does not have a runtime dependency on it unless logging is actually enabled.
 
 ## Renderer
 
@@ -195,44 +191,11 @@ The AbstractRenderer has several helper renderers, `TopologyRenderer` and the "d
 
 ## Testing
 
-We use JUnit 4 as a framework for including automated tests in our code.  There
-is a nice intro to JUnit at http://junit.sourceforge.net/doc/testinfected/testing.htm.
-(Though it uses JUnit 3; anyone have a better page to suggest with JUnit 4 examples?)
+We use ScalaTest for all tests.
 
-A few tests use ScalaCheck. ScalaCheck is like QuickCheck in Haskell; it automatically generates
-large numbers of random and/or borderline test cases. The ScalaCheck tests are bundled as JUnit
-tests so they don't need to be run separately, the JUnit runner runs them.
+Some tests use ScalaTest's ScalaCheck wrappers.  ScalaCheck is like QuickCheck in Haskell; it automatically generates large numbers of random and/or borderline test cases.
 
-### Where tests live
-
-The org.nlogo.AllTests class lists all of the packages which have tests.
-If you add a test to a package that didn't have any before, you must add
-it to org.nlogo.AllTests.
-
-The tests run by "make integrate" are in org.nlogo.IntegrationTests.
-The idea is that AllTests should be fast, and anything slow should go
-in IntegrationTests, to encourage developers to run "make test" very often.
-(So "All" is a misnomer, it's only "all" of the fast tests.)
-
-Each package that has any tests in it must have its own AllTests class.
-The AllTests class lists of all the test classes in that package.
-
-The tests for a class named Foo should be in a class (in the same package)
-called TestFoo, listed in that package's AllTests class.
-
-Inside a test class, each individual test is a public void method with a @Test
-annotation. If you need to run the same code before and/or after every test,
-use @Before and @After.
-
-Within each test, you use methods like `assertEquals` and
-`assertTrue` and so on.  Note that all of this has nothing to do
-with Java's built-in assertions mechanism.  (Currently, we make
-very little use of Java assertions in NetLogo.) See the JUnit API doc.
-
-### Our tests
-
-There are many examples of how to write Test classes in the NetLogo
-code base.
+The tests for a class named Foo should be in a class (in the same package) called FooTests. Tests with no corresponding class in the same package are named e.g. TestFoo.
 
 Some of our test classes narrowly test the functionality of a particular class.
 Such tests are what are most traditionally considered "unit tests".
@@ -263,21 +226,15 @@ testing.
 
 ### Running tests
 
-"make test" runs just the fast unit tests.
+within SBT,
 
-"make integrate" runs the fast unit tests plus some integration tests that take longer.
+  * `test-fast` (just the really fast tests)
+  * `test-medium` (some slower tests)
+  * `test` (all the tests, even really slow ones)
 
-To run a single test class, use "make test1 TEST=<classname>", for example:
-  make test1 TEST=headless.TestImportExport
-Note you omit the org.nlogo. To run all the tests in
-a package, use "make test1 TEST=<packagename>.AllTests", for example:
- make test1 TEST=util.AllTests
-Shortcuts exist for TestCommands and TestReporters:
- make tc
- make tr
-you can also run just one porition of the command or reporter tests, for example:
- make tc TEST=Ticks
- make tr TEST=Numbers
+You can also use `test-only` to run just one test suite, or test suites matching a pattern (use \*).
+
+`tc`, `tr`, `te`, and `tm` are shortcuts for TestCommands, TestReporters, TestExtensions, and TestModels. They all take an optional argument so you can do e.g. `tc Lists` to just run `test/commands/Lists.txt`.
 
 ## Adding primitives
 
@@ -422,112 +379,3 @@ that's for primitives that can take a single turtle as input.  Examples include
 _turtlevariableof, _follow, _ask, and so on.  Whenever you use reportObject(),
 reportAgent(), or reportTurtle(), consider whether you need to add an explicit
 check to see if the result is a dead turtle.
-
-= Compiler =
-
-== Packages ==
-
-The compiler is in the org.nlogo.compiler, org.nlogo.generator, and org.nlogo.lex packages.
-
-== Entry points ==
-
-The primary class is Compiler, which implements CompilerInterfae. The main entry points  are compileProgram() and compileMoreCode().
-These correspond to two different modes of operation: we're either compiling the entire Procedures tab, or we're compiling an additional snippet of code (e.g. code in a button, or typed into the Command Center) that is interpreted in the context of an already-compiled Procedures tab.
-
-compileProgram() returns a Program object, which may contain multiple Procedure objects.  compileMoreCode() returns a single Procedure object. If the code can't be compiled, a CompilerException is raised.
-
-Some additional entry points support things like syntax highlighting, syntax checking, etc.
-
-== Phases ==
-
-Compilation proceeds in phases. Each phase is implemented by a different class. If you read through Compiler.compile(), you will see each phase in order. The phases are: Tokenizer, StructureParser, IdentifierParser, ExpressionParser, Visitors, Optimizer, TypeParser, ArgumentStuffer, Assembler, Generator.
-
-The phases are described individually below.
-
-== Tokenizer ==
-
-'''''input:''''' ''String containing program text''
-
-'''''output:''''' ''TokenVector containing Token objects''
-
-The entry points are in Tokenizer, which uses the TokenLexer class automatically generated by JFlex from the specification in autogen/TokenLexer.flex.  (Tokenizing is also known as lexing.)
-
-Tokenizing NetLogo isn't very different from tokenizing any other language.  One odd thing we do is distinguish between different kinds of identifiers (command primitives, reporter primitives, built-in variables, etc.) at tokenization time (using a helper class called TokenMapper); you might have expected that would be handled by IdentifierParser.  (I'm not aware of any special reason we do it here instead of there.)
-
-== StructureParser ==
-'''''input:''''' ''TokenVector''
-
-'''''output:''''' ''Map containing Procedure objects''
-
-'''''side effects:''''' ''alters Program object; also stores tokens for each Procedure for later retrieval''
-
-StructureParser breaks the code up into declarations and procedures.  The information in the declarations (such as globals, breeds, etc.) causes the Program object to be altered. Each procedure is identified and gets its own TokenVector.
-
-== IdentifierParser ==
-'''''input:''''' ''TokenVector for a procedure body, Procedure''
-
-'''''side effects:''''' ''alters TokenVector''
-
-IdentifierParser resolves named references in the program.  For example it connects procedure calls to the Procedure objects they call and connects variable references to the variables they refer to (be they observer, patch, turtle, breed, parameters, locals, or let).
-
-== ExpressionParser ==
-'''''input:''''' ''TokenVector for a procedure body''
-
-'''''output:''''' ''parse tree as Statements object''
-
-Converts tokens to parse trees. This is what is usually meant by "parsing". It involves figuring out which reporters are inputs for which other reporters and commands, and interpreting brackets and parentheses, while taking operator precedence into account.
-
-== Visitors ==
-'''''input:''''' ''parse tree for a procedure as Statements object''
-
-'''''side effects:''''' ''alters Statements object''
-
-This is actually several classes, each of which could be considered a distinct phase of compilation, but since each class does a very small job, I've lumped them together as a single "phase".
-
-Each visitor implements the AstVisitor interface.  This use of the "Visitor" design pattern makes it very easy to write new classes that do some kind of processing of the parse tree.
-
-At present there are four visitors:
-* SetVariableVisitor: make _set calls more specific, e.g. _setobservervariable
-* LetToLocalsVisitor: change let variables into Procedure-level local variables (slots in the Activation) where possible
-* CarefullyVisitor: connect _errormessage reporters to their enclosing _carefully commands
-* TemplateVisitor:  resolve references to template variables to actual slots in the Activation
-
-== Optimizer ==
-'''''input:''''' ''parse tree for a procedure as Object[]''
-
-'''''side effects:''''' ''alters parse tree''
-
-Rewrites parts of the parse tree into forms which should run faster.
-
-For example the combination of _any and _with is rewritten to a call to _anywith which exits immediately when an example is found.
-
-Another example is the replacing of "_with(_patches,_equal(_patchvariable:PXCOR,_constinteger:5))" with "_patchcolumn:5".
-
-Each prim, if it is optimizable, knows how to optimize itself, using an optimize0(), optimize1(), or optimize2() method depending on how many inputs it takes.
-
-== TypeParser ==
-'''''input:''''' ''iterator over Procedure objects''
-
-'''''side effects:''''' ''alters Procedure objects''
-
-This phase is unique to NetLogo. It involves figuring out what is observer code, what is turtle code, and what is patch code.  Code can be runnable by all three, or just by two, or just by one.  If it isn't runnable by any agent type, a compiler error occurs.
-
-== ArgumentStuffer ==
-
-== Assembler ==
-'''''input:''''' ''parse tree for a procedure as Object[]''
-
-'''''output:''''' ''Command[]''
-
-No real action happens in this phase.  Mainly we're just discarding the "scaffolding" of the Object[] arrays, leaving just the Command and Reporter objects themselves.
-
-Exception: optimization of some types of tail recursion happens here, though. (Perhaps that could be reimplemented as a Visitor?)
-
-== Generator ==
-'''''input:''''' ''Procedure''
-
-'''''side effects:''''' ''alters Procedure object''
-
-Generator translates NetLogo directly into Java byte code.  It replaces Command and Reporter instances with instances of built-on-the-fly custom subclasses of GeneratedCommand and GeneratedReporter.
-
-see also [[Generator to do]]
