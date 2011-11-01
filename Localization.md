@@ -2,6 +2,8 @@
 
 This document describes the process of localizing NetLogo. Localization is the process of translating strings in NetLogo to another language. This document assumes that you are using NetLogo 5.0. 
 
+## GUI localization
+
 ### 1. Copy the files
 
 Grab GUI_Strings_en.txt and Errors_en.txt from https://github.com/NetLogo/NetLogo/tree/master/dist/i18n, or from your clone of the NetLogo git repo, and copy them to Copy GUI_Strings_ja.txt and Errors_ja.txt
@@ -71,3 +73,19 @@ To run the script execute this command:
 ./localize.sh ja
 ```
 substituting the appropriate language code for `ja`.
+
+## Error message localization
+
+ 1. find the string (not as easy as it sounds because you have to look at every string and determine if it is something that needs to be pulled out into the properties file). devel/all-strings.txt has all the strings. if you see something there that doesn't need i18n, move it to devel/strings-not-being-globalized.txt.
+ 2. look at the string and the way its concatenated (if it is) and figure out what all of its arguments are and what their types are (the types part i did not show above, but you can get more information here:  http://download.oracle.com/javase/1.5.0/docs/api/java/text/MessageFormat.html)
+ 3. create the result string that is going to go into the properties file (above: can't set {1} variable {2} to non-{3} {4})
+ 4. choose a name for the key in the properties file. 
+ 5. get an example of the string (also not as easy as it sounds because it might not be immediately obvious from the code, and might be non-trivial to reproduce)
+ 6. put the example, key, and string into the properties file (in the dist/i18n directory)
+ 7. put the example in the code
+ 8. change the code to use I18N instead of the hardcoded string
+ 9. go to google translate and get a spanish translation of the string, and put it into the spanish errors file (this is actually pretty trivial because we can do the whole file in one shot, and can probably automate it)
+ 10. open up netlogo in english and make sure that you can see the string, and that it works properly
+ 11. open up netlogo in spanish and make sure that you can see the string, and that it works properly
+ 12. write a test for the english string so that we never regress and throw stack traces at the user
+ 13. remove the string from all-strings.txt
