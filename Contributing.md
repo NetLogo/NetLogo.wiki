@@ -5,7 +5,7 @@ Here are a few ways that your contribution would be most welcome:
  * bugfixes
  * new features
  * User Manual improvements
- * localization of NetLogo into more languages
+ * [[Localization]] of NetLogo into more languages
 
 We will develop a process for integration, based on GitHub pull requests, so that submissions can be reviewed for inclusion in the main NetLogo distribution.
 
