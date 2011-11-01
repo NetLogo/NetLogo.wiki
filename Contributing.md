@@ -7,6 +7,6 @@ Here are a few ways that your contribution would be most welcome:
  * User Manual improvements
  * [[Localization]] of NetLogo into more languages
 
-We will develop a process for integration, based on GitHub pull requests, so that submissions can be reviewed for inclusion in the main NetLogo distribution.
+We are accepting GitHub pull requests now for review for inclusion in the main NetLogo distribution.
 
 We also hope users will continue to build and contribute extensions. Access to the source code should make it easier for developers to build new kinds of extensions.
