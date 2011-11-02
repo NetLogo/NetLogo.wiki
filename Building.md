@@ -60,7 +60,7 @@ All of our automated tests use the ScalaTest test framework. `nightly.sh` runs t
 
 ## IDEs
 
-Files for building with IntellIJ IDEA are included.  This supplements the command-line build rather than replacing it; you still need Make and SBT in order to do the initial build.
+Files for building with IntellIJ IDEA are included.  See [[Building with IntelliJ]].  This supplements the command-line build rather than replacing it; you still need Make and SBT in order to do the initial build.
 
 ## Version control
 
