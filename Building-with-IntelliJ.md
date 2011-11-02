@@ -1,3 +1,7 @@
+Before you can use IntelliJ to do NetLogo development, you need to get the command line build going first.  See [[Building]].
+
+## What is IntelliJ IDEA?
+
 IntelliJ IDEA is a free, open-source IDE from JetBrains.  It can be specialized to support any programming language, and has been extensively specialized to support Java development specifically. There is also a fairly mature Scala plugin.
 
 IntelliJ is written in Java and the UI is Swing.
