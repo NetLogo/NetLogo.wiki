@@ -13,6 +13,7 @@ We are only partly way through migrating our existing documentation here. Watch 
   * [[Package guide]]
   * [[Primitives]]
   * [[Compiler architecture]]
+ * [[Scala notes]]
  * [[Code formatting]]
  * [[Benchmarking]]
 
