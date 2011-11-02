@@ -9,6 +9,7 @@ We are only partly way through migrating our existing documentation here. Watch 
  * [[Localization]]
  * [[Model file format]]
  * [[Building]]
+  * [[Building with IntelliJ]]
  * [[Architecture]]
   * [[Package guide]]
   * [[Primitives]]
