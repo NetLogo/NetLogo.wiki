@@ -1,4 +1,4 @@
-A mass of notes, thoughts, to do items, etc.
+An unorganized mass of notes, thoughts, to do items, etc.
 
 ## ideas for tests
 
@@ -44,12 +44,15 @@ make repeat use a task and pass a parameter as part of this work.  no more custo
 
 let's compile "task" out of existence
 
-could this be optimized out of existence?  task [ search-for-chip ] :
-{{{
+could this be optimized out of existence?
+
+```
+task [ search-for-chip ] :
 procedure __lambda-1:[]{-T--}:
 [0]_call:SEARCH-FOR-CHIP
 [1]_done
-}}}
+```
+
 the wrapper adds no info.
 
 what about tasks in buttons and stuff, does that work? what about two of them?
@@ -57,13 +60,13 @@ what about tasks in buttons and stuff, does that work? what about two of them?
 hmm, "job" is even shorter than "ask". and doesn't rhyme with "ask"
 
 command vs. reporter tasks: can we make these be a compile-time error instead?
-  O> run task [5] => ERROR
-  O> __ignore runresult task [__ignore 5] => ERROR
+    O> run task [5] => ERROR
+    O> __ignore runresult task [__ignore 5] => ERROR
 maybe it would help if we compiled "task" out of existence
 
 can we make these be a compile-time error instead?
-  run [__ignore ?] => ERROR
-  __ignore runresult [?] => ERROR
+    run [__ignore ?] => ERROR
+    __ignore runresult [?] => ERROR
 
 we'll need to document that tasks don't work with other primitives you
 might expect, like "ask".  in order to make that change we'd have to
@@ -95,9 +98,10 @@ pos & endPos
 would be cool if the code (or maybe just the beginning of it) showed up
 in the Procedure.displayName and/or the toString
 
-== info & plans ==
+## info & plans
 
-language changes so far:
+### language changes so far
+
  * new types: command tasks and reporter tasks.
  * tasks may close over let variables and procedure variables
  * tasks ignore extra inputs
@@ -109,17 +113,20 @@ language changes so far:
  * overloaded `run` and `runresult` for calling lambdas, made them variadic (default: no additional inputs)
  * `is-command-task?`, `is-reporter-task?`
 
-important code changes:
+### important code changes
+
  * org.nlogo.nvm.Closure (subclasses: CommandClosure and ReporterClosure) is our runtime representation of a lambda
  * ExpressionParser and LambdaVisitor handle lambda syntax
  * added `TYPE_COMMAND_LAMBDA`, `TYPE_REPORTER_LAMBDA` and `argEvalCommandClosure, `argEvalReporterClosure`
 
-implementation questions:
+### implementation questions
+
  * lambda lifting: merge _call/_callreport with _calllambda/_calllambdareport? then we'd use _procedurevariable instead of _letvariable for the lambda's parameters
  * go back and make reporter lambdas work more like command lambdas?
  * merge TYPE_REPORTER_LAMBDA and TYPE_REPORTER_BLOCK (and same for commands)?
 
-to do, maybe:
+### to do, maybe
+
  * measure performance
  * try the Y combinator (e.g. http://dangermouse.brynmawr.edu/cs245/ycomb_jim.html) as a test
  * can we do more static checking of lambdas
@@ -128,7 +135,8 @@ to do, maybe:
  * add apply (as well as funcall)
  * fix reporter task stack traces: http://trac.assembla.com/nlogo/ticket/1179
 
-design questions:
+### design questions
+
  * do we like `task` and "command task" and "reporter task"?
  * nonlocal exits: does `stop` exit the lambda or the enclosing procedure? should we allow `report` from a command lambda inside a reporter procedure?
  * is this legit? `map 3 [1 2 3]` => `[3 3 3]`
