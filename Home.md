@@ -4,10 +4,16 @@ The site for users is http://ccl.northwestern.edu/netlogo/.
 
 We are only partly way through migrating our existing documentation here. Watch this space!
 
+General information:
+
  * [[Licenses]]
  * [[Contributing]]
  * [[Localization]]
  * [[Model file format]]
+ * [[Benchmarking]]
+
+For Scala & Java coders:
+
  * [[Building]]
   * [[Building with IntelliJ]]
  * [[Architecture]]
@@ -16,6 +22,8 @@ We are only partly way through migrating our existing documentation here. Watch 
   * [[Compiler architecture]]
  * [[Scala notes]]
  * [[Code formatting]]
- * [[Benchmarking]]
+
+Projects:
+ * [[Implementation notes: Tasks]]
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
