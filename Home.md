@@ -10,6 +10,7 @@ General information:
  * [[Contributing]]
  * [[Localization]]
  * [[Model file format]]
+ * [[Unofficial features]]
  * [[Benchmarking]]
 
 For Scala & Java coders:
