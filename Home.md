@@ -21,6 +21,7 @@ For Scala & Java coders:
   * [[Package guide]]
   * [[Primitives]]
   * [[Compiler architecture]]
+  * [[HubNet]]
  * [[Scala notes]]
  * [[Code formatting]]
 
