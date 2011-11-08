@@ -1,4 +1,4 @@
-(the "I" here is usually Josh Cough)
+(the "I" here is Josh Cough)
 
 This is rather broad, but that's ok with me. There is a lot there that could use writing up. I'll break it down into a few categories now, and maybe more later. Some of these may not need to be documented at all:
 
