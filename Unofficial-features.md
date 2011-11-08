@@ -12,7 +12,7 @@ These features are not officially supported. They are (mostly) not in the User M
  * `__change-topology` sets the wrapping in x and y directions
  * `__export-drawing` exports only the drawing layer to an image file
  * `<agentset> __max-n-of-with-ties <number number-block>` return n agents with the max value of number-block if the bottom position has a tie return all with the nth place value
- * `<agentset> __min-n-of-with-ties <number number-block>` return n agents with the min value of number-block if the bottom position has a tie return all with the nth place value
+ * `<agentset> __min-n-of-with-ties <number number-block>` return n agents with the min value of number-block. if the bottom position has a tie, return all with the nth place value
  * `__mouse-patch` - returns the patch that the current mouse coords correspond to
 
 ## Narrowcast plotting
@@ -69,7 +69,7 @@ Note that custom preview commands are also used to generate model checksums, for
 
 ## Applets
 
- * Control-clicking (Mac) or right-clicking (other OS) the white background of saved applet will tell you what version of NetLogo the applet was created in, what OS and VM you're running under, etc
+ * Right-clicking the white background of saved applet will tell you what version of NetLogo the applet was created in, what OS and VM you're running under, etc
 
 ## Devel-only
 
@@ -77,13 +77,13 @@ The features that follow are probably only of interest to Scala/Java developers.
 
 ### Applets/embedding
 
-You can test `org.nlogo.window.AppletPanel` (used in applets and embedding) by double clicking `NetLogoLite.jar` or running `make golite`; you'll get a file chooser dialog to pick a model; of course this doesn't catch all bugs that might occur when actually embedded in an applet or application, but it's helpful for some kinds of testing.
+You can test `org.nlogo.lite.AppletPanel` (used in applets and embedding) by double clicking `NetLogoLite.jar` or running `make golite`; you'll get a file chooser dialog to pick a model; of course this doesn't catch all bugs that might occur when actually embedded in an applet or application, but it's helpful for some kinds of testing.
 
 If you pass a model path (relative or absolute) on the command line, that model will be opened.
 
 ### Secret primitives
  
- * You can quickly convert a Models Library model into a "normal" model (allowing you to save over it) by using the `__edit` command. This is a bit dangerous, but it's very nice since it allows you to load a model using triple-underscore and then quickly save it.  Note that the title bar does not reflect the change until you save the model. Note that the command will complain if it doesn't find a `.svn` directory in the same place as the model, since if you're not doing this from a Subversion checkout, you're probably making a mistake.
+ * You can quickly convert a Models Library model into a "normal" model (allowing you to save over it) by using the `__edit` command. This is a bit dangerous, but it's very nice since it allows you to load a model using triple-underscore and then quickly save it.  Note that the title bar does not reflect the change until you save the model. Note that the command will complain if it doesn't find a `.git` directory under `models`, since if you're not doing this from a Git repo, you're probably making a mistake.
  * `__git` lets you commit a model to Git or run another Git command on the currently open model.  Note it does not save the model for you; normally, you'll need to use `__edit` first, then File->Save, then `__git "commit"`.
  * `__stdout` and `__stderr` let you send output to the standard output or standard error streams.
  * `__dump` reports a string representation of the compiled form of your program; this is helpful for debugging the compiler.
