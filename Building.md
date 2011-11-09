@@ -38,7 +38,7 @@ To fix this, you can either:
 
  * install the given JVM at the given location
  * make a symbolic link from the given location to the right path for you
- * just edit the build files to point to the right path
+ * just edit the build files to point to the right path. (there might be more than one file to edit; use `git grep` to make sure you get them all)
 
 The disadvantage of the last option is that you might need to be careful about not committing the change to version control, or if you do, not accidentally including the change in pull requests, etc.
 
