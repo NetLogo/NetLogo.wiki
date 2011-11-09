@@ -18,11 +18,31 @@ bin/sbt go
 
 ## Prerequisites
 
-### Operating system
+### Operating systems
+
+#### Mac
 
 On a Mac, Mac OS X 10.7 is recommended.  10.6 will probably work.  10.5 and 10.4 probably won't. You must install the Developer Tools, a free download from [Apple](http://connect.apple.com).
 
-On Linux, the build has only been tested at Northwestern using a Sun JDK, not OpenJDK.  Who knows, a recent OpenJDK version might work.  The build expects the JDK to be somewhere specific. If your system doesn't match you can make a symlink, or just edit the build files.
+#### Linux
+
+On Linux, the build has only been tested at Northwestern using a Sun JDK, not OpenJDK.  Who knows, a recent OpenJDK version might work.
+
+The build expects the JDK to be somewhere very specific. If your system doesn't match you'll get an error like:
+
+```text
+/usr/lib/jvm/java-1.6.0-sun-1.6.0.29/bin/java: not found
+```
+
+To fix this, you can either:
+
+ * install the given JVM at the given location
+ * make a symbolic link from the given location to the right path for you
+ * just edit the build files to point to the right path
+
+The disadvantage of the last option is that you might need to be careful about not committing the change to version control, or if you do, not accidentally including the change in pull requests, etc.
+
+#### Windows
 
 Building on Windows isn't currently supported. If you're on Windows, you might take it on yourself to make the build work on Windows, or you might run Linux inside Windows on a virtual machine, and keep the source tree in a shared directory so you're free to build on Linux yet edit code and/or run NetLogo in Windows.
 
