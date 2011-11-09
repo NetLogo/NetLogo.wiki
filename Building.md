@@ -42,6 +42,8 @@ To fix this, you can either:
 
 The disadvantage of the last option is that you might need to be careful about not committing the change to version control, or if you do, not accidentally including the change in pull requests, etc.
 
+It's probably not important whether your JDK version exactly match the one build expects. It's rare that minor JDK updates affect routine development.
+
 #### Windows
 
 Building on Windows isn't currently supported. If you're on Windows, you might take it on yourself to make the build work on Windows, or you might run Linux inside Windows on a virtual machine, and keep the source tree in a shared directory so you're free to build on Linux yet edit code and/or run NetLogo in Windows.
