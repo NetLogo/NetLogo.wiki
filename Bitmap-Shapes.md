@@ -1,7 +1,9 @@
 I'm working on making bitmaps shapes possible for turtles.
 
 Final Goals:
+
 -Users are able to select their own image files to be turtle shapes
+
 -These images can be selected through a window either in the Turtle Shapes Editor or in a similar window
 -Image files are saved along with the project
 -It would be nice to implement a way to reflect the Color variable
