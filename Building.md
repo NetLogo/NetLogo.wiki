@@ -66,7 +66,9 @@ We use Scala 2.9.1.
 
 ## About the build
 
-The NetLogo build is currently in a transitional state.  Originally the whole build was in the Makefile.  Some of it is still there, but much of it is now in SBT (Simple Build Tool), version 0.7.  We plan to SBT 0.11 soon.
+The NetLogo build is currently in a transitional state.  Originally the whole build was in the Makefile.  Some of it is still there, but much of it is now in SBT (Simple Build Tool), version 0.7.  We plan to move to SBT 0.11 soon.
+
+(If you notice Scala 2.7.7 being downloaded during the build, that's because SBT 0.7 makes use of it internally. Once we move to SBT 0.11, everything will be Scala 2.9.1.)
 
 You must run `make` once to get started. After that often you can just work in SBT. `bin/sbt` to start sbt, then `test`, `test-fast`, `go`, etc.
 
