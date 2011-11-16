@@ -19,7 +19,7 @@ _by Ilias Sakellariou, Petros Kefalas, and Ioanna Stamatopoulou_
 
 Supports development of goal-oriented agents that communicate using FIPA-ACL messages.
 
- * [info/download](http://users.uom.gr/~iliass/projects/NetLogo/)
+ * [info/download](http://users.uom.gr/~iliass/projects/NetLogo/) (for NetLogo 4.1)
 
 ### MIDI
 
@@ -27,7 +27,7 @@ _by Martin Dobiasch_
 
 Offers more complete support for MIDI than the bundled sound extension.
 
-[download](http://web.student.tuwien.ac.at/~e0828302/MidiNetLogo.tar.gz)
+ * [download](http://web.student.tuwien.ac.at/~e0828302/MidiNetLogo.tar.gz) (for NetLogo 4.1)
 
 ### SynthExtension
 
@@ -37,7 +37,7 @@ Produces sound from NetLogo without using sound files or MIDI.
 
 The extension currently allows for 2 different types of sound generation, simple tones with a duration and wave front interpretation. It is all written in Java and uses a separate thread to handle the sound generation.
 
- * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/SynthExtension.zip)
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/SynthExtension.zip) (for NetLogo 4.1)
 
 ### nlboris
 
@@ -54,7 +54,7 @@ The download contains:
 
 To get an overview please check the tutorial & the models.
 
- * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/nlboris.zip)
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/nlboris.zip) (for NetLogo 4.1)
 
 ### Multiview
 
@@ -66,7 +66,7 @@ It is possible to define a patch variable, which should be used for colorization
  
 I used this stuff to visualize vegetation cover degrees of patches on different vertical layers in a forest and tested it with NetLogo v 4.1 and 4.1.1 (on Win XP and Ubuntu). The zip-file contains the extension, the source code, a html documentation and a simple example.
 
- * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/multiview.zip)
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/multiview.zip) (for NetLogo 4.1)
 
 ### Pathdir
 
@@ -76,7 +76,7 @@ An extension for working with directories in NetLogo.
 
 Pathdir provides tools for finding the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories.
 
- * [info/download](http://sophia.smith.edu/~cstaelin/NetLogo/pathdir.html)
+ * [info/download](http://sophia.smith.edu/~cstaelin/NetLogo/pathdir.html) (for NetLogo 4.1)
 
 ### Linear Programming Solver
 
@@ -95,7 +95,7 @@ _by Yuelei Li_
 
 This extension for accessing MySQL databases can execute SQL commands such as select, insert, update, etc.
 
- * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/mysqlExtension.rar)
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/mysqlExtension.rar) (for NetLogo 4.1)
 
 ### Random Number Generators
 
@@ -120,63 +120,38 @@ Probability distribution declarations are below.  A random number generator must
  * `rngs:rnd-negbinomial <stream> <trials> <p(success)>`
  * `rngs:rnd-beta <stream_id> <alpha> <beta>`
 
- * [download](4.1/extensions/rngs.zip)
+ * [download](4.1/extensions/rngs.zip) (for NetLogo 4.1)
 
+### Shell
 
-## Coming soon
+_by Eric Russell_
 
-<!-- Collapsible Panel............................................................................ --> 
-<div id="CollapsiblePanel4" class="CollapsiblePanel">
-  <div class="CollapsiblePanelTab" tabindex="0"> <ul><li><b>Shell</b><i> by Eric Russell</i>
-      <div class="intro">Invoke external shell commands, read and set environment variables.....<a href="#">[more]</a></div>
-      </li></ul></div>
-  <div class="CollapsiblePanelContent">
+Invokes external shell commands, reads and sets environment variables.
 
-[info/downloads](https://github.com/NetLogo/Shell-Extension/)
+ * [info/downloads](https://github.com/NetLogo/Shell-Extension/)
 
-</div>
-</div>
+### jGE (Java Grammatical Evolution)
 
-<!-- Collapsible Panel............................................................................ --> 
-<div id="CollapsiblePanel5" class="CollapsiblePanel">
-  <div class="CollapsiblePanelTab" tabindex="0"> <ul><li><b>jGE (Java Grammatical Evolution)</b><i> by Loukas Georgiou</i>
-        <div class="intro">The goal of this extension is to allow both NetLogo users to get familiar with
-        and use Grammatical Evolution within their models.....<a href="#">[more]</a></div>
-        </li></ul></div>
-  <div class="CollapsiblePanelContent"><p>The jGE NetLogo v2.0 is a jGE (Java Grammatical Evolution) library
-extension for NetLogo 4.1. The jGE library
-(<a
-href="http://www.bangor.ac.uk/~eep201/jge">http://www.bangor.ac.uk/~eep201/jge</a>)
-was the first implementation of Grammatical Evolution in Java.
+_by Loukas Georgiou_
 
-<p>The goal of this extension is to allow both NetLogo users to get familiar with
-and use Grammatical Evolution within their models, and people interested in
-Evolutionary Computation to use Evolutionary Algorithms (like Grammatical
-Evolution) directly within a modelling environment like NetLogo for the
-evolution of the morphology and behaviour of agents.
+Allows NetLogo users to get familiar with and use Grammatical Evolution in their models.
 
-<p>Just unzip the following archive to the extensions folder and you can use the
-Grammatical Evolution algorithm in your NetLogo models.
+The jGE NetLogo v2.0 is a jGE (Java Grammatical Evolution) library extension for NetLogo 4.1. The jGE library ([link](http://www.bangor.ac.uk/~eep201/jge)) was the first implementation of Grammatical Evolution in Java.
 
-<p>The zip archive includes also:
-<ul class="PanelContentList"> * The Documentation and Manual.</li>
- * The source code of the extension.</li>
- * A Demonstration model of how to use the jGE NetLogo extension.</li>
- * The jGE Library.</li>
- * Some demo BNF grammars.</li>
-</ul>
+Another goal of this extension is to allow people interested in Evolutionary Computation to use Evolutionary Algorithms (like Grammatical Evolution) directly within a modelling environment like NetLogo for the evolution of the morphology and behaviour of agents.
 
-[download](4.1/extensions/jge.zip)
+Just unzip the following archive to the extensions folder and you can use the Grammatical Evolution algorithm in your NetLogo models.
 
+The zip archive includes also:
 
+ * Documentation and Manual
+ * Source code
+ * Demonstration model
+ * jGE Library
+ * Demo BNF grammars
 
-</div>
-</div>
+ * [download](4.1/extensions/jge.zip) (for NetLogo 4.1)
 
-
-
-<ul>
-  
 ## for NetLogo 4.0      
 
 see this [separate page](http://ccl.northwestern.edu/extensions_40.shtml)
