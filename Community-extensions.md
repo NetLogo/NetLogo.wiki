@@ -148,7 +148,7 @@ The zip archive includes also:
  * jGE Library
  * Demo BNF grammars
 
- * [download](4.1/extensions/jge.zip) (for NetLogo 4.1)
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/jge.zip) (for NetLogo 4.1)
 
 ## for NetLogo 4.0      
 
