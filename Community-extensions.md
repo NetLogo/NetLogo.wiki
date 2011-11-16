@@ -7,9 +7,7 @@ We strongly encourage authors to share their extensions with the community.  Eve
 
 ## Bundled extensions
 
-Java (or Scala) source code for the Array, Table, Matrix, GoGo,
-Profiler, Sound, GIS, Bitmap, QTJ, Sample, and Sample-Scala
-extensions is hosted [here on GitHub](https://github.com/NetLogo).
+Java (or Scala) source code for the extensions bundled with NetLogo is hosted [here on GitHub](https://github.com/NetLogo).  This includes the array, table, matrix, gogo, profiler, sound, gis, bitmap, qtj, sample, and sample-scala extensions.
 
 ## Community extensions
 
@@ -76,7 +74,7 @@ An extension for working with directories in NetLogo.
 
 Pathdir provides tools for finding the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories.
 
- * [info/download](http://sophia.smith.edu/~cstaelin/NetLogo/pathdir.html) (for NetLogo 4.1)
+ * [info/downloads](http://sophia.smith.edu/~cstaelin/NetLogo/pathdir.html)
 
 ### Linear Programming Solver
 
@@ -120,7 +118,7 @@ Probability distribution declarations are below.  A random number generator must
  * `rngs:rnd-negbinomial <stream> <trials> <p(success)>`
  * `rngs:rnd-beta <stream_id> <alpha> <beta>`
 
- * [download](4.1/extensions/rngs.zip) (for NetLogo 4.1)
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/rngs.zip) (for NetLogo 4.1)
 
 ### Shell
 
@@ -154,6 +152,6 @@ The zip archive includes also:
 
 ## for NetLogo 4.0      
 
-see this [separate page](http://ccl.northwestern.edu/extensions_40.shtml)
+see this [separate page](http://ccl.northwestern.edu/netlogo/extensions_40.shtml)
 
 Note that 4.0 extensions don't work with 4.1 or 5.0 (unless they are recompiled).
