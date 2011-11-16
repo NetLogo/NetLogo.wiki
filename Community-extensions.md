@@ -11,13 +11,21 @@ Java (or Scala) source code for the extensions bundled with NetLogo is hosted [h
 
 ## Community extensions
 
+### R
+
+_by Jan C. Thiele and Volker Grimm_
+
+Allows the interchange of data with R and the call of R functions from NetLogo.
+
+ * [info/downloads](http://netlogo-r-ext.berlios.de/)
+
 ### BDI and FIPA ACL
 
 _by Ilias Sakellariou, Petros Kefalas, and Ioanna Stamatopoulou_
 
 Supports development of goal-oriented agents that communicate using FIPA-ACL messages.
 
- * [info/download](http://users.uom.gr/~iliass/projects/NetLogo/) (for NetLogo 4.1)
+ * [info/downloads](http://users.uom.gr/~iliass/projects/NetLogo/)
 
 ### MIDI
 
