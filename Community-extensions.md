@@ -95,6 +95,12 @@ This roughly complete extension assumes the problem has been formulated as a max
  * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/lpsolver_v4.x.zip) (for NetLogo 4.1)
  * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/lpsolver_v50beta2.zip) (for NetLogo 5.0beta2)
 
+### SQL
+
+JDBC based extension for accessing databases using SQL queries. Supports MySQL and PostgreSQL out of the box, with generic support for other JDBC-compatible databases.
+
+ * [info/downloads](http://code.google.com/p/netlogo-sql/)
+
 ### MySQL
 
 _by Yuelei Li_
