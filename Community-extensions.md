@@ -19,173 +19,111 @@ _by Ilias Sakellariou, Petros Kefalas, and Ioanna Stamatopoulou_
 
 Supports development of goal-oriented agents that communicate using FIPA-ACL messages.
 
-[info/download](http://users.uom.gr/~iliass/projects/NetLogo/)
+ * [info/download](http://users.uom.gr/~iliass/projects/NetLogo/)
 
-## Coming soon
+### MIDI
 
-<!-- Collapsible Panel............................................................................ --> 
-<div id="CollapsiblePanel11" class="CollapsiblePanel">
-  <div class="CollapsiblePanelTab" tabindex="0"> <ul><li><b>MIDI</b><i> by Martin Dobiasch</i>
-      <div class="intro">More complete support for MIDI than the sound extension.....<a href="#">[more]</a></div>
-      </li></ul></div>
-  <div class="CollapsiblePanelContent">
+_by Martin Dobiasch_
+
+Offers more complete support for MIDI than the bundled sound extension.
 
 [download](http://web.student.tuwien.ac.at/~e0828302/MidiNetLogo.tar.gz)
 
-</div>
-</div>
+### SynthExtension
 
-<!-- Collapsible Panel............................................................................ --> 
-<div id="CollapsiblePanel10" class="CollapsiblePanel">
-<div class="CollapsiblePanelTab" tabindex="0"><ul><li><b>SynthExtension</b><i> by Toby Gilham</i>
-<div class="intro">output sound from NetLogo without using files or MIDI...<a href="#">[more]</a></div>
-</li></ul></div>
+_by Toby Gilham_
 
+Produces sound from NetLogo without using sound files or MIDI.
 
-<div class="CollapsiblePanelContent">
-<p>The extension currently allows for 2 different types of sound generation, simple tones
-with a duration and wave front interpretation. It is all written in Java and uses a separate
-thread to handle the sound generation.
+The extension currently allows for 2 different types of sound generation, simple tones with a duration and wave front interpretation. It is all written in Java and uses a separate thread to handle the sound generation.
 
-[download](4.1/extensions/SynthExtension.zip)
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/SynthExtension.zip)
 
-</div>
-</div>
+### nlboris
 
+_by Simon Lynch_
 
-<!-- Collapsible Panel............................................................................ --> 
-<div id="CollapsiblePanel8" class="CollapsiblePanel">
-<div class="CollapsiblePanelTab" tabindex="0"><ul><li><b>nlboris</b><i> by Simon Lynch</i>
-<div class="intro">enables Netlogo agents to send messages to/from other NetLogo agents...<a href="#">[more]</a></div>
-</li></ul></div>
+Enables Netlogo agents to send messages to/from other NetLogo agents.
 
+The download contains:
 
-<div class="CollapsiblePanelContent">
-<p>The download contains:
-<ul>
-<li>a README file describing the other files used 
-<li>nlboris.jar – the extension
-<li>two pdf files (a tutorial & a reference guide)
-<li>three models which use the extension – these are examples used in the tutorial to illustrate how the extension works.
-</ul> 
+ * a `README` file describing the other files used 
+ * `nlboris.jar` – the extension
+ * two PDF files (a tutorial & a reference guide)
+ * three models which use the extension --- these are examples used in the tutorial to illustrate how the extension works
 
-<p>To get an overview please check the tutorial & the models.
+To get an overview please check the tutorial & the models.
 
-[download](4.1/extensions/nlboris.zip)
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/nlboris.zip)
 
-</div>
-</div>
+### Multiview
 
+_by Jan C. Thiele_
 
-<!-- Collapsible Panel............................................................................ --> 
-<div id="CollapsiblePanel7" class="CollapsiblePanel">
-<div class="CollapsiblePanelTab" tabindex="0"><ul><li><b>Multiview</b><i> by Jan C. Thiele</i>
-<div class="intro">adds further windows for displaying patches...<a href="#">[more]</a></div>
-</li></ul></div>
+Adds further windows for displaying patches.
 
-
-<div class="CollapsiblePanelContent"><p>It can add further windows which display the patches of the world. It is possible to define a patch variable, which should be used for colorization. Therefore it can be used to visualize more than one patch-variable at a time (it can’t visualize turtles currently).
-The colorization can be actualized in each simulation step and there is a reduced set of right-mouse-click functions available (export to graphics file, inspect patch x y). The settings of the view about the size and number of patches is used for each extra view-window.
+It is possible to define a patch variable, which should be used for colorization. Therefore it can be used to visualize more than one patch-variable at a time (it can’t visualize turtles currently). The colorization can be actualized in each simulation step and there is a reduced set of right-mouse-click functions available (export to graphics file, inspect patch x y). The settings of the view about the size and number of patches is used for each extra view-window.
  
-<p>I used this stuff to visualize vegetation cover degrees of patches on different vertical layers in a forest and tested it with NetLogo v 4.1 and 4.1.1 (on Win XP and Ubuntu).
-The zip-file contains the extension, the source code, a html documentation and a simple example.
+I used this stuff to visualize vegetation cover degrees of patches on different vertical layers in a forest and tested it with NetLogo v 4.1 and 4.1.1 (on Win XP and Ubuntu). The zip-file contains the extension, the source code, a html documentation and a simple example.
 
-[download](4.1/extensions/multiview.zip)
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/multiview.zip)
 
-</div>
-</div>
+### Pathdir
 
+_by Charles Staelin_
 
-<!-- Collapsible Panel............................................................................ --> 
-<div id="CollapsiblePanel6" class="CollapsiblePanel">
-<div class="CollapsiblePanelTab" tabindex="0"><ul><li><b>Pathdir</b><i> by Charles Staelin</i>
-<div class="intro"> an extension for working with directories in NetLogo... <a href="#">[more]</a></div>
-</li></ul></div>
+An extension for working with directories in NetLogo.
 
+Pathdir provides tools for finding the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories.
 
-<div class="CollapsiblePanelContent"><p>Pathdir provides tools for finding the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories. 
+ * [info/download](http://sophia.smith.edu/~cstaelin/NetLogo/pathdir.html)
 
-[info/download](http://sophia.smith.edu/~cstaelin/NetLogo/pathdir.html)
+### Linear Programming Solver
 
-</div>
-</div>
+_by Adam MacKenzie_
 
+Calls out to LPsolve55 mixed-integer linear programming solver.
 
-<!-- Collapsible Panel............................................................................ --> 
-<div id="CollapsiblePanel2" class="CollapsiblePanel">
-<div class="CollapsiblePanelTab" tabindex="0"><ul><li><b>Linear Programming Solver</b><i> by Adam MacKenzie</i>
-<div class="intro">Calls LPsolve55 mixed-integer linear programming solver from within model.....<a href="#">[more]</a></div>
-</li></ul></div>
+This roughly complete extension assumes the problem has been formulated as a maximization problem, but allows user to declare a subset of variables within the problem as integer, and appears to work as it should.  Source code, compiled extension and sample .nlogo file with documentation is included.  Have also included the lpsolve library that will be required to execute.
 
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/lpsolver_v4.x.zip) (for NetLogo 4.1)
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/lpsolver_v50beta2.zip) (for NetLogo 5.0beta2)
 
-<div class="CollapsiblePanelContent"><p>Roughly complete extension that calls LPsolve55 mixed-integer
-linear programming solver from within model.  Assumes problem has been
-formulate as a maximization problem, but allows user to declare
-subset of variables within the problem as integer, and appears to work
-as it should.  Source code, compiled extension and sample .nlogo
-file with documentation is included.  Have also included the lpsolve
-library that will be required to execute.
+### MySQL
 
-<p>for NetLogo 4.1:
-[download](4.1/extensions/lpsolver_v4.x.zip)
-<p>for NetLogo 5.0beta2:
-<p class="download"><a href="4.1/extensions/lpsolver_v50beta2.zip">download</a></p>
+_by Yuelei Li_
 
-</div>
-</div>
+This extension for accessing MySQL databases can execute SQL commands such as select, insert, update, etc.
 
+ * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/mysqlExtension.rar)
 
-<!-- Collapsible Panel............................................................................ --> 
-<div id="CollapsiblePanel9" class="CollapsiblePanel">
-<div class="CollapsiblePanelTab" tabindex="0"><ul><li><b>MySQL</b><i> by Yuelei Li</i>
-<div class="intro">Accesses MySQL databases......<a href="#">[more]</a></div>
-</li></ul></div>
+### Random Number Generators
 
+_by Adam MacKenzie_
 
-<div class="CollapsiblePanelContent"><p>This extension for accessing MySQL databases can execute SQL
-commands such as select, insert, update, etc.
+Includes all of the core Netlogo probability distributions, as well as Negative Binomial and Beta distributions.
 
-[download](4.1/extensions/mysqlExtension.rar)
+Broadens the scope of Dr. O'Sullivan's "Multiple Random Number Generator".
 
-</div>
-</div>
+Usage is as follows:
+
+ * `rngs:init` clears all random number generators
+ * `rngs:set-seed <stream_id> <seed>` creates a random number generator with identifier `<stream_id>` with a seed value (positive integer) of `<seed>`.  Seeds of zero will be seeded from the system clock.
+
+Probability distribution declarations are below.  A random number generator must be created with the `rngs:set-seed` command prior to use below.
+
+ * `rngs:rnd-float <stream_id> <range>` returns a uniform number between (0, range)
+ * `rngs:rnd-norm <stream_id> <mean> <std-dev>`
+ * `rngs:rnd-poisson <stream_id> <mean>`
+ * `rngs:rnd-gamma <stream_id> <alpha> <lambda>`
+ * `rngs:rnd-exponential <stream_id> <mean>`
+ * `rngs:rnd-negbinomial <stream> <trials> <p(success)>`
+ * `rngs:rnd-beta <stream_id> <alpha> <beta>`
+
+ * [download](4.1/extensions/rngs.zip)
 
 
-<!-- Collapsible Panel............................................................................ --> 
-<div id="CollapsiblePanel3" class="CollapsiblePanel">
-  <div class="CollapsiblePanelTab" tabindex="0"><ul><li><b>Random Number Generators</b><i> by Adam MacKenzie</i>
-    <div class="intro">Includes all of the core Netlogo probability distributions, as well as Negative Binomial and Beta
-    distributions.....<a href="#">[more]</a></div>
-   </li></ul></div>
-  <div class="CollapsiblePanelContent"><p>Have broadened the scope of Dr. O'Sullivan's "Multiple Random
- Number Generator", and it now includes all of the core Netlogo
- probability distributions, as well as Negative Binomial and Beta
- distributions.
-
-<p>Usage is as follows:
-
-<ul class="PanelContentList">
-<li><tt>rngs:init</tt> clears all random number generators
-<li><tt>rngs:set-seed &lt;stream_id&gt; &lt;seed&gt;</tt> creates a random number generator with identifier <tt>&lt;stream_id&gt;</tt> with a seed value (positive integer) of <tt>&lt;seed&gt;</tt>.  Seeds of zero will be seeded from the system clock.
-</ul>
-
-<p>Probability distribution declarations are below.  A random number generator must be created with the <tt>rngs:set-seed</tt> command prior to use below.
-
-<ul class="PanelContentList">
-<li><tt>rngs:rnd-float &lt;stream_id&gt; &lt;range&gt;</tt> returns a uniform number between (0,range)
-<li><tt>rngs:rnd-norm &lt;stream_id&gt; &lt;mean&gt; &lt;std-dev&gt;</tt>
-<li><tt>rngs:rnd-poisson &lt;stream_id&gt; &lt;mean&gt;</tt>
-<li><tt>rngs:rnd-gamma &lt;stream_id&gt; &lt;alpha&gt; &lt;lambda&gt;</tt>
-<li><tt>rngs:rnd-exponential &lt;stream_id&gt; &lt;mean&gt;</tt>
-<li><tt>rngs:rnd-negbinomial &lt;stream&gt; &lt;trials&gt; &lt;p(success)&gt;</tt>
-<li><tt>rngs:rnd-beta &lt;stream_id&gt; &lt;alpha&gt; &lt;beta&gt;</tt>
-</ul>
-
-[download](4.1/extensions/rngs.zip)
-
-
-</div>
-</div>
+## Coming soon
 
 <!-- Collapsible Panel............................................................................ --> 
 <div id="CollapsiblePanel4" class="CollapsiblePanel">
@@ -221,11 +159,11 @@ evolution of the morphology and behaviour of agents.
 Grammatical Evolution algorithm in your NetLogo models.
 
 <p>The zip archive includes also:
-<ul class="PanelContentList"><li>The Documentation and Manual.</li>
-<li>The source code of the extension.</li>
-<li>A Demonstration model of how to use the jGE NetLogo extension.</li>
-<li>The jGE Library.</li>
-<li>Some demo BNF grammars.</li>
+<ul class="PanelContentList"> * The Documentation and Manual.</li>
+ * The source code of the extension.</li>
+ * A Demonstration model of how to use the jGE NetLogo extension.</li>
+ * The jGE Library.</li>
+ * Some demo BNF grammars.</li>
 </ul>
 
 [download](4.1/extensions/jge.zip)
