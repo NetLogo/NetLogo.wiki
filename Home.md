@@ -2,9 +2,11 @@ Documentation for NetLogo developers lives in this wiki. Please help us keep it 
 
 The site for users is http://ccl.northwestern.edu/netlogo/.
 
-We are only partly way through migrating our existing documentation here. Watch this space!
+Other information for users:
 
-General information:
+ * [[Community extensions]]
+
+General information for contributors:
 
  * [[Licenses]]
  * [[Contributing]]
@@ -13,7 +15,7 @@ General information:
  * [[Unofficial features]]
  * [[Benchmarking]]
 
-For Scala & Java coders:
+For Scala & Java coders in particular:
 
  * [[Building]]
   * [[Building with IntelliJ]]
@@ -28,5 +30,7 @@ For Scala & Java coders:
 Projects:
 
  * [[Implementation notes: Tasks]]
+
+We are only partly way through migrating our existing documentation here. Watch this space!
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
