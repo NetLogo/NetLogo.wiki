@@ -97,6 +97,8 @@ This roughly complete extension assumes the problem has been formulated as a max
 
 ### SQL
 
+_by Jan Blom, Rene Quakkelaar and Mark Rotteveel_
+
 JDBC based extension for accessing databases using SQL queries. Supports MySQL and PostgreSQL out of the box, with generic support for other JDBC-compatible databases.
 
  * [info/downloads](http://code.google.com/p/netlogo-sql/)
