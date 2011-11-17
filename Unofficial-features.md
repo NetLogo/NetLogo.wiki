@@ -14,8 +14,6 @@ https://github.com/NetLogo/Network-Extension is bundled with NetLogo, but not me
  * `__set-line-thickness` sets the thickness of lines in the shape ( if any are contained in the turtles current shape). it takes a double measured in patches. So 1.0 means one patch wide, zero will always be 1 pixel wide regardless of patch size. (This one is actually in the User Manual.)
  * `__change-topology` sets the wrapping in x and y directions
  * `__export-drawing` exports only the drawing layer to an image file
- * `<agentset> __max-n-of-with-ties <number number-block>` return n agents with the max value of number-block if the bottom position has a tie return all with the nth place value
- * `<agentset> __min-n-of-with-ties <number number-block>` return n agents with the min value of number-block. if the bottom position has a tie, return all with the nth place value
  * `__mouse-patch` - returns the patch that the current mouse coords correspond to
 
 ## Narrowcast plotting
