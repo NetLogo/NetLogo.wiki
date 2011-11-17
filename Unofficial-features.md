@@ -1,4 +1,4 @@
-These features are not officially supported. They are (mostly) not in the User Manual and they may not continue to exist or work in future versions of NetLogo. If any of these are important to your work, stay in touch with the devel team about their status.
+These features are *not officially supported*. They are (mostly) not in the User Manual and they may not continue to exist or work in future versions of NetLogo. If any of these are important to your work, stay in touch with the devel team about their status.
 
 ## Network extension
 
