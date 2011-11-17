@@ -9,7 +9,6 @@ https://github.com/NetLogo/Network-Extension is bundled with NetLogo, but not me
  * You can quickly open any model in the Models Library by typing a name, or a part of its name, into the Command Center, preceded by three underscores.  For example, to open Flocking, you might type `___flock`
  * `__reload` will reload the current model from disk
  * `__pwd` will print the working directory
- * `__parallel-update` lets you compute and set new values for a variable for every agent in an agentset, all at once.  "all at once" means that all the new values are computed before any of the values are changed.  so for example to move all the patch colors up one, you could say `__parallel-update patches pcolor [pcolor-of patch-at 0 -1]` (note: at the moment it only works for patches, not turtles, but we could fix that)
  * `__check-syntax <string>` reports a string result indicating whether <string> was successfully parsed as a NetLogo statement. Either the result is the empty string "", indicating that string will not result in a compiler error if immediately passed to run, or it is an error message indicating the compile error that occurred.
  * `__set-line-thickness` sets the thickness of lines in the shape ( if any are contained in the turtles current shape). it takes a double measured in patches. So 1.0 means one patch wide, zero will always be 1 pixel wide regardless of patch size. (This one is actually in the User Manual.)
  * `__change-topology` sets the wrapping in x and y directions
