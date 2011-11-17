@@ -4,7 +4,7 @@ These features are **not officially supported**. They are (mostly) not in the Us
 
 https://github.com/NetLogo/Network-Extension is bundled with NetLogo, but not mentioned in the User Manual.
 
-## Miscellaneous
+## Primitives
 
  * You can quickly open any model in the Models Library by typing a name, or a part of its name, into the Command Center, preceded by three underscores.  For example, to open Flocking, you might type `___flock`
  * `__reload` will reload the current model from disk
@@ -20,7 +20,7 @@ HubNet can control plots specific to each client:
 
  * `__hubnet-make-plot-narrowcast <plotname>` designates a plot as narrowcast. 
 
-Both the model and the client should have a plot names plotname. The plot can then be controlled with the following narrowcast plotting primitives.
+Both the model and the client should have a plot named plotname. The plot can then be controlled with the following narrowcast plotting primitives.
 
  * `__hubnet-clear-plot <client-id>`
  * `__hubnet-plot <client-id> <number>`
@@ -80,7 +80,7 @@ You can test `org.nlogo.lite.AppletPanel` (used in applets and embedding) by dou
 
 If you pass a model path (relative or absolute) on the command line, that model will be opened.
 
-### Secret primitives
+### Primitives
  
  * You can quickly convert a Models Library model into a "normal" model (allowing you to save over it) by using the `__edit` command. This is a bit dangerous, but it's very nice since it allows you to load a model using triple-underscore and then quickly save it.  Note that the title bar does not reflect the change until you save the model. Note that the command will complain if it doesn't find a `.git` directory under `models`, since if you're not doing this from a Git repo, you're probably making a mistake.
  * `__git` lets you commit a model to Git or run another Git command on the currently open model.  Note it does not save the model for you; normally, you'll need to use `__edit` first, then File->Save, then `__git "commit"`.
