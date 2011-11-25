@@ -166,6 +166,14 @@ The zip archive includes also:
 
  * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/jge.zip) (for NetLogo 4.1)
 
+### Agentlist
+
+_by FliegenderFisch_
+
+Converts an agentset to a list of agents with a simple primitive `agentset-to-list`.
+
+ * [download](http://www.muffel.org/devel/nlogo/agentlist/agentlist.tar.gz)
+
 ## for NetLogo 4.0      
 
 see this [separate page](http://ccl.northwestern.edu/netlogo/extensions_40.shtml)
