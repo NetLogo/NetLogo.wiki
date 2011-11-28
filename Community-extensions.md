@@ -172,6 +172,8 @@ _by FliegenderFisch_
 
 Converts an agentset to a list of agents with a simple primitive `agentset-to-list`.
 
+_Note:_ I just figured out that one could do the same by using `sort agentset` which reports a (sorted) list of agents. I will leave the file up for download in case someone is interested in this code as a start for his own extension.
+
  * [download](http://www.muffel.org/devel/nlogo/agentlist/agentlist.tar.gz)
 
 ## for NetLogo 4.0      
