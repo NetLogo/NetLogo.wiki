@@ -1,5 +1,9 @@
 Before you can use IntelliJ to do NetLogo development, you need to get the command line build going first.  See [[Building]].
 
+## NOTICE
+
+This page is out of date. It refers to Subversion URL's that don't exist anymore now that NetLogo has moved to GitHub. And `.idea/misc.xml` has the same bad URL's. If you are familiar enough with IntelliJ and Git to help bring these instructions and/or `.idea/misc.xml` up-to-date, please do.
+
 ## What is IntelliJ IDEA?
 
 IntelliJ IDEA is a free, open-source IDE from JetBrains.  It can be specialized to support any programming language, and has been extensively specialized to support Java development specifically. There is also a fairly mature Scala plugin.
