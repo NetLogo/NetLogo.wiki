@@ -1,44 +1,42 @@
-Before you can use IntelliJ to do NetLogo development, you need to get the command line build going first.  See [[Building]].
-
-## NOTICE
-
-This page is out of date. It refers to Subversion URL's that don't exist anymore now that NetLogo has moved to GitHub. And `.idea/misc.xml` has the same bad URL's. If you are familiar enough with IntelliJ and Git to help bring these instructions and/or `.idea/misc.xml` up-to-date, please do.
+If the following instructions are unclear, incomplete, or incorrect, please help by improving them!  This is a wiki page that anyone can edit.
 
 ## What is IntelliJ IDEA?
 
-IntelliJ IDEA is a free, open-source IDE from JetBrains.  It can be specialized to support any programming language, and has been extensively specialized to support Java development specifically. There is also a fairly mature Scala plugin.
+IntelliJ IDEA is a Swing-based IDE for the JVM, from JetBrains in Russia.  It's free and open-source.  (There is also a commercial edition.)
 
-IntelliJ is written in Java and the UI is Swing.
+It can be specialized to support any programming language, and has been extensively specialized to support Java development specifically. There is also a fairly mature Scala plugin.
+
+The full name is "IntelliJ IDEA", but some people call it "IntelliJ" for short, others call it "IDEA" for short. We'll call it IntelliJ.
 
 ## Supported platforms
 
 In general, IntelliJ runs great on Mac OS X, Windows, and Linux.
 
-Josh and Seth are both on Macs, though, so that's the only platform we've actually tested.  This document is going to assume you're on a Mac running Mac OS X 10.6 or 10.7.
+The NetLogo build has received the most testing on Mac OS X, somewhat less on Linux, and much less on Windows.
+
+If you're on a Mac, you'll need Mac OS X 10.6 or 10.7.
 
 ## Recommended version
 
-as of July 21 2009, Josh C is using IntelliJ IDEA Community Edition 9.0.2 Build: 95.66
+As of December 2011, we're using IntelliJ IDEA 10.5.2.  Later and/or earlier versions may also work.
 
 ## Getting started
 
-''NOTE: If the following instructions are unclear, incomplete, or incorrect, please help by improving them!''
+Before you can use IntelliJ to do NetLogo development, you need to get the command line build going first.  See [[Building]].
 
-Download and install IntelliJ from http://www.jetbrains.org . 
-
-Snow Leopard includes JDK 6, so you're already all set there. Run Software Update if you're not sure you have the latest Java.
+You can obtain IntelliJ from http://www.jetbrains.org.
 
 ### Memory settings
 
 Before launching, you'll want to give IntelliJ more memory. 
 
-If you are on a Mac, you can do this by editing the following file: /Applications/IntelliJ IDEA 9.0.2 CE.app/Contents/Info.plist
+If you are on a Mac, you can do this by editing `/Applications/IntelliJ IDEA 9.0.2 CE.app/Contents/Info.plist`
 
 Search for the line containing Xms and increase the Xmx from 512m to 1024m:
 
-`-Xmx1024m`
+    -Xmx1024m
 
-1024m seems like it should probably be enough. The amount of memory on your machine will dictate how much you can give. Feel free to experiment with this setting to increase IntelliJ's performance.
+1024m should probably be enough. If your machine has lots of RAM you can give IntelliJ more. Feel free to experiment with this setting.  Increasing it may improve IntelliJ's performance; lowering it too far may cause the build to fail.
 
 ### Launch
 
@@ -48,47 +46,46 @@ Launch IntelliJ.
 
 Before opening the NetLogo project in IntelliJ, you'll want to make sure you have the correct plugins. To Add/Remove/Update plugins, open the Settings Dialog (by clicking on the wrench), then scroll down and click Plugins.
 
-First, and most importantly, you'll want to install the Scala plugin. To add a new plugin, click on the Available tab. Then scroll down to find the plugin that you want (in this case Scala). Click the plugin, then either right click on it to choose Download and Install, or click that little disk with an arrow near the top of the tab.
+Most importantly, you need to install the Scala plugin. To add a new plugin, click on the Available tab. Then scroll down to find the plugin that you want (in this case Scala). Click the plugin, then either right click on it to choose Download and Install, or click that little disk with an arrow near the top of the tab.
 
-Don't install the Scala Power Pack plugin, it's old and hasn't been updated in a long time.
-
-There's an SBT plugin, but the last time Josh tried it (circa May 2010), it caused him more problems than it was worth. Maybe it will improve.
-
-Second, you'll want to weed out some plugins that aren't being used, or cause problems. First, remove the JUnit plugin, because that causes some annoying dialogs to pop up for certain ScalaTest tests that are also JUnit tests. Removing it means that you'll only see ScalaTest dialogs, which is what is desired. The only plugins required for NetLogo are Scala and Subversion; all others can be disabled, especially if you know you won't be using them. This should improve the performance of IntelliJ. As with the memory settings, feel free to experiment with the plugins on your machine to determine what works best. 
+The only plugins required for NetLogo are Scala and Git. All others can be disabled, especially if you know you won't be using them. This should improve the performance of IntelliJ. As with the memory settings, feel free to experiment with the plugins on your machine to determine what works best. 
 
 After changing any plugins, you'll need to relaunch IntelliJ. 
 
 ### Source code setup
 
-You have two choices for how you want to work.  You can either have IntelliJ do its own SVN checkout of the netlogo tree, or you can work with an existing SVN checkout.
+You have two choices for how you want to work.  You can either have IntelliJ do its own Git checkout of the netlogo tree, or you can work with an existing Git checkout.
 
-Option 1: Checkout from IntelliJ
+#### Option 1: Checkout from IntelliJ
 
-  menu: Version Control -> Checkout from Version Control -> Subversion
-  Add a new repository by clicking the + button. This will ask you for a url. 
-  Put svn+ssh://monk.ccl.northwestern.edu/srv/svnrepos/netlogo
+ * menu: Version Control -> Checkout from Version Control -> Git
+ * add a new repository by clicking the + button. This will ask you for a url. 
+ * put `git@github.com:NetLogo/NetLogo.git`, or use the URL of your own fork of our repo
  
-  If all is set up properly you will now be able to browse the SVN repository. 
-  Choose what you want to check out (trunk, a branch, or a tag, for examples branches/4.2), click it and click the Checkout button.  
-  This will take a few minutes to complete.
+If all is set up properly you will now be able to browse the Git repo.
 
-Option 2: Use existing checkout
+Choose what you want to check out (the master branch, another branch, or a tag), click it and click the Checkout button.  This will take a few minutes to complete.
 
-  menu: File -> Open Project...
-  In the dialog, navigate to the base directory of your netlogo checkout. You should see it appear with an IntelliJ icon. 
-  This means that IntelliJ understands that it is an IntelliJ project. Click it, and click OK.
+### Option 2: Use existing checkout
+
+If you already have a checkout you cloned from the command line or some other Git client:
+
+ *  menu: File -> Open Project...
+ * In the dialog, navigate to the base directory of your netlogo checkout. You should see it appear with an IntelliJ icon. This means that IntelliJ understands that it is an IntelliJ project. Click it, and click OK.
 
 ### Project JDK setup
 
 Finally, you might have to set the JDK for the project. 
 
-   menu: Project Structure (also that book and tetris looking thingy to the right of the wrench)
-   click project, and then set the project SDK. You might have to add a new JDK if one isn't automatically detected.
-   click New -> JSDK, then navigate to a JDK directory and choose it.
+ * menu: Project Structure (also that book and tetris looking thingy to the right of the wrench)
+ * click project, and then set the project SDK. You might have to add a new JDK if one isn't automatically detected.
+ * click New -> JSDK, then navigate to a JDK `Home` directory and choose it.
 
-Note that on Snow Leopard, the only actual Java/JDK that exists is 1.6.  The directories for 1.4, 1.5, etc are all fakes.
+Note that on Mac OS X, the only actual Java/JDK that exists is 1.6.  The directories for 1.4 and 1.5 are fakes. (By the time you read this, 1.7 may also be available for Mac OS X 10.7.)
 
 ## Running and debugging
+
+Don't forget to run the command line build (`make`) first before trying to build and run with IntelliJ.
 
 ### Building
 
@@ -109,10 +106,6 @@ To Run a test, right click on the class and click Run "Classname", or click the 
 ### Debugging tests
 
 To Debug a test, right click on the class and click Debug "Classname", or click the test and type Control-Shift-F9. Simple as that.
-
-## Git
-
-Coming soon!
 
 ## Final tips
 
@@ -146,44 +139,11 @@ You can then choose the class that you intended and IntelliJ will add an import 
 
 ## Troubleshooting
 
-I (Sergey) ran into some problems compiling NetLogo using IntelliJ 10.5.1 with scala plugin 0.4.1205.  Since I ran into some of these repeatedly and on multiple OSs, I decided to document the problems and the workarounds I found.
+### scalac internal error
 
-This section was written July 2011.
+The following error may occur when trying to compile NetLogo:
 
-### Compiler Internal Error
-
-'''Problem:'''
-
-Immediately after hitting compile, you get the error:
-
-`Compiler internal error. Process terminated with exit code 1`
-
-No further information is given.
-
-'''Suspected cause:'''
-
-I believe now the error may be due to the "-g" option given to scalac, but I can't be sure because Workaround !#2 is what I initially used.
-
-'''Workaround:'''
-
-Try going to Project Structure -> Facets -> Scala -> Scala (NetLogo) and delete "-g" from the "Additional  command-line parameters" field.  Leave the rest.  Then hit OK and try compiling again.  If it doesn't work, read on about using fsc.
-
-'''Workaround !#2:'''
-
-Use the fast Scala compiler:
-
- * Go to Settings -> Compiler -> Scala Compiler and check "Use fsc (fast scalac)".
- * Then go to Project Structure -> Facets -> Scala -> Scala (NetLogo) and delete everything inside the "Additional command-line parameters" field.
-   * For reference, this field used to contain: `-g -unchecked -Xfatal-warnings -encoding us-ascii -Xcheckinit -deprecation`
-   * Deleting this technically shouldn't be necessary, but sometimes fsc apparently interprets the first option, "-g", as if it's a source file, so it will complain that it can't find the file "-g".
-
-== scalac internal error ==
-
-'''Problem:'''
-
-The following error occurs when trying to compile NetLogo:
-
-{{{
+```
 Scalac internal error: class java.lang.reflect.InvocationTargetException [sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method),
 sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:39),
 sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:25),
@@ -244,9 +204,9 @@ sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:39)
 sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:25)
 java.lang.reflect.Method.invoke(Method.java:597)
 org.jetbrains.plugins.scala.compiler.rt.FastScalacRunner.main(FastScalacRunner.java:66)
-}}}
+```
 
-'''Suspected cause:'''
+#### Suspected cause
 
 The key line in the error is this one:
 
@@ -254,37 +214,31 @@ The key line in the error is this one:
 
 Apparently fsc requires Scala to be installed on the system.  (However, I tried compiling a Hello World program in Scala using IntelliJ and fsc and it worked fine, so I'm not certain this is the case.  But it is apparent from the error that something is trying to call "scala").
 
-'''Workaround:'''
+#### Workaround
 
-Modify $PATH to include the scala installation directory.
+Modify `$PATH` to include the scala installation directory.
 
-== Errors in SampleScalaExtension.scala ==
+### Errors in SampleScalaExtension.scala
 
-'''Problem:'''
+Compilation errors may occur in `SampleScalaExtension.scala`
 
-Any compilation errors in SampleScalaExtension.scala.
-
-'''Workaround:'''
+#### Workaround
 
 Right click on the "extensions" directory in the Project pane and select Mark Directory As -> Excluded.  Use sbt to build extensions.
 
-== Errors in RunsPanel.scala ==
+### Errors in RunsPanel.scala
 
-'''Problem:'''
+Compilation errors may occur in `RunsPanel.scala`
 
-Any compilation errors in RunsPanel.scala.
+#### Workaround
 
-'''Workaround:'''
+Right click on the `plugins` directory in the Project pane and select Mark Directory As -> Excluded.  Use sbt to build plugins.
 
-Right click on the "plugins" directory in the Project pane and select Mark Directory As -> Excluded.  Use sbt to build plugins.
+### Errors in XMLLayout.scala
 
-== Errors in XMLLayout.scala ==
+When compiling NetLogo, you may get these errors in src/main/org/nlogo/log/XMLLayout.scala:
 
-'''Problem:'''
-
-When compiling NetLogo, you get these errors in src/main/org/nlogo/log/XMLLayout.scala:
-
-{{{
+```
 Line 27:
 error: value getLoggerName is not a member of org.apache.log4j.spi.LoggingEvent
 val loggerName = event.getLoggerName
@@ -292,23 +246,21 @@ val loggerName = event.getLoggerName
 Line 30:
 error: value getLevel is not a member of org.apache.log4j.spi.LoggingEvent
 attributes.addAttribute("", "", "level", "CDATA", event.getLevel.toString)
-}}}
+```
 
-'''Cause:'''
+#### Cause
 
-I have no idea what causes these errors. This is almost certainly a compiler bug because you can navigate to those definitions just fine, and they come up in the auto-completion lists.  Those functions are clearly defined.  Adding empy parens after the invocation doesn't get rid of the error either.
+I have no idea what causes these errors. This is almost certainly a compiler bug because you can navigate to those definitions just fine, and they come up in the auto-completion lists.  Those functions are clearly defined.  Adding empty parens after the invocation doesn't get rid of the error either.
 
-'''Workaround:'''
+#### Workaround
 
 Just comment out those lines and hope nothing breaks. (Please update this section if you are aware of a better solution).
 
-== TokenLexer.java ==
+### TokenLexer.java
 
-'''Problem:'''
+You may get this set of errors when trying to compile on Windows:
 
-Got this set of errors when trying to compile on Windows. NOT using fsc, using the regular scala compiler, but without the "-g" option:
-
-{{{
+```
 src\main\org\nlogo\lex\TokenLexer.java    Error:Error:line (240)cannot find symbol variable LITERAL
     Error:line (249)cannot find symbol variable KEYWORD
     Error:line (257)cannot find symbol variable COMMAND
@@ -335,15 +287,15 @@ src\main\org\nlogo\lex\TokenLexer.java    Error:Error:line (240)cannot find symb
     Error:line (875)cannot find symbol variable OPEN_PAREN
     Error:line (883)cannot find symbol variable CLOSE_PAREN
     Error:line (892)cannot find symbol variable BAD
-}}}
+```
 
 Note that this file is not under version control.
 
-'''Suspected  cause:'''
+#### Suspected cause
 
 In TokenType.scala, there's an abstract sealed trait TokenType, and an object TokenType which contains a bunch of case classes derived from TokenType.  I guess this is legal, although the self-referential nature of this definition seems a bit weird to me.  I think the Scala compiler was supposed to emit a TokenType class that contains all the members of the TokenType object, including LITERAL, KEYWORD, and so on.  But when I looked at the compiled class files, I saw that it actually emitted a bunch of classes of the form TokenType$LITERAL$.class, TokenType$KEYWORD$.class, and so on.  Using these names instead of TokenType.KEYWORD, and appending them with .MODULE$, made the compiler see them again.
 
-'''Workaround:'''
+#### Workaround
 
 First import org.nlogo.api.* at the top of TokenLexer.java. Then replace all occurrences of TokenType.SOMETHING with TokenType$SOMETHING$.MODULE$ in that file.
 
@@ -364,13 +316,11 @@ I didn't see a Number class in org.nlogo.api, but I saw a NumberParser class.  I
 
 `scala.Either<String, Double> result = org.nlogo.api.NumberParser.parse( text ) ;`
 
-== AutoConverter1Tests.scala ==
+### AutoConverter1Tests.scala
 
-'''Problem:'''
+You may get the following errors in AutoConverter1Tests.scala when compiling NetLogo in IntelliJ with fsc, the fast scala compiler:
 
-You get the following errors in AutoConverter1Tests.scala when compiling NetLogo in IntelliJ with fsc, the fast scala compiler:
-
-{{{
+```
 src\test\org\nlogo\compiler\AutoConverter1Tests.scala    Error:Error:line (15)error: not found: type AutoConverter1
 new AutoConverter1()(Compiler.Tokenizer2D)
     Error:Error:line (71)error: not found: value AutoConverter1
@@ -602,23 +552,20 @@ if(Version.useGenerator)
 if(Version.useGenerator)
     Error:Error:line (96)error: not found: value Version
 if(Version.useGenerator)
-}}}
+```
 
-'''Workaround:'''
+#### Workaround
 
 I'm not sure what the cause is, but the errors go away when you switch to the regular Scala compiler:
 
-Go to Settings -> Compiler -> Scala Compiler and uncheck "Use fsc (fast scalac)".
+ * Go to Settings -> Compiler -> Scala Compiler
+ * Uncheck "Use fsc (fast scalac)".
 
-== Coding error, bad translation key (runtime error) ==
-
-'''Problem:'''
+### Coding error, bad translation key (runtime error)
 
 You get this runtime error when opening a model in NetLogo:
 
-{{{
-NetLogo is unable to supply you with more details about this error.  Please report the problem to bugs@ccl.northwestern.edu and paste the contents of this window into your E-mail.
-
+```
 java.lang.RuntimeException: coding error, bad translation key: compiler.SetVisitor.notSettable for Errors
  at scala.sys.package$.error(package.scala:27)
  at org.nlogo.api.I18N$BundleKind$$anonfun$2$$anonfun$apply$2.apply(I18N.scala:65)
@@ -677,11 +624,11 @@ java.lang.RuntimeException: coding error, bad translation key: compiler.SetVisit
  at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:169)
  at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:161)
  at java.awt.EventDispatchThread.run(EventDispatchThread.java:122)
-}}}
+```
 
-'''Suspected cause:'''
+#### Suspected cause
 
-The files used for internatiolization are out of date because you haven't built using sbt in a while.  When building with sbt, the following files (which are under version control):
+The files used for internationalization are out of date because you haven't built using sbt in a while.  When building with sbt, the following files (which are under version control):
 
  * dist/i18n/Errors_en.txt
  * dist/i18n/Errors_es.txt
@@ -689,11 +636,12 @@ The files used for internatiolization are out of date because you haven't built 
  * dist/i18n/GUI_Strings_es.txt
 
 Get copied into here (where they are not under version control):
+
  * resources/Errors_en.properties
  * resources/Errors_es.properties
  * resources/GUI_Strings_en.properties
  * resources/GUI_Strings_es.properties
 
-'''Workaround:'''
+#### Workaround
 
-If any of the files in dist/i18n are updated, you will need to manually copy them into the resources directory.
+If any of the files in `dist/i18n` are updated, you will need to manually copy them into the resources directory.
