@@ -30,6 +30,7 @@ We might also eventually support:
 Preliminary work is happening:
 
  * on the [signedjars branch](https://github.com/NetLogo/NetLogo/tree/signedjars) in this repository
- * on a Moodle server at Northwestern, http://moodleccl.tech.northwestern.edu/nlogo_ws/
+ * on a trial Moodle server at Northwestern, http://moodleccl.tech.northwestern.edu/nlogo_ws/
+  * perhaps soon also on a trial [WISE](http://wise.berkeley.edu/) server
 
 [Concord Consortium](http://www.concord.org/) has delivered numerous curricular projects using Java Web Start. We're consulting Concord and some of their [open source projects](http://source.concord.org/) for help with technical details.
