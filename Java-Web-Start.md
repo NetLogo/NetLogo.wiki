@@ -1,6 +1,8 @@
 At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abmplus/) grant, we are building support for NetLogo to be downloaded and launched through Java Web Start.
 
-Core requirements:
+## Tech specs
+
+### Core requirements
 
  * the full NetLogo 5.0 application, including all tabs, will be supported
  * the application will be configurable by the server providing the JNLP file
@@ -20,12 +22,16 @@ Core requirements:
    * perhaps including log files from NetLogo's logging facility
    * perhaps including annotated model runs from the [Review Tab](https://github.com/NetLogo/ReviewTab)
 
+### Would be nice
+
 We might also eventually support:
 
  * 3D view
  * NetLogo 3D
  * Models Library
  * User Manual
+
+## Status
 
 Preliminary work is happening:
 
