@@ -40,3 +40,12 @@ Preliminary work is happening:
   * perhaps soon also on a trial [WISE](http://wise.berkeley.edu/) server
 
 [Concord Consortium](http://www.concord.org/) has delivered numerous curricular projects using Java Web Start. We're consulting Concord and some of their [open source projects](http://source.concord.org/) for help with technical details.
+
+## Next steps
+
+ * test `nativelib` tag using JOGL for the 3D view
+ * test `nativelib` tag with GoGo extension
+ * allow `import-pcolors`, `file-open` and other primitives to use URL's
+ * experiment with HTTP POST for file upload
+ * add the Review Tab (and decide what branch to use going forward, `master` or `abmplus`)
+
