@@ -45,9 +45,12 @@ Preliminary work is happening:
 
  * Seth:
   * make testbed using local web server (either OS X built-in, or use sbt's jetty support)
+   * need a way to show work in progress to whole group
+    * just continue using moodleccl?
+    * plenty of other servers available (monk2, etc)
   * test `nativelib` tag using JOGL for the 3D view
   * test `nativelib` tag with GoGo extension
   * allow `import-pcolors`, `file-open` and other primitives to use URL's
   * add the Review Tab (and decide what branch to use going forward, `master` or `abmplus`)
- * Corey
+ * Corey:
   * experiment with HTTP POST for file upload
