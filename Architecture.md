@@ -181,13 +181,29 @@ We use log4j for logging.  (java.util.logging was a possibility as well, but Reu
 
 ## Renderer
 
-The main rendering class is `org.nlogo.render.AbstractRenderer` it controls the rendering.  There are two subclasses of `AbstractRenderer`, `org.nlogo.hubnet.client.ClientRenderer` and `org.nlogo.render.Renderer`.  As may be obvious from the names `ClientRenderer` is used on HubNet clients and `Renderer` is used in the application (a single renderer object for all views).  The rendering subclasses primarily manage the interaction of the renderer with Agentsets, the order to draw the turtles, and etc.  Neither the `AbstractRenderer` nor any of it's helper renderers can see the agent package, they only deal with "Renderable" objects (`org.nlogo.api.Renderable*').
+The renderer for the 2D view is the `org.nlogo.render` package.
 
-The AbstractRenderer has several helper renderers, `TopologyRenderer` and the "drawers", turtle, link, trail (drawing), and spotlight.  
+The main class is `render.AbstractRenderer`.  It has two subclasses,  `render.Renderer` and `hubnet.client.ClientRenderer`. The former is used in NetLogo itself, the latter in HubNet clients.
+
+Only one `render.Renderer` object exists even if there are multiple views. (Agent monitors contain additional views.)
+
+The `render` package is not allowed to depend on the `agent` package. Code in `render` deals only with "renderable" objects (`api.Renderable`).
+
+`AbstractRenderer` has several helpers: `TopologyRenderer` and individual "drawer" classes for the different things that can appear in a view: patches, turtles, links, trails (the drawing layer), and spotlight (for watch/follow).
+
+### Rendering topologies
 
 '''`TopologyRenderer`''' - Primarily deals with wrapping the graphical elements in the world as necessary and converting NetLogo coordinates to screen coordinates.  There are subclasses for each topology. ''Note: some of the view size information is cached in the topology renderer be careful to update it every time you start rendering a few view or when these values have changed.''  The TopologyRenderer converts NetLogo coordinates to screen coordinates.  Nothing above the TopoR should ever deal with screen coordinates (AbstractRenderer, the drawers) and nothing below should ever deal with NetLogo coordinates (drawables, shape package, etc).  The same goes for sizes, sizes above should be in patches, sizes below should be in pixels. The TopologyRenderer wraps two types of obejcts. `Drawables` are objects that have a draw method and are rendered like an object as opposed to a background.  This includes turtles, links, spotlight, patch highlights.  The second type are backgrounds, essentially, the patches and the drawing.
 
-'''Coordinate Conversions''' - Variables that are NetLogo coordinates should be named `xcor` and `ycor` variables that are screen coordinates should be named `x` and `y`.  The individual topology renderers (box, torus, etc) convert coordinates from NetLogo to screen coordinates.  Everything above the topo renderer should only use NetLogo coordinates and everything below should only use screen coordinates.  At the same time that we convert to screen coordinates we should also convert to pixel sizes instead of patch sizes.
+### Coordinate conversions
+
+A big part of rendering is translating from NetLogo coordinates to screen coordinates.
+
+The two coordinate systems different in various respects. In NetLogo coordinates up is positive and down is negative; in screen coordinates it's the reverse. Sizes and distances in NetLogo coordinates are measured in patches, in screen coordinates they are measured in pixels.
+
+Coordinate conversion is done by the individual topology renderers (box, torus, etc).
+
+High-level rendering code uses only NetLogo coordinates. Low-level code uses only screen coordinates.  Keeping the coordinate system distincts in both the code and in your mind will prevent you from going mad.  As an aid to this, variables that are NetLogo coordinates should be named `xcor` and `ycor`. Variables that are screen coordinates should be named `x` and `y`.
 
 ## Testing
 
