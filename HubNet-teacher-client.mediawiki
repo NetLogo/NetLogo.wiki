@@ -1,8 +1,8 @@
-= HubNet Server-View Client =
-
 This page describes the design of the HubNet Teacher Client (or HubNet Server View) and the tasks required. 
 
-First a brief description of the problem: For the DRK-12 grant, HubNet needs to run headlessly on servers. However, this means the GUI isn't available. Therefore, it is difficult or impossible to do things like press buttons, update the widgets in the activity, etc. 
+The coding work is taking place on the abmplus branch in Git.
+
+First a brief description of the problem: for our [ABMPLUS grant](http://ccl.northwestern.edu/abmplus/), HubNet needs to run headlessly on servers. However, this means the GUI isn't available. Therefore, it is difficult or impossible to do things like press buttons, update the widgets in the activity, etc. 
 
 To solve this, we've decided to have another type of HubNet Client connect to the HubNet server. This client won't be a typical client that gets the client view as specified in the HubNet Client Editor. Instead, this client will get sent the widgets that would normally be seen on the server. For this reason, we call this the Server-View-Client. It can also be called the Teacher Client, since it will be used by teachers in the DRK-12 grant. However, since it's not restricted to teachers, I see no reason to call it that.
 
@@ -90,12 +90,11 @@ Notice that the Awaiting Version state handles an "Other" message by sending an 
 
 Also implicit in each state is disconnect handling. If a client suddenly disconnects, the server automatically transitions to the disconnected state, and takes no action. 
 
-(* ''This means the diagram is probably wrong for Client Logged In. If a client disconnects while in that state, the server must put an Exit Message in the HubNet Queue.'' *)
+This means the diagram is probably wrong for Client Logged In. If a client disconnects while in that state, the server must put an Exit Message in the HubNet Queue.
 
 === Start state ===
 
 Right now, disconnected is the start state, and that's why it has the little triangle next to it. Maybe awaiting version should be the start state, or maybe we could introduce another state called "Start State" that handles a connection. But it doesn't really matter. Using disconnected as the start state here works fine. 
-
 
 === Process Message Box ===
 
