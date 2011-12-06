@@ -70,7 +70,7 @@ As with the HubNet Control Center, the ServerViewClient should have access to th
 
 ## State Machine Diagram
 
-While the state machine diagram, [[ServerSideConnectionStateMachine.pptx]], is informative, it needs to be accompanied by the following text to be fully understood.
+While the state machine diagram, [here](https://raw.github.com/NetLogo/NetLogo/ea9ba3615e562c65baaca606bd5dc42dc7747c13/devel/ServerSideConnectionStateMachine.pptx), is informative, it needs to be accompanied by the following text to be fully understood.
 
 ### Key
 
