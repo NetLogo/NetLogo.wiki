@@ -54,7 +54,7 @@ Before opening the NetLogo project in IntelliJ, you'll want to make sure you hav
 
 Most importantly, you need to install the Scala plugin. To add a new plugin, click on the Available tab. Then scroll down to find the plugin that you want (in this case Scala). Click the plugin, then either right click on it to choose Download and Install, or click that little disk with an arrow near the top of the tab.
 
-The only plugins required for NetLogo are Scala and Git. All others can be disabled, especially if you know you won't be using them. This should improve the performance of IntelliJ. As with the memory settings, feel free to experiment with the plugins on your machine to determine what works best. 
+The only plugins required for NetLogo are Scala and Git (and/or GitHub). All others can be disabled, especially if you know you won't be using them. This should improve the performance of IntelliJ. As with the memory settings, feel free to experiment with the plugins on your machine to determine what works best. 
 
 After changing any plugins, you'll need to relaunch IntelliJ. 
 
@@ -64,20 +64,24 @@ You have two choices for how you want to work.  You can either have IntelliJ do 
 
 #### Option 1: Checkout from IntelliJ
 
+You can use the GitHub plugin, or the plain Git plugin. With the Git plugin the steps are:
+
  * menu: Version Control -> Checkout from Version Control -> Git
  * add a new repository by clicking the + button. This will ask you for a url. 
  * put `git@github.com:NetLogo/NetLogo.git`, or use the URL of your own fork of our repo
  
-If all is set up properly you will now be able to browse the Git repo.
+If all is set up properly you will now be able to browse the NetLogo repo.
 
 Choose what you want to check out (the master branch, another branch, or a tag), click it and click the Checkout button.  This will take a few minutes to complete.
 
-### Option 2: Use existing checkout
+#### Option 2: Use existing checkout
 
 If you already have a checkout you cloned from the command line or some other Git client:
 
  *  menu: File -> Open Project...
  * In the dialog, navigate to the base directory of your netlogo checkout. You should see it appear with an IntelliJ icon. This means that IntelliJ understands that it is an IntelliJ project. Click it, and click OK.
+
+You may get some warnings about additional Git repositories, because the directories under `extensions` and `models` are in separate repos. We ought to configure this better (using Git subprojects or something), but for now, you can ignore the warning.
 
 ### Project JDK setup
 
@@ -87,7 +91,7 @@ Finally, you might have to set the JDK for the project.
  * click project, and then set the project SDK. You might have to add a new JDK if one isn't automatically detected.
  * click New -> JSDK, then navigate to a JDK `Home` directory and choose it.
 
-Note that on Mac OS X, the only actual Java/JDK that exists is 1.6.  The directories for 1.4 and 1.5 are fakes. (By the time you read this, 1.7 may also be available for Mac OS X 10.7.)
+On Mac OS X, use Java 1.6.  (The 1.4 and 1.5 directories are fakes, and 1.7 probably won't work.)
 
 ## Running and debugging
 
@@ -99,11 +103,11 @@ To Build the code, click Menu -> Build -> Make Project, or control-F9.  The firs
 
 ### Running
 
-To Run, near the top, next to the green play button is a drop down menu. Make sure App is selected, and then click the green play button. This will first build the code (see above), then will launch netlogo with the freshly compiled classes.
+To Run, near the top, next to the green play button is a drop down menu. Make sure "App English" is selected, and then click the green play button. This will first build the code (see above), then will launch NetLogo with the freshly compiled classes.
 
 ### Debugging
 
-To Debug, do exactly the same as above, but instead of clicking the green play button, click the button immediately to the left of it. It has a bug on it. 
+To Debug, do exactly the same as above, but instead of clicking the green play button, click the button next to it with a little bug on it.
 
 ### Running tests
 
