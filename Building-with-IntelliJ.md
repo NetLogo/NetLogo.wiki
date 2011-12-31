@@ -34,11 +34,13 @@ You can obtain IntelliJ from http://www.jetbrains.org.
 
 Before launching, you'll want to give IntelliJ more memory. 
 
-If you are on a Mac, you can do this by editing `/Applications/IntelliJ IDEA 9.0.2 CE.app/Contents/Info.plist`
+If you are on a Mac, you can do this by editing `/Applications/IntelliJ <version>.app/Contents/Info.plist`
 
-Search for the line containing Xms and increase the Xmx from 512m to 1024m:
+Search for the line(s) containing Xms and increase the Xmx from 512m to 1024m:
 
     -Xmx1024m
+
+There may be more than one such line (e.g. under `VMOptions.i386` and `VMOptions.x86_64`); change them all.
 
 1024m should probably be enough. If your machine has lots of RAM you can give IntelliJ more. Feel free to experiment with this setting.  Increasing it may improve IntelliJ's performance; lowering it too far may cause the build to fail.
 
