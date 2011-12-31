@@ -18,7 +18,11 @@ If you're on a Mac, you'll need Mac OS X 10.6 or 10.7.
 
 ## Recommended version
 
-As of December 2011, we're using IntelliJ IDEA 10.5.2.  Later and/or earlier versions may also work.
+As of December 2011 we were using IntelliJ IDEA 10.5.  Later and/or earlier versions may also work.
+
+Recently we've started using IntelliJ 11. So far it seems to work. After some more time passes, we'll make it the recommended version.
+
+You may want to use the nightly build of the Scala plugin, which is under continual improvement.
 
 ## Getting started
 
