@@ -194,6 +194,10 @@ Apparently fsc requires Scala to be installed on the system.  (However, I tried 
 
 Modify `$PATH` to include the scala installation directory.
 
+#### Possible fix
+
+Try a nightly build of the Scala plugin.
+
 ### Errors in SampleScalaExtension.scala
 
 Compilation errors may occur in `SampleScalaExtension.scala`
