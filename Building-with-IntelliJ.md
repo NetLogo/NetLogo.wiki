@@ -105,47 +105,13 @@ To Build the code, click Menu -> Build -> Make Project, or control-F9.  The firs
 
 To Run, near the top, next to the green play button is a drop down menu. Make sure "App English" is selected, and then click the green play button. This will first build the code (see above), then will launch NetLogo with the freshly compiled classes.
 
+To Run a test, right click on the class and click Run "Classname", or click the test and type Control-Shift-F10. Simple as that.
+
 ### Debugging
 
 To Debug, do exactly the same as above, but instead of clicking the green play button, click the button next to it with a little bug on it.
 
-### Running tests
-
-To Run a test, right click on the class and click Run "Classname", or click the test and type Control-Shift-F10. Simple as that.
-
-### Debugging tests
-
 To Debug a test, right click on the class and click Debug "Classname", or click the test and type Control-Shift-F9. Simple as that.
-
-## Final tips
-
-### Auto completion
-
-For auto completion, use control-space. For example, type in: 
-
-"hello, world!".
-
-Then after the . type control-space. This will bring up a dialog of all the possible methods on String. You can navigate it using the arrow keys, or the mouse. 
-
-This also works without the dot. Example:
-
-"hello, world!" 
-
-Then typing control-space after the . will bring up the same dialog.  
-
-### Code navigation
-
-You can use command-click on vals, vars, classes, packages (pretty much anything), to bring you directly to the declaration of whatever it is your clicking on. 
-
-### Auto import
-
-When you type in a class that isn't imported, IntelliJ will show it in red.  Typing Alt-Enter will bring up a dialog that shows a list of the classes that you could possibly import.  For example, if you type "def x:Connection", Connection might come up in red. Pressing Alt-Enter would bring up a dialog with:
-
- * java.sql.Connection
- * org.example.Connection
- * com.something.else.Connection
-
-You can then choose the class that you intended and IntelliJ will add an import statement automatically.
 
 ## Troubleshooting
 
