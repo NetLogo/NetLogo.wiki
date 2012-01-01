@@ -33,7 +33,7 @@ _by Martin Dobiasch_
 
 Offers more complete support for MIDI than the bundled sound extension.
 
- * [download](http://web.student.tuwien.ac.at/~e0828302/MidiNetLogo.tar.gz) (for NetLogo 4.1)
+ * [info/downloads](http://mado89.github.com/midi-for-netlogo/) (for NetLogo 4.1 and 5.0)
 
 ### SynthExtension
 
