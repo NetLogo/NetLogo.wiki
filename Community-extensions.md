@@ -47,7 +47,7 @@ The extension currently allows for 2 different types of sound generation, simple
 
 ### numanal
 
-_by Charles Staelin
+_by Charles Staelin_
 
 for finding the roots and minima of single variable equations
 
