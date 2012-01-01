@@ -176,6 +176,17 @@ _Note:_ I just figured out that one could do the same by using `sort agentset` w
 
  * [download](http://www.muffel.org/devel/nlogo/agentlist/agentlist.tar.gz)
 
+### numanal (numerical analysis)
+
+_by Charles Staelin_
+
+This extension provides a number of primitives for finding the roots and minima of single variable equations, the minima of multi-variable equations, and the roots of systems of n equations in n variables.  For single variable equations the provides the Brent algorithms for finding minima and roots.  For single equations in several variables the extension uses the simplex algorithm for finding the minimum.  Finally, for systems of n equations in n unknowns, the extension includes the Newton and Broyden algorithms for finding the n-dimensional root.  
+
+This extension assumes that functions can be passed to it in the form of NetLogo tasks (reporters), and therefore works only with NetLogo version 5.  Several of the primitives are written to use matrix algebra and so also require the Jama Matrix class of java methods for performing linear algebra.  The Jama-1.0.2.jar file, distributed with this package, must be placed in the same directory as the numanal.jar file.  
+
+* [info/downloads]( http://sophia.smith.edu/~cstaelin/NetLogo.html)
+
+
 ## for NetLogo 4.0      
 
 see this [separate page](http://ccl.northwestern.edu/netlogo/extensions_40.shtml)
