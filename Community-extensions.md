@@ -45,14 +45,6 @@ The extension currently allows for 2 different types of sound generation, simple
 
  * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/SynthExtension.zip) (for NetLogo 4.1)
 
-### numanal
-
-_by Charles Staelin_
-
-for finding the roots and minima of single variable equations
-
- * [info/download](http://sophia.smith.edu/~cstaelin/NetLogo.html) (for NetLogo 5.0)
-
 ### nlboris
 
 _by Simon Lynch_
