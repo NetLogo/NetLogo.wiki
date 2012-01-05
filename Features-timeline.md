@@ -1,3 +1,8 @@
+## 2012
+
+ * under development
+  * rewindable, saveable, sharable model runs
+
 ## 2011
 
  * 5.0
