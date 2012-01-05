@@ -19,7 +19,6 @@
   * authorable model speed (target frame rate setting)
   * transparency in 3D
   * "tasks" store code to be run later (aka first-class functions, closures, lambda)
-  * headless HubNet
  * third party add-ons
   * [SQL extension](http://code.google.com/p/netlogo-sql/)
 
