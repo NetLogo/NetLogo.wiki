@@ -2,6 +2,7 @@
 
  * under development
   * rewindable, saveable, sharable model runs
+  * server-based HubNet
 
 ## 2011
 
