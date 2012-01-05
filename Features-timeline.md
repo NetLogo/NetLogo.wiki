@@ -2,7 +2,7 @@
 
  * under development
   * rewindable, saveable, sharable model runs
-  * server-based HubNet
+  * remote hosting of HubNet activities
   * Java Web Start support
   * embedding in web-based curricular authoring environment
 
