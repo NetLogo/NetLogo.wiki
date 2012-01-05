@@ -1,0 +1,29 @@
+
+# 2011
+
+ * 5.0
+  * open source (GPL license, GitHub hosted)
+  * Models Library is Creative Commons
+  * Unicode support
+  * internationalized
+  * localized in (so far) Spanish, Russian, and Chinese
+  * rich formatting, images in Info tabs (with Markdown)
+  * plotting code goes inside plots
+  * authorable model speed (target frame rate setting)
+  * transparency in 3D
+  * "tasks" store code to be run later (aka first-class functions, closures, lambda)
+  * headless HubNet
+ * third party add-ons
+  * [SQL extension](http://code.google.com/p/netlogo-sql/)
+
+# 2010
+
+ * 4.1.1
+  * matrix extension
+ * CCL add-ons
+  * [BehaviorSearch](http://www.behaviorsearch.org/)
+  * [DeltaTick & HotLink Replay](http://ccl.northwestern.edu/deltatick/)
+ * third party add-ons
+  * [R extension](http://netlogo-r-ext.berlios.de/)
+
+
