@@ -4,7 +4,7 @@
   * rewindable, saveable, sharable model runs
   * server-based HubNet
   * Java Web Start support
-  * embedding in curricular authoring environment
+  * embedding in web-based curricular authoring environment
 
 ## 2011
 
