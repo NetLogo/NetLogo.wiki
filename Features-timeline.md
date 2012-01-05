@@ -1,5 +1,4 @@
-
-# 2011
+## 2011
 
  * 5.0
   * open source (GPL license, GitHub hosted)
@@ -16,7 +15,7 @@
  * third party add-ons
   * [SQL extension](http://code.google.com/p/netlogo-sql/)
 
-# 2010
+## 2010
 
  * 4.1.1
   * matrix extension
