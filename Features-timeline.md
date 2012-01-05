@@ -10,7 +10,7 @@
 
  * 5.0
   * open source (GPL license, GitHub hosted)
-  * Models Library is Creative Commons
+  * Models Library is Creative Commons ([CC BY-NC-SA](http://creativecommons.org/licenses/by-nc-sa/3.0/))
   * Unicode support
   * internationalized
   * localized in (so far) Spanish, Russian, and Chinese
