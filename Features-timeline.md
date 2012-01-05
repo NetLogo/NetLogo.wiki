@@ -25,4 +25,7 @@
  * third party add-ons
   * [R extension](http://netlogo-r-ext.berlios.de/)
 
+## previous years
+
+see timeline in [User Manual](http://ccl.northwestern.edu/netlogo/5.0/docs/versions.html)
 
