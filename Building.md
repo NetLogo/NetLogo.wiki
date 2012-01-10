@@ -16,6 +16,10 @@ make
 bin/sbt go
 ```
 
+### A note on permissions
+
+The URL used above with `git clone` is read-only. If you're a committer, use `git@github.com:NetLogo/NetLogo.git` instead. If you're not a committer, but you want a repo you can push changes to, fork this repo on GitHub, then use `git@github.com:YourNameHere/NetLogo.git`.
+
 ## Prerequisites
 
 ### Operating systems
