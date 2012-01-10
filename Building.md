@@ -3,7 +3,7 @@ To hack on NetLogo, you'll need to know the following.
 ## Quick start
 
 ```
-git clone git@github.com:NetLogo/NetLogo.git
+git clone git://github.com/NetLogo/NetLogo.git
 cd NetLogo
 ./nightly.sh
 ```
