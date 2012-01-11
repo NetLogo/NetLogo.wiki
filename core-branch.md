@@ -1,4 +1,4 @@
-The core branch contains a reduced version of NetLogo from which many features have been removed.
+The `core` branch in Git contains a reduced version of NetLogo from which many features have been removed.
 
 The smaller codebase is easier to build, understand, and modify than the full one. It builds faster and the smaller test suite runs faster.
 
