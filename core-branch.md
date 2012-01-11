@@ -30,7 +30,6 @@ Already removed:
  * System Dynamics Modeler
  * logging
  * compatibility with model files saved from old NetLogo versions
-  * not all scraps of code for this have been removed, but many have, including `compiler.AutoConverter`
  * Info tab
  * BehaviorSpace GUI
  * movie making
