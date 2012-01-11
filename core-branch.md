@@ -7,7 +7,7 @@ We hope it will be useful to NetLogo developers, both as a place for new develop
 Kept features (at least for now!) include:
  
  * very nearly the whole language
- * Interface tab, Code tab
+ * editable Interface tab, editable Code tab
  * Command Center
  * syntax highlighting editor
  * headless mode
