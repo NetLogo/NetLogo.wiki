@@ -20,6 +20,7 @@ For Scala & Java coders in particular:
  * [[Building]]
   * [[Building with IntelliJ]]
  * [[Architecture]]
+  * [[core branch]]
   * [[Package guide]]
   * [[Primitives]]
   * [[Compiler architecture]]
