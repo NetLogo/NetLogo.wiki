@@ -24,10 +24,8 @@ Kept for now, but perhaps not for much longer:
 Already removed:
 
  * most extensions
-  * (some remain: `array`, `table`, a few others)
  * applet
  * 3D GUI, 3D view
-  * (headless support for 3D models remains)
  * HubNet
  * System Dynamics Modeler
  * logging
@@ -35,7 +33,6 @@ Already removed:
   * not all scraps of code for this have been removed, but many have, including `compiler.AutoConverter`
  * Info tab
  * BehaviorSpace GUI
-   * (headless remains though)
  * movie making
  * printing
  * turtle and link shape editors
