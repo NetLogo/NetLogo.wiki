@@ -12,7 +12,6 @@ Kept features (at least for now!) include:
  * syntax highlighting editor
  * headless mode
  * headless BehaviorSpace
- * bytecode generator
 
 Kept for now, but perhaps not for much longer:
 
@@ -20,6 +19,7 @@ Kept for now, but perhaps not for much longer:
  * headless NetLogo 3D
  * continuous updates
  * ask-concurrent
+ * bytecode generator
 
 Already removed:
 
