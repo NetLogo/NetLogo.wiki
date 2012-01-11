@@ -40,6 +40,7 @@ Already removed:
  * agent monitors
  * world resizer controls
  * Zoom menu
+ * Mathematica link
  * release bundles and installers
  * extensions built against development jar
   * (instead, they build against a released lite jar)
