@@ -2,9 +2,25 @@ The `core` branch in Git contains a reduced version of NetLogo from which many f
 
 The smaller codebase is easier to build, understand, and modify than the full one. It builds faster and the smaller test suite runs faster.
 
-We hope it will be useful to NetLogo developers, both as a place to learn, and as a more airy and pleasant place to begin work on proposed new features.
+We hope it will be useful to NetLogo developers, both as a place for new developers to learn, and as a more pleasant place to begin work on proposed new features.
 
-The removed features include:
+Kept features (at least for now!) include:
+ 
+ * very nearly the whole language
+ * Interface tab, Code tab
+ * Command Center
+ * syntax highlighting editor
+ * headless mode
+ * headless BehaviorSpace
+
+Kept for now, but perhaps not for much longer:
+
+ * Java 5 support
+ * headless NetLogo 3D
+ * continuous updates
+ * ask-concurrent
+
+Already removed:
 
  * most extensions
   * (some remain: `array`, `table`, a few others)
