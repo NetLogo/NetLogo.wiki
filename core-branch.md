@@ -4,7 +4,7 @@ The smaller codebase is easier to build, understand, and modify than the full on
 
 We hope it will be useful to NetLogo developers, both as a place for new developers to learn, and as a more pleasant place for anyone to begin work on proposed new features.
 
-Kept features (at least for now!) include:
+Kept features include:
  
  * very nearly the whole language
  * editable Interface tab, editable Code tab
