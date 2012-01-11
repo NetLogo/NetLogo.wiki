@@ -1,8 +1,11 @@
 The core branch contains a reduced version of NetLogo from which many features have been removed.
 
-It is hoped that the resulting slimmed-down source tree will be useful to NetLogo developers. The smaller codebase is easier to build, understand, and modify. It builds faster and the smaller test suite runs faster.
+The smaller codebase is easier to build, understand, and modify than the full one. It builds faster and the smaller test suite runs faster.
+
+We hope it will be useful to NetLogo developers, both as a place to learn, and as a more airy and pleasant place to begin work on proposed new features.
 
 The removed features include:
+
  * most extensions (48a5ce40e2a88dccb322c9bd687a6601a7ea2009)
   * (some remain: `array`, `table`, a few others)
  * applet (f49f557ac7be010fc27c5580a20a79168c292fdd)
