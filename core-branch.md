@@ -2,7 +2,7 @@ The `core` branch in Git contains a reduced version of NetLogo from which many f
 
 The smaller codebase is easier to build, understand, and modify than the full one. It builds faster and the smaller test suite runs faster.
 
-We hope it will be useful to NetLogo developers, both as a place for new developers to learn, and as a more pleasant place to begin work on proposed new features.
+We hope it will be useful to NetLogo developers, both as a place for new developers to learn, and as a more pleasant place for anyone to begin work on proposed new features.
 
 Kept features (at least for now!) include:
  
