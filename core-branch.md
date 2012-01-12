@@ -32,6 +32,7 @@ Already removed:
  * compatibility with model files saved from old NetLogo versions
  * Info tab
  * BehaviorSpace GUI
+ * include files GUI
  * movie making
  * printing
  * turtle and link shape editors
