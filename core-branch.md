@@ -16,7 +16,6 @@ Kept features include:
 Kept for now, but perhaps not for much longer:
 
  * Java 5 support
- * headless NetLogo 3D
  * continuous updates
  * ask-concurrent
  * bytecode generator
@@ -25,7 +24,8 @@ Already removed:
 
  * most extensions
  * applet
- * 3D GUI, 3D view
+ * 3D view
+ * NetLogo 3D
  * HubNet
  * System Dynamics Modeler
  * logging
