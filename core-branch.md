@@ -12,6 +12,7 @@ Kept features include:
  * syntax highlighting editor
  * headless mode
  * headless BehaviorSpace
+ * extensions API and a few extensions
 
 Kept for now, but perhaps not for much longer:
 
