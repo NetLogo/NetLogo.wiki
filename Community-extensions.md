@@ -136,6 +136,16 @@ Probability distribution declarations are below.  A random number generator must
 
  * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/rngs.zip) (for NetLogo 4.1)
 
+### Goo
+
+_by Seth Tisue and Eric Russell_
+
+This experimental extension lets you manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code. "GUI", hence "Goo".
+
+NetLogo 5.0 is required.
+
+ * [info/downloads](https://github.com/NetLogo/Goo-Extension/)
+
 ### Shell
 
 _by Eric Russell_
