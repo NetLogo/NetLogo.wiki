@@ -11,7 +11,7 @@ January 17, 2012 — [milestone](https://github.com/NetLogo/NetLogo/issues?miles
  * fixed regression where recompiling a model that uses temporary plot pens caused an error ([#54](https://github.com/NetLogo/NetLogo/issues/54))
  * fixed Windows-only bug where there was no delete button for plot pens ([#59](https://github.com/NetLogo/NetLogo/issues/59))
  * fixed plot edit dialog to respond properly to resizing ([#61](https://github.com/NetLogo/NetLogo/issues/61))
- * tweaks: issues [#53](https://github.com/NetLogo/NetLogo/issues/53), [#57](https://github.com/NetLogo/NetLogo/issues/57), [#58](https://github.com/NetLogo/NetLogo/issues/58)
+ * tweaks: [#53](https://github.com/NetLogo/NetLogo/issues/53), [#57](https://github.com/NetLogo/NetLogo/issues/57), [#58](https://github.com/NetLogo/NetLogo/issues/58)
 
 ## NetLogo 5.0RC6
 
