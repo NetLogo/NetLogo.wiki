@@ -180,3 +180,10 @@ March 18, 2011
   * BehaviorSpace now uses an official Scala release (2.8.1) rather than a nightly build
   * on Mac OS X, the app now runs in 64 bit mode by default (on 64 bit machines)
   * upgraded installer for Windows users that we hope will fix some installation issues
+
+## Older versions
+
+See the [condensed version history](http://ccl.northwestern.edu/netlogo/5.0/docs/versions.html) in the NetLogo User Manual.
+
+You can also search the [NetLogo Users Group](http://groups.yahoo.com/group/netlogo-users/) for old release announcements.
+
