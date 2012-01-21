@@ -4,7 +4,7 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.0RC7
 
-[milestone](https://github.com/NetLogo/NetLogo/issues?sort=created&direction=desc&state=closed&page=1&milestone=5)
+January 17, 2012 — [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=5&state=closed)
 
  * reduced default stack size to 8 megabytes (was 16 in 5.0RC6). custom stack size now obtainable using e.g. `-Dorg.nlogo.stackSize=2` instead of `-Xss2m`
  * to reduce memory usage, no longer set stack size VM-wide, but only for NetLogo code threads
@@ -16,7 +16,7 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.0RC6
 
-[milestone](https://github.com/NetLogo/NetLogo/issues?milestone=4&state=closed)
+January 9, 2012 — [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=4&state=closed)
 
  * fixed bug where NetLogo failed to load models containing plot code beginning with a space ([#48](https://github.com/NetLogo/NetLogo/issues/48))
  * new curricular model: Connected Chemistry Atmosphere ([#49](https://github.com/NetLogo/NetLogo/issues/49))
