@@ -211,8 +211,8 @@ December 6, 2010
  * fixed #109: pow primitive can give NaN
  * fixed #865:
   * logging: changes to the tick counter are now logged (exactly as if "ticks" was a global variable)
-  * controlling API: added possibleViewUpdate() and tickCounterChanged() methods to !NetLogoListener
- * fixed #967: compile errors in !BehaviorSpace experiment setups result in Java exception dialogs
+  * controlling API: added possibleViewUpdate() and tickCounterChanged() methods to NetLogoListener
+ * fixed #967: compile errors in BehaviorSpace experiment setups result in Java exception dialogs
  * fixed #1031: bugs where extension manager got confused about what extensions are loaded
  * fixed #1048: HubNet client message rate limiting (to conserve bandwidth)
  * fixed #1049: 4.1.1 regression (since 4.1): Tokenizer returns out of bounds position for extension type tokens, causing colorizer to bomb
@@ -244,7 +244,7 @@ August 4, 2010
  * fixes:
   * fixed bug where in worlds with certain unusual combinations of settings, passing specific unusual inputs (involving patch boundaries) to primitives including `patch-at` and `patch-at-heading-and-distance` could cause a Java exception (#1038)
   * fixed bug causing some models with plots to intermittently produce spurious error messages (#567)
-  * fixed (we think) intermittent bug where editing code in the procedures tab or command center could cause spurious !ArrayIndexOutOfBoundsException errors (#847)
+  * fixed (we think) intermittent bug where editing code in the procedures tab or command center could cause spurious ArrayIndexOutOfBoundsException errors (#847)
   * fixed bug in 2D view where partially transparent turtles were sometimes rendered incorrectly in some sizes (#956)
   * fixed bug where saved applets that used extensions didn't load additional jars used by the extension (#957)
   * fixed bug where closing a browser window containing applet could cause a spurious error dialog to appear (#960)
@@ -252,10 +252,10 @@ August 4, 2010
   * fixed bug where the mini views in agent inspectors could have incorrect appearance with very small patch grids (#982)
   * fixed bug where the context menu on the view in applets contained some non-working items (#993)
   * fixed embedding API bug where two models could not be embedded in the same window (#996)
-  * fixed bug where movie primitives didn't fail gracefully when used in parallel !BehaviorSpace runs (#1002)
+  * fixed bug where movie primitives didn't fail gracefully when used in parallel BehaviorSpace runs (#1002)
   * fixed bug where changing a plot pen's mode on the fly didn't refresh the plot (#1004)
-  * fixed bug causing models using links not to work in the !NetLogo Logging application (#1015)
-  * fixed bug where `new-seed` primitive could theoretically return duplicate seeds in a parallel !BehaviorSpace experiment (#1018)
+  * fixed bug causing models using links not to work in the NetLogo Logging application (#1015)
+  * fixed bug where `new-seed` primitive could theoretically return duplicate seeds in a parallel BehaviorSpace experiment (#1018)
   * fixed sound extension bug where the wrong instrument sometimes played (#1027)
   * fixed bug where using `follow` could cause turtle labels not to be drawn (#1034)
   * fixed bug where the `remove` primitive didn't fail gracefully if given incorrect input (#997)
