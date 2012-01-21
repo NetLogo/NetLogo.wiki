@@ -34,3 +34,12 @@ January 2, 2012 — [milestone](https://github.com/NetLogo/NetLogo/issues?miles
  * fixed 5.0-only regression: 3D turtle trails were rendered incorrectly ([#41](https://github.com/NetLogo/NetLogo/issues/41))
  * bundle Java 6 Update 30 for Windows users ([#42](https://github.com/NetLogo/NetLogo/issues/42))
 
+## NetLogo 5.0RC4
+
+November 5, 2011 — [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=1&state=closed)
+
+ * reporters may now be entered in the Command Center; the "show" command is supplied for you ([#14](https://github.com/NetLogo/NetLogo/issues/14))
+ * the Spanish and Russian localizations now appear by default if your operating system is set to that language ([#1](https://github.com/NetLogo/NetLogo/issues/1))
+ * fixed regression where models weren't double-clickable on Windows ([#3](https://github.com/NetLogo/NetLogo/issues/3))
+ * fixed GIS extension bug ([#8](https://github.com/NetLogo/NetLogo/issues/8))
+ * also: [#7](https://github.com/NetLogo/NetLogo/issues/7), [#30](https://github.com/NetLogo/NetLogo/issues/30)
