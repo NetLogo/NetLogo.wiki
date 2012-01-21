@@ -14,3 +14,9 @@ For help running models made in old versions, see the [Transition Guide](http://
  * fixed plot edit dialog to respond properly to resizing
  * tweaks: issues [#53](https://github.com/NetLogo/NetLogo/issues/53), [#57](https://github.com/NetLogo/NetLogo/issues/57), [#58](https://github.com/NetLogo/NetLogo/issues/58)
 
+## NetLogo 5.0RC6
+
+[milestone](https://github.com/NetLogo/NetLogo/issues?milestone=4&state=closed)
+
+ * fixed bug where NetLogo failed to load models containing plot code beginning with a space ([#48](https://github.com/NetLogo/NetLogo/issues/48))
+ * new curricular model: Connected Chemistry Atmosphere ([#49](https://github.com/NetLogo/NetLogo/issues/49))
