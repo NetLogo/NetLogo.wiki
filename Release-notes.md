@@ -42,4 +42,5 @@ November 5, 2011 — [milestone](https://github.com/NetLogo/NetLogo/issues?mile
  * the Spanish and Russian localizations now appear by default if your operating system is set to that language ([#1](https://github.com/NetLogo/NetLogo/issues/1))
  * fixed regression where models weren't double-clickable on Windows ([#3](https://github.com/NetLogo/NetLogo/issues/3))
  * fixed GIS extension bug ([#8](https://github.com/NetLogo/NetLogo/issues/8))
- * also: [#7](https://github.com/NetLogo/NetLogo/issues/7), [#30](https://github.com/NetLogo/NetLogo/issues/30)
+ * fixed 5.0-only regression in file reading in applets ([#30](https://github.com/NetLogo/NetLogo/issues/30))
+ * upgraded Pegdown library powering info tab ([#7](https://github.com/NetLogo/NetLogo/issues/7))
