@@ -19,3 +19,18 @@ January 9, 2012 — [milestone](https://github.com/NetLogo/NetLogo/issues?miles
 
  * fixed bug where NetLogo failed to load models containing plot code beginning with a space ([#48](https://github.com/NetLogo/NetLogo/issues/48))
  * new curricular model: Connected Chemistry Atmosphere ([#49](https://github.com/NetLogo/NetLogo/issues/49))
+
+## NetLogo 5.0RC5
+
+January 2, 2012 — [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=3&state=closed)
+
+ * new models: Sandpile, Bug Hunt Predators and Invasive Species ([#34](https://github.com/NetLogo/NetLogo/issues/34))
+ * add Chinese localization contributed by Yu Yanfei ([#37](https://github.com/NetLogo/NetLogo/issues/37))
+ * fixed broken Russian localization ([#31](https://github.com/NetLogo/NetLogo/issues/31))
+ * fixed bug where some SDM models behaved incorrectly run headless ([#35](https://github.com/NetLogo/NetLogo/issues/35))
+ * fixed 5.0-only regression: GoGo extension didn't work on 64 bit Macs ([#32](https://github.com/NetLogo/NetLogo/issues/32))
+ * fixed 5.0-only regression: GIS extension wasn't working in applets ([#33](https://github.com/NetLogo/NetLogo/issues/33))
+ * fixed 5.0-only regression: "stop" inside "foreach" didn't work properly in some cases ([#38](https://github.com/NetLogo/NetLogo/issues/38))
+ * fixed 5.0-only regression: 3D turtle trails were rendered incorrectly ([#41](https://github.com/NetLogo/NetLogo/issues/41))
+ * bundle Java 6 Update 30 for Windows users ([#42](https://github.com/NetLogo/NetLogo/issues/42))
+
