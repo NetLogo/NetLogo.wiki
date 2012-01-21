@@ -1,0 +1,16 @@
+For less detail, see the [condensed version history](http://ccl.northwestern.edu/netlogo/5.0/docs/versions.html) in the NetLogo User Manual.
+
+For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.0/docs/transition.html).
+
+## NetLogo 5.0RC7
+
+[milestone](https://github.com/NetLogo/NetLogo/issues?sort=created&direction=desc&state=closed&page=1&milestone=5)
+
+ * reduced default stack size to 8 megabytes (was 16 in 5.0RC6). custom stack size now obtainable using e.g. `-Dorg.nlogo.stackSize=2` instead of `-Xss2m`
+ * to reduce memory usage, no longer set stack size VM-wide, but only for NetLogo code threads
+ * fixed regression where temporary plot pens didn't appear in plot legends
+ * fixed regression where recompiling a model that uses temporary plot pens caused an error
+ * fixed Windows-only bug where there was no delete button for plot pens
+ * fixed plot edit dialog to respond properly to resizing
+ * tweaks: issues [#53](https://github.com/NetLogo/NetLogo/issues/53), [#57](https://github.com/NetLogo/NetLogo/issues/57), [#58](https://github.com/NetLogo/NetLogo/issues/58)
+
