@@ -207,7 +207,6 @@ December 6, 2010
 
  * for Windows users, bundle Java 6 Update 22
  * changed public models: Connected Chemistry 3 Circular Particles
- * new under development model: Random Boolean Network
  * extensions API: deprecated runCommand and runReporter methods
  * fixed #109: pow primitive can give NaN
  * fixed #865:
@@ -215,19 +214,19 @@ December 6, 2010
   * controlling API: added possibleViewUpdate() and tickCounterChanged() methods to !NetLogoListener
  * fixed #967: compile errors in !BehaviorSpace experiment setups result in Java exception dialogs
  * fixed #1031: bugs where extension manager got confused about what extensions are loaded
- * fixed #1048: !HubNet client message rate limiting (to conserve bandwidth)
+ * fixed #1048: HubNet client message rate limiting (to conserve bandwidth)
  * fixed #1049: 4.1.1 regression (since 4.1): Tokenizer returns out of bounds position for extension type tokens, causing colorizer to bomb
- * fixed #1051: Windows installer should add !NetLogo 3D to Start menu
+ * fixed #1051: Windows installer should add NetLogo 3D to Start menu
  * fixed #1052 and #1053: F1 fails on set-line-thickness, butfirst, butlast
- * fixed #1055: !NullPointerException on model open (after opening Frogger)
+ * fixed #1055: NullPointerException on model open (after opening Frogger)
  * fixed #1056: bitmap extension: import fails in applets
  * fixed #1057: shell extension's default working directory should be the model directory
  * fixed #1060: we aren't distributing extensions/gis/LICENSE.txt
  * fixed #1079: in Command Center, on a Mac, typing option-U causes an exception
  * fixed #1081: agentset building primitives give incorrect error messages for invalid input
  * fixed #1083: logging of global variables didn't work under Java Web Start
- * fixed #1097: in !NetLogo 3D, the stamp command didn't work for links
- * fixed #1100: typing {{ in command center (etc.) causes tokenizer exception
+ * fixed #1097: in NetLogo 3D, the `stamp` command didn't work for links
+ * fixed #1100: typing \{\{ in command center (etc.) causes tokenizer exception
  * fixed #1102: matrix extension issue where `matrix:dimensions` was incorrectly typed
 
 ## NetLogo 4.1.1
@@ -242,8 +241,6 @@ August 4, 2010
  * models:
   * new biology model: Flocking Vee Formations (#830)
   * changed models: Dining Philosophers (bugfix), Sandpile 3D (bugfix) (#991), Shepherds (bugfix), Connected Chemistry 8 Gas Particle Sandbox (bugfix)
-  * under development models rearranged somewhat
-  * assorted under development models added or improved (especially BEAGLE)
  * fixes:
   * fixed bug where in worlds with certain unusual combinations of settings, passing specific unusual inputs (involving patch boundaries) to primitives including `patch-at` and `patch-at-heading-and-distance` could cause a Java exception (#1038)
   * fixed bug causing some models with plots to intermittently produce spurious error messages (#567)
@@ -262,7 +259,7 @@ August 4, 2010
   * fixed sound extension bug where the wrong instrument sometimes played (#1027)
   * fixed bug where using `follow` could cause turtle labels not to be drawn (#1034)
   * fixed bug where the `remove` primitive didn't fail gracefully if given incorrect input (#997)
-  * fixed !HubNet bug where the drawing layer wasn't always mirrored to clients (#1037)
+  * fixed HubNet bug where the drawing layer wasn't always mirrored to clients (#1037)
   * fixed GIS extension bug where clipping of coordinates to user's GIS envelope was causing errors saving link datasets (no bug number)
   * fixed bitmap extension so it works in applets (#962)
   * on Mac OS X, always force use of the Quartz renderer not the Sun renderer (no bug number)
