@@ -181,9 +181,96 @@ March 18, 2011
   * on Mac OS X, the app now runs in 64 bit mode by default (on 64 bit machines)
   * upgraded installer for Windows users that we hope will fix some installation issues
 
+## NetLogo 4.1.3
+
+April 3, 2011
+
+ * improvements:
+  * #687: the GIS extension now works in applets
+  * new Code Example: Label Position Example
+  * #1133: search field in Models Library dialog now has a magnifying glass icon to indicate its functionality
+  * #1114: controlling API now allows a new model to be opened in an existing InterfaceComponent
+  * #1180: controlling API now supports attaching listeners to receive notifications of user actions 
+  * for Windows users, bundle Java 6 Update 24
+ * fixes:
+  * #1146: fixed bug in `diffuse` primitive causing failure in vertical cylinder worlds
+  * #1185, #1203: fixed bugs where aborting BehaviorSpace experiments could cause an error or a memory leak
+  * #1233: fixed bug where a turtle forever button could fail if multiple buttons were pressed quickly
+  * #1133: fixed bug in `scale-color` where rounding could cause an out-of-range color to be reported
+  * #1138: fixed matrix extension bug where matrix creation primitives didn't sanity check their inputs
+  * #1165: fixed GoGo extension bug where failed initialization of GoGo led to subsequent errors
+  * #1255: fixed intermittent plotting bug
+
+## NetLogo 4.1.2
+
+December 6, 2010
+
+ * for Windows users, bundle Java 6 Update 22
+ * changed public models: Connected Chemistry 3 Circular Particles
+ * new under development model: Random Boolean Network
+ * extensions API: deprecated runCommand and runReporter methods
+ * fixed #109: pow primitive can give NaN
+ * fixed #865:
+  * logging: changes to the tick counter are now logged (exactly as if "ticks" was a global variable)
+  * controlling API: added possibleViewUpdate() and tickCounterChanged() methods to !NetLogoListener
+ * fixed #967: compile errors in !BehaviorSpace experiment setups result in Java exception dialogs
+ * fixed #1031: bugs where extension manager got confused about what extensions are loaded
+ * fixed #1048: !HubNet client message rate limiting (to conserve bandwidth)
+ * fixed #1049: 4.1.1 regression (since 4.1): Tokenizer returns out of bounds position for extension type tokens, causing colorizer to bomb
+ * fixed #1051: Windows installer should add !NetLogo 3D to Start menu
+ * fixed #1052 and #1053: F1 fails on set-line-thickness, butfirst, butlast
+ * fixed #1055: !NullPointerException on model open (after opening Frogger)
+ * fixed #1056: bitmap extension: import fails in applets
+ * fixed #1057: shell extension's default working directory should be the model directory
+ * fixed #1060: we aren't distributing extensions/gis/LICENSE.txt
+ * fixed #1079: in Command Center, on a Mac, typing option-U causes an exception
+ * fixed #1081: agentset building primitives give incorrect error messages for invalid input
+ * fixed #1083: logging of global variables didn't work under Java Web Start
+ * fixed #1097: in !NetLogo 3D, the stamp command didn't work for links
+ * fixed #1100: typing {{ in command center (etc.) causes tokenizer exception
+ * fixed #1102: matrix extension issue where `matrix:dimensions` was incorrectly typed
+
+## NetLogo 4.1.1
+
+August 4, 2010
+
+ * system:
+  * on Windows, bundle Java 6 Update 21 (instead of Update 17) (#1036)
+ * features:
+  * added new `behaviorspace-run-number` primitive (#968)
+  * added new matrix extension for matrix manipulation
+ * models:
+  * new biology model: Flocking Vee Formations (#830)
+  * changed models: Dining Philosophers (bugfix), Sandpile 3D (bugfix) (#991), Shepherds (bugfix), Connected Chemistry 8 Gas Particle Sandbox (bugfix)
+  * under development models rearranged somewhat
+  * assorted under development models added or improved (especially BEAGLE)
+ * fixes:
+  * fixed bug where in worlds with certain unusual combinations of settings, passing specific unusual inputs (involving patch boundaries) to primitives including `patch-at` and `patch-at-heading-and-distance` could cause a Java exception (#1038)
+  * fixed bug causing some models with plots to intermittently produce spurious error messages (#567)
+  * fixed (we think) intermittent bug where editing code in the procedures tab or command center could cause spurious !ArrayIndexOutOfBoundsException errors (#847)
+  * fixed bug in 2D view where partially transparent turtles were sometimes rendered incorrectly in some sizes (#956)
+  * fixed bug where saved applets that used extensions didn't load additional jars used by the extension (#957)
+  * fixed bug where closing a browser window containing applet could cause a spurious error dialog to appear (#960)
+  * fixed bug where the `link` primitive could fail when given a non-existent turtle number (#971)
+  * fixed bug where the mini views in agent inspectors could have incorrect appearance with very small patch grids (#982)
+  * fixed bug where the context menu on the view in applets contained some non-working items (#993)
+  * fixed embedding API bug where two models could not be embedded in the same window (#996)
+  * fixed bug where movie primitives didn't fail gracefully when used in parallel !BehaviorSpace runs (#1002)
+  * fixed bug where changing a plot pen's mode on the fly didn't refresh the plot (#1004)
+  * fixed bug causing models using links not to work in the !NetLogo Logging application (#1015)
+  * fixed bug where `new-seed` primitive could theoretically return duplicate seeds in a parallel !BehaviorSpace experiment (#1018)
+  * fixed sound extension bug where the wrong instrument sometimes played (#1027)
+  * fixed bug where using `follow` could cause turtle labels not to be drawn (#1034)
+  * fixed bug where the `remove` primitive didn't fail gracefully if given incorrect input (#997)
+  * fixed !HubNet bug where the drawing layer wasn't always mirrored to clients (#1037)
+  * fixed GIS extension bug where clipping of coordinates to user's GIS envelope was causing errors saving link datasets (no bug number)
+  * fixed bitmap extension so it works in applets (#962)
+  * on Mac OS X, always force use of the Quartz renderer not the Sun renderer (no bug number)
+ * other:
+  * add Donate item to Help menu (#999)
+
 ## Older versions
 
 See the [condensed version history](http://ccl.northwestern.edu/netlogo/5.0/docs/versions.html) in the NetLogo User Manual.
 
 You can also search the [NetLogo Users Group](http://groups.yahoo.com/group/netlogo-users/) for old release announcements.
-
