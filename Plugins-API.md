@@ -19,8 +19,9 @@ Java example:
     public class ReviewTab extends JPanel {
       public ReviewTab(GUIWorkspace workspace) { ... } }
 
-Compile it and make a jar with a manifest with a line like:
+Compile it and make a jar with a manifest with lines like:
 
+    NetLogo-API-Version: 5.0
     Class-Name: org.nlogo.review.ReviewTab
 
 and then put it with the NetLogo directory at e.g. `plugins/ReviewTab/ReviewTab.jar`.  The ReviewTab directory can have arbitrary other stuff in it as well (e.g., the source code, so you can do the development in-place).
