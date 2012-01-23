@@ -31,6 +31,7 @@ For Scala & Java coders in particular:
 
 Projects:
 
+ * [[Plugins API]]
  * [[Implementation notes: Tasks]]
  * [[abmplus branch]]
  * [[Java Web Start]]
