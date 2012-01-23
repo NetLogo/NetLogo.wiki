@@ -42,7 +42,7 @@ Compile your class and make a jar with a manifest with lines like:
 
 and then put it with the NetLogo directory at e.g. `plugins/ReviewTab/ReviewTab.jar`.  The ReviewTab directory can have arbitrary other stuff in it as well (e.g., the source code, so you can do the development in-place).
 
-The .jar file must have the same name as the Tab, and it must be in a directory with that name as well.  (In this example, the directory is called ReviewTab and the jar is named ReviewTab.jar.
+The .jar file must have the same name as the Tab, and it must be in a directory with that name as well.  (In this example, the directory is called ReviewTab and the jar is named ReviewTab.jar.)
 
 ## Source code
 
