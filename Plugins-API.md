@@ -15,7 +15,7 @@ The so-called "API" is hardly there at all, it's paper-thin and basically just l
 
 ## Example plugin
 
-The only example plugin that currently exists is https://github.com/NetLogo/ReviewTab. It requires the abmplus branch of NetLogo to run.
+The only example plugin that currently exists is https://github.com/NetLogo/ReviewTab. This particular plugin requires the abmplus branch of NetLogo to run.  The plugin mechanism in general, however, functions with the 5.0 release of NetLogo.
 
 ## Writing a plugin
 
