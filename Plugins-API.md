@@ -8,10 +8,10 @@ Currently the plugins API lets you add a new tab to NetLogo, alongside the exist
 
 We plan to expand the API to also allow adding menus, menu items (e.g. on the Tools menu), primitives, etc.
 
-Ideally the API would be complete enough that features like BehaviorSpace, HubNet, and others would become plugins, rather than being part of the main codebase. (If a plugin was bundled with NetLogo, then users wouldn't see any difference.)
+Ideally the API would be complete enough that features like BehaviorSpace, HubNet, and others would become plugins, rather than being part of the main codebase. (If a plugin was bundled with NetLogo, then users wouldn't notice that anything changed.)
 
 There shouldn't be/aren't any bounds on plugins, any more than there are bounds on what applications you can embed NetLogo in.
-The so-called "API" is hardly there are at all, it's paper-thin and basically just lets you add a tab that does something totally arbitrary. It's not like the extensions API.  There is no layer of abstraction insulating you from the rest of NetLogo.  Extensions can bypass that layer anyway, but for plugins, such a layer doesn't even exist.
+The so-called "API" is hardly there at all, it's paper-thin and basically just lets you add a tab that does something totally arbitrary. It's not like the extensions API. There is no layer of abstraction insulating you from the rest of NetLogo.  Extensions can bypass that layer anyway, but for plugins, such a layer doesn't even exist.
 
 ## Example plugin
 
