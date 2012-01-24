@@ -13,9 +13,11 @@ Ideally the API would be complete enough that features like BehaviorSpace, HubNe
 There shouldn't be/aren't any bounds on plugins, any more than there are bounds on what applications you can embed NetLogo in.
 The so-called "API" is hardly there at all, it's paper-thin and basically just lets you add a tab that does something totally arbitrary. It's not like the extensions API. There is no layer of abstraction insulating you from the rest of NetLogo.  Extensions can bypass that layer anyway, but for plugins, such a layer doesn't even exist.
 
-## Example plugin
+## Example plugins
 
-The only example plugin that currently exists is https://github.com/NetLogo/ReviewTab. This particular plugin requires the abmplus branch of NetLogo to run.  The plugin mechanism in general, however, functions with the 5.0 release of NetLogo.
+https://github.com/cbradyatinquire/DemoPlugin is a small sample plugin written in Java.
+
+Another example is https://github.com/NetLogo/ReviewTab, written in Scala. (This particular plugin requires the abmplus branch of NetLogo to run.)
 
 ## Writing a plugin
 
