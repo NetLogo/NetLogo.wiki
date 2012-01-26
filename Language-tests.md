@@ -19,6 +19,7 @@ To run all command or reporter or model or extension tests from sbt:
     te
 
 You can run a single group of tests with, for example:
+
     tc InCone 
     tr Numbers
     tm Fire
