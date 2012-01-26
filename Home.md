@@ -24,6 +24,7 @@ For Scala & Java coders in particular:
   * [[core branch]]
   * [[Package guide]]
   * [[Primitives]]
+  * [[Language tests]]
   * [[Compiler architecture]]
   * [[HubNet]]
  * [[Scala notes]]
