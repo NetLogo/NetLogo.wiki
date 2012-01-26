@@ -33,6 +33,15 @@ All of the language tests are run as part of the sbt commands `test`, `test-medi
 
 When you use `=>`, the value on the right (the expected value of the reporter on the left), must be a constant: a number, string, list, true/false, or nobody.
 
+Or, if you expect a runtime error to occur, use `ERROR`, e.g.:
+
+    O> set glob1 foo => ERROR REPORT must be immediately inside a TO-REPORT.
+    [color] of glob1 => ERROR That mouse is dead.
+
+For code that shouldn't even compile, say `COMPILER ERROR` instead, e.g.:
+
+     O> __ignore value-from turtle 0 [color] => COMPILER ERROR Nothing named VALUE-FROM has been defined
+
 Tests that end with `_2D` will be run in a 2D environment only, tests that end with `_3D` will be run in a 3D environment only, all other tests will be run in both environments.
 
 Tests that start with `Generator` will only be run when the code generator is enabled. Tests that start with `NoGenerator` will only be run when the code generator is disabled. Other tests run regardless.
