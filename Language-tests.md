@@ -1,90 +1,82 @@
-RUNNING TESTS
+## Where they are
 
-* To run all integration tests including these tests, start sbt then do:
-    test
-  To run all command or reporter or model tests:
+in these directories:
+
+ * `test/commands/*.txt`
+ * `test/reporters/*.txt`
+ * `models/test/*.txt`
+ * `extensions/*/tests.txt`
+
+## How run them
+
+To run all command or reporter or model or extension tests:
+
     tc
     tr
     tm
-  You can run a single group of tests with:
+
+You can run a single group of tests with, for example:
     tc InCone 
     tr Numbers
     tm Fire
-  for any of the files in the test/commands, test/reporters,
-  and models/test directories
+    te array
 
-ALL TESTS
+All of the language tests are run as part of the sbt commands `test`, `test-medium`, and `test-slow`, and as part of the `nightly.sh` script which runs on [Jenkins](http://monk2.ccl.northwestern.edu:8080/).
 
-* When you use =>, the value on the right (the expected value of
-  the reporter on the left), must be a constant: a number, string,
-  list, true/false, or nobody.
+## Writing tests
 
-* Tests that end with _2D will be run in a 2D environment only,
-  tests that end with _3D will be run in a 3D environment only
-  all other tests will be run in both environments.
+### All types of tests
 
-* Tests that start with Generator will only be run when the 
-  code generator is enabled
-  tests that start with NoGenerator will only be run when the 
-  code generator is disabled.
+When you use =>, the value on the right (the expected value of the reporter on the left), must be a constant: a number, string, list, true/false, or nobody.
 
-* When you write tests that write files you should always use a unique file name
-  see AgentsetImport or File for examples.
+Tests that end with _2D will be run in a 2D environment only, tests that end with _3D will be run in a 3D environment only, all other tests will be run in both environments.
 
-REPORTER TESTS
+Tests that start with Generator will only be run when the  code generator is enabled. Tests that start with NoGenerator will only be run when the code generator is disabled. Other tests run regardless.
 
-* Keep them simple -- don't use any of the special command-test
-  features described below.
+When you write tests that write files you should be careful to use a unique file name so that tests may run in parallel without interfering with each other. See `test/commands/AgentsetImport` or `test/commands/File` for examples.
 
-* Nothing in reporter tests does anything with agents or agentsets.  If you
-  want to test agent stuff, use command-tests, not reporter-tests.
+### Reporter tests
 
-* Nothing in reporter tests does anything involving randomness, since there's
-  no way to set the random seed.  Use command-tests.
+Keep these simple. Don't use any of the special command-test features described below.
 
-COMMAND TESTS
+Nothing in reporter tests does anything with agents or agentsets.  If you want to test agent stuff, use command tests, not reporter tests.
 
-* You can define a procedure as part of a test.
+Nothing in reporter tests does anything involving randomness, since there's no way to set the random seed.  Use command-tests for that.
 
-* Global variables glob1, glob2, and glob3 are available for use,
-  plus a turtle variable tvar and a patch variable pvar.
+### Command tests
 
-* Breeds mice and frogs are available.  Both breeds have an "age"
-  variable.  Mice also have "fur".  Frogs also have "spots".
-  Also available are two link breeds, directed-links (with variable
-  "lvar") and undirected-links (with variable "weight").
+You can define a procedure as part of a test.
 
-* Two plots are available, plot1 and plot2.  Both have two
-  permanent pens named pen1 and pen2.
+Global variables `glob1`, `glob2`, and `glob3` are available for use, plus a turtle variable `tvar` and a patch variable `pvar`.
 
-* You can add an "extensions" declaration if you need to test
-  an extension.  see e.g. TableExtension.txt
+Breeds `mice` and `frogs` are available.  Both breeds have an `age` variable.  Mice also have `fur`.  Frogs also have `spots`. Also available are two link breeds, `directed-links` (with variable `lvar`) and `undirected-links` (with variable `weight`).
 
-* Command tests are run two times:
-    - once normally
-    - once with each command wrapped in "run"
-  If the test should only be run normally, then begin the name with
-  an asterisk, e.g. *MyTest
+Two plots are available, `plot1` and `plot2`.  Both have two permanent pens named `pen1` and `pen2`.
 
-* Always set the random seed if you do anything involving randomness
-  (note that includes some primitives you may not expect, such as
-  crt, sprout, max-one-of, et al)
+Command tests are run two times:
 
-MODEL TESTS
+ * once normally
+ * once with each command wrapped in "run"
 
-* you can open a model at the start using OPEN>. see models/test
-  for examples.  by convention, we don't use OPEN> in test/reporters
-  or test/commands, only models/test.
+If the test should only be run normally, then begin the name with an asterisk, e.g. `*MyTest`
 
-* if the test uses a model that isn't used anywhere else, it can go
-  next to the test in the models/test directory.
+Always set the random seed first if you do anything involving randomness. Note that includes some primitives you may not expect, such as `ask` on an agentset, `crt`, `sprout`, `max-one-of`, et al.
 
-STACK TRACE TESTS
+### Model tests
 
-* It's now possible to test NetLogo stack traces from Reporter tests
-  and Command tests. The easiest way to learn how is by example. Here
-  are examples of both:
+You can open a model at the start using `OPEN>`. see `models/test` for examples.  By convention, we don't use `OPEN>` in other directories besides `models/test` (or `extensions`).
 
+If the test uses a model that isn't used anywhere else (e.g. if it isn't part of the Models Library), it can go next to the test in the `models/test` directory.
+
+### Extension tests
+
+Your extension should be in the extensions directory and have a `tests.txt` file in it containing command tests.  see e.g. `extensions/table/TableExtension.txt`.
+
+### Stack trace tests
+
+It's now possible to test NetLogo stack traces from both reporter and command tests. The easiest way to see how is by example. Here are examples of both:
+
+```
 *command-task-in-command-task-stack-trace
   O> run task [run task [print __boom]] => STACKTRACE boom!\
   error while observer running __BOOM\
@@ -96,9 +88,6 @@ STACK TRACE TESTS
   __boom xor false => STACKTRACE boom!\
   error while observer running __BOOM\
     called by procedure __EVALUATOR
+```
 
-  notice the * at the start of the test name. this is to prevent it from
-  running in 'run' mode. in run mode, the stack trace is slightly different
-  since the top level procedure is run instead of __EVALUATOR.
-  its ok that these tests don't run in 'run' mode because we are only testing
-  the stack traces, not the results.
+Notice the `*` at the start of the test name. this is to prevent it from running with the `run` command, since the resulting stack trace would be slightly different since the top level procedure is `run` instead of `__EVALUATOR`.  It's OK that these tests don't run in `run` mode because we are only testing the stack traces, not the results.
