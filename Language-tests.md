@@ -1,3 +1,5 @@
+We have a little external DSL that makes it easy to write little self-contained tests that test the behavior of individual NetLogo language constructs, as well as whole models and extensions.
+
 ## Where they are
 
 in these directories:
@@ -77,7 +79,7 @@ Your extension should be in the extensions directory and have a `tests.txt` file
 
 It's now possible to test NetLogo stack traces from both reporter and command tests. The easiest way to see how is by example. Here are examples of both:
 
-```
+```text
 *command-task-in-command-task-stack-trace
   O> run task [run task [print __boom]] => STACKTRACE boom!\
   error while observer running __BOOM\
