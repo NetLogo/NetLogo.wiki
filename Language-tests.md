@@ -7,7 +7,7 @@ in these directories:
  * `models/test/*.txt`
  * `extensions/*/tests.txt`
 
-## How run them
+## How to run them
 
 To run all command or reporter or model or extension tests from sbt:
 
