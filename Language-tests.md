@@ -9,11 +9,12 @@ in these directories:
 
 ## How run them
 
-To run all command or reporter or model or extension tests:
+To run all command or reporter or model or extension tests from sbt:
 
     tc
     tr
     tm
+    te
 
 You can run a single group of tests with, for example:
     tc InCone 
@@ -27,11 +28,11 @@ All of the language tests are run as part of the sbt commands `test`, `test-medi
 
 ### All types of tests
 
-When you use =>, the value on the right (the expected value of the reporter on the left), must be a constant: a number, string, list, true/false, or nobody.
+When you use `=>`, the value on the right (the expected value of the reporter on the left), must be a constant: a number, string, list, true/false, or nobody.
 
-Tests that end with _2D will be run in a 2D environment only, tests that end with _3D will be run in a 3D environment only, all other tests will be run in both environments.
+Tests that end with `_2D` will be run in a 2D environment only, tests that end with `_3D` will be run in a 3D environment only, all other tests will be run in both environments.
 
-Tests that start with Generator will only be run when the  code generator is enabled. Tests that start with NoGenerator will only be run when the code generator is disabled. Other tests run regardless.
+Tests that start with `Generator` will only be run when the code generator is enabled. Tests that start with `NoGenerator` will only be run when the code generator is disabled. Other tests run regardless.
 
 When you write tests that write files you should be careful to use a unique file name so that tests may run in parallel without interfering with each other. See `test/commands/AgentsetImport` or `test/commands/File` for examples.
 
