@@ -250,7 +250,7 @@ within SBT,
 
 You can also use `test-only` to run just one test suite, or test suites matching a pattern (use \*).
 
-`tc`, `tr`, `te`, and `tm` are shortcuts for TestCommands, TestReporters, TestExtensions, and TestModels. They all take an optional argument so you can do e.g. `tc Lists` to just run `test/commands/Lists.txt`.
+`tc`, `tr`, `te`, and `tm` are shortcuts for TestCommands, TestReporters, TestExtensions, and TestModels. They all take an optional argument so you can do e.g. `tc Lists` to just run `test/commands/Lists.txt`. See [[Language tests]] for more details.
 
 ## Primitives
 
