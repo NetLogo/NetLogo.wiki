@@ -148,6 +148,22 @@ NetLogo 5.0 is required.
 
  * [info/downloads](https://github.com/NetLogo/Goo-Extension/)
 
+### String
+
+_by James Steiner_
+
+Extends NetLogo to include several useful string-manipulation primitives (a la the Java standard library).
+
+ * [info/downloads](https://github.com/NetLogo/String-Extension/) (for NetLogo 5.0)
+
+### Gradient
+
+_by Daniel Kornhauser_
+
+Introduces the 'scale' primitive into NetLogo, for allowing the creation of color gradients.
+
+ * [info/downloads](https://github.com/NetLogo/Gradient-Extension/) (for NetLogo 5.0)
+
 ### Shell
 
 _by Eric Russell_
