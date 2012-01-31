@@ -2,6 +2,14 @@ For less detail, see the [condensed version history](http://ccl.northwestern.edu
 
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.0/docs/transition.html).
 
+## NetLogo 5.0RC8
+
+January 31, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=6&state=closed)
+
+ * new model: Plant Speciation ([#66](https://github.com/NetLogo/NetLogo/issues/66))
+ * fixed regressions in models: NIELS Parallel Circuit, Urban Suite - Tijuana Bordertowns ([#65](https://github.com/NetLogo/NetLogo/issues/65))
+ * API documentation now includes links to source code ([#64](https://github.com/NetLogo/NetLogo/issues/64))
+
 ## NetLogo 5.0RC7
 
 January 17, 2012 — [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=5&state=closed)
