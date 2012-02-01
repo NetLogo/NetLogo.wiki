@@ -26,6 +26,7 @@ This work is directed toward integration with the [WISE4 environment](https://gi
  * A student can launch a HubNet client
    * probably applet, but maybe Web Start instead
    * it will connect to a HubNet activity running on a teacher's computer
+    * in applet case, will teacher computer need to be running integrated web server?
     * or perhaps eventually to a centrally hosted activity, if we end up building that
 
 ### Would be nice
