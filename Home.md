@@ -5,7 +5,7 @@ The main site for users is http://ccl.northwestern.edu/netlogo/.
 Other information for users:
 
  * [[Release notes]]
- * [[Community extensions]]
+ * [[Extensions]]
 
 General information for contributors:
 
