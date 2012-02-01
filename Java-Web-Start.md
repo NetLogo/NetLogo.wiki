@@ -1,5 +1,9 @@
 At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abmplus/) grant, we are building support for NetLogo to be downloaded and launched through Java Web Start.
 
+## Context
+ * This work is directed toward integration with the WISE4 environment, 
+https://github.com/WISE-Community/WISE/wiki
+
 ## Tech specs
 
 ### Core requirements
