@@ -52,7 +52,7 @@ Preliminary work is happening:
   * test `nativelib` tag with GoGo extension
   * allow `import-pcolors`, `file-open` and other primitives to use URL's
   * add the Review Tab (and decide what branch to use going forward, `master` or `abmplus`)
-  * investigate/fix the pegdown/parboiled issue
+  * get rich info tab working again — need to investigate/fix the pegdown/parboiled issue ([#4](https://github.com/NetLogo/NetLogo/issues/4))
    * (they don't work when signed, forcing us to temporarily disable Markdown in the Info tab)
  * Corey:
   * experiment with HTTP POST for file upload
