@@ -2,6 +2,8 @@ Documentation for NetLogo developers lives in this wiki. Please help us keep it 
 
 The main site for users is http://ccl.northwestern.edu/netlogo/.
 
+To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
+
 Other information for users:
 
  * [[Release notes]]
