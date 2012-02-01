@@ -1,8 +1,6 @@
 At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abmplus/) grant, we are building support for NetLogo to be downloaded and launched through Java Web Start.
 
-## Context
- * This work is directed toward integration with the WISE4 environment, 
-https://github.com/WISE-Community/WISE/wiki
+This work is directed toward integration with the [WISE4 environment](https://github.com/WISE-Community/WISE/wiki).
 
 ## Tech specs
 
@@ -16,7 +14,7 @@ https://github.com/WISE-Community/WISE/wiki
  * extensions will work
    * even if they require native libraries
    * the GoGo extension in particular should work
-   * the QTJ extension should also work
+   * the QTJ extension (or a successor based on a different library?0 should also work
  * plugins will work
    * including the [Review Tab](https://github.com/NetLogo/ReviewTab) plugin
      * which may necessitate supporting the [[abmplus branch]]
@@ -25,7 +23,10 @@ https://github.com/WISE-Community/WISE/wiki
    * perhaps via HTTP POST, or some other mechanism
    * perhaps including log files from NetLogo's logging facility
    * perhaps including annotated model runs from the [Review Tab](https://github.com/NetLogo/ReviewTab)
-* A student can launch a HubNet client (applet or webstart) which will connect to a HubNet activity running on a teacher's computer (with the same reliability / lack-of-reliability that is experienced with the standalone HubNet client application.)
+ * A student can launch a HubNet client
+   * probably applet, but maybe Web Start instead
+   * it will connect to a HubNet activity running on a teacher's computer
+    * or perhaps eventually to a centrally hosted activity, if we end up building that
 
 ### Would be nice
 
@@ -41,18 +42,14 @@ We might also eventually support:
 Preliminary work is happening:
 
  * on the [signedjars branch](https://github.com/NetLogo/NetLogo/tree/signedjars) in this repository
- * on a trial Moodle server at Northwestern, http://moodleccl.tech.northwestern.edu/nlogo_ws/
-  * perhaps soon also on a trial [WISE](http://wise.berkeley.edu/) server
+ * on a trial WISE server at Northwestern, http://abmplus.tech.northwestern.edu:8080/webapp/
 
-[Concord Consortium](http://www.concord.org/) has delivered numerous curricular projects using Java Web Start. We're consulting Concord and some of their [open source projects](http://source.concord.org/) for help with technical details.
+[Concord Consortium](http://www.concord.org/) has delivered numerous curricular projects using Java Web Start and/or applets. We're consulting Concord and some of their [open source projects](http://source.concord.org/) for help with technical details.
 
 ## Next steps
 
- * Seth:
-  * make testbed using local web server (either OS X built-in, or use sbt's jetty support)
-   * need a way to show work in progress to whole group
-    * just continue using moodleccl?
-    * plenty of other servers available (monk2, etc)
+ * Jason and Seth:
+  * make testbed using local web server (either Mac OS X built-in, or use sbt's jetty support)
   * test `nativelib` tag using JOGL for the 3D view
   * test `nativelib` tag with GoGo extension
   * allow `import-pcolors`, `file-open` and other primitives to use URL's
