@@ -21,7 +21,7 @@ At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abm
    * perhaps via HTTP POST, or some other mechanism
    * perhaps including log files from NetLogo's logging facility
    * perhaps including annotated model runs from the [Review Tab](https://github.com/NetLogo/ReviewTab)
-
+* A student can launch a HubNet client (applet or webstart) which will connect to a HubNet activity running on a teacher's computer (with the same reliability / lack-of-reliability) that is experienced with the standalone HubNet client application.
 ### Would be nice
 
 We might also eventually support:
