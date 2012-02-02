@@ -32,21 +32,15 @@ On a Mac, Mac OS X 10.7 is recommended.  10.6 will probably work.  10.5 and 10.4
 
 On Linux, the build has only been tested at Northwestern using a Sun JDK, not OpenJDK.  Who knows, a recent OpenJDK version might work.
 
-The build expects the JDK to be somewhere very specific. If your system doesn't match you'll get an error like:
+The build expects the JDK to be in `/usr/lib/jvm/java-6-sun`. This is where the Sun JDK is normally found on Ubuntu. The easiest way to install the Sun 6 JDK on Ubuntu is to use the script at https://github.com/flexiondotorg/oab-java6.
 
-```text
-/usr/lib/jvm/java-1.6.0-sun-1.6.0.29/bin/java: not found
-```
+If don't have the right JDK at that location, you can either:
 
-To fix this, you can either:
-
- * install the given JVM at the given location
- * make a symbolic link from the given location to the right path for you
+ * install it there
+ * make a symbolic link from `/usr/lib/jvm/java-6-sun` to the real location
  * just edit the build files to point to the right path. (there might be more than one file to edit; use `git grep` to make sure you get them all)
 
 The disadvantage of the last option is that you might need to be careful about not committing the change to version control, or if you do, not accidentally including the change in pull requests, etc.
-
-It's probably not important whether your JDK version exactly match the one build expects. It's rare that minor JDK updates affect routine development.
 
 #### Windows
 
