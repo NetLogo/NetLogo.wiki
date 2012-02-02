@@ -3,13 +3,15 @@ See the [Extensions](http://ccl.northwestern.edu/netlogo/docs/extensions.html) s
 
 For other sorts of add-ons and tools for NetLogo, see [Resources](http://ccl.northwestern.edu/netlogo/resources.shtml).
 
+The CCL has authored a number of extensions that are bundled with NetLogo. Community members have also authored extensions. We encourage users to write their own extensions and share them.
+
 ## Sharing your extension
 
-We strongly encourage authors to share their extensions with the community.  Even if your extension is not completely finished or documented, it may be still be useful to others. This wiki page is community-editable; please add your extension here.  (If you would like your extension to be hosted on a CCL server, write feedback@ccl.northwestern.edu.)
+We strongly encourage authors to share their extensions with the community.  Even if your extension is not completely finished or documented, it may be still be useful to others. This wiki page is community-editable; please add your extension here.  (If you would like your extension to be hosted on a CCL server, write feedback@ccl.northwestern.edu and let us know about your extension.)
 
 ## Bundled extensions
 
-Java (or Scala) source code for the extensions bundled with NetLogo is hosted [here on GitHub](https://github.com/NetLogo).  This includes the array, table, matrix, gogo, profiler, sound, gis, bitmap, qtj, sample, and sample-scala extensions.
+The bundled extensions include the array, table, matrix, gogo, profiler, sound, gis, bitmap, qtj, sample, and sample-scala extensions. For descriptions of these extensions, see the Extensions section of the NetLogo User Manual. Java (or Scala) source code for the extensions bundled with NetLogo is hosted here on GitHub.
 
 ## Community extensions
 
