@@ -31,6 +31,7 @@ For Scala & Java coders in particular:
   * [[HubNet]]
  * [[Scala notes]]
  * [[Code formatting]]
+ * [[Continuous integration]] (Jenkins)
 
 Projects:
 
