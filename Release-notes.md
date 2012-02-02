@@ -6,6 +6,10 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=7&state=closed)
 
+ * fixed 5.0 regression where 3D view didn't work on Linux ([#69](https://github.com/NetLogo/NetLogo/issues/69))
+ * fixed GoGo extension to work on Mac without special installation steps ([#68](https://github.com/NetLogo/NetLogo/issues/68))
+ * fixed GoGo extension to work on Linux ([#71](https://github.com/NetLogo/NetLogo/issues/71))
+
 ## NetLogo 5.0RC8
 
 January 31, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=6&state=closed)
