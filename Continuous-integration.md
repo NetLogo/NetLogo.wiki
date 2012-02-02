@@ -20,6 +20,6 @@ Jenkins configuration, and all of its projects can be found in:
 
 ## Authentication & security
 
-Anyway who knows the URL can look at builds.
+Anyway can look at builds.
 
 To start and stop builds, make configuration changes, and so on, security is configured as described at "Quick and Simple Security" [here](https://wiki.jenkins-ci.org/display/JENKINS/Quick+and+Simple+Security). (Ask a committer for access if it is needed.)
