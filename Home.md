@@ -7,6 +7,10 @@ Other information for users:
  * [[Release notes]]
  * [[Extensions]]
 
+API docs:
+ * [[Extensions API]]
+ * [[Controlling API]]
+
 To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
 
 General information for contributors:
