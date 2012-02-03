@@ -58,53 +58,53 @@ A command performs an action; a reporter reports a value. To create a new comman
 `DefaultReporter` requires that we implement:
 
 ```java
-    Object report (Argument args[], Context context)
-      throws ExtensionException;
+Object report (Argument args[], Context context)
+  throws ExtensionException;
 ```
 
 Since our reporter takes an argument, we also implement:
 
 ```java
-    Syntax getSyntax();
+Syntax getSyntax();
 ```
 
 Here's the implementation of our reporter, in a file called `src/IntegerList.java`:
 
 ```java
-    import org.nlogo.api.*;
+import org.nlogo.api.*;
 
-    public class IntegerList extends DefaultReporter {
-      // take one number as input, report a list
-      public Syntax getSyntax() {
-        return Syntax.reporterSyntax(
-            new int[] {Syntax.Number.Type()}, Syntax.ListType());
-      }
-      public Object report(Argument args[], Context context)
-          throws ExtensionException {
-        // create a NetLogo list for the result
-        LogoListBuilder list = new LogoListBuilder();
-        int n ;
-        // use typesafe helper method from 
-        // org.nlogo.api.Argument to access argument
-        try {
-          n = args[0].getIntValue();  
-        }
-        catch(LogoException e) {
-          throw new ExtensionException( e.getMessage() ) ;
-        }
-        if (n < 0) {
-            // signals a NetLogo runtime error to the modeler
-            throw new ExtensionException
-              ("input must be positive");
-        }
-        // populate the list. note that we use Double objects; NetLogo
-        // numbers are always Doubles
-        for (int i = 0; i < n; i++) {
-          list.add(Double.valueOf(i));
-        }
-        return list.toLogoList();
-      }
+public class IntegerList extends DefaultReporter {
+  // take one number as input, report a list
+  public Syntax getSyntax() {
+    return Syntax.reporterSyntax(
+	new int[] {Syntax.Number.Type()}, Syntax.ListType());
+  }
+  public Object report(Argument args[], Context context)
+      throws ExtensionException {
+    // create a NetLogo list for the result
+    LogoListBuilder list = new LogoListBuilder();
+    int n ;
+    // use typesafe helper method from 
+    // org.nlogo.api.Argument to access argument
+    try {
+      n = args[0].getIntValue();  
     }
+    catch(LogoException e) {
+      throw new ExtensionException( e.getMessage() ) ;
+    }
+    if (n < 0) {
+	// signals a NetLogo runtime error to the modeler
+	throw new ExtensionException
+	  ("input must be positive");
+    }
+    // populate the list. note that we use Double objects; NetLogo
+    // numbers are always Doubles
+    for (int i = 0; i < n; i++) {
+      list.add(Double.valueOf(i));
+    }
+    return list.toLogoList();
+  }
+}
 ```
 
 Notes:
@@ -122,14 +122,14 @@ Each extension must include, in addition to any number of command and reporter c
 Here's the class manager for our example extension, `src/SampleExtension.java`:
 
 ```java
-    import org.nlogo.api.*;
+import org.nlogo.api.*;
 
-    public class SampleExtension extends DefaultClassManager {
-      public void load(PrimitiveManager primitiveManager) {
-        primitiveManager.addPrimitive(
-          "first-n-integers", new IntegerList());
-      }
-    }
+public class SampleExtension extends DefaultClassManager {
+  public void load(PrimitiveManager primitiveManager) {
+    primitiveManager.addPrimitive(
+      "first-n-integers", new IntegerList());
+  }
+}
 ```
 
 `addPrimitive()` tells NetLogo that our reporter exists and what its name is.
@@ -147,10 +147,10 @@ The manifest must contain three tags:
 Here's a manifest for our example extension, `manifest.txt`:
 
 ```text
-    Manifest-Version: 1.0
-    Extension-Name: example
-    Class-Manager: SampleExtension
-    NetLogo-Extension-API-Version: 5.0
+Manifest-Version: 1.0
+Extension-Name: example
+Class-Manager: SampleExtension
+NetLogo-Extension-API-Version: 5.0
 ```
 
 The NetLogo-Extension-API-Version line should match the actual version of NetLogo Extension API you are using.
@@ -168,14 +168,14 @@ Each of our sample extensions on GitHub includes a command-line build in a Makef
 Here's an example of how compiling your extension might look from the command line if you aren't using our Makefile:
 
 ```text
-    $ mkdir -p classes     # create the classes subfolder if it does not exist
-    $ javac -classpath NetLogo.jar -d classes src/IntegerList.java src/SampleExtension.java
+$ mkdir -p classes     # create the classes subfolder if it does not exist
+$ javac -classpath NetLogo.jar -d classes src/IntegerList.java src/SampleExtension.java
 ```
 
 You will need to change the classpath argument to point to the NetLogo.jar file from your NetLogo installation. For example, on Mac OS X you'd do:
 
 ```text
-    javac -classpath "/Applications/NetLogo 5.0/NetLogo.jar" -d classes src/IntegerList.java src/SampleExtension.java
+javac -classpath "/Applications/NetLogo 5.0/NetLogo.jar" -d classes src/IntegerList.java src/SampleExtension.java
 ```
 
 This command line will compile the .java and put the .class files in the `classes` subfolder.
@@ -183,7 +183,7 @@ This command line will compile the .java and put the .class files in the `classe
 Then create a JAR containing the resulting class files and the manifest. For example:
 
 ```text
-    $ jar cvfm example.jar manifest.txt -C classes .
+$ jar cvfm example.jar manifest.txt -C classes .
 ```
 
 For information about manifest files, JAR files and Java tools, see [java.sun.com](http://java.sun.com/).
@@ -193,14 +193,14 @@ For information about manifest files, JAR files and Java tools, see [java.sun.co
 To use our example extension, put the `example` folder in the NetLogo extensions folder, or in the same directory as the model that will use the extension. At the top of the Code tab write:
 
 ```text
-    extensions [example]
+extensions [example]
 ```
 
 Now you can use `example:first-n-integers` just like it was a built-in NetLogo reporter. For example, select the Interface tab and type in the Command Center:
 
 ```text
-    observer> show example:first-n-integers 5
-    observer: [0 1 2 3 4]
+observer> show example:first-n-integers 5
+observer: [0 1 2 3 4]
 ```
 
 ### Scala Tutorial
@@ -218,29 +218,29 @@ Let's start with a new folder called, `example-scala`. As with the Java example,
 We'll put all of the source code in one file. Here's the implementation of our reporter, and our ClassManager, in a file called `src/IntegerList.scala`:
 
 ```scala
-    import org.nlogo.api._
-    import org.nlogo.api.Syntax._
-    import org.nlogo.api.ScalaConversions._
+import org.nlogo.api._
+import org.nlogo.api.Syntax._
+import org.nlogo.api.ScalaConversions._
 
-    class SampleScalaExtension extends DefaultClassManager {
-      def load(manager: PrimitiveManager) {
-        manager.addPrimitive("first-n-integers", new IntegerList)
-      }
-    }
+class SampleScalaExtension extends DefaultClassManager {
+  def load(manager: PrimitiveManager) {
+    manager.addPrimitive("first-n-integers", new IntegerList)
+  }
+}
 
-    class IntegerList extends DefaultReporter {
-      override def getSyntax = reporterSyntax(Array(NumberType), ListType)
-      def report(args: Array[Argument], context: Context): AnyRef = {
-        val n = try args(0).getIntValue
-        catch {
-          case e: LogoException =>
-            throw new ExtensionException(e.getMessage)
-        }
-        if (n < 0)
-          throw new ExtensionException("input must be positive")
-        (0 until n).toLogoList
-      }
+class IntegerList extends DefaultReporter {
+  override def getSyntax = reporterSyntax(Array(NumberType), ListType)
+  def report(args: Array[Argument], context: Context): AnyRef = {
+    val n = try args(0).getIntValue
+    catch {
+      case e: LogoException =>
+	throw new ExtensionException(e.getMessage)
     }
+    if (n < 0)
+      throw new ExtensionException("input must be positive")
+    (0 until n).toLogoList
+  }
+}
 ```
 
 Mostly this is a straightforward, line-by-line translation of the Java version.
@@ -328,8 +328,8 @@ To create an extension's JAR file, first compile your classes as usual, either f
 Here's an example of how compiling your extension might look from the command line:
 
 ```text
-    $ mkdir -p classes     # create the classes subfolder if it does not exist
-    $ scalac -classpath NetLogo.jar -d classes src/IntegerList.java
+$ mkdir -p classes     # create the classes subfolder if it does not exist
+$ scalac -classpath NetLogo.jar -d classes src/IntegerList.java
 ```
 
 You will need to change the classpath argument to point to the NetLogo.jar file from your NetLogo installation. This command line will compile the .java and put the .class files in the `classes` subfolder.
@@ -337,7 +337,7 @@ You will need to change the classpath argument to point to the NetLogo.jar file 
 Then create a JAR containing the resulting class files and the manifest exactly as was done with the Java classes. For example:
 
 ```text
-    $ jar cvfm example-scala.jar manifest.txt -C classes .
+$ jar cvfm example-scala.jar manifest.txt -C classes .
 ```
 
 #### 4. Use your extension in a model
@@ -347,7 +347,7 @@ Using a Scala extension is the same as using a Java extension. However there is 
 To check which classes are present in the scala-library.jar that ships with NetLogo, in the lib directory inside the NetLogo directory type this at the command line:
 
 ```text
-    $ jar tf scala-library.jar
+$ jar tf scala-library.jar
 ```
 
 If you find that a class used by your extension is missing (either by checking manually or via a ClassNotFound exception), there is still hope. Place a copy of a full version of scala-library.jar into the root of your extensions directory (in this case `example-scala`). Or, since the full scala-library.jar is large (over 4 megabytes), you may wish to prepare a smaller jar containing only the specific missing classes you need to supply.

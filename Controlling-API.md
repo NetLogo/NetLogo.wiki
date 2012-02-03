@@ -45,57 +45,57 @@ The NetLogo application assumes that the current working directory at startup ti
 Here is a small but complete program that starts the full NetLogo application, opens a model, moves a slider, sets the random seed, runs the model for 50 ticks, and then prints a result:
 
 ```java
-    import org.nlogo.app.App;
-    public class Example1 {
-      public static void main(String[] argv) {
-        App.main(argv);
-        try {
-          java.awt.EventQueue.invokeAndWait(
-            new Runnable() {
-              public void run() {
-                try {
-                  App.app().open(
-                    "models/Sample Models/Earth Science/"
-                    + "Fire.nlogo");
-                }
-                catch(java.io.IOException ex) {
-                  ex.printStackTrace();
-                }}});
-          App.app().command("set density 62");
-          App.app().command("random-seed 0");
-          App.app().command("setup");
-          App.app().command("repeat 50 [ go ]");
-          System.out.println(
-            App.app().report("burned-trees"));
-        }
-        catch(Exception ex) {
-          ex.printStackTrace();
-        }
-      }
+import org.nlogo.app.App;
+public class Example1 {
+  public static void main(String[] argv) {
+    App.main(argv);
+    try {
+      java.awt.EventQueue.invokeAndWait(
+	new Runnable() {
+	  public void run() {
+	    try {
+	      App.app().open(
+		"models/Sample Models/Earth Science/"
+		+ "Fire.nlogo");
+	    }
+	    catch(java.io.IOException ex) {
+	      ex.printStackTrace();
+	    }}});
+      App.app().command("set density 62");
+      App.app().command("random-seed 0");
+      App.app().command("setup");
+      App.app().command("repeat 50 [ go ]");
+      System.out.println(
+	App.app().report("burned-trees"));
     }
+    catch(Exception ex) {
+      ex.printStackTrace();
+    }
+  }
+}
 ```
 
 The equivalent code in Scala:
 
 ```scala
-    import java.awt.EventQueue
-    import org.nlogo.app.App
-    object Example1 {
-      def main(args: Array[String]) {
-        App.main(args)
-        wait {
-          App.app.open("models/Sample Models/Earth Science/Fire.nlogo")
-        }
-        App.app.command("set density 62")
-        App.app.command("random-seed 0")
-        App.app.command("setup")
-        App.app.command("repeat 50 [ go ]")
-        println(App.app.report("burned-trees"))
-      }
-      def wait(block: => Unit) {
-        EventQueue.invokeAndWait(
-          new Runnable() { def run() { block } } ) }
+import java.awt.EventQueue
+import org.nlogo.app.App
+object Example1 {
+  def main(args: Array[String]) {
+    App.main(args)
+    wait {
+      App.app.open("models/Sample Models/Earth Science/Fire.nlogo")
     }
+    App.app.command("set density 62")
+    App.app.command("random-seed 0")
+    App.app.command("setup")
+    App.app.command("repeat 50 [ go ]")
+    println(App.app.report("burned-trees"))
+  }
+  def wait(block: => Unit) {
+    EventQueue.invokeAndWait(
+      new Runnable() { def run() { block } } ) }
+}
 ```
 
 In order to compile and run this, `NetLogo.jar` (from the NetLogo distribution) must be in the classpath. In addition, the `lib` directory (also from the NetLogo distribution) must be in same location; it contains additional libraries used by `NetLogo.jar`.
@@ -111,63 +111,63 @@ Rather than continuing to discuss this example in full detail, we refer you to t
 The example code in this case is very similar to the previous example, but with methods on an instance of the `HeadlessWorkspace` class substituted for static methods on `App`.
 
 ```java
-    import org.nlogo.headless.HeadlessWorkspace;
-    public class Example2 {
-      public static void main(String[] argv) {
-        HeadlessWorkspace workspace =
-            HeadlessWorkspace.newInstance() ;
-        try {
-          workspace.open(
-            "models/Sample Models/Earth Science/"
-            + "Fire.nlogo");
-          workspace.command("set density 62");
-          workspace.command("random-seed 0");
-          workspace.command("setup");
-          workspace.command("repeat 50 [ go ]") ;
-          System.out.println(
-            workspace.report("burned-trees"));
-          workspace.dispose();
-        }
-        catch(Exception ex) {
-          ex.printStackTrace();
-        }
-      }
+import org.nlogo.headless.HeadlessWorkspace;
+public class Example2 {
+  public static void main(String[] argv) {
+    HeadlessWorkspace workspace =
+	HeadlessWorkspace.newInstance() ;
+    try {
+      workspace.open(
+	"models/Sample Models/Earth Science/"
+	+ "Fire.nlogo");
+      workspace.command("set density 62");
+      workspace.command("random-seed 0");
+      workspace.command("setup");
+      workspace.command("repeat 50 [ go ]") ;
+      System.out.println(
+	workspace.report("burned-trees"));
+      workspace.dispose();
     }
+    catch(Exception ex) {
+      ex.printStackTrace();
+    }
+  }
+}
 ```
 
 The equivalent code in Scala:
 
 ```scala
-    import org.nlogo.headless.HeadlessWorkspace
-    object Example2 {
-      def main(args: Array[String]) {
-        val workspace = HeadlessWorkspace.newInstance
-        workspace.open(
-          "models/Sample Models/Earth Science/Fire.nlogo")
-        workspace.command("set density 62")
-        workspace.command("random-seed 0")
-        workspace.command("setup")
-        workspace.command("repeat 50 [ go ]")
-        println(workspace.report("burned-trees"))
-        workspace.dispose()
-      }
-    }
+import org.nlogo.headless.HeadlessWorkspace
+object Example2 {
+  def main(args: Array[String]) {
+    val workspace = HeadlessWorkspace.newInstance
+    workspace.open(
+      "models/Sample Models/Earth Science/Fire.nlogo")
+    workspace.command("set density 62")
+    workspace.command("random-seed 0")
+    workspace.command("setup")
+    workspace.command("repeat 50 [ go ]")
+    println(workspace.report("burned-trees"))
+    workspace.dispose()
+  }
+}
 ```
 
 And in Clojure:
 
 ```clojure
-    (import org.nlogo.headless.HeadlessWorkspace)
-    (def workspace 
-      (doto (HeadlessWorkspace/newInstance)
-        (.open "models/Sample Models/Earth Science/Fire.nlogo")))
-    (doto workspace
-      (.command "set density 62")
-      (.command "random-seed 0")
-      (.command "setup")
-      (.command "repeat 50 [ go ]"))
-    (println (.report workspace "burned-trees"))
-    (.dispose workspace)
+(import org.nlogo.headless.HeadlessWorkspace)
+(def workspace 
+  (doto (HeadlessWorkspace/newInstance)
+    (.open "models/Sample Models/Earth Science/Fire.nlogo")))
+(doto workspace
+  (.command "set density 62")
+  (.command "random-seed 0")
+  (.command "setup")
+  (.command "repeat 50 [ go ]"))
+(println (.report workspace "burned-trees"))
+(.dispose workspace)
 ```
 
 In order to compile and run this, `NetLogo.jar` must be in your classpath. The `lib` directory, containing additional required libraries, must also be present. When running in a context that does not support a graphical display, the system property `java.awt.headless` must be true, to force the VM to run in headless mode.
@@ -188,27 +188,27 @@ The [NetLogo API Specification](http://ccl.northwestern.edu/netlogo/5.0/docs/sca
 In order to run 3D headless you must make sure that the `org.nlogo.is3D` property is set, you can either do this by starting Java with the `-Dorg.nlogo.is3d=true` option, or you can set it from within Java by using `System.setProperty` as follows:
 
 ```java
-    public static void main(String[] args) {
-      org.nlogo.awt.Utils.invokeLater(
-        new Runnable() {
-          public void run() {
-            System.setProperty("org.nlogo.is3d", "true");
-            HeadlessWorkspace workspace = HeadlessWorkspace.newInstance() ;
-            try {
-              workspace.open("models/3D/Sample Models/"
-                + "DLA 3D.nlogo");
-              workspace.command("set wiggle-angle 70");
-              workspace.command("random-seed 0");
-              workspace.command("setup");            
-              workspace.command("repeat 50 [ go ]") ;
-              System.out.println(workspace.report(
-                "count patches with [pcolor = green]"));            
-              workspace.dispose();        
-            }        
-            catch(Exception ex) {
-              ex.printStackTrace();        
-            }}});
-    }
+public static void main(String[] args) {
+  org.nlogo.awt.Utils.invokeLater(
+    new Runnable() {
+      public void run() {
+	System.setProperty("org.nlogo.is3d", "true");
+	HeadlessWorkspace workspace = HeadlessWorkspace.newInstance() ;
+	try {
+	  workspace.open("models/3D/Sample Models/"
+	    + "DLA 3D.nlogo");
+	  workspace.command("set wiggle-angle 70");
+	  workspace.command("random-seed 0");
+	  workspace.command("setup");            
+	  workspace.command("repeat 50 [ go ]") ;
+	  System.out.println(workspace.report(
+	    "count patches with [pcolor = green]"));            
+	  workspace.dispose();        
+	}        
+	catch(Exception ex) {
+	  ex.printStackTrace();        
+	}}});
+}
 ```
 
 Note that `org.nlogo.is3D` must be set before creating the workspace.
@@ -218,91 +218,91 @@ Note that `org.nlogo.is3D` must be set before creating the workspace.
 This example code shows how to run HubNet headlessly. It opens the Template model, runs both the `hubnet-reset` and `setup` commands, and then runs the `go` command in a loop, forever.
 
 ```java
-    import org.nlogo.headless.HeadlessWorkspace;
+import org.nlogo.headless.HeadlessWorkspace;
 
-    class HubNetHeadlessServerExample {
-      static public void main(String[] args) {
-        HeadlessWorkspace workspace = HeadlessWorkspace.newInstance();
-        try {
-          workspace.open("models/HubNet Activities/Code Examples/Template.nlogo");
-          workspace.command("hubnet-reset");
-          workspace.command("setup");
-          while(true) {
-            workspace.command("go");
-          }
-        }
-        catch(Exception ex) {
-          ex.printStackTrace();
-        }
+class HubNetHeadlessServerExample {
+  static public void main(String[] args) {
+    HeadlessWorkspace workspace = HeadlessWorkspace.newInstance();
+    try {
+      workspace.open("models/HubNet Activities/Code Examples/Template.nlogo");
+      workspace.command("hubnet-reset");
+      workspace.command("setup");
+      while(true) {
+	workspace.command("go");
       }
     }
+    catch(Exception ex) {
+      ex.printStackTrace();
+    }
+  }
+}
 ```
 
 The next example shows not only how to run HubNet headlessly, but allows for commands to be entered while the model is running. Any commands entered by the while the `go` command is executing will be run immediately after it finishes.
 
 ```java
-    class HubNetHeadlessServerExample {
+class HubNetHeadlessServerExample {
 
-      static public void main(String[] args) {
-        HeadlessWorkspace workspace = HeadlessWorkspace.newInstance();
-        CommandLineThread commandLine = new CommandLineThread(workspace);
-        commandLine.start();
-        try {
-          workspace.open(
-            "models/HubNet Activities/Code Examples/Template.nlogo");
-          workspace.command("hubnet-reset");
-          workspace.command("setup");
-          while (true) {
-            workspace.command("go");
-            commandLine.runCommands();
-          }
-        }
-        catch (Exception ex) {
-          ex.printStackTrace();
-        }
-      }
-
-      static class CommandLineThread extends Thread {
-        private final HeadlessWorkspace workspace;
-        private ArrayBlockingQueue<String> queuedCommands =
-            new ArrayBlockingQueue<String>(10);
-        public CommandLineThread(HeadlessWorkspace workspace) {
-          super("Command Line Thread");
-          this.workspace = workspace;
-        }
-        public void run() {
-          System.out.println("enter command> ");
-          while (true) {
-            try {
-              queuedCommands.put(readLine());
-            }
-            catch (Exception e) {
-              e.printStackTrace();
-            }
-          }
-        }
-
-        private void runCommands() {
-          for (String command : queuedCommands) {
-            System.out.println("executing command: " + command);
-            try {
-              workspace.command(command);
-            }
-            catch (Exception e) {
-              e.printStackTrace();
-            }
-            System.out.print("enter command> ");
-          }
-          queuedCommands.clear();
-        }
-
-        private BufferedReader reader =
-            new BufferedReader(new InputStreamReader(System.in));
-        private String readLine() throws IOException {
-            return reader.readLine();
-        }
+  static public void main(String[] args) {
+    HeadlessWorkspace workspace = HeadlessWorkspace.newInstance();
+    CommandLineThread commandLine = new CommandLineThread(workspace);
+    commandLine.start();
+    try {
+      workspace.open(
+	"models/HubNet Activities/Code Examples/Template.nlogo");
+      workspace.command("hubnet-reset");
+      workspace.command("setup");
+      while (true) {
+	workspace.command("go");
+	commandLine.runCommands();
       }
     }
+    catch (Exception ex) {
+      ex.printStackTrace();
+    }
+  }
+
+  static class CommandLineThread extends Thread {
+    private final HeadlessWorkspace workspace;
+    private ArrayBlockingQueue<String> queuedCommands =
+	new ArrayBlockingQueue<String>(10);
+    public CommandLineThread(HeadlessWorkspace workspace) {
+      super("Command Line Thread");
+      this.workspace = workspace;
+    }
+    public void run() {
+      System.out.println("enter command> ");
+      while (true) {
+	try {
+	  queuedCommands.put(readLine());
+	}
+	catch (Exception e) {
+	  e.printStackTrace();
+	}
+      }
+    }
+
+    private void runCommands() {
+      for (String command : queuedCommands) {
+	System.out.println("executing command: " + command);
+	try {
+	  workspace.command(command);
+	}
+	catch (Exception e) {
+	  e.printStackTrace();
+	}
+	System.out.print("enter command> ");
+      }
+      queuedCommands.clear();
+    }
+
+    private BufferedReader reader =
+	new BufferedReader(new InputStreamReader(System.in));
+    private String readLine() throws IOException {
+	return reader.readLine();
+    }
+  }
+}
 ```
 
 ## Example (embedding)
@@ -312,64 +312,64 @@ When your program controls NetLogo using the `App` class, the entire NetLogo app
 We also have a distinct but similar API which allows embedding only the interface tab, not the whole window, in another application. To access this functionality use the `org.nlogo.lite.InterfaceComponent` class, which extends `javax.swing.JPanel`. You can use the embedded component much the same way that you use App's static methods. Here is the App example converted to use InterfaceComponent:
 
 ```java
-    import org.nlogo.lite.InterfaceComponent;
-    public class Example3 {
-      public static void main(String[] argv) {
-        try {
-          final javax.swing.JFrame frame = new javax.swing.JFrame();
-          final InterfaceComponent comp = new InterfaceComponent(frame);
-          java.awt.EventQueue.invokeAndWait(
-            new Runnable() {
-              public void run() {
-                frame.setSize(1000, 700);
-                frame.add(comp);
-                frame.setVisible(true);
-                try {
-                  comp.open
-                      ("models/Sample Models/Earth Science/"
-                       + "Fire.nlogo");
-                }
-                catch(Exception ex) {
-                  ex.printStackTrace();
-                }}});
-          comp.command("set density 62");
-          comp.command("random-seed 0");
-          comp.command("setup");
-          comp.command("repeat 50 [ go ]");
-          System.out.println(comp.report("burned-trees"));
-        }
-        catch(Exception ex) {
-          ex.printStackTrace();
-        }
-      }
+import org.nlogo.lite.InterfaceComponent;
+public class Example3 {
+  public static void main(String[] argv) {
+    try {
+      final javax.swing.JFrame frame = new javax.swing.JFrame();
+      final InterfaceComponent comp = new InterfaceComponent(frame);
+      java.awt.EventQueue.invokeAndWait(
+	new Runnable() {
+	  public void run() {
+	    frame.setSize(1000, 700);
+	    frame.add(comp);
+	    frame.setVisible(true);
+	    try {
+	      comp.open
+		  ("models/Sample Models/Earth Science/"
+		   + "Fire.nlogo");
+	    }
+	    catch(Exception ex) {
+	      ex.printStackTrace();
+	    }}});
+      comp.command("set density 62");
+      comp.command("random-seed 0");
+      comp.command("setup");
+      comp.command("repeat 50 [ go ]");
+      System.out.println(comp.report("burned-trees"));
     }
+    catch(Exception ex) {
+      ex.printStackTrace();
+    }
+  }
+}
 ```
 
 The equivalent code in Scala:
 
 ```scala
-    import org.nlogo.lite.InterfaceComponent
-    object Example3 {
-      def main(args: Array[String]) {
-        val frame = new javax.swing.JFrame
-        val comp = new InterfaceComponent(frame)
-        wait {
-          frame.setSize(1000, 700)
-          frame.add(comp)
-          frame.setVisible(true)
-          comp.open(
-            "models/Sample Models/Earth Science/Fire.nlogo")
-        }
-        comp.command("set density 62")
-        comp.command("random-seed 0")
-        comp.command("setup")
-        comp.command("repeat 50 [ go ]")
-        println(comp.report("burned-trees"))
-      }
-      def wait(block: => Unit) {
-        java.awt.EventQueue.invokeAndWait(
-          new Runnable() { def run() { block } } ) }
+import org.nlogo.lite.InterfaceComponent
+object Example3 {
+  def main(args: Array[String]) {
+    val frame = new javax.swing.JFrame
+    val comp = new InterfaceComponent(frame)
+    wait {
+      frame.setSize(1000, 700)
+      frame.add(comp)
+      frame.setVisible(true)
+      comp.open(
+	"models/Sample Models/Earth Science/Fire.nlogo")
     }
+    comp.command("set density 62")
+    comp.command("random-seed 0")
+    comp.command("setup")
+    comp.command("repeat 50 [ go ]")
+    println(comp.report("burned-trees"))
+  }
+  def wait(block: => Unit) {
+    java.awt.EventQueue.invokeAndWait(
+      new Runnable() { def run() { block } } ) }
+}
 ```
 
 The embedding API gives you a variety of model control features in addition to those provided in the `App` class. You can simulate button presses, enable logging, create and hide widgets, and so on. See the [NetLogo API Specification](http://ccl.northwestern.edu/netlogo/5.0/docs/scaladoc) for details.
