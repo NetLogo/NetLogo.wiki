@@ -247,77 +247,21 @@ Mostly this is a straightforward, line-by-line translation of the Java version.
 
 One difference is worth noting. In the Java version, we explicitly converted ints to Double objects. As previously mentioned, all numbers used as NetLogo values must be of type Double, even if they happen to have no fractional part. In the Scala version we leverage implicit conversions to do this work for us. We do so by importing `org.nlogo.api.ScalaConversions._`, which provides us with two new methods via implicit conversions. The first is `toLogoList`, which converts Scala Seqs to LogoLists as seen in: `(0 until n).toLogoList`. The second is `toLogoObject`, which converts any supported Scala value to the appropriate NetLogo type. The conversions provided by `toLogoObject` are:
 
-Input Type
-
-Output Type
-
-`String`
-
-`String`
-
-`scala.Boolean, java.lang.Boolean`
-
-`java.lang.Boolean`
-
-`scala.Char, java.lang.Character`
-
-`String`
-
-`scala.Byte, java.lang.Byte`
-
-`java.lang.Double`
-
-`scala.Short, java.lang.Short`
-
-`java.lang.Double`
-
-`scala.Int, java.lang.Integer`
-
-`java.lang.Double`
-
-`scala.Float, java.lang.Float`
-
-`java.lang.Double`
-
-`scala.Double, java.lang.Double`
-
-`java.lang.Double`
-
-`scala.Long, java.lang.Long`
-
-`java.lang.Double`
-
-`org.nlogo.api.Agent`
-
-`org.nlogo.api.Agent`
-
-`org.nlogo.api.AgentSet`
-
-`org.nlogo.api.AgentSet`
-
-`org.nlogo.api.Nobody`
-
-`org.nlogo.api.Nobody`
-
-`org.nlogo.api.ExtensionObject`
-
-`org.nlogo.api.ExtensionObject`
-
-`scala.Seq`
-
-`org.nlogo.api.LogoList`
-
-`org.nlogo.api.LogoList`
-
-`org.nlogo.api.LogoList`
-
-(anything else)
-
-error
+* from `scala.Boolean, java.lang.Boolean` to `java.lang.Boolean`
+* from `scala.Char, java.lang.Character` to `String`
+* from `scala.Byte, java.lang.Byte` to `java.lang.Double`
+* from `scala.Short, java.lang.Short` to `java.lang.Double`
+* from `scala.Int, java.lang.Integer` to `java.lang.Double`
+* from `scala.Float, java.lang.Float` to `java.lang.Double`
+* from `scala.Long, java.lang.Long` to `java.lang.Double`
+* from `scala.Double` to `java.lang.Double`
+* from `scala.Seq` to `org.nlogo.api.LogoList`
+* any already valid recognized type (e.g. `String`, `ExtensionObject`) passes through unaltered
+* anything else results in an error
 
 The conversions to LogoList are recursive. Nested collections in the input will be converted to nested LogoLists in which all elements have been converted by `toLogoObject`. ExtensionObjects, on the other hand, are not recursed into.
 
-Using the `toLogoObject` conversion is simple. Just call the method on an an Any. Example: `7.toLogoObject`
+Using the `toLogoObject` conversion is simple. Just call the method on an an `Any`. Example: `7.toLogoObject`
 
 #### 3. Create a JAR
 
