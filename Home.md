@@ -8,6 +8,7 @@ Other information for users:
  * [[Extensions]]
 
 API docs:
+
  * [[Extensions API]]
  * [[Controlling API]]
 
