@@ -44,6 +44,7 @@ The NetLogo application assumes that the current working directory at startup ti
 
 Here is a small but complete program that starts the full NetLogo application, opens a model, moves a slider, sets the random seed, runs the model for 50 ticks, and then prints a result:
 
+```java
     import org.nlogo.app.App;
     public class Example1 {
       public static void main(String[] argv) {
@@ -72,9 +73,11 @@ Here is a small but complete program that starts the full NetLogo application, o
         }
       }
     }
+```
 
 The equivalent code in Scala:
 
+```scala
     import java.awt.EventQueue
     import org.nlogo.app.App
     object Example1 {
@@ -93,6 +96,7 @@ The equivalent code in Scala:
         EventQueue.invokeAndWait(
           new Runnable() { def run() { block } } ) }
     }
+```
 
 In order to compile and run this, `NetLogo.jar` (from the NetLogo distribution) must be in the classpath. In addition, the `lib` directory (also from the NetLogo distribution) must be in same location; it contains additional libraries used by `NetLogo.jar`.
 
@@ -106,6 +110,7 @@ Rather than continuing to discuss this example in full detail, we refer you to t
 
 The example code in this case is very similar to the previous example, but with methods on an instance of the `HeadlessWorkspace` class substituted for static methods on `App`.
 
+```java
     import org.nlogo.headless.HeadlessWorkspace;
     public class Example2 {
       public static void main(String[] argv) {
@@ -128,9 +133,11 @@ The example code in this case is very similar to the previous example, but with 
         }
       }
     }
+```
 
 The equivalent code in Scala:
 
+```scala
     import org.nlogo.headless.HeadlessWorkspace
     object Example2 {
       def main(args: Array[String]) {
@@ -145,9 +152,11 @@ The equivalent code in Scala:
         workspace.dispose()
       }
     }
+```
 
 And in Clojure:
 
+```clojure
     (import org.nlogo.headless.HeadlessWorkspace)
     (def workspace 
       (doto (HeadlessWorkspace/newInstance)
@@ -159,6 +168,7 @@ And in Clojure:
       (.command "repeat 50 [ go ]"))
     (println (.report workspace "burned-trees"))
     (.dispose workspace)
+```
 
 In order to compile and run this, `NetLogo.jar` must be in your classpath. The `lib` directory, containing additional required libraries, must also be present. When running in a context that does not support a graphical display, the system property `java.awt.headless` must be true, to force the VM to run in headless mode.
 
@@ -177,6 +187,7 @@ The [NetLogo API Specification](http://ccl.northwestern.edu/netlogo/5.0/docs/sca
 
 In order to run 3D headless you must make sure that the `org.nlogo.is3D` property is set, you can either do this by starting Java with the `-Dorg.nlogo.is3d=true` option, or you can set it from within Java by using `System.setProperty` as follows:
 
+```java
     public static void main(String[] args) {
       org.nlogo.awt.Utils.invokeLater(
         new Runnable() {
@@ -198,6 +209,7 @@ In order to run 3D headless you must make sure that the `org.nlogo.is3D` propert
               ex.printStackTrace();        
             }}});
     }
+```
 
 Note that `org.nlogo.is3D` must be set before creating the workspace.
 
@@ -205,6 +217,7 @@ Note that `org.nlogo.is3D` must be set before creating the workspace.
 
 This example code shows how to run HubNet headlessly. It opens the Template model, runs both the `hubnet-reset` and `setup` commands, and then runs the `go` command in a loop, forever.
 
+```java
     import org.nlogo.headless.HeadlessWorkspace;
 
     class HubNetHeadlessServerExample {
@@ -223,9 +236,11 @@ This example code shows how to run HubNet headlessly. It opens the Template mode
         }
       }
     }
+```
 
 The next example shows not only how to run HubNet headlessly, but allows for commands to be entered while the model is running. Any commands entered by the while the `go` command is executing will be run immediately after it finishes.
 
+```java
     class HubNetHeadlessServerExample {
 
       static public void main(String[] args) {
@@ -288,6 +303,7 @@ The next example shows not only how to run HubNet headlessly, but allows for com
         }
       }
     }
+```
 
 ## Example (embedding)
 
@@ -295,6 +311,7 @@ When your program controls NetLogo using the `App` class, the entire NetLogo app
 
 We also have a distinct but similar API which allows embedding only the interface tab, not the whole window, in another application. To access this functionality use the `org.nlogo.lite.InterfaceComponent` class, which extends `javax.swing.JPanel`. You can use the embedded component much the same way that you use App's static methods. Here is the App example converted to use InterfaceComponent:
 
+```java
     import org.nlogo.lite.InterfaceComponent;
     public class Example3 {
       public static void main(String[] argv) {
@@ -326,9 +343,11 @@ We also have a distinct but similar API which allows embedding only the interfac
         }
       }
     }
+```
 
 The equivalent code in Scala:
 
+```scala
     import org.nlogo.lite.InterfaceComponent
     object Example3 {
       def main(args: Array[String]) {
@@ -351,6 +370,7 @@ The equivalent code in Scala:
         java.awt.EventQueue.invokeAndWait(
           new Runnable() { def run() { block } } ) }
     }
+```
 
 The embedding API gives you a variety of model control features in addition to those provided in the `App` class. You can simulate button presses, enable logging, create and hide widgets, and so on. See the [NetLogo API Specification](http://ccl.northwestern.edu/netlogo/5.0/docs/scaladoc) for details.
 
