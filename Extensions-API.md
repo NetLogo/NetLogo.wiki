@@ -15,8 +15,8 @@ A NetLogo extension consists of a folder with the following contents:
 **Required:**
 
 -   A JAR file with the same name as the extension, the following contents:
-    -   one or more classes that implementation [`org.nlogo.api.Primitive`](http://ccl.northwestern.edu/netlogo/docs/scaladoc/org/nlogo/api/Primitive.html),
-    -   a main class that implements [`org.nlogo.api.ClassManager`](http://ccl.northwestern.edu/netlogo/docs/scaladoc/org/nlogo/api/ClassManager.html), and
+    -   one or more classes that implementat `org.nlogo.api.Primitive`
+    -   a main class that implements `org.nlogo.api.ClassManager`
     -   a NetLogo extension manifest file, with the following four tags:
         -   `Manifest-Version`, always 1.0
         -   `Extension-Name`, the name of the extension.
@@ -53,7 +53,7 @@ Since an extension is a folder with several items, we first need to create our f
 
 The primitives are implemented as one or more Java classes. The .java files for these classes should be put in the `src` sub-folder.
 
-A command performs an action; a reporter reports a value. To create a new command or reporter, create a class that implements the interface `org.nlogo.api.Command` or `org.nlogo.api.Reporter`, which extend [`org.nlogo.api.Primitive`](http://ccl.northwestern.edu/netlogo/docs/scaladoc/org/nlogo/api/Primitive.html). In most cases, you can extend the abstract class `org.nlogo.api.DefaultReporter` or `org.nlogo.api.DefaultCommand`.
+A command performs an action; a reporter reports a value. To create a new command or reporter, create a class that implements the interface `org.nlogo.api.Command` or `org.nlogo.api.Reporter`, which extend `org.nlogo.api.Primitive`. In most cases, you can extend the abstract class `org.nlogo.api.DefaultReporter` or `org.nlogo.api.DefaultCommand`.
 
 `DefaultReporter` requires that we implement:
 
@@ -110,14 +110,14 @@ Here's the implementation of our reporter, in a file called `src/IntegerList.jav
 Notes:
 
 -   The number objects we put in the list are Doubles, not Integers. All numbers used as NetLogo values must be of type Double, even if they happen to have no fractional part.
--   To access arguments, use [`org.nlogo.api.Argument`](http://ccl.northwestern.edu/netlogo/docs/scaladoc/org/nlogo/api/Argument.html)'s typesafe helper methods, such as `getDoubleValue()`.
--   Throw [`org.nlogo.api.ExtensionException`](http://ccl.northwestern.edu/netlogo/docs/scaladoc/org/nlogo/api/ExtensionException.html) to signal a NetLogo runtime error to the modeler.
+-   To access arguments, use `org.nlogo.api.Argument`'s typesafe helper methods, such as `getDoubleValue()`.
+-   Throw `org.nlogo.api.ExtensionException` to signal a NetLogo runtime error to the modeler.
 
 A `Command` is just like a `Reporter`, except that reporters implement `Object report(...)` while commands implement `void perform(...)`.
 
 #### 2. Write a ClassManager
 
-Each extension must include, in addition to any number of command and reporter classes, a class that implements the interface [`org.nlogo.api.ClassManager`](http://ccl.northwestern.edu/netlogo/docs/scaladoc/org/nlogo/api/ClassManager.html). The ClassManager tells NetLogo which primitives are part of this extension. In simple cases, extend the abstract class [`org.nlogo.api.DefaultClassManager`](http://ccl.northwestern.edu/netlogo/docs/scaladoc/org/nlogo/api/DefaultClassManager.html), which provides empty implementations of the methods from `ClassManager` that you aren't likely to need.
+Each extension must include, in addition to any number of command and reporter classes, a class that implements the interface `org.nlogo.api.ClassManager`. The ClassManager tells NetLogo which primitives are part of this extension. In simple cases, extend the abstract class `org.nlogo.api.DefaultClassManager`, which provides empty implementations of the methods from `ClassManager` that you aren't likely to need.
 
 Here's the class manager for our example extension, `src/SampleExtension.java`:
 
