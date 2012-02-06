@@ -1,20 +1,20 @@
 Documentation for NetLogo developers lives in this wiki. Please help us keep it accurate and current by making changes and asking questions.
 
-The main site for users is http://ccl.northwestern.edu/netlogo/.
-
-Other information for users:
+## For users
 
  * [[Release notes]]
  * [[Extensions]]
 
-API docs:
+The main site for users is http://ccl.northwestern.edu/netlogo/.
+
+## API docs
 
  * [[Extensions API]]
  * [[Controlling API]]
 
 To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
 
-General information for contributors:
+## For contributors
 
  * [[Licenses]]
  * [[Contributing]]
@@ -23,7 +23,7 @@ General information for contributors:
  * [[Unofficial features]]
  * [[Benchmarking]]
 
-For Scala & Java coders in particular:
+## About the code
 
  * [[Building]]
   * [[Building with IntelliJ]]
@@ -38,7 +38,7 @@ For Scala & Java coders in particular:
  * [[Code formatting]]
  * [[Continuous integration]] (Jenkins)
 
-Projects:
+## Projects
 
  * [[Plugins API]]
  * [[Implementation notes: Tasks]]
