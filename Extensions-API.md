@@ -25,9 +25,9 @@ A NetLogo extension consists of a folder with the following contents:
 
 **Optional:**
 
--   One or more NetLogo models demonstrating how the extension is used.
 -   One or more JAR files which the extension requires.
 -   A `lib` directory with any required native libraries.
+-   One or more NetLogo models demonstrating how the extension is used.
 -   A `src` directory containing the source code for the model
 -   Documentation.
 
@@ -35,7 +35,7 @@ To build your extension, you must include NetLogo.jar in your class path. In add
 
 ### Examples
 
-Several sample extensions are included with NetLogo. The full Java (or Scala) source code for all of them is hosted on line [on GitHub](https://github.com/NetLogo/). Most are in the public domain; some are copyrighted, but under an open-source license.
+Several sample extensions are included with NetLogo. The full Java (or Scala) source code for all of them is hosted [on GitHub](https://github.com/NetLogo/). Most are in the public domain. Some are copyrighted, but under an open-source license.
 
 Additional extensions developed outside the CCL are available for download from the [[Extensions]] page. Many of them include source code.
 
