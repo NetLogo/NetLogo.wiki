@@ -2,6 +2,10 @@ For less detail, see the [condensed version history](http://ccl.northwestern.edu
 
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.0/docs/transition.html).
 
+## NetLogo 5.0RC10
+
+coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=8&state=closed)
+
 ## NetLogo 5.0RC9
 
 February 2, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=7&state=closed)
