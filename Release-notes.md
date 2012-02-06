@@ -4,6 +4,10 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.0RC10
 
+ * GoGo documentation and model updates ([#74](https://github.com/NetLogo/NetLogo/issues/74))
+ * fix 5.0-only regression where QTJava.jar was bundled ([#75](https://github.com/NetLogo/NetLogo/issues/75))
+ * don't bundle extension source code anymore ([#76](https://github.com/NetLogo/NetLogo/issues/76))
+
 coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=8&state=closed)
 
 ## NetLogo 5.0RC9
