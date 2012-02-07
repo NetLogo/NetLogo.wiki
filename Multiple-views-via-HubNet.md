@@ -35,7 +35,9 @@ It's especially useful to override the turtle and link variable `hidden?`, to ma
 
 ## Example
 
-To hide all frogs except the red ones:
+Show only red turtles, make them bigger, and label them with coordinates:
 ```text
-hubnet-send-override (one-of hubnet-clients-list) frogs "hidden?" [color != red]
+hubnet-send-override one-of hubnet-clients-list turtles with [color != red] "hidden?" [true]
+hubnet-send-override one-of hubnet-clients-list turtles "size" [5]
+hubnet-send-override one-of hubnet-clients-list turtles "label" [(word pxcor " " pycor)]
 ```
