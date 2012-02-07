@@ -24,8 +24,7 @@ But identical views are no fun.  You want the other views to show something diff
   * `hubnet-kick-client`, `hubnet-kick-all-clients`
  * customizing view contents ("client overrides"):
   * `hubnet-send-override`
-   * example (hide all frogs except the red ones):
-     * `hubnet-send-override (one-of hubnet-clients-list) frogs "hidden?" [color != red]`
+   * example (hide all frogs except the red ones): `hubnet-send-override (one-of hubnet-clients-list) frogs "hidden?" [color != red]`
   * `hubnet-clear-override`
   * `hubnet-clear-overrides`
  * recentering and zooming view ("client perspectives"):
