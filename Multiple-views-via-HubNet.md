@@ -4,23 +4,28 @@ Hopefully in the future we'll provide this capability directly.  But it is alrea
 
 ## How to do it
 
+1. Open any model
 1. from the Tools menu, open the HubNet Client Editor
 1. in the editor, add a view to the client
 1. in the Command Center, type `hubnet-reset`
-1. in the Hubnet Control Center window, check this checkbox: "Mirror 2D view on clients"
+1. In the dialog that opens, uncheck "Broadcast server location" and press the Start button
+1. in the HubNet Control Center window, check the "Mirror 2D view on clients" checkbox
 1. in the Command Center, type `__hubnet-create-client`
 
-Now you've got a second view, identical with the main view.  You can make more by running `__hubnet-create-client` more times.
+Now you've got a second view, identical with the main view.
 
 But identical views are no fun.  You want the other views to show something different.  The relevant primitives are:
 
  * creating, detecting, and removing clients:
   * `__hubnet-create-client`
+   * you can make as many clients as you like
   * `hubnet-clients-list`
-  * `hubnet-kick-client`
-  * `hubnet-kick-all-clients`
+   * for finding out the clients' names, for use with the primitives below
+  * `hubnet-kick-client`, `hubnet-kick-all-clients`
  * customizing view contents ("client overrides"):
   * `hubnet-send-override`
+   * example (hide all frogs except the red ones):
+     * `hubnet-send-override (one-of hubnet-clients-list) frogs "hidden?" [color != red]`
   * `hubnet-clear-override`
   * `hubnet-clear-overrides`
  * recentering and zooming view ("client perspectives"):
