@@ -41,3 +41,5 @@ hubnet-send-override one-of hubnet-clients-list turtles with [color != red] "hid
 hubnet-send-override one-of hubnet-clients-list turtles "size" [5]
 hubnet-send-override one-of hubnet-clients-list turtles "label" [(word pxcor " " pycor)]
 ```
+
+see [screenshot](http://f.cl.ly/items/1z040R2T2J371a0g2Z0m/Screen%20Shot%202012-02-07%20at%2012.02.59%20PM.png)
