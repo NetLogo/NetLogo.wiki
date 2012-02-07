@@ -4,6 +4,7 @@ Documentation for NetLogo developers lives in this wiki. Please help us keep it 
 
  * [[Release notes]]
  * [[Extensions]]
+ * [[Multiple views via HubNet]]
 
 The main site for users is http://ccl.northwestern.edu/netlogo/.
 
