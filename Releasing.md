@@ -78,40 +78,11 @@ Update the Scala version in `docs/controlling.html`, `docs/extensions.html`, `do
 
 ### Release announcement
 
-Write the release announcement (take the last announcement and insert the change list from the wiki).
+Add the release bullets to `https://github.com/NetLogo/NetLogo/wiki/Release-notes`.
 
-announce.txt bullets:
-- where do you get the change list?
-  if it's a full (non-beta) release (e.g. 3.0, 3.1, etc.) then
-  the change list should be since the last full release, so it'll
-  come from versions.html.  if it's a beta, then the change list
-  will either be since the last full release, if it's the first
-  beta, otherwise it's since the previous beta.  in the former case
-  the changes come from versions.html; in the latter case from the
-  wiki, although you'll want to edit down (leave out 
-  minor changes) the same way you edit it down for
-  versions.html.  you could actually use the versions.html diffs
-  instead of the wiki, but that might be hard/impossible if someone
-  did a bunch of other edits to versions.html, like changing the
-  wording of existing entries or rearranging the order.
-- for prereleases, don't forget to list all known issues (that is, known regressions)
-  in every release announcement, even if we already mentioned them
-  in the previous announcement; if stuff that people would ordinarily
-  expect to work is broken, we need to remind them about it in
-  every release
-- OK, so you've got your change list in HTML (either versions.html
-  or the wiki).  here's how to generate nicely formatted text-only
-  bullets from it, suitable for E-mailing.  save the HTML file to 
-  disk.  then use lynx (it's available on ccl, or you can install
-  it on your local machine) as follows to generate the text version:
-    lynx -dump -nolist foo.html > foo.txt
-  Then find the relevant section of foo.txt and insert it into
-  announce.txt, replacing the old bullets.  Make sure that the
-  lines are no longer than 70 characters.  Also lynx has an
-  annoying habit of using "o" (lowercase O) as a bullet character,
-  which looks funny, so I suggest searching and replacing " o "
-  (note spaces before and after) with a different bullet character
-  like = or + or - , whatever isn't already being used.
+Where do bullets come from? If it's not a prerelease (alpha/beta/RC), the change list should be since the last full release, so it'll come from `docs/versions.html`.  if it's a prerelease, then the change list will either be since the last full release, if it's the first beta, otherwise it's since the previous beta.  in the former case the changes come from `docs/versions.html`; in the latter case from the issue associated with the release milestone on GitHub.
+
+For prereleases, don't forget to list all known issues (that is, known regressions) in every release announcement, even if we already mentioned them   in the previous announcement; if stuff that people would ordinarily expect to work is broken, normally we remind them about it in every release.
 
 ### Other preparation
 
@@ -119,65 +90,67 @@ Do a trial run of `bin/release.sh` now, including Windows installers if possible
  
 Do all of the checks in `devel/checks.txt` (or maybe skip some, especially if it's not a public release).
 
-tagging:
-- make sure any uncommitted changes have been committed and pushed
-  (by doing "git st")
-- tag the release in git.  release.sh prints the commands for this
-  when it completes
+Make sure any uncommitted changes have been committed and pushed (`git status`).
 
 ## Building
 
-building installers:
-- you may want to do a fresh checkout instead of using an old one
-- if you want the release to work on Java 5 (including Mac OS X 10.5):
-  - `git checkout java5`
-  - `git merge master`
-  - and continue the build on the `java5` branch. see #844, #1186
-  - as you're building, you may discover some change to something is needed. if so, to keep the history on master clean it's best to commit the change to master first, then merge it onto the `java5` branch
+You may want to do a fresh checkout instead of using an old one.  Use `git log` to make sure any recent changes you made are there.
 
-- run make
-- run bin/release.sh
-- if you had to change NetLogo.install4j, commit the changes, if you
-  saved it from the app make sure to convert from windows line endings
-  and you need to preserve the @@@VM@@@ placeholder.
-- TAG THE RELEASE!  IN EVERY REPO! DON'T FORGET!!  send yourself an
-  email to remind yourself, do it right now!
-- release.sh prints out the appropriate rsync command when it finishes
-  to copy it to the server
-- if the permissions on the server don't come out right:
-  - ssh ccl.northwestern.edu chmod -R go+rX /var/www/netlogo/4.1.1
-  - ssh ccl.northwestern.edu chgrp -R web /var/www/netlogo/4.1.1
-- on the CCL wiki main page, update the link to the latest version
+If you want the release to work on Java 5 (including Mac OS X 10.5):
+
+ * `git checkout java5`
+ * `git merge master`
+ * and continue the build on the `java5` branch. see #844, #1186
+ * as you're building, you may discover some change to something is needed. if so, to keep the history on master clean it's best to commit the change to master first, then merge it onto the `java5` branch
+
+Run `make`.
+
+Run `bin/release.sh`.
+
+If you had to change NetLogo.install4j, commit the changes, and if you saved it from the Install4J, app make sure to remove Windows line endings so the diffs are clean, and put the @@@ placeholders back in.
+
+`bin/release.sh` prints out the appropriate `rsync` command when it finishes to upload it to `ccl.northwestern.edu`.
+
+If the permissions on the server don't come out right:
+
+ * `ssh ccl.northwestern.edu chmod -R go+rX /var/www/netlogo/4.1.1`
+ * `ssh ccl.northwestern.edu chgrp -R web /var/www/netlogo/4.1.1`
+
+## Tagging
+
+Tag the release in git.  `bin/release.sh` prints the commands for this when it completes.
+
+If you don't feel the release is ready to tag, send yourself an email reminder or something.  It's so easy to forget later.
 
 ## Testing
 
-- look at the Windows install log, were there errors?
-- are the version number (twice) and build date right in the readme?
-- is the version number right in the app about box?
-- is the version number right in the HTML doc?
-- is the version number right in the PDF doc?
-- can the doc be opened from the Help menu in the app?
-- are all the changes that the release announcement claims
-  are there actually there?
-- are the right models included?
-  - are recent model changes included?
-  - was "make copymodels" done?
-- do all of the test applets work?  url is e.g.
-  http://ccl.northwestern.edu/netlogo/5.0RC3/applet/
-- do extensions work, e.g. the sound models?
-- does the 3D view work?  does the 3D app work?
-- does the system dynamics modeler work?
-- does the logging launcher work?
-- does BehaviorSpace work?
-- Windows:
-  - after installing, does double clicking a model file open
-    the new version?
-- for now you need to remove models/HubNet Activities/Code Examples
-  from the directory.  It's ugly and maybe it should be
-  handled by the scripts on the webserver but it's not, so do it by hand
-  or modify the scripts yourself :)
-- does it work on Java 5, such as on Mac OS X 10.4 and 10.5?
-  (it'd be nice if we had an easy way to test this)
+Look at the Windows install log. Were there errors?
+
+Are the version number (twice) and build date right in the readme?
+
+Is the version number right in the app about box, in the HTML doc, in the PDF doc?
+
+Can the doc be opened from the Help menu in the app? With F1?
+
+Are all the changes that the release announcement claims are there actually there?
+
+Are the right models included? Are recent model changes included? Did the stuff in `bin/release.sh` that crosslists models in multiple folders work?
+
+Do all of the test applets work?  url is e.g. http://ccl.northwestern.edu/netlogo/5.0RC3/applet/
+
+Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `gogo`, `qtj`?
+
+Does the 3D view work?  does the 3D app work?
+
+Does the system dynamics modeler work?
+
+Does the logging launcher work?
+
+Does BehaviorSpace work?
+
+On Windows, after installing, does double clicking a model file open the new version?
+
+Does it work on Java 5, such as on Mac OS X 10.5?  (It'd be nice if we had an easy way to test this.)
 
 ## Releasing
 
@@ -217,6 +190,8 @@ building installers:
   # update the case that sets the most up to
   # to date version of each release (i.e. 3.0 -> 3.0.2). 
   # There's probably a  better way to do this, if so, do it!
+
+For now you need to remove models/HubNet Activities/Code Examples from the directory.  It's ugly and maybe it should be handled by the scripts on the webserver but it's not, so do it by hand or modify the scripts yourself :)
 
 ## Announcing
 
