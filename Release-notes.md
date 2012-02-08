@@ -7,9 +7,10 @@ For help running models made in old versions, see the [Transition Guide](http://
 coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=8&state=closed)
 
  * GoGo documentation and model updates ([#74](https://github.com/NetLogo/NetLogo/issues/74))
- * fix 5.0-only regression where QTJava.jar was bundled ([#75](https://github.com/NetLogo/NetLogo/issues/75))
  * don't bundle extension source code anymore ([#76](https://github.com/NetLogo/NetLogo/issues/76))
+ * HubNet: avoid "queue full" error when server falls behind servicing clients (([#70](https://github.com/NetLogo/NetLogo/issues/70))
  * HubNet: fixed handling of labels in view overrides ([#77](https://github.com/NetLogo/NetLogo/issues/77), [#78](https://github.com/NetLogo/NetLogo/issues/78))
+ * fix 5.0-only regression where QTJava.jar was bundled ([#75](https://github.com/NetLogo/NetLogo/issues/75))
 
 ## NetLogo 5.0RC9
 
