@@ -2,7 +2,7 @@ Here's how to build NetLogo release bundles.
 
 Some of this information is usable by anyone, some of it only applies to developers at Northwestern doing official CCL-sanctioned releases.
 
-As you work through these instructions, look for things which could be more fully automated --- and then automate them!
+As you work through these instructions, look for things which could be more fully automated — and automate them!
 
 ## Prerequisites
 
@@ -18,23 +18,24 @@ A license key, owned by Uri, is in Seth's possession.
 
 ### htmldoc
 
-- You must have the exact right version of htmldoc in your path.
-  release.sh will test for this and complain if it doesn't find it.
-  If it doesn't find it, then installing it involves either:
-    1) install Homebrew, then `brew install htmldoc` (at the time
-       of writing, the recipe installs the right version)
-    2) install it from source as follows:
-       - go to http://htmldoc.org/software.php
-       - download a source tarball
-       - untar the tarball
-       - from the command line, cd into the untarred source tree, then do:
-	   ./configure --prefix=/usr/local
+You must have the exact right version of htmldoc in your path. `release.sh` will test for this and complain if it doesn't find it.
+
+If it doesn't find it, then installing it involves either:
+
+1. install Homebrew, then `brew install htmldoc` (at the time of writing, the recipe installs the right version)
+1. or, install it from source as follows:
+ - go to http://htmldoc.org/software.php
+ - download a source tarball
+ - untar the tarball
+ - from the command line, cd into the untarred source tree, then do:
+
+```
+	   ./configure --prefix=/usr/local`
 	   make
 	   sudo make install
-       (If you need to look up htmldoc info on the web, be aware that
-       the same company offers both a commercial version and a free,
-       open source version.  They make the free one a bit hard to
-       find, in an effort to steer you towards the paid version.)
+```
+
+If you need to look up htmldoc info on the web, be aware that the same company offers both a commercial version and a free, open source version.  They make the free one a bit hard to find, in an effort to steer you towards the paid version.
 
 ## Preparing
 
