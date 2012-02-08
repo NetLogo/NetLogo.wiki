@@ -9,6 +9,7 @@ coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=8&
  * GoGo documentation and model updates ([#74](https://github.com/NetLogo/NetLogo/issues/74))
  * fix 5.0-only regression where QTJava.jar was bundled ([#75](https://github.com/NetLogo/NetLogo/issues/75))
  * don't bundle extension source code anymore ([#76](https://github.com/NetLogo/NetLogo/issues/76))
+ * HubNet: fixed handling of labels in view overrides ([#77](https://github.com/NetLogo/NetLogo/issues/77), [#78](https://github.com/NetLogo/NetLogo/issues/78))
 
 ## NetLogo 5.0RC9
 
