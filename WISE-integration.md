@@ -2,6 +2,14 @@ At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abm
 
 We aim to support both NetLogo applets, and NetLogo running under Java Web Start.  Most of the work is in the JWS option.
 
+## Applet: tech specs
+
+ * open the applet with a specified model
+ * the model in the applet should:
+   * have access to image files (for use with `import-pcolors` et al)
+   * have access to other data files (for use with `file-open`, `file-read` et al)
+ * the applet must be able to send logging data and/or files up to the WISE server
+
 ## Java Web Start: tech specs
 
 ### Core requirements
@@ -18,7 +26,7 @@ We aim to support both NetLogo applets, and NetLogo running under Java Web Start
  * plugins will work
    * including the [Review Tab](https://github.com/NetLogo/ReviewTab) plugin
      * which may necessitate supporting the [[abmplus branch]]
- * the application must be able to send files up to a server
+ * the application must be able to send logging data and/or files up to a server
    * perhaps through an extension, or some other mechanism
    * perhaps via HTTP POST, or some other mechanism
    * perhaps including log files from NetLogo's logging facility
