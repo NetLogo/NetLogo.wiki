@@ -39,64 +39,46 @@ If you need to look up htmldoc info on the web, be aware that the same company o
 
 ## Preparing
 
-- ask Seth for the NetLogo change list or construct it yourself using
-  GitHub issues.  devel folks are extremely strongly encouraged to
-  make a ticket for every bullet-worthy change, associated with the
-  right milestone, so this method of writing release bullets will
-  work.  don't forget to include changes to the Models Library; you
-  can check legal.txt to see if there are any new or removed models,
-  and look at the git log in the models repo.
-- decide if you need to upgrade the bundled java with the windows
-  installer.  consult
-    http://java.sun.com/javase/6/webnotes/ReleaseNotes.html
-  for details on Java 6 updates. (at some point we should move to Java 7)
-  If you do, make a new bundle using install4j on a windows
-  machine (Project -> Create JRE Bundles). The JDK of the target
-  version should be installed before you can make the vm pack,
-  remember to install the JDK not just the jre so you get the server
-  vm.  For "Custom bundle id", enter "server"
-  Note: when you update the vm pack you need to change the
-  version number in release.sh and make the pack available on
-  the ccl server under http://ccl.northwestern.edu/devel/
-- do a trial run of release.sh now, including Windows installers,
-  just to make sure something doesn't fail. this avoids nasty
-  surprises later when you might be in a hurry
- 
-misc:
-- build all of the model previews (takes quite a while!)
-  use "sbt previews"
-- do all of the checks in netlogo/devel/checks.txt
-  (or maybe skip some, especially if it's not a public release...)
-- update version number and date in resources/system/version.txt
-  and project/build.properties
-  (replace INTERIM DEVEL BUILD with date, e.g. "Octember 42, 2525")
-- update the version compatibility tests in org.nlogo.api.TestVersion?
-- update copyright year in org/nlogo/app/AboutWindow.java,
-  dist/readme.txt, docs/copyright.html system/resources/about.txt
-  dist/lab-readme.txt, and at the top of all source files.  if the
-  year changed, it's a good time to make sure all source files have
-  the copyright and GitHub link at the top.
-- also bump the version number in the sample manifest
-  in docs/extension.html (should match the version in
-  org.nlogo.api.APIVersion) (note: this really ought to be handled
-  by release.sh; if you have any extra time, make it be so!)
-- update the version number in docs/mathematica.html
-  (this doesn't need to track the specific version number,
-  so e.g. 4.1, 4.1.1, 4.1beta1, etc all should use a URL 
-  that just says 4.1)
-- update the transition guide URL in ModelLoader.scala
-  (this doesn't need to track the specific version number,
-  so e.g. 4.1, 4.1.1, 4.1beta1, etc all should use a URL 
-  that just says 4.1)
-- update versions.html (consider: if the release is on a branch,
-  does the trunk need to be updated as well?)
-- update requirements.html.  
-- update the Scala version in dist/lab-readme.txt, dist/lab-build.sh,
-  docs/controlling.html, docs/extensions.html, docs/versions.html
-- write the release announcement (take the last announcement
-  and insert the change list from the wiki. see instructions in next
-  section about how to generate a nicely formatted E-mail from an HTML
-  change list)
+### Writing release bullets
+
+If this is for public release, ask Seth for the NetLogo change list or construct it yourself using GitHub issues.  devel folks are extremely strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.  Don't forget to include changes to the Models Library; you can check legal.txt to see if there are any new or removed models, and look at the git log in the models repo.
+
+### Bundling a newer Java
+
+Decide if you need to upgrade the bundled Java for Windows users.  Consult http://java.sun.com/javase/6/webnotes/ReleaseNotes.html for details on Java 6 updates. (At some point we should start bundling Java 7 instead.)
+
+If it's upgrade time, make a new bundle using install4j on a Windows machine (Project -> Create JRE Bundles). The JDK of the target version should be installed before you can make the vm pack, remember to install the JDK not just the jre so you get the server vm.  For "Custom bundle id", enter "server".
+
+Note: when you update the vm pack you need to change the version number in release.sh and make the pack available on
+the ccl server under http://ccl.northwestern.edu/devel/.
+
+### Model previews
+
+This step can be skipped if it's not a real release.
+
+To build all of the model previews (it a while!), run `bin/sbt previews`.
+
+### Version number and copyrights
+
+If needed, update the version number and build date in `resources/system/version.txt` and `project/build.properties`. For a public release the date should be e.g. `Octember 42, 2525`, otherwise put `INTERIM DEVEL BUILD` to avoid confusion between this build and the eventual official build.
+
+Consider updating the version compatibility tests in `org.nlogo.api.TestVersion`.
+
+If needed, update the copyright year in `org/nlogo/app/AboutWindow.java`, `dist/readme.txt`, `docs/copyright.html`, `system/resources/about.txt`, and at the top of all source files.  If the year changed, it's a good time to make sure all source files have the copyright and GitHub link at the top. (This should be automated, but presently isn't.) Bump the version number in the sample manifest in docs/extension.html (should match the version in org.nlogo.api.APIVersion) (note: this really ought to be handled by release.sh; if you have any extra time, make it be so!)
+
+Update the version number in docs/mathematica.html (this doesn't need to track the specific version number, so e.g. 4.1, 4.1.1, 4.1beta1, etc all should use a URL  that just says 4.1).
+
+Update the transition guide URL in `ModelLoader.scala` (this doesn't need to track the complete specific version number either).
+
+Update `docs/versions.html` (and consider: if the release is on a branch, does master need to be updated as well?).
+
+Update `docs/requirements.html` if system requirements have changed.
+
+Update the Scala version in `docs/controlling.html`, `docs/extensions.html`, `docs/versions.html`.
+
+### Release announcement
+
+Write the release announcement (take the last announcement and insert the change list from the wiki).
 
 announce.txt bullets:
 - where do you get the change list?
@@ -130,6 +112,12 @@ announce.txt bullets:
   which looks funny, so I suggest searching and replacing " o "
   (note spaces before and after) with a different bullet character
   like = or + or - , whatever isn't already being used.
+
+### Other preparation
+
+Do a trial run of `bin/release.sh` now, including Windows installers if possible, just to make sure something doesn't fail. This helps avoid nasty surprises later when you might be in a hurry.
+ 
+Do all of the checks in `devel/checks.txt` (or maybe skip some, especially if it's not a public release).
 
 tagging:
 - make sure any uncommitted changes have been committed and pushed
