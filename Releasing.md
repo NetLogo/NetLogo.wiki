@@ -154,7 +154,9 @@ Does it work on Java 5, such as on Mac OS X 10.5?  (It'd be nice if we had an ea
 
 ## Releasing
 
-- on ccl (using zsh, so ** syntax works):
+on `ccl.northwestern.edu`, using zsh, so `\*\*` syntax works:
+
+```shell
   cd /var/www/netlogo/4.1.1
   chgrp -R web . ; chmod -R g=rwX,o=rX .
   cd ..
@@ -190,55 +192,40 @@ Does it work on Java 5, such as on Mac OS X 10.5?  (It'd be nice if we had an ea
   # update the case that sets the most up to
   # to date version of each release (i.e. 3.0 -> 3.0.2). 
   # There's probably a  better way to do this, if so, do it!
+```
 
-For now you need to remove models/HubNet Activities/Code Examples from the directory.  It's ugly and maybe it should be handled by the scripts on the webserver but it's not, so do it by hand or modify the scripts yourself :)
+For now you need to remove models/HubNet Activities/Code Examples from the directory.  It's ugly and maybe it should be handled by the scripts on the webserver but it's not, so do it by hand or (better!) fix the scripts so this stops coming up every time.
+
+Also,copy the sound extension into the models/Sample Models/Art and models/Sample Models/Games folders on the server so that the Sound Machines and Frogger applets work.  (and again, it sucks to have to do this by hand every time)
 
 ## Announcing
 
-- DID YOU TAG THE RELEASE YET?
-- mark the milestone as closed on GitHub
-- if public, update the NetLogo pages (including the download forms
-  -- be sure to actually grep for the old version number, because if
-  you don't, you're almost certain to miss some) and PartSims home page,
-  including the what's new notice in the Models Library
-- build updated versions of the extension tarballs (make extension-tarballs);
-  create an extensions folder in the release tree on ccl and copy 
-  the tarballs; add links to the tarballs in extensions.shtml.
-  Note: don't replace the old versions, keep the
-  old versions available since people may still be using those
-  NetLogo versions.
-- send the release bullets to ccl@ccl.northwestern.edu
-  (make sure it includes known issues, that is, regressions, even
-  if they are carried over from a previous prerelease)
-- send the public release announcement to Uri for him to send
-  to whoever he wants.
-- copy the sound extension into the models/Sample Models/Art
-  and models/Sample Models/Games folders on the server so that
-  the Sound Machines and Frogger applets work.  (yeah, it
-  sucks to have to do this by hand every time, but it's only
-  two models, we can do better later)
+**DID YOU TAG THE RELEASE YET?**
 
-************************************
-*** DID YOU TAG THE RELEASE YET? ***
-************************************
+Check that the milestone is marked as closed on GitHub, by reassigning any remaining open tickets to a future milestone.
+
+Update the NetLogo pages, including the download forms; be sure to actually grep for the old version number, because if you don't, you're almost certain to miss some.  Also the what's new notice on the Models Library page.
+
+Send the release bullets to `ccl@ccl.northwestern.edu`.
+
+Update the public release announcement in `dist/release.txt`, and send it to Uri for him to send out.
+
+**DID YOU TAG THE RELEASE YET?**
 
 ## After releasing
 
-post-release:
-- ask ccl-tech to roll over the download log?
-- bump the version number again in version.txt
-  and change BUILD_DATE back to "INTERIM DEVEL BUILD"
-- maybe run benchmarks
-- maybe update architecture page, devel requirements page, and others
-  in wiki
-- if public, announce on the netlogo account on Twitter
-- if public, announce to: LogoForum, Apple site, comp.simulation,
-  maintainer of the Logo implementation,
-  http://www.macupdate.com/info.php/id/21469/netlogo ,
-  list know elsewhere?
-- if Uri made changes to the release announcement when he sent it,
-  make sure you get his changes into git.
+Ask ccl-tech to roll over the download log?
 
-************************************
-*** DID YOU TAG THE RELEASE YET? ***
-************************************
+Bump the version number again in version.txt and change the build date back to `INTERIM DEVEL BUILD`.
+
+Maybe run benchmarks.
+
+Maybe update architecture page, devel requirements page, and others in wiki.
+
+If public, announce on the netlogo account on Twitter.
+
+If public, announce to: LogoForum, Apple site, comp.simulation, maintainer of the Logo implementation list, http://www.macupdate.com/info.php/id/21469/netlogo , elsewhere?
+
+If Uri made changes to the release announcement when he sent it, make sure the changes get into Git.
+
+**DID YOU TAG THE RELEASE YET?**
