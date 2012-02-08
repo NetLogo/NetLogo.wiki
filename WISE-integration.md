@@ -1,8 +1,8 @@
-At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abmplus/) grant, we are building support for NetLogo to be downloaded and launched through Java Web Start.
+At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abmplus/) grant, we are building support for NetLogo to be used in the context of the [WISE4 environment](https://github.com/WISE-Community/WISE/wiki).
 
-This work is directed toward integration with the [WISE4 environment](https://github.com/WISE-Community/WISE/wiki).
+We aim to support both NetLogo applets, and NetLogo running under Java Web Start.  Most of the work is in the JWS option.
 
-## Tech specs
+## Java Web Start: tech specs
 
 ### Core requirements
 
@@ -29,7 +29,7 @@ This work is directed toward integration with the [WISE4 environment](https://gi
     * in applet case, will teacher computer need to be running integrated web server?
     * or perhaps eventually to a centrally hosted activity, if we end up building that
 
-### Would be nice
+### Java Web Start: would be nice
 
 We might also eventually support:
 
