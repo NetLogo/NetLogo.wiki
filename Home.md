@@ -23,9 +23,8 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
  * [[Model file format]]
  * [[Unofficial features]]
  * [[Benchmarking]]
- * [[Releasing]]
 
-## About the code
+## For developers
 
  * [[Building]]
   * [[Building with IntelliJ]]
@@ -39,6 +38,7 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
  * [[Scala notes]]
  * [[Code formatting]]
  * [[Continuous integration]] (Jenkins)
+ * [[Releasing]]
 
 ## Projects
 
