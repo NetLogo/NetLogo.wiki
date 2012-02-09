@@ -8,6 +8,8 @@ As you work through these instructions, look for things which could be more full
 
 You must be on Mac OS X 10.7.  (The dmg-building stuff is Mac-only.)  Well, 10.6 might work.
 
+(A patch that makes the Linux tarball buildable on Linux would be a welcome contribution.)
+
 ### Install4j
 
 Building the Windows installer is optional, but to build it, you must have Install4j, a commercial product that costs money
