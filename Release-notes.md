@@ -9,7 +9,7 @@ February 9, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milesto
  * GoGo extension now easier to install on Windows ([#67](https://github.com/NetLogo/NetLogo/issues/67))
  * GoGo extension documentation and model updates ([#74](https://github.com/NetLogo/NetLogo/issues/74))
  * don't bundle extension source code anymore ([#76](https://github.com/NetLogo/NetLogo/issues/76))
- * HubNet: avoid "queue full" error when server falls behind servicing clients ([#70](https://github.com/NetLogo/NetLogo/issues/70))
+ * HubNet: avoid 5.0-only "queue full" error when server falls behind servicing clients ([#70](https://github.com/NetLogo/NetLogo/issues/70))
  * HubNet: fixed handling of labels in view overrides ([#77](https://github.com/NetLogo/NetLogo/issues/77), [#78](https://github.com/NetLogo/NetLogo/issues/78))
  * fix 5.0-only regression in video extension where QTJava.jar was bundled ([#75](https://github.com/NetLogo/NetLogo/issues/75))
 
