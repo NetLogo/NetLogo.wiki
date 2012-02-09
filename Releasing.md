@@ -102,7 +102,7 @@ If you want the release to work on Java 5 (including Mac OS X 10.5):
 
  * `git checkout java5`
  * `git merge master`
- * and continue the build on the `java5` branch. see #844, #1186
+ * and continue the build on the `java5` branch. see Trac issues #844, #1186
  * as you're building, you may discover some change to something is needed. if so, to keep the history on master clean it's best to commit the change to master first, then merge it onto the `java5` branch
 
 Run `make`.
