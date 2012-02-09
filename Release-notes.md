@@ -4,7 +4,7 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.0RC10
 
-coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=8&state=closed)
+February 9, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=8&state=closed)
 
  * GoGo extension now easier to install on Windows ([#67](https://github.com/NetLogo/NetLogo/issues/67))
  * GoGo extension documentation and model updates ([#74](https://github.com/NetLogo/NetLogo/issues/74))
