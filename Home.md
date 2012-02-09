@@ -4,6 +4,8 @@ Documentation for NetLogo developers lives in this wiki. Please help us keep it 
 
  * [[Release notes]]
  * [[Extensions]]
+ * [[Unofficial features]]
+ * [[Model file format]]
  * [[Multiple views via HubNet]]
 
 The main site for users is http://ccl.northwestern.edu/netlogo/.
@@ -17,15 +19,9 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
 
 ## For contributors
 
- * [[Licenses]]
  * [[Contributing]]
+ * [[Licenses]]
  * [[Localization]]
- * [[Model file format]]
- * [[Unofficial features]]
- * [[Benchmarking]]
-
-## For developers
-
  * [[Building]]
   * [[Building with IntelliJ]]
  * [[Architecture]]
@@ -38,6 +34,7 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
  * [[Scala notes]]
  * [[Code formatting]]
  * [[Continuous integration]] (Jenkins)
+ * [[Benchmarking]]
  * [[Releasing]]
 
 ## Projects
