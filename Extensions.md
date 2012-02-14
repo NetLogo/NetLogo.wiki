@@ -49,6 +49,21 @@ The extension currently allows for 2 different types of sound generation, simple
 
  * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/SynthExtension.zip) (for NetLogo 4.1)
 
+
+### IODA
+
+_by Sebastien Picault and Philippe Mathieu_
+
+Provides a NetLogo implementation of the ['Interaction-Oriented' Methodology](http://www.springer.com/alert/urltracking.do?id=L1bab30M809689Sad5c9ec) for the design of multiagent simulations. In this method, the behaviors involved in the model can be designed independently from the specificities of the agents, and expressed through abstract condition/action rules ('interactions' written in a text file), which are processed afterwards by a generic simulation engine. The way agents interact one with another is also described through a text file which is loaded during setup.
+The package consists in:
+
+* a jar-based extension which defines all objects required for building an interaction-based simulation
+* a netlogo include file (.nls) which defines a simulation engine, compliant with the IODA approach
+* several programming examples
+* a detailed documentation with a long tutorial and a dictionary 
+
+* [infos/download](http://www.lifl.fr/SMAC/projects/ioda/ioda_for_netlogo/) (for NetLogo 4.1.3 - 5.0 to appear)
+
 ### nlboris
 
 _by Simon Lynch_
