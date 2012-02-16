@@ -12,7 +12,7 @@ You must be on Mac OS X 10.7.  (The dmg-building stuff is Mac-only.)  Well, 10.6
 
 ### Install4j
 
-Building the Windows installer is optional, but to build it, you must have Install4j, a commercial product that costs money
+Building the Windows installer is optional, but to build it, you must have Install4j, a commercial product that costs money.
 
 You can download Install4j from http://www.ej-technologies.com/download/install4j/files.php. The script checks to be sure you have the right version, so run or look at the script to find out which version is currently expected. The release building script expects to find install4j in `/Applications`. The folder can be copied from machine to machine.
 
