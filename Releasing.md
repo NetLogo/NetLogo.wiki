@@ -196,10 +196,6 @@ on `ccl.northwestern.edu`:
   # There's probably a  better way to do this, if so, do it!
 ```
 
-For now you need to remove models/HubNet Activities/Code Examples from the directory.  It's ugly and maybe it should be handled by the scripts on the webserver but it's not, so do it by hand or (better!) fix the scripts so this stops coming up every time.
-
-Also,copy the sound extension into the models/Sample Models/Art and models/Sample Models/Games folders on the server so that the Sound Machines and Frogger applets work.  (and again, it sucks to have to do this by hand every time)
-
 ## Announcing
 
 **DID YOU TAG THE RELEASE YET?**
