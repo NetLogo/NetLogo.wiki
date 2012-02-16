@@ -58,7 +58,7 @@ the ccl server under http://ccl.northwestern.edu/devel/.
 
 This step can be skipped if it's not a real release.
 
-To build all of the model previews (it a while!), run `bin/sbt previews`.
+To build all of the model previews (it takes a while!), run `bin/sbt previews`.
 
 ### Version number and copyrights
 
