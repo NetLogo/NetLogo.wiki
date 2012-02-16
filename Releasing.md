@@ -206,7 +206,7 @@ Update the NetLogo pages, including the download forms; be sure to actually grep
 
 Send the release bullets to `ccl@ccl.northwestern.edu`.
 
-Update the public release announcement in `dist/release.txt`, and send it to Uri for him to send out.
+Update the public release announcement in `dist/announce.txt`, and send it to Uri for him to send out.
 
 **DID YOU TAG THE RELEASE YET?**
 
@@ -221,8 +221,6 @@ Maybe run benchmarks.
 Maybe update architecture page, devel requirements page, and others in wiki.
 
 If public, announce on the netlogo account on Twitter.
-
-If public, announce to: LogoForum, Apple site, comp.simulation, maintainer of the Logo implementation list, http://www.macupdate.com/info.php/id/21469/netlogo , elsewhere?
 
 If Uri made changes to the release announcement when he sent it, make sure the changes get into Git.
 
