@@ -64,7 +64,7 @@ To build all of the model previews (it takes a while!), run `bin/sbt previews`.
 
 If needed, update the version number and build date in `resources/system/version.txt` and `project/build.properties`. For a public release the date should be e.g. `Octember 42, 2525`, otherwise put `INTERIM DEVEL BUILD` to avoid confusion between this build and the eventual official build.
 
-Consider updating the version compatibility tests in `org.nlogo.api.TestVersion`.
+Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.
 
 If needed, update the copyright year in `org/nlogo/app/AboutWindow.java`, `dist/readme.txt`, `docs/copyright.html`, `system/resources/about.txt`, and at the top of all source files.  If the year changed, it's a good time to make sure all source files have the copyright and GitHub link at the top. (This should be automated, but presently isn't.) Bump the version number in the sample manifest in docs/extension.html (should match the version in org.nlogo.api.APIVersion) (note: this really ought to be handled by release.sh; if you have any extra time, make it be so!)
 
