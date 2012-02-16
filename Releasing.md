@@ -156,7 +156,7 @@ Does it work on Java 5, such as on Mac OS X 10.5?  (It'd be nice if we had an ea
 
 ## Releasing
 
-on `ccl.northwestern.edu`, using zsh, so `\*\*` syntax works:
+on `ccl.northwestern.edu`:
 
 ```shell
   cd /var/www/netlogo/4.1.1
