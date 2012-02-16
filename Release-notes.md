@@ -7,7 +7,7 @@ For help running models made in old versions, see the [Transition Guide](http://
 February 16, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=9&state=closed)
 
  * new models: Robby the Robot, Osmotic Pressure ([#80](https://github.com/NetLogo/NetLogo/issues/80))
- * improved GoGo extension documentation ([#81](https://github.com/NetLogo/NetLogo/issues/81))
+ * improved GoGo extension documentation and examples ([#81](https://github.com/NetLogo/NetLogo/issues/81))
 
 ## NetLogo 5.0RC10
 
