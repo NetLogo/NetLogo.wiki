@@ -68,7 +68,7 @@ Consider updating the version compatibility tests in `org.nlogo.api.VersionTests
 
 If needed, update the copyright year in `org/nlogo/app/AboutWindow.java`, `dist/readme.txt`, `docs/copyright.html`, `system/resources/about.txt`, and at the top of all source files.  If the year changed, it's a good time to make sure all source files have the copyright and GitHub link at the top. (This should be automated, but presently isn't.) Bump the version number in the sample manifest in docs/extension.html (should match the version in org.nlogo.api.APIVersion) (note: this really ought to be handled by release.sh; if you have any extra time, make it be so!)
 
-Update the version number in docs/mathematica.html (this doesn't need to track the specific version number, so e.g. 4.1, 4.1.1, 4.1beta1, etc all should use a URL  that just says 4.1).
+Update the version number in `docs/mathematica.html` (this doesn't need to track the specific version number, so e.g. 4.1, 4.1.1, 4.1beta1, etc all should use a URL  that just says 4.1).
 
 Update the transition guide URL in `ModelLoader.scala` (this doesn't need to track the complete specific version number either).
 
@@ -80,7 +80,7 @@ Update the Scala version in `docs/controlling.html`, `docs/extensions.html`, `do
 
 ### Release announcement
 
-Add the release bullets to `https://github.com/NetLogo/NetLogo/wiki/Release-notes`.
+Add the release bullets to [[Release notes]].
 
 Where do bullets come from? If it's not a prerelease (alpha/beta/RC), the change list should be since the last full release, so it'll come from `docs/versions.html`.  if it's a prerelease, then the change list will either be since the last full release, if it's the first beta, otherwise it's since the previous beta.  in the former case the changes come from `docs/versions.html`; in the latter case from the issue associated with the release milestone on GitHub.
 
