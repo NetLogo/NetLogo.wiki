@@ -35,6 +35,12 @@ But identical views are no fun.  You want the other views to show something diff
 
 It's especially useful to override the turtle and link variable `hidden?`, to make things invisible in one view and visible in another.
 
+## Automating
+
+Most of the above steps can be done by code in the Code tab. And once you've added the view to the HubNet client, it's saved with the model so you don't need to add it again.
+
+But a few manual steps are necessary. You have to click the Start button after `hubnet-reset` and check the view mirroring checkbox.
+
 ## Example
 
 Show only red turtles, make them bigger, and label them with coordinates:
