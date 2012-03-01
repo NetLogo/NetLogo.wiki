@@ -382,4 +382,4 @@ Don't forget to consult the [NetLogo API Specification](http://ccl.northwestern.
 
 You may also find it useful to consult the [NetLogo source code]((https://github.com/NetLogo/NetLogo) on GitHub.
 
-Some API facilities exist, but are not yet documented. So if you don't see the capability you want, contact us; we may be able to help you do you what you want. Please do not hesitate to [contact us](contact.html) with questions, as we may be able to find a workaround or provide additional guidance where our documentation is thin.
+Some API facilities exist, but are not yet documented. Please do not hesitate to ask questions on [netlogo-devel](http://groups.google.com/group/netlogo-devel), as the NetLogo developers can often provide information about undocumented calls and other kinds of guidance.
