@@ -380,6 +380,6 @@ To use the embedded component you must have NetLogo.jar in your classpath. If yo
 
 Don't forget to consult the [NetLogo API Specification](http://ccl.northwestern.edu/netlogo/docs/scaladoc) for full details on these classes and methods.
 
-You may also find it useful to consult the [NetLogo source code]((https://github.com/NetLogo/NetLogo) on GitHub.
+You may also find it useful to consult the [NetLogo source code](https://github.com/NetLogo/NetLogo) on GitHub.
 
 Some API facilities exist, but are not yet documented. Please do not hesitate to ask questions on [netlogo-devel](http://groups.google.com/group/netlogo-devel), as the NetLogo developers can often provide information about undocumented calls and other kinds of guidance.
