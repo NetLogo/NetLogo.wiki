@@ -77,7 +77,7 @@ public class IntegerList extends DefaultReporter {
   // take one number as input, report a list
   public Syntax getSyntax() {
     return Syntax.reporterSyntax(
-	new int[] {Syntax.Number.Type()}, Syntax.ListType());
+	new int[] {Syntax.NumberType()}, Syntax.ListType());
   }
   public Object report(Argument args[], Context context)
       throws ExtensionException {
