@@ -24,6 +24,10 @@ The URL used above with `git clone` is read-only. If you're a committer, use `gi
 
 ### Operating systems
 
+#### Windows
+
+Please see [this page](https://github.com/NetLogo/NetLogo/wiki/Building-on-Windows).
+
 #### Mac
 
 On a Mac, Mac OS X 10.7 is recommended.  10.6 will probably work.  10.5 and 10.4 probably won't. You must install the Developer Tools, a free download from [Apple](http://connect.apple.com).
@@ -41,10 +45,6 @@ If don't already have the right JDK in the right location, you can either:
  * just edit the build files to point to the right path. (there might be more than one file to edit; use `git grep` to make sure you get them all)
 
 The disadvantage of the last option is that you might need to be careful about not committing the change to version control, or if you do, not accidentally including the change in pull requests, etc.
-
-#### Windows
-
-Please see [this page](https://github.com/NetLogo/NetLogo/wiki/Building-on-Windows).
 
 ### Tools
 
