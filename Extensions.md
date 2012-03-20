@@ -231,6 +231,11 @@ This extension assumes that functions can be passed to it in the form of NetLogo
 
 * [info/downloads]( http://sophia.smith.edu/~cstaelin/NetLogo.html)
 
+### NetProLogo (NetLogo + Prolog)
+
+NetProLogo (NetLogo + Prolog) is a NetLogo extension that allows to run Prolog inside NetLogo in order to add the good Prolog features about reasoning to NetLogo agents (turtles, links and patches... or the observer).
+
+* [info/downloads]( http://www.cs.us.es/~fsancho/NetProLogo/)
 
 ## for NetLogo 4.0      
 
