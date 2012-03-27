@@ -27,7 +27,7 @@ Allows the interchange of data with R and the call of R functions from NetLogo.
 
 _by J. McKenzie Alexander_
 
-Exposes a number of the Java Graphics2D commands for drawing on the drawing layer.
+Exposes a number of Java Graphics2D commands for drawing on the drawing layer.
 
  * [info/downloads](http://evolve.lse.ac.uk/NetLogo/extensions/Simulations-NetLogo%20Extensions.php)
 
