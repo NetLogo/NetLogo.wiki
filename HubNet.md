@@ -61,7 +61,7 @@ After the handshake is complete, the server and client are free to send Activity
 
 ## Headless HubNet
 
-Directions for running HubNet headlessly are already written up in the formal documentation. See http://ccl.northwestern.edu/netlogo/docs/controlling.html#example-hubnet-headless.
+Directions for running HubNet headlessly are already written up in the formal documentation. See "Example (HubNet headless)" at [[Controlling API]].
 
 Getting HubNet to run headlessly was a relatively straightforward refactoring of HubNet code, and so should require very little documentation here. Essentially, in 4.1 and below, all of the HubNet server code was terribly entangled with GUI code. I simply managed to unentangle it. 
 
