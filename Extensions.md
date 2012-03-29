@@ -1,5 +1,5 @@
 NetLogo's extensions facility allows NetLogo's capabilities to be extended from Java, Scala, and other JVM languages.
-See the [Extensions](http://ccl.northwestern.edu/netlogo/docs/extensions.html) section of the NetLogo User Manual.
+See the [Extensions](http://ccl.northwestern.edu/netlogo/docs/extensions.html) section of the NetLogo User Manual and the guide to the [[Extensions API]].
 
 For other sorts of add-ons and tools for NetLogo, see [Resources](http://ccl.northwestern.edu/netlogo/resources.shtml).
 
