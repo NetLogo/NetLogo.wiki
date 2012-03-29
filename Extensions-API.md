@@ -338,6 +338,12 @@ If you want your extension to work in applets, compile it using `NetLogoLite.jar
 
 To keep the size of `NetLogoLite.jar` down, we use ProGuard to aggressively strip out unreferenced classes and methods. If ProGuard is removing something that your extension needs, let us know.
 
+You'll need to run your extension's main JAR, and any supporting JARs too, through Pack200 to produce compressed `.jar.pack.gz` versions that are much smaller and therefore load much faster than plain JARs. In theory including the packed jars should be optional, but we've found that in practice, without them applets won't work on some web servers. Here's an example command line for running the `pack200` tool:
+
+    pack200 --modification-time=latest --effort=9 --strip-debug \
+      --no-keep-file-order --unknown-attribute=strip \
+      sample.jar.pack.gz sample.jar
+
 #### Documenting your extension
 
 Note that there is no way for the modeler to get a list of commands and reporters provided by an extension, so it's important that you provide adequate documentation.
