@@ -25,7 +25,8 @@ A NetLogo extension consists of a folder with the following contents:
 
 **Optional:**
 
--   One or more JAR files which the extension requires.
+-   If you want the extension to work in applets, `.jar.pack.gz` versions of the main JAR and all supporting JARs, compressed with Pack200
+-   One or more additional JAR files which the extension requires.
 -   A `lib` directory with any required native libraries.
 -   One or more NetLogo models demonstrating how the extension is used.
 -   A `src` directory containing the source code for the model
