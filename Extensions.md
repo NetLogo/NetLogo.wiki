@@ -245,6 +245,17 @@ NetProLogo (NetLogo + Prolog) is a NetLogo extension that allows to run Prolog i
 
 * [info/downloads]( http://www.cs.us.es/~fsancho/NetProLogo/)
 
+### stats (some statistical procedures) (for NetLogo 5.0 only)
+
+_by Charles Staelin_
+
+The “stats” extension provides basic statistical functions for data generated within NetLogo models. stats maintains an internal data table of observations on an arbitrary number of variables and allows the user to find the variance-covariance and correlation matrices for the data, to regress one or more variables on another, and to forecast the value of any variable into the future based on past observations. Regression statistics include R2, F and the probability of F, and for each of the coefficients, the standard error, T statistic and probability of the T statistic.
+
+The stats extension makes extensive use of matrix algebra, and therefore uses the same Jama matrix package as is used by the matrix extension. Jama-1.0.2.jar (distributed with this extension or copied from the matrix subdirectory of the NetLogo extensions folder) must be placed in the same subdirectory as stats.jar itself. However, one need not include the matrix extension in one’s NetLogo model to use the stats extension.
+
+* [info/downloads]( http://sophia.smith.edu/~cstaelin/NetLogo.html)
+
+
 ## for NetLogo 4.0      
 
 see this [separate page](http://ccl.northwestern.edu/netlogo/extensions_40.shtml)
