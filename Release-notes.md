@@ -2,6 +2,38 @@ For less detail, see the [condensed version history](http://ccl.northwestern.edu
 
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.0/docs/transition.html).
 
+## NetLogo 5.0.1
+
+coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=10&state=closed)
+
+ * ([#16](https://github.com/NetLogo/NetLogo/issues/16))
+ * ([#46](https://github.com/NetLogo/NetLogo/issues/46))
+ * ([#62](https://github.com/NetLogo/NetLogo/issues/62))
+ * ([#82](https://github.com/NetLogo/NetLogo/issues/82))
+ * ([#84](https://github.com/NetLogo/NetLogo/issues/84))
+ * ([#86](https://github.com/NetLogo/NetLogo/issues/86))
+ * ([#88](https://github.com/NetLogo/NetLogo/issues/88))
+ * ([#89](https://github.com/NetLogo/NetLogo/issues/89))
+ * ([#90](https://github.com/NetLogo/NetLogo/issues/90))
+ * ([#91](https://github.com/NetLogo/NetLogo/issues/91))
+ * ([#93](https://github.com/NetLogo/NetLogo/issues/93))
+ * ([#94](https://github.com/NetLogo/NetLogo/issues/94))
+ * ([#95](https://github.com/NetLogo/NetLogo/issues/95))
+ * ([#96](https://github.com/NetLogo/NetLogo/issues/96))
+ * ([#98](https://github.com/NetLogo/NetLogo/issues/98))
+ * ([#100](https://github.com/NetLogo/NetLogo/issues/100))
+ * ([#102](https://github.com/NetLogo/NetLogo/issues/102))
+ * ([#103](https://github.com/NetLogo/NetLogo/issues/103))
+ * ([#106](https://github.com/NetLogo/NetLogo/issues/106))
+ * ([#107](https://github.com/NetLogo/NetLogo/issues/107))
+ * ([#110](https://github.com/NetLogo/NetLogo/issues/110))
+ * ([#111](https://github.com/NetLogo/NetLogo/issues/111))
+ * ([#112](https://github.com/NetLogo/NetLogo/issues/112))
+ * ([#113](https://github.com/NetLogo/NetLogo/issues/113))
+ * ([#114](https://github.com/NetLogo/NetLogo/issues/114))
+ * ([#117](https://github.com/NetLogo/NetLogo/issues/117))
+ * ([#118](https://github.com/NetLogo/NetLogo/issues/118))
+
 ## NetLogo 5.0.0
 
 February 16, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=9&state=closed)
