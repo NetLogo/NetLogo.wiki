@@ -1,5 +1,7 @@
 For background information on extensions in NetLogo, see the [Extensions](http://ccl.northwestern.edu/netlogo/5.0/docs/extensions.html) section of the User Manual.
 
+To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
+
 ## Writing Extensions
 
 This section of the User Manual introduces this facility for Java programmers. We'll assume that you know the Java language and related tools and practices.
