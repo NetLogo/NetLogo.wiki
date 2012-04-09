@@ -8,7 +8,7 @@ Documentation for NetLogo developers lives in this wiki. Please help us keep it 
  * [[Model file format]]
  * [[Multiple views via HubNet]]
 
-The main site for users is http://ccl.northwestern.edu/netlogo/.
+The main site for users is [http://ccl.northwestern.edu/netlogo/](http://ccl.northwestern.edu/netlogo/).
 
 ## API docs
 
