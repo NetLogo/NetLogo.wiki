@@ -3,7 +3,7 @@ The abmplus branch in Git contains features and refactorings that we anticipate 
 Among the features are:
 
  * Model runs, and how they work with Hubnet view mirroring
- * Teacher client (for controlling headless server-side HubNet activities)
+ * Teacher client (for controlling headless server-side HubNet activities) — see [[HubNet teacher client]]
  * New widget IO system (this is a devel only refactoring, not user facing, and so not really a feature)
 
 ## Model runs
