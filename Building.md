@@ -46,6 +46,10 @@ If don't already have the right JDK in the right location, you can either:
 
 The disadvantage of the last option is that you might need to be careful about not committing the change to version control, or if you do, not accidentally including the change in pull requests, etc.
 
+The make script will also require [curl](http://curl.haxx.se/), which might not be installed by default (on Ubuntu, you can `sudo apt-get install curl`).
+
+Another issue that you will likely face on Linux is the need for QTJava.jar in order to build the QTJ extension. This file is usually not available on Linux systems, and Apple does not permit us to redistribute it. The easiest way to deal with this is to find QTJava.zip on a Mac or Windows system with QuickTime installed, copy it to your home directory, and rename it to QTJava.jar. The QTJ extension's make script will then copy it from there at the time of building.
+
 ### Tools
 
 You'll need a Java 6 JDK, GNU Make, and a Git client.
