@@ -90,7 +90,7 @@ Files for building with IntellIJ IDEA are included.  See [[Building with Intelli
 
 ## Version control
 
-Pro Git (Apress) is a good intro book. The O'Reilly book is more in-depth, but works less well as a practical tutorial.
+Pro Git (Apress, [available online](http://progit.org/book/)) is a good intro book. The O'Reilly book is more in-depth, but works less well as a practical tutorial.
 
 ## Debugging
 
