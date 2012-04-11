@@ -226,7 +226,7 @@ Converts an agentset to a list of agents with a simple primitive `agentset-to-li
 
 _Note:_ I just figured out that one could do the same by using `sort agentset` which reports a (sorted) list of agents. I will leave the file up for download in case someone is interested in this code as a start for his own extension.
 
- * [download](http://www.muffel.org/devel/nlogo/agentlist/agentlist.tar.gz)
+ * [download](http://www.muffel.org/devel/nlogo/agentlist/agentlist.tar.gz) (for NetLogo 4.1)
 
 ### numanal (numerical analysis)
 
@@ -242,7 +242,7 @@ This extension assumes that functions can be passed to it in the form of NetLogo
 
 NetProLogo (NetLogo + Prolog) is a NetLogo extension that allows to run Prolog inside NetLogo in order to add the good Prolog features about reasoning to NetLogo agents (turtles, links and patches... or the observer).
 
-* [info/downloads](http://www.cs.us.es/~fsancho/NetProLogo/)
+* [info/downloads](http://www.cs.us.es/~fsancho/NetProLogo/) (for NetLogo 4.1 and 5.0)
 
 ### stats (some statistical procedures)
 
