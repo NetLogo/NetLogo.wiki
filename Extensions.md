@@ -19,15 +19,16 @@ The bundled extensions include the array, table, matrix, gogo, profiler, sound, 
 
 _by Sebastien Picault and Philippe Mathieu_
 
-Provides a NetLogo implementation of the ['Interaction-Oriented' Methodology](http://www.springer.com/alert/urltracking.do?id=L1bab30M809689Sad5c9ec) for the design of multiagent simulations. In this method, the behaviors involved in the model can be designed independently from the specificities of the agents, and expressed through abstract condition/action rules ('interactions' written in a text file), which are processed afterwards by a generic simulation engine. The way agents interact one with another is also described through a text file which is loaded during setup. This extension is available for Netlogo 5.0 and NetLogo 4.1.3.
-The package consists in:
+Provides a NetLogo implementation of the ['Interaction-Oriented' Methodology](http://www.springer.com/alert/urltracking.do?id=L1bab30M809689Sad5c9ec) for the design of multiagent simulations. In this method, the behaviors involved in the model can be designed independently from the specificities of the agents, and expressed through abstract condition/action rules ('interactions' written in a text file), which are processed afterwards by a generic simulation engine. The way agents interact one with another is also described through a text file which is loaded during setup.
+
+The package consists of:
 
 * a jar-based extension which defines all objects required for building an interaction-based simulation
 * a netlogo include file (.nls) which defines a simulation engine, compliant with the IODA approach
 * several programming examples
 * a detailed documentation with a step-by-step tutorial
 
-* [infos/download](http://www.lifl.fr/SMAC/projects/ioda/ioda_for_netlogo/) 
+* [infos/download](http://www.lifl.fr/SMAC/projects/ioda/ioda_for_netlogo/) (for NetLogo 4.1 and 5.0)
 
 
 ### R
@@ -36,7 +37,7 @@ _by Jan C. Thiele and Volker Grimm_
 
 Allows the interchange of data with R and the call of R functions from NetLogo.
 
- * [info/downloads](http://netlogo-r-ext.berlios.de/)
+ * [info/downloads](http://netlogo-r-ext.berlios.de/) (for NetLogo 4.0, 4.1, and 5.0)
 
 ### Graphics
 
@@ -44,7 +45,7 @@ _by J. McKenzie Alexander_
 
 Exposes a number of Java Graphics2D commands for drawing on the drawing layer.
 
- * [info/downloads](http://evolve.lse.ac.uk/NetLogo/extensions/Simulations-NetLogo%20Extensions.php)
+ * [info/downloads](http://evolve.lse.ac.uk/NetLogo/extensions/Simulations-NetLogo%20Extensions.php) (for NetLogo 5.0)
 
 ### BDI and FIPA ACL
 
@@ -52,7 +53,7 @@ _by Ilias Sakellariou, Petros Kefalas, and Ioanna Stamatopoulou_
 
 Supports development of goal-oriented agents that communicate using FIPA-ACL messages.
 
- * [info/downloads](http://users.uom.gr/~iliass/projects/NetLogo/)
+ * [info/downloads](http://users.uom.gr/~iliass/projects/NetLogo/) (for NetLogo 4.1)
 
 ### MIDI
 
@@ -71,8 +72,6 @@ Produces sound from NetLogo without using sound files or MIDI.
 The extension currently allows for 2 different types of sound generation, simple tones with a duration and wave front interpretation. It is all written in Java and uses a separate thread to handle the sound generation.
 
  * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/SynthExtension.zip) (for NetLogo 4.1)
-
-
 
 ### nlboris
 
@@ -111,7 +110,7 @@ An extension for working with directories in NetLogo.
 
 Pathdir provides tools for finding the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories.
 
- * [info/downloads](http://sophia.smith.edu/~cstaelin/NetLogo/pathdir.html)
+ * [info/downloads](http://sophia.smith.edu/~cstaelin/NetLogo/pathdir.html) (for NetLogo 4.1 and 5.0)
 
 ### Linear Programming Solver
 
@@ -130,7 +129,7 @@ _by Jan Blom, Rene Quakkelaar and Mark Rotteveel_
 
 JDBC based extension for accessing databases using SQL queries. Supports MySQL and PostgreSQL out of the box, with generic support for other JDBC-compatible databases.
 
- * [info/downloads](http://code.google.com/p/netlogo-sql/)
+ * [info/downloads](http://code.google.com/p/netlogo-sql/) (for NetLogo 4.1)
 
 ### MySQL
 
@@ -171,9 +170,7 @@ _by Seth Tisue and Eric Russell_
 
 This experimental extension lets you manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code. "GUI", hence "Goo".
 
-NetLogo 5.0 is required.
-
- * [info/downloads](https://github.com/NetLogo/Goo-Extension/)
+ * [info/downloads](https://github.com/NetLogo/Goo-Extension/) (for NetLogo 5.0)
 
 ### String
 
@@ -197,7 +194,7 @@ _by Eric Russell_
 
 Invokes external shell commands, reads and sets environment variables.
 
- * [info/downloads](https://github.com/NetLogo/Shell-Extension/)
+ * [info/downloads](https://github.com/NetLogo/Shell-Extension/) (for NetLogo 4.1 and 5.0)
 
 ### jGE (Java Grammatical Evolution)
 
@@ -239,15 +236,15 @@ This extension provides a number of primitives for finding the roots and minima 
 
 This extension assumes that functions can be passed to it in the form of NetLogo tasks (reporters), and therefore works only with NetLogo version 5.  Several of the primitives are written to use matrix algebra and so also require the Jama Matrix class of java methods for performing linear algebra.  The Jama-1.0.2.jar file, distributed with this package, must be placed in the same directory as the numanal.jar file.  
 
-* [info/downloads]( http://sophia.smith.edu/~cstaelin/NetLogo.html)
+* [info/downloads](http://sophia.smith.edu/~cstaelin/NetLogo.html) (for NetLogo 5.0)
 
 ### NetProLogo (NetLogo + Prolog)
 
 NetProLogo (NetLogo + Prolog) is a NetLogo extension that allows to run Prolog inside NetLogo in order to add the good Prolog features about reasoning to NetLogo agents (turtles, links and patches... or the observer).
 
-* [info/downloads]( http://www.cs.us.es/~fsancho/NetProLogo/)
+* [info/downloads](http://www.cs.us.es/~fsancho/NetProLogo/)
 
-### stats (some statistical procedures) (for NetLogo 5.0 only)
+### stats (some statistical procedures)
 
 _by Charles Staelin_
 
@@ -255,8 +252,7 @@ The “stats” extension provides basic statistical functions for data generate
 
 The stats extension makes extensive use of matrix algebra, and therefore uses the same Jama matrix package as is used by the matrix extension. Jama-1.0.2.jar (distributed with this extension or copied from the matrix subdirectory of the NetLogo extensions folder) must be placed in the same subdirectory as stats.jar itself. However, one need not include the matrix extension in one’s NetLogo model to use the stats extension.
 
-* [info/downloads]( http://sophia.smith.edu/~cstaelin/NetLogo.html)
-
+* [info/downloads]( http://sophia.smith.edu/~cstaelin/NetLogo.html) (for NetLogo 5.0)
 
 ## for NetLogo 4.0      
 
