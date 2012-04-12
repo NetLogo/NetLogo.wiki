@@ -6,14 +6,15 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=10&state=closed)
 
- * attempting to use ?0 crashes compiler ([#16](https://github.com/NetLogo/NetLogo/issues/16))
- * model with empty "tick counter label" setting can't be loaded ([#46](https://github.com/NetLogo/NetLogo/issues/46))
- * BehaviorSpace: floating point error can cause last step to be skipped ([#62](https://github.com/NetLogo/NetLogo/issues/62))
+ * *MODELS CHANGES*
+ * attempting to use `?0` crashes compiler ([#16](https://github.com/NetLogo/NetLogo/issues/16))
+ * model with empty tick counter label can't be loaded ([#46](https://github.com/NetLogo/NetLogo/issues/46))
+ * BehaviorSpace: floating point imprecision can cause last step to be skipped ([#62](https://github.com/NetLogo/NetLogo/issues/62))
  * add "wolf" shape to default shapes ([#82](https://github.com/NetLogo/NetLogo/issues/82))
  * Osmotic Pressure needs bugfix ([#84](https://github.com/NetLogo/NetLogo/issues/84))
  * 5.0 regression: `stop` sometimes later interferes with later execution ([#86](https://github.com/NetLogo/NetLogo/issues/86))
- * F1 does wrong lookup when tokens are adjacent ([#88](https://github.com/NetLogo/NetLogo/issues/88))
- * BadLocationException when using undo and redo ([#89](https://github.com/NetLogo/NetLogo/issues/89))
+ * code editor: F1 does wrong lookup when tokens are adjacent ([#88](https://github.com/NetLogo/NetLogo/issues/88))
+ * BadLocationException when using undo and redo in code editor ([#89](https://github.com/NetLogo/NetLogo/issues/89))
  * 5.0 regression: BehaviorSpace: some normal failures cause bug dialog ([#90](https://github.com/NetLogo/NetLogo/issues/90))
  * headless.Main argument parsing is fragile, throws exceptions ([#91](https://github.com/NetLogo/NetLogo/issues/91))
  * agent monitor: NullPointerException in WindowDragger.inCloseBox ([#93](https://github.com/NetLogo/NetLogo/issues/93))
@@ -26,13 +27,15 @@ coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=10
  * Windows installer doesn't install NetLogoLite.jar.pack.gz ([#103](https://github.com/NetLogo/NetLogo/issues/103))
  * i18n: topology diagram in world settings fails to live-update ([#106](https://github.com/NetLogo/NetLogo/issues/106))
  * i18n: spurious warnings when running headless ([#107](https://github.com/NetLogo/NetLogo/issues/107))
- * Support better JavaScript <=> Applet communication ([#110](https://github.com/NetLogo/NetLogo/issues/110))
- * random-seed primitive discards high 32 bits of seed ([#111](https://github.com/NetLogo/NetLogo/issues/111))
+ * support better JavaScript <=> Applet communication ([#110](https://github.com/NetLogo/NetLogo/issues/110))
+ * `random-seed` primitive discards high 32 bits of seed ([#111](https://github.com/NetLogo/NetLogo/issues/111))
  * applets link to dead "Get Java" URL (and refer to "Sun") ([#112](https://github.com/NetLogo/NetLogo/issues/112))
  * `run` of task with `stop` causes Java exception (NonLocalExit$) ([#113](https://github.com/NetLogo/NetLogo/issues/113))
  * BehaviorSpace: parallel + runtime errors in metrics result in incorrect output ([#114](https://github.com/NetLogo/NetLogo/issues/114))
  * 5.0 regression: applets can't find extension jars ([#117](https://github.com/NetLogo/NetLogo/issues/117))
  * Windows-generated applet HTML includes backslashes in extension paths ([#118](https://github.com/NetLogo/NetLogo/issues/118))
+ * tasks: agent-type checker handles task bodies incorrectly ([#124](https://github.com/NetLogo/NetLogo/issues/124))
+ * NullPointerException in SmartIndenter ([#126](https://github.com/NetLogo/NetLogo/issues/126))
 
 ## NetLogo 5.0.0
 
