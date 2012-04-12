@@ -115,8 +115,8 @@ If you had to change NetLogo.install4j, commit the changes, and if you saved it 
 
 If the permissions on the server don't come out right:
 
- * `ssh ccl.northwestern.edu chmod -R go+rX /var/www/netlogo/4.1.1`
- * `ssh ccl.northwestern.edu chgrp -R web /var/www/netlogo/4.1.1`
+ * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/4.1.1`
+ * `ssh ccl.northwestern.edu chgrp -R web /usr/local/www/netlogo/4.1.1`
 
 ## Tagging
 
@@ -159,7 +159,7 @@ Does it work on Java 5, such as on Mac OS X 10.5?  (It'd be nice if we had an ea
 on `ccl.northwestern.edu`:
 
 ```shell
-  cd /var/www/netlogo/4.1.1
+  cd /usr/local/www/netlogo/4.1.1
   chgrp -R web . ; chmod -R g=rwX,o=rX .
   cd ..
   rm 3.1  # remove symbolic link -- check first
@@ -173,7 +173,7 @@ on `ccl.northwestern.edu`:
   emacs index.shtml  #  announce new version
   emacs whatsnew.html
   emacs whatsnew4_0.html
-  #grep for the old version number in /var/www/netlogo/*html
+  #grep for the old version number in /usr/local/www/netlogo/*html
   # only if major release
   # put up new extensions -- note that many of the extensions are now
   # included in the download you need not upload or add links to these
