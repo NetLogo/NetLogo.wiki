@@ -4,7 +4,7 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.0.1
 
-coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=10&state=closed)
+April 12, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=10&state=closed)
 
  * attempting to use `?0` crashes compiler ([#16](https://github.com/NetLogo/NetLogo/issues/16))
  * model with empty tick counter label can't be loaded ([#46](https://github.com/NetLogo/NetLogo/issues/46))
