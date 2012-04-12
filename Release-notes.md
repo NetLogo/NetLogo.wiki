@@ -37,6 +37,7 @@ April 12, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone
  * NullPointerException in SmartIndenter ([#126](https://github.com/NetLogo/NetLogo/issues/126))
  * new models: Hotelling's Law, Bird Breeders, Bug Hunters Competition, Critter Designers, Fish Tank Genetic Drift ([#127](https://github.com/NetLogo/NetLogo/issues/127))
  * Bug Hunt Coevolution bugfix ([#130](https://github.com/NetLogo/NetLogo/issues/130))
+ * fixes to info tabs of Giant Component and Preferential Attachment models
 
 ## NetLogo 5.0.0
 
