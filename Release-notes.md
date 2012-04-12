@@ -6,7 +6,6 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=10&state=closed)
 
- * *MODELS CHANGES*
  * attempting to use `?0` crashes compiler ([#16](https://github.com/NetLogo/NetLogo/issues/16))
  * model with empty tick counter label can't be loaded ([#46](https://github.com/NetLogo/NetLogo/issues/46))
  * BehaviorSpace: floating point imprecision can cause last step to be skipped ([#62](https://github.com/NetLogo/NetLogo/issues/62))
@@ -36,6 +35,8 @@ coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=10
  * Windows-generated applet HTML includes backslashes in extension paths ([#118](https://github.com/NetLogo/NetLogo/issues/118))
  * tasks: agent-type checker handles task bodies incorrectly ([#124](https://github.com/NetLogo/NetLogo/issues/124))
  * NullPointerException in SmartIndenter ([#126](https://github.com/NetLogo/NetLogo/issues/126))
+ * new models: Hotelling's Law, Bird Breeders, Bug Hunters Competition, Critter Designers, Fish Tank Genetic Drift ([#127](https://github.com/NetLogo/NetLogo/issues/127))
+ * Bug Hunt Coevolution bugfix ([#130](https://github.com/NetLogo/NetLogo/issues/130))
 
 ## NetLogo 5.0.0
 
