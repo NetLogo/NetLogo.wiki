@@ -64,7 +64,7 @@ Increasing the minimum Java version to 6 for NetLogo 5.1 is a possibility. Mac O
 
 ## Scala version
 
-We use Scala 2.9.1.
+NetLogo 5.0 and 5.0.1 use Scala 2.9.1.  Master uses 2.9.2.  2.9.1 and 2.9.2 are source and binary compatible, so it shouldn't matter which you're using.
 
 ## About the build
 

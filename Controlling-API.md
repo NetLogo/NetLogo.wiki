@@ -100,7 +100,7 @@ object Example1 {
 
 In order to compile and run this, `NetLogo.jar` (from the NetLogo distribution) must be in the classpath. In addition, the `lib` directory (also from the NetLogo distribution) must be in same location; it contains additional libraries used by `NetLogo.jar`.
 
-If you are using Scala, you'll need to make sure you are using Scala 2.9.1.
+If you are using Scala, you'll need to make sure you are using Scala 2.9.1 or 2.9.2.  (NetLogo 5.0 and 5.0.1 use 2.9.1; master uses 2.9.2.  2.9.1 and 2.9.2 are source and binary compatible, so it shouldn't matter which you're using.)
 
 Note the use of `EventQueue.invokeAndWait` to ensure that a method is called from the right thread. This is because most of the methods on the `App` class may only be called some certain threads. Most of the methods may *only* be called from the AWT event queue thread; but a few methods, such as `main()` and `commmand()`, may only be called from threads *other* than the AWT event queue thread (such as, in this example, the main thread).
 
