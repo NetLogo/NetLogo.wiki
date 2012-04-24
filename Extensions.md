@@ -15,6 +15,14 @@ The bundled extensions include the array, table, matrix, gogo, profiler, sound, 
 
 ## Community extensions
 
+### SQL
+
+_by Jan Blom, Rene Quakkelaar and Mark Rotteveel_
+
+JDBC based extension for accessing databases using SQL queries. Supports MySQL and PostgreSQL out of the box, with generic support for other JDBC-compatible databases.
+
+ * [info/downloads](http://code.google.com/p/netlogo-sql/) (for NetLogo 5.0 and 4.1)
+
 ### IODA
 
 _by Sebastien Picault and Philippe Mathieu_
@@ -183,14 +191,6 @@ _by Ilias Sakellariou, Petros Kefalas, and Ioanna Stamatopoulou_
 Supports development of goal-oriented agents that communicate using FIPA-ACL messages.
 
  * [info/downloads](http://users.uom.gr/~iliass/projects/NetLogo/) (for NetLogo 4.1)
-
-### SQL
-
-_by Jan Blom, Rene Quakkelaar and Mark Rotteveel_
-
-JDBC based extension for accessing databases using SQL queries. Supports MySQL and PostgreSQL out of the box, with generic support for other JDBC-compatible databases.
-
- * [info/downloads](http://code.google.com/p/netlogo-sql/) (for NetLogo 4.1)
 
 ### MySQL
 
