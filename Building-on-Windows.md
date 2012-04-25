@@ -28,11 +28,11 @@ The first obstacle that needs to be overcome is Windows' lack of a nice POSIX la
 
 ## Special Instructions for JDK Setup
 
-* For reasons to be explained after this series of bulletpoints, you will need to acquire a very specific version of the JDK: version 1.6.0-26 (which can be downloaded here: http://www.oracle.com/technetwork/java/javasebusiness/downloads/java-archive-downloads-javase6-419409.html#jdk-6u26-oth-JPR)
+* For reasons to be explained after this series of bulletpoints, you will need to acquire a very specific version of the JDK: version 1.6.0-31 (which can be downloaded [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk-6u31-download-1501634.html))
 
     * It is highly recommended that you download the JDK that matches your processor's architecture, as the Scala compiler has been known to occasionally go a little crazy when exposed to 32-bit JVMs on 64-bit systems.  So, if your computer has a 32-bit processor, please download the Windows JDK that has a name ending in "i586", and, if your computer has a 64-bit processor, please download the Windows JDK that has a name ending in "x64".
 
-* Also, you ***must*** install this JDK to `\Java\jdk1.6.0_26` (which, on most Windows systems, will simply translate to `C:\Java\jdk1.6.0_26`, and will henceforth be referred to as <code><b>%JAVA%</b></code>).
+* Also, you ***must*** install this JDK to `\Java\jdk1.6.0_31` (which, on most Windows systems, will simply translate to `C:\Java\jdk1.6.0_31`, and will henceforth be referred to as <code><b>%JAVA%</b></code>).
 
     * It's easy to miss the part in the Windows Java installer where you specify the installation directory, so keep an eye for it at the bottom of the window on the installer's second screen.
 
@@ -44,7 +44,7 @@ The first obstacle that needs to be overcome is Windows' lack of a nice POSIX la
 
     Alright.  Java should now be all set to go with the NetLogo build.  ***But why was it necessary that we do such a specific installation of the JDK?***  Well... for one, we need to ensure that people building NetLogo are building it against an acceptable version of Java.  We don't currently support Java 7, but, right now, we _do_ use Java 5 API calls and plan to start using Java 6 very soon, so requiring _some_ version of Java 6 JDK is certainly the logical choice there.
 
-     Secondly, things are just a lot friendlier if your Java's install location doesn't contain spaces, so that's why the instructions require the JDK at `C:\Java\jdk1.6.0_26` and not `C:\Program Files\Java\jdk1.6.0_26` or `C:\Program Files (x86)\Java\jdk1.6.0_26` (which are the **architecture-dependent** defaults on Windows).
+     Secondly, things are just a lot friendlier if your Java's install location doesn't contain spaces, so that's why the instructions require the JDK at `C:\Java\jdk1.6.0_31` and not `C:\Program Files\Java\jdk1.6.0_31` or `C:\Program Files (x86)\Java\jdk1.6.0_31` (which are the **architecture-dependent** defaults on Windows).
 
      Thirdly... the build script actually requires that we know where the Java installation is on any given computer, and I put mine on my Windows machine at that location, so... for now, yours will also have be located there.  There is certainly a capacity to improve this process in the future, but, until someone convinces me of a need for change, it would be better to focus on more pressing issues for the time being.  If you come up with a superior way of doing things or—better yet!—_implement_ one, I would likely be open to integrating it in the build system.  Until then, this strikes me as... sufficient enough.
 
