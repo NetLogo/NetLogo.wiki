@@ -2,6 +2,14 @@ For less detail, see the [condensed version history](http://ccl.northwestern.edu
 
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.0/docs/transition.html).
 
+## NetLogo 5.0.2
+
+work in progress - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=11&state=closed)
+
+ * upgrade to Scala 2.9.2 ([#123](https://github.com/NetLogo/NetLogo/issues/123))
+ * applet: model interface disappears when zoom level is less than 100% ([#129](https://github.com/NetLogo/NetLogo/issues/129))
+ * file-* primitives in applets mishandle Unicode characters ([#132](https://github.com/NetLogo/NetLogo/issues/132))
+
 ## NetLogo 5.0.1
 
 April 12, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=10&state=closed)
