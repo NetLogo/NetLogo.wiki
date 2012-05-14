@@ -1,6 +1,6 @@
 ### Topics that need to be put in priority order:
 * Making a video extension that works (and works with WS)
-    * Display
+    * Playback
     * Capture
 * Addressing plot mirroring in HubNet (and to applets)
     * **Example use:**  Headless partsims need this even more critically than normal, since they need 'mirroring' to 
