@@ -5,6 +5,11 @@
     * Capture
     * Decide what library to base it on
     * Possibly assign to new person
+
+* Traditional HubNet Client can be run via WebStart
+    * to launch from within WISE & join the hubnet session run by the teacher (traditional)
+    * prepopulate user name from WISE
+
 * Addressing plot mirroring in HubNet (and to applets)
     * **Example use:**  Headless partsims need this even more critically than normal, since they need 'mirroring' to 
 see plots at all.
