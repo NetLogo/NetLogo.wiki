@@ -43,7 +43,6 @@ Already removed:
  * turtle and link shape editors
  * agent monitors
  * User Manual and quick help
- * agent monitors
  * world resizer controls
  * Zoom menu
  * Mathematica link
