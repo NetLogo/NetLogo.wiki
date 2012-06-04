@@ -23,7 +23,7 @@ You'll also need to drop this jar into NetLogo's `lib` directory:
 
  * http://search.maven.org/remotecontent?filepath=net/liftweb/lift-json_2.9.1/2.4/lift-json_2.9.1-2.4.jar
 
-Then when you run any BehaviorSpace experiment you'll be offered the choice of JSON as well as the two CSV formats (table and spreadsheet). Since this is just experimental code, the JSON option may not cope well if any your metrics generic non-numeric results.  (And there are probably other ways it breaks, too.)
+Then when you run any BehaviorSpace experiment you'll be offered the choice of JSON as well as the two CSV formats (table and spreadsheet). Since this is just experimental code, the JSON option may not cope well if any your metrics generate non-numeric results.  (And there are probably other ways it breaks, too.)
 
 ## How to build it
 
