@@ -1,5 +1,9 @@
 The `core` branch in Git contains a reduced version of NetLogo from which many features have been removed.
 
+## Why?
+
+The core branch is not a lightweight _distribution_ of NetLogo; it is a lightweight _sandbox_ for NetLogo development.
+
 The smaller codebase is easier to build, understand, and modify than the full one. It builds faster and the smaller test suite runs faster.
 
 We hope it will be useful to NetLogo developers:
@@ -7,6 +11,8 @@ We hope it will be useful to NetLogo developers:
  * ...as a place for new developers to learn
  * ...as a more pleasant place for anyone to begin work on proposed new features
  * ...as smaller and easier to port to new systems and environments
+
+## Features present and missing
 
 Kept features include:
  
@@ -49,3 +55,15 @@ Already removed:
  * release bundles and installers
  * extensions built against development jar
   * (instead, they build against a released lite jar)
+
+## How to build it
+
+Acquiring the branch is as simple as doing whatever you would normally do to acquire a branch through Git (either `git checkout -b <branch name> <remote> [<desired folder name>]` if you want JUST the core branch by itself, or, if you want to clone it as a branch of a NetLogo repository that already exists on your machine, `git checkout -t <remote>/<branch name>` ).
+
+To build the code and run it, see [[Building]].  The "Quickstart" instructions apply equally to the core branch, and a lot of the detailed instructions apply, too.
+
+## Binary distribution?
+
+We haven't made any binary distributions, and the branch contains no provision for making any. The normal expectation is that this is for developers who will build it themselves from source.
+
+However, you can always resort to the hacky — and much, much faster! — way of bringing code into an existing NetLogo installation by running the makefile to create a fresh copy of `NetLogo.jar`, and then using that to overwrite the `NetLogo.jar` located in that existing installation of NetLogo on your computer.  Then, you can run that NetLogo installation as you normally would (though, again, be aware that your NetLogo application will have a very stripped-down feature set).  Hooray!  You now have a "core NetLogo" installation!
