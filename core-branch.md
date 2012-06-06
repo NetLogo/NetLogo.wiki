@@ -26,10 +26,9 @@ Kept features include:
 
 Kept for now, but perhaps not for much longer:
 
- * Java 5 support
- * continuous updates
- * ask-concurrent
  * bytecode generator
+ * ask-concurrent
+ * continuous updates
 
 Already removed:
 
@@ -54,6 +53,7 @@ Already removed:
  * Zoom menu
  * Mathematica link
  * release bundles and installers
+ * Java 5 support
  * extensions built against development jar
   * (instead, they build against a released lite jar)
 
