@@ -42,6 +42,7 @@ Already removed:
  * logging
  * compatibility with model files saved from old NetLogo versions
  * Info tab
+ * models library dialog
  * BehaviorSpace GUI
  * include files GUI
  * movie making
