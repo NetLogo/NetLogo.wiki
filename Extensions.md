@@ -132,6 +132,17 @@ The **stats** extension makes extensive use of matrix algebra, and therefore use
 
 * [info/downloads]( http://sophia.smith.edu/~cstaelin/NetLogo.html) (for NetLogo 5.0)
 
+### uneof
+
+_by Marshall Abrams_
+
+When NetLogo is reading a file and encounters the end of the file, it assumes that this point in the file will always be the file's end, and that data will never be added.  This extension adds the file-at-end-now? reporter, which can be used instead of NetLogo's file-at-end?.  If new data is added to a file subsequent to an encounter with the end of file, calling file-at-end-now? allows NetLogo to read the new data.
+
+Requires
+
+* [info/downloads](https://github.com/mars0i/uneof) (for NetLogo 5.0.2 beta starting from mid-May 2012)
+
+
 ## for NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.0.
