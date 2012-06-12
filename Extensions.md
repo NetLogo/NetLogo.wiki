@@ -11,7 +11,7 @@ We strongly encourage authors to share their extensions with the community.  Eve
 
 ## Bundled extensions
 
-The bundled extensions include the array, table, matrix, gogo, profiler, sound, gis, bitmap, qtj, sample, and sample-scala extensions. For descriptions of these extensions, see the Extensions section of the NetLogo User Manual. Java (or Scala) source code for the extensions bundled with NetLogo is hosted here on GitHub.
+The bundled extensions include the array, table, matrix, gogo, profiler, sound, gis, bitmap, and qtj extensions. For descriptions of these extensions, see the Extensions section of the NetLogo User Manual. Java (or Scala) source code for the extensions bundled with NetLogo is hosted here on GitHub.
 
 ## Community extensions
 
