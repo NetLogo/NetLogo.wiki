@@ -50,5 +50,6 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
  * [[Transparency in 3D]]
  * [[Plotting redesign for 5.0]]
  * [[Potential speedups]]
+ * [[Internationalization]]
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
