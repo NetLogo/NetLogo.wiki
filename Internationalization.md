@@ -1,4 +1,4 @@
-The old all-strings.txt and strings-not-being-globalized.txt files were removed from the repo but don't have a new home yet. The commit that happened is c86f24cfcc70203a5382071dc6ff13da22bf60d6
+The old all-strings.txt and strings-not-being-globalized.txt files were removed from the repo but don't have a new home yet. The commit that happened is https://github.com/NetLogo/NetLogo/commit/c86f24cfcc70203a5382071dc6ff13da22bf60d6
 
 ## Some old notes
 
