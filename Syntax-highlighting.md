@@ -27,12 +27,6 @@ lists all of the primitive commands and reporters:
 
 * https://github.com/NetLogo/NetLogo/blob/master/resources/system/tokens.txt
 
-The particular syntax for each primitive is in the source file for that
-primitive, but all the syntax are also summarized in textual format
-in the following test:
-
-* https://github.com/NetLogo/NetLogo/blob/master/src/test/org/nlogo/compiler/TestAllSyntaxes.scala
-
 The actual colors used for syntax-highlighting are here:
 
 * https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/window/SyntaxColors.java
@@ -51,3 +45,11 @@ into procedures.  Procedure bodies are parsed by ExpressionParser.  Unit
 tests for ExpressionParser are here:
 
 * https://github.com/NetLogo/NetLogo/blob/master/src/test/org/nlogo/compiler/ExpressionParserTests.scala
+
+ExpressionParser is guided by the Syntax objects for each primitive. The particular syntax for each primitive is in the source file for that primitive, but all the syntaxes are also shown together as text in the following test:
+
+* https://github.com/NetLogo/NetLogo/blob/master/src/test/org/nlogo/compiler/TestAllSyntaxes.scala
+
+For guidance on the meaning of the different syntaxes, see the comments in this source file:
+
+* https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/api/Syntax.scala
