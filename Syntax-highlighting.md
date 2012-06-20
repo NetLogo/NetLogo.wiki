@@ -2,6 +2,10 @@ Want to build a NetLogo syntax highlighter for your favorite text editor? The fo
 
 Note that if you're on the JVM, you might want to just call our routines directly, rather than rolling your equivalents.
 
+# Existing highlighters and formatters
+
+see the Tools section of http://ccl.northwestern.edu/netlogo/resources.shtml
+
 # Background
 
 You'll want to have read this:
