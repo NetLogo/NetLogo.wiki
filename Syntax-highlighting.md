@@ -1,0 +1,41 @@
+Want to build a NetLogo syntax highlighter for your favorite text editor? The following information should help.
+
+Note that if you're on the JVM, you might want to just call our routines rather than rolling your equivalents.
+
+# Background
+
+You'll want to have read this:
+http://ccl.northwestern.edu/netlogo/docs/programming.html#syntax
+
+# Lexical syntax
+
+The lexical syntax of NetLogo is here:
+https://github.com/NetLogo/NetLogo/blob/master/project/autogen/TokenLexer.flex
+The actual lexer is generated from this specification using JFlex.
+
+To classify identifiers, the lexer calls out to this class:
+https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/lex/TokenMapper.scala
+which has methods like isConstant(), isKeyword(), and so on.
+
+The isCommand() and isReporter() methods consult this file, which
+lists all of the primitive commands and reporters:
+https://github.com/NetLogo/NetLogo/blob/master/resources/system/tokens.txt
+The particular syntax for each primitive is in the source file for that
+primitive, but all the syntax are also summarized in textual format
+in the following test:
+https://github.com/NetLogo/NetLogo/blob/master/src/test/org/nlogo/compiler/TestAllSyntaxes.scala
+
+Then the actual colors used for syntax-highlighting are here:
+https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/window/SyntaxColors.java
+
+# Parsing
+
+As for parsing, well... parsing NetLogo is rather complicated.  We don't
+have a formal specification on how it's done, or even an informal one.
+We only have the Scala code at:
+https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/compiler/StructureParser.scala
+https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/compiler/ExpressionParser.scala
+StructureParser processes declarations and splits the program body up
+into procedures.  Procedure bodies are parsed by ExpressionParser.  Unit
+tests for ExpressionParser are here:
+https://github.com/NetLogo/NetLogo/blob/master/src/test/org/nlogo/compiler/ExpressionParserTests.scala
