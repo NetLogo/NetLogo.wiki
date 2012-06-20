@@ -35,6 +35,18 @@ The actual colors used for syntax-highlighting are here:
 
 * https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/window/SyntaxColors.java
 
+# Indenting
+
+NetLogo's auto-indenter is here:
+
+* https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/app/SmartIndenter.scala
+
+Test cases are here:
+
+* https://github.com/NetLogo/NetLogo/blob/master/test/indent.txt
+
+The indenter does an okay job, but it could do a lot better. See indent.txt for a number of commented-out test cases corresponding to potential improvements.
+
 # Parsing (advanced)
 
 If you just want to do syntax-highlighting the same way the NetLogo application does it, you don't need to parse the code. The coloring is based solely on the lexical syntax.
@@ -59,15 +71,3 @@ ExpressionParser is guided by the Syntax objects for each primitive. The particu
 For guidance on the meaning of the different syntaxes, see the comments in this source file:
 
 * https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/api/Syntax.scala
-
-# Indenting
-
-NetLogo's auto-indenter is here:
-
-* https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/app/SmartIndenter.scala
-
-Test cases are here:
-
-* https://github.com/NetLogo/NetLogo/blob/master/test/indent.txt
-
-The indenter does an okay job, but it could do a lot better. See indent.txt for a number of commented-out test cases corresponding to potential improvements.
