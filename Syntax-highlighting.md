@@ -1,4 +1,4 @@
-Want to build a NetLogo syntax highlighter for your favorite text editor? The following information should help.
+Want to build a NetLogo syntax highlighter for your favorite text editor or formatting engine? The following information should help.
 
 Note that if you're on the JVM, you might want to just call our routines directly, rather than rolling your equivalents.
 
