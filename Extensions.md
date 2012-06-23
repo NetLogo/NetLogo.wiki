@@ -152,6 +152,14 @@ Sometimes it is more natural or more efficient to instead say "have agent X do Y
 
 * [info/downloads](https://github.com/colinsheppard/Dynamic-Scheduler-Extension/) (for NetLogo 5.0)
 
+### VRML
+
+_by Forrest Stonedahl_
+
+This is an extension (with only very basic functionality) for creating VRML files from NetLogo.  It was designed primarily as a means of exporting 3D shapes from NetLogo so that they could then be printed on a 3D printer.
+
+* [info/downloads](https://github.com/NetLogo/VRML-Extension) (for NetLogo 5.0)
+
 ## for NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.0.
