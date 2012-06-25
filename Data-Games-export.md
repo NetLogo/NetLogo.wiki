@@ -15,7 +15,7 @@ press the Import button).
 
 If you want to generate and import your own BehaviorSpace data, then
 you'll need a NetLogo.jar built off the datagames branch.  Here's a jar
-you can use to replace the one in an existing NetLogo installation:
+you can use to replace the one in an existing NetLogo 5 installation:
 
  * http://cl.ly/0N140f0P1x1711380b2j
 
