@@ -1,20 +1,12 @@
 At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abmplus/) grant, we are building support for NetLogo to be used in the context of the [WISE4 environment](https://github.com/WISE-Community/WISE/wiki).
 
-We aim to support both NetLogo applets, and NetLogo running under Java Web Start.  Most of the work is in the JWS option.
-
-## Applet: tech specs
-
- * open the applet with a specified model
- * the model in the applet should:
-   * have access to image files (for use with `import-pcolors` et al)
-   * have access to other data files (for use with `file-open`, `file-read` et al)
- * the applet must be able to send logging data and/or files up to the WISE server
+The NetLogo applet has previously been integrated into the WISE4 environment, but we have decided that our activities will not use applets at all, but will use Java Web Start instead.
 
 ## Java Web Start: tech specs
 
 ### Core requirements
 
- * the full NetLogo 5.0 application, including all tabs, will be supported
+ * the full NetLogo 5.x application, including all tabs, will be supported
  * the application will be configurable by the server providing the JNLP file
    * to open the app with a specified model
    * for a model to have access to image files (for use with `import-pcolors` et al)
@@ -25,17 +17,15 @@ We aim to support both NetLogo applets, and NetLogo running under Java Web Start
    * the QTJ extension (or a successor based on a different library?0 should also work
  * plugins will work
    * including the [Review Tab](https://github.com/NetLogo/ReviewTab) plugin
-     * which may necessitate supporting the [[abmplus branch]]
+     * which may necessitate supporting the [[abmplus branch]], or whatever branch this work ends up on
  * the application must be able to send logging data and/or files up to a server
    * perhaps through an extension, or some other mechanism
    * perhaps via HTTP POST, or some other mechanism
    * perhaps including log files from NetLogo's logging facility
    * perhaps including annotated model runs from the [Review Tab](https://github.com/NetLogo/ReviewTab)
- * A student can launch a HubNet client
-   * probably applet, but maybe Web Start instead
+ * A student can launch a HubNet client via Web Start
    * it will connect to a HubNet activity running on a teacher's computer
-    * in applet case, will teacher computer need to be running integrated web server?
-    * or perhaps eventually to a centrally hosted activity, if we end up building that
+   * in a later phase of the project, we hope to replace the Web Start client with an in-browser, HTML5/JavaScript-based client
 
 ### Java Web Start: would be nice
 
@@ -57,7 +47,7 @@ Preliminary work is happening:
 
 ## Next steps
 
- * Jason and Seth:
+ * Jason:
   * make testbed using local web server (either Mac OS X built-in, or use sbt's jetty support)
   * test `nativelib` tag using JOGL for the 3D view
   * test `nativelib` tag with GoGo extension
