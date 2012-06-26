@@ -10,7 +10,7 @@
     * to launch from within WISE & join the hubnet session run by the teacher (traditional)
     * prepopulate user name from WISE
 
-* Addressing plot mirroring in HubNet (and to applets)
+* Addressing plot mirroring in HubNet
     * **Example use:**  Headless partsims need this even more critically than normal, since they need 'mirroring' to 
 see plots at all.
     * This should have one of the lowest priorities—if not _the_ lowest priority.  While it should really get rewritten at some point, this already seems to work, so we should focus on the things that don't exist/don't work first. --Jason
