@@ -1,12 +1,18 @@
 This page describes the design of the HubNet Teacher Client (or HubNet Server View) and the tasks required. 
 
-The coding work is taking place on the abmplus branch in Git.
+## Development status
+
+As of June 2012, it seems unlikely this work will go forward anymore. On the ABM+ project, in the short run we'll be running HubNet the traditional way, and in the longer run, we're hoping to build student and/or teacher clients that run on HTML5+JavaScript instead of on the JVM. — ST 6/25/12
+
+## Background
 
 First a brief description of the problem: for our [ABMPLUS grant](http://ccl.northwestern.edu/abmplus/), HubNet needs to run headlessly on servers. However, this means the GUI isn't available. Therefore, it is difficult or impossible to do things like press buttons, update the widgets in the activity, etc. 
 
 To solve this, we've decided to have another type of HubNet Client connect to the HubNet server. This client won't be a typical client that gets the client view as specified in the HubNet Client Editor. Instead, this client will get sent the widgets that would normally be seen on the server. For this reason, we call this the Server-View-Client. It can also be called the Teacher Client, since it will be used by teachers in the DRK-12 grant. However, since it's not restricted to teachers, I see no reason to call it that.
 
 There are several different parts of the design that need to be explained. The names below signify who is expected to implement that piece.
+
+The coding work is taking place on the abmplus branch in Git.
 
 ## Server Side State Machine (Sergey)
 
