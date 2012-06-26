@@ -25,6 +25,17 @@ You'll also need to drop this jar into NetLogo's `lib` directory:
 
 Then when you run any BehaviorSpace experiment you'll be offered the choice of JSON as well as the two CSV formats (table and spreadsheet). Since this is just experimental code, the JSON option may not cope well if any your metrics generate non-numeric results.  (And there are probably other ways it breaks, too.)
 
+## What to plot
+
+You can try it with your own BehaviorSpace results, but if you're using the sample data above from the Fire model, good graphs to try are:
+
+* X axis: density, Y axis: final (how much burned?)
+* X axis: density, Y axis: steps (how long did it burn?)
+
+and, opening the twistdown in the table to get access to sub columns:
+
+* X axis: step, Y axis: percent burned (trajectories of all fires, showing length and speed together)
+
 ## How to build it
 
 For the record, I built the above NetLogo.jar as follows:
