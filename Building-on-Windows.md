@@ -1,5 +1,11 @@
 (this is a supplement to the [[Building]] page)
 
+## Temporary breakage
+
+>At the moment, the master branch does not build on Windows. We upgraded from sbt 0.7 to 0.12 and the new build hasn't been made to work on Windows yet. In the meantime, to build on Windows, just checkout the `5.0.1` tag, which still has the sbt 0.7 build. — Seth Tisue, 28 Jun 2012
+
+## Background
+
 Overall, the process of getting NetLogo building on Windows isn't pretty; Windows is a few fluffy clouds short of being a development dream world (to say the least), so there's a copious amount of hoop-jumping that must be done in order to get the build running properly on Windows.  Fortunately for you, most of the work has already been done for you, and all that remains is following these instructions (which, admittedly, are pretty lengthy).
 
 The first obstacle that needs to be overcome is Windows' lack of a nice POSIX layer, which is what has primarily held the Windows build back in the past, since much of the NetLogo build system relies upon common utilities that were made for POSIX-compliant/Unix-like operating systems (of which Windows is not one).  In order to remedy this problem, it is suggested that you build on Windows by using Cygwin, which is a POSIX layer for Windows (`setup.exe` for Cygwin can be acquired at http://cygwin.com/install.html).
