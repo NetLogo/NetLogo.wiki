@@ -4,7 +4,7 @@ for now we're mainly concerned with the fall 2012 implementation
 
 how bad would it be if model runs this fall didn't have...?
 
-in descending priority, we need:
+in descending priority (within sections too, not just a broad 3-level classification), we need:
 
 ### High
 
