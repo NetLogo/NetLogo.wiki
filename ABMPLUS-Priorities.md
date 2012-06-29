@@ -1,3 +1,54 @@
+## Model runs
+
+for now we're mainly concerned with the fall 2012 implementation
+
+how bad would it be if model runs this fall didn't have:
+
+### High
+
+* scrubber with view, tick counter, and export-interface snapshot
+* Java Web Start
+* save to disk
+* save to server (WISE? some Play server we build?)
+
+### Medium
+
+* breeds
+* drawing layer
+* links (BEAGLE)
+* labels
+* sliders etc (state on setup only)
+* plotting (intermediate states)
+* annotation: numbered bookmarks on ticks of interests
+* load
+* monitors
+* annotation: add text to bookmarks
+* perspectives
+
+### Low
+
+* naming of runs
+* output area
+* sliders etc (live update on scrub)
+* buttons pop up and down
+* world size & patch size (live update on scrub)
+* command center
+
+### Further notes
+
+* it's possible we'll need "plus" and "non-plus" versions (configurable via a property in the JNLP), with some stuff disabled, both deliverable via JWS
+* teacher will load all model runs from whole class
+  * will this even be possible, RAM-wise?
+  * make sure e.g. name collisions aren't fatal
+* tab or window?
+ * Corey: tab is good
+ * Corey: maybe make it tab #3, not #4?
+* model file included in save?
+ * yes, very desirable
+ * fortunately, probably trivial.
+
+## Other stuff besides model runs
+
 ### Topics that need to be put in priority order:
 
 * Making a video extension that works (and works with WS)
