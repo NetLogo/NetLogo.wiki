@@ -10,7 +10,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 
 * scrubber with view, tick counter, and export-interface snapshot
 * Java Web Start
-* save to disk
+* save to disk (JSON? MsgPack?)
 * save to server (WISE? some Play server we build?)
 
 ### Medium
