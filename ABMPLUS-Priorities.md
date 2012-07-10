@@ -12,6 +12,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * Java Web Start
 * save to disk (JSON? MsgPack?)
 * save to server (WISE? some Play server we build?)
+* HubNet-compatible (can record HubNet activities)
 
 ### Medium
 
@@ -36,6 +37,10 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * buttons pop up and down
 * world size & patch size (live update on scrub)
 * command center
+
+### Possible future directions
+
+* add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
 
 ### Further notes
 
