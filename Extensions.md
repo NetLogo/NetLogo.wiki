@@ -168,6 +168,25 @@ This extension connects NetLogo to other applications supporting the [NetStream]
 
 * [info/downloads](https://github.com/graphstream/gs-netlogo/wiki) (for NetLogo 5.0)
 
+### nw (Network Extension)
+
+_by Nicolas Payette_
+
+A new extension to deal with networks in NetLogo. It has new, more
+efficient versions of the primitives that
+already existed in the previous network extension (the one currently
+bundled with NetLogo), but it also adds a few centrality measures,
+clusterers, clique finders and a lot of different network generators.
+It can currently export and import networks to simple matrix files. We
+also plan to add exporting to GraphML very soon, and importing from it
+eventually.
+
+This new extension is still in "alpha" stage, and a bit rough around
+the edges, but we would love to have a few early adopters play around
+with it and report any bugs you find.
+
+* [info/downloads](https://github.com/NetLogo/NW-Extension) (for NetLogo 5.0.1)
+
 ## for NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.0.
