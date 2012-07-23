@@ -6,25 +6,33 @@ how bad would it be if model runs this fall didn't have...?
 
 in descending priority (within sections too, not just a broad 3-level classification), we need:
 
+✓ = done, kinda sorta (take with grain of salt)
+
+### Very high
+
+* ✓ scrubber with view and tick counter
+* ✓ static export-interface snapshot from tick 0 (so settings are visible)
+* save to disk (JSON? MsgPack?)
+
 ### High
 
-* scrubber with view and tick counter
-* static export-interface snapshot from tick 0 (so settings are visible)
-* Java Web Start
-* save to disk (JSON? MsgPack?)
 * save to server (WISE? some Play server we build?)
 * HubNet-compatible (can record HubNet activities)
+* Java Web Start
 
-### Medium
+### Upper Medium
 
-* breeds
-* drawing layer
-* links (BEAGLE)
-* labels
+* ✓ breeds
+* ✓ drawing layer
+* ✓ links (BEAGLE)
+* ✓ labels
 * sliders etc (state on setup only)
 * plotting (intermediate states)
 * annotation: numbered bookmarks on ticks of interests
 * multiple model runs from *current* model remain in memory and accessible
+
+### Lower Medium
+
 * multiple model runs from *previous* models opened remain in memory and accessible
 * load
 * monitors
