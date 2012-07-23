@@ -28,7 +28,8 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ links (BEAGLE)
 * ✓ labels
 * sliders etc (state on setup only)
-* plotting (intermediate states)
+* plotting (final state)
+* plotting (all intermediate states too)
 * annotation: numbered bookmarks on ticks of interests
 * multiple model runs from *current* model remain in memory and accessible
 
