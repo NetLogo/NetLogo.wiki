@@ -10,8 +10,9 @@ in descending priority (within sections too, not just a broad 3-level classifica
 
 ### Very high
 
-* ✓ scrubber with view and tick counter
-* ✓ static export-interface snapshot from tick 0 (so settings are visible)
+* ✓ model run records to memory
+* ✓ GUI: scrubber with view and tick counter
+* ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
 * save to disk (JSON? MsgPack?)
 
 ### High
@@ -51,6 +52,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 ### Possible future directions
 
 * add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
+* record more than just the variables that directly affect the view?
 
 ### Further notes
 
