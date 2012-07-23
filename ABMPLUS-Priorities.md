@@ -24,7 +24,8 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * sliders etc (state on setup only)
 * plotting (intermediate states)
 * annotation: numbered bookmarks on ticks of interests
-* model runs from previous model persist in memory even when you open a new model
+* model runs from *current* model remain in memory and accessible
+* model runs from *previous* models opened remain in memory and accessible
 * load
 * monitors
 * annotation: add text to bookmarks
