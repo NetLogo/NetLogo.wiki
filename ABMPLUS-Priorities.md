@@ -6,15 +6,16 @@ how bad would it be if model runs this fall didn't have...?
 
 in descending priority (within sections too, not just a broad 3-level classification), we need:
 
-✓ = “done” = initial support up and running (take with grain of salt)  
-~ = in progress
+✓ = “done” = initial support up and running (take with grain of salt)
+~ = headless only, no GUI yet  
+! = coming soon
 
 ### Very high
 
 * ✓ model run records to memory
 * ✓ GUI: scrubber with view and tick counter
 * ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
-* ~ save to disk (JSON? MsgPack?)
+* ! save to disk (JSON? MsgPack?)
 
 ### High
 
