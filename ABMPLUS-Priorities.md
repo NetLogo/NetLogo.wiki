@@ -6,7 +6,7 @@ how bad would it be if model runs this fall didn't have...?
 
 in descending priority (within sections too, not just a broad 3-level classification), we need:
 
-✓ = done, kinda sorta (take with grain of salt)
+✓ = “done” = initial support up and running (take with grain of salt)
 
 ### Very high
 
