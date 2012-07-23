@@ -6,14 +6,15 @@ how bad would it be if model runs this fall didn't have...?
 
 in descending priority (within sections too, not just a broad 3-level classification), we need:
 
-✓ = “done” = initial support up and running (take with grain of salt)
+✓ = “done” = initial support up and running (take with grain of salt)  
+~ = in progress
 
 ### Very high
 
 * ✓ model run records to memory
 * ✓ GUI: scrubber with view and tick counter
 * ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
-* save to disk (JSON? MsgPack?)
+* ~ save to disk (JSON? MsgPack?)
 
 ### High
 
@@ -27,14 +28,14 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ drawing layer
 * ✓ links (BEAGLE)
 * ✓ labels
-* sliders etc (state on setup only)
-* plotting (final state)
-* plotting (all intermediate states too)
-* annotation: numbered bookmarks on ticks of interests
-* multiple model runs from *current* model remain in memory and accessible
+* ~ sliders etc (state on setup only)
+* ~ plotting (final state)
+* ~ plotting (all intermediate states too)
 
 ### Lower Medium
 
+* annotation: numbered bookmarks on ticks of interests
+* multiple model runs from *current* model remain in memory and accessible
 * multiple model runs from *previous* models opened remain in memory and accessible
 * load
 * monitors
