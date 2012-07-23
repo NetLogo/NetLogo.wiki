@@ -16,6 +16,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ GUI: scrubber with view and tick counter
 * ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
 * !! save to disk (JSON? MsgPack?)
+* !! load from disk (headless only, for testing purposes)
 
 ### High
 
@@ -38,7 +39,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * annotation: numbered bookmarks on ticks of interests
 * multiple model runs from *current* model remain in memory and accessible
 * multiple model runs from *previous* models opened remain in memory and accessible
-* load
+* load saved runs into GUI
 * monitors
 * annotation: add text to bookmarks
 * perspectives
