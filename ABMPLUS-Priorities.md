@@ -8,7 +8,8 @@ in descending priority (within sections too, not just a broad 3-level classifica
 
 ### High
 
-* scrubber with view, tick counter, and static export-interface snapshot from tick 0
+* scrubber with view and tick counter
+* static export-interface snapshot from tick 0 (so settings are visible)
 * Java Web Start
 * save to disk (JSON? MsgPack?)
 * save to server (WISE? some Play server we build?)
