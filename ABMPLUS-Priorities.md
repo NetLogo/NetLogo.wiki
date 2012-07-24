@@ -16,7 +16,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ GUI: scrubber with view and tick counter
 * ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
 * !! model runs in memory are serialized to save RAM
-* !! save to disk (JSON? MsgPack?)
+* !! save to disk
 * !! load from disk (headless only, for testing purposes)
 
 ### High
@@ -58,6 +58,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 
 * add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
 * record more than just the variables that directly affect the view?
+* serialization to standard formats such as JSON
 
 ### Further notes
 
