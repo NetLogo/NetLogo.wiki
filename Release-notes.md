@@ -28,6 +28,7 @@ work in progress - [milestone](https://github.com/NetLogo/NetLogo/issues?milesto
  * `sort-on` primitive bypasses `with-local-randomness` ([#169](https://github.com/NetLogo/NetLogo/issues/169))
  * fix error reporting in `sort-by` now that Collections.sort is pickier in OpenJDK 7 ([#172](https://github.com/NetLogo/NetLogo/issues/172))
  * bug: compiler doesn't know that `in-cone` is turtle-only ([#177](https://github.com/NetLogo/NetLogo/issues/177))
+ * 5.0 regression: starting NetLogo with `--open <model>` stopped working ([#185](https://github.com/NetLogo/NetLogo/issues/185))
 
 ## NetLogo 5.0.1
 
