@@ -4,7 +4,7 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.0.2
 
-work in progress - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=11&state=closed)
+July 26, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=11&state=closed)
 
  * upgrade to Scala 2.9.2 ([#123](https://github.com/NetLogo/NetLogo/issues/123))
  * tasks: combination of tasks, `let`, and agent change fails ([#125](https://github.com/NetLogo/NetLogo/issues/125))
