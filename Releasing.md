@@ -43,7 +43,13 @@ If you need to look up htmldoc info on the web, be aware that the same company o
 
 ### Writing release bullets
 
-If this is for public release, ask Seth for the NetLogo change list or construct it yourself using GitHub issues.  devel folks are extremely strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.  Don't forget to include changes to the Models Library; you can check legal.txt to see if there are any new or removed models, and look at the git log in the models repo.
+If this is for public release, construct the release notes from GitHub issues by running the `bin/issues.scala` script. Add them to [[Release notes]].
+
+Note that this depends on having issues that are complete and accurate. devel folks are extremely strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.
+
+Then, add any changes to the Models Library.  The issue script won't help you with this. An easy way to see what models are new is to look at the diffs in `legal.txt` in the models repo, and look at the git log in the same repo. The release notes don't need to include every little models tweak, but if a bad bug in an existing model was fixed, that's worth mentioning.
+
+Also add the release to `docs/versions.html`, but only include the most significant changes. It's sufficient to have all the gory details in the wiki, they don't need to be in the User Manual too. For bugs, a simple `various bugfixes` is usually enough.
 
 ### Bundling a newer Java
 
@@ -84,7 +90,7 @@ Add the release bullets to [[Release notes]].
 
 Where do bullets come from? If it's not a prerelease (alpha/beta/RC), the change list should be since the last full release, so it'll come from `docs/versions.html`.  if it's a prerelease, then the change list will either be since the last full release, if it's the first beta, otherwise it's since the previous beta.  in the former case the changes come from `docs/versions.html`; in the latter case from the issue associated with the release milestone on GitHub.
 
-For prereleases, don't forget to list all known issues (that is, known regressions) in every release announcement, even if we already mentioned them   in the previous announcement; if stuff that people would ordinarily expect to work is broken, normally we remind them about it in every release.
+For prereleases, don't forget to list all known issues (that is, known regressions) in every release announcement, even if we already mentioned them in the previous announcement; if stuff that people would ordinarily expect to work is broken, normally we remind them about it in every release.
 
 ### Other preparation
 
@@ -246,10 +252,13 @@ You may want to do a fresh checkout instead of using an old one.  Use `git log` 
 
 If you want the release to work on Java 5 (including Mac OS X 10.5):
 
+ * `git fetch`
  * `git checkout java5`
- * `git merge master`
+ * `git merge origin/master`
  * and continue the build on the `java5` branch. see Trac issues #844, #1186
  * as you're building, you may discover some change to something is needed. if so, to keep the history on master clean it's best to commit the change to master first, then merge it onto the `java5` branch
+
+For 5.0.x releases, substitute the `5.0.x` branch for `master`.
 
 Run `make`.
 
