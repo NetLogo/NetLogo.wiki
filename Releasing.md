@@ -377,6 +377,6 @@ Maybe update architecture page, devel requirements page, and others in wiki.
 
 If public, announce on the netlogo account on Twitter.
 
-If Uri made changes to the release announcement when he sent it, make sure the changes get into Git.
+If Uri made changes to the release announcement when he sent it, see if any corresponding changes need be made at [[Release notes]].
 
 **DID YOU TAG THE RELEASE YET?**
