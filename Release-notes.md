@@ -29,6 +29,8 @@ July 27, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=
  * fix error reporting in `sort-by` now that Collections.sort is pickier in OpenJDK 7 ([#172](https://github.com/NetLogo/NetLogo/issues/172))
  * bug: compiler doesn't know that `in-cone` is turtle-only ([#177](https://github.com/NetLogo/NetLogo/issues/177))
  * 5.0 regression: starting NetLogo with `--open <model>` stopped working ([#185](https://github.com/NetLogo/NetLogo/issues/185))
+ * new BEAGLE Evolution models: DNA Replication Fork, Fish Spotters ([#186](https://github.com/NetLogo/NetLogo/issues/186))
+ * new Connected Chemistry models: Gas Combustion, Rusting Reaction, Solid Combustion ([#187](https://github.com/NetLogo/NetLogo/issues/187))
 
 ## NetLogo 5.0.1
 
