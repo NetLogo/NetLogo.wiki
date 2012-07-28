@@ -1,6 +1,6 @@
 The NetLogo devel team at Northwestern is making model runs be artifacts that can be recorded, replayed, saved to disk, emailed, etc.
 
-## How to run
+## How to run it
 
 Development work is happening on the `modelruns` and `runsgui` branches. The former is headless only, the latter has a GUI.
 
