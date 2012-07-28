@@ -1,5 +1,7 @@
 ## Model runs
 
+see also [[Model runs]]
+
 for now we're mainly concerned with the fall 2012 implementation
 
 how bad would it be if model runs this fall didn't have...?
