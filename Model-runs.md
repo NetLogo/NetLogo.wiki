@@ -1,4 +1,4 @@
-We're making model runs be artifacts that can be recorded, replayed, saved to disk, emailed, etc.
+The NetLogo devel team at Northwestern is making model runs be artifacts that can be recorded, replayed, saved to disk, emailed, etc.
 
 ## How to run
 
