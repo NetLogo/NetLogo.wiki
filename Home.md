@@ -48,7 +48,7 @@ as of July 2012
  * [[Model runs]]
  * [[ABMPLUS Priorities]]
  * [[WISE integration]]
- * [Network extension](https://github.com/NetLogo/Network-Extension)
+ * [New network extension](https://github.com/NetLogo/NW-Extension)
 
 ### On hold
 
