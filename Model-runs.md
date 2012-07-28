@@ -1,3 +1,5 @@
+We're making model runs be artifacts that can be recorded, replayed, saved to disk, emailed, etc.
+
 ## How to run
 
 Development work is happening on the `modelruns` and `runsgui` branches. The former is headless only, the latter has a GUI.
