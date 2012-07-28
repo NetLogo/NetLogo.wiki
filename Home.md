@@ -45,28 +45,28 @@ as of July 2012
 
 ### Active
 
- * [[Model runs]] (Tisue, Payette)
- * [[ABMPLUS Priorities]] (Bertsche)
- * [[WISE integration]] (Bertsche)
- * [New network extension](https://github.com/NetLogo/NW-Extension) (Payette)
+ * [[Model runs]] (Seth, Nicolas)
+ * [[ABMPLUS Priorities]] (Jason)
+ * [[WISE integration]] (Jason)
+ * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
 
 ### On hold
 
- * [[Plugins API]] (Tisue)
- * [[Transparency in 3D]] (Krilov)
- * [[Data Games export]] (Tisue)
- * [[Potential speedups]] (Tisue)
- * [[Internationalization]] (Cough, Mehta)
+ * [[Plugins API]] (Seth)
+ * [[Data Games export]] (Seth)
+ * [[Potential speedups]] (Seth)
+ * [[Internationalization]] (Josh, Dhrumil)
 
 ### Completed
 
- * [[Implementation notes: Tasks]] (Tisue, Cough)
- * [[Plotting redesign for 5.0]] (Cough)
+ * [[Implementation notes: Tasks]] (Seth, Josh)
+ * [[Plotting redesign for 5.0]] (Josh)
+ * [[Transparency in 3D]] (Sergey)
 
 ### Defunct?
 
- * [[abmplus branch]] (Cough, Krilov)
- * [[HubNet teacher client]] (Cough, Krilov)
- * [[Josh's old projects]] (Cough)
+ * [[abmplus branch]] (Josh, Sergey)
+ * [[HubNet teacher client]] (Josh, Sergey)
+ * [[Josh's old projects]] (Josh)
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
