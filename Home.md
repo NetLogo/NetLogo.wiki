@@ -52,21 +52,21 @@ as of July 2012
 
 ### On hold
 
- * [[Plugins API]]
- * [[Transparency in 3D]]
- * [[Data Games export]]
- * [[Potential speedups]]
- * [[Internationalization]]
+ * [[Plugins API]] (Tisue)
+ * [[Transparency in 3D]] (Krilov)
+ * [[Data Games export]] (Tisue)
+ * [[Potential speedups]] (Tisue)
+ * [[Internationalization]] (Cough, Mehta)
 
 ### Completed
 
- * [[Implementation notes: Tasks]]
- * [[Plotting redesign for 5.0]]
+ * [[Implementation notes: Tasks]] (Tisue, Cough)
+ * [[Plotting redesign for 5.0]] (Cough)
 
 ### Defunct?
 
- * [[abmplus branch]]
- * [[HubNet teacher client]]
- * [[Josh's old projects]]
+ * [[abmplus branch]] (Cough, Krilov)
+ * [[HubNet teacher client]] (Cough, Krilov)
+ * [[Josh's old projects]] (Cough)
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
