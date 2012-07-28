@@ -20,6 +20,8 @@ Review tab is third.  Recording of model runs is automatic.
 
 Note that `runsgui` is branched off the `core` branch, so not all NetLogo features are present.  For example, you'll probably notice right away that the Models Library dialog is missing.  But you can open models with e.g.  `___fire` (three underscores), or just use File —> Open.
 
+Having trouble? Ask questions on [netlogo-devel](http://groups.google.com/group/netlogo-devel).
+
 ## To do
 
 for now we're mainly concerned with the fall 2012 implementation
