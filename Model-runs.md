@@ -24,7 +24,7 @@ Having trouble? Ask questions on [netlogo-devel](http://groups.google.com/group/
 
 ## To do
 
-for now we're mainly concerned with the fall 2012 implementation
+for now we're mainly concerned with the fall 2012 ABM+ implementation
 
 how bad would it be if model runs this fall didn't have...?
 
