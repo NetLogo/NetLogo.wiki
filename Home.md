@@ -41,17 +41,29 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
 
 ## Projects
 
- * [[Plugins API]]
- * [[Implementation notes: Tasks]]
- * [[abmplus branch]]
- * [[WISE integration]]
- * [[HubNet teacher client]]
+### Active
+
+ * [[Model runs]]
  * [[ABMPLUS Priorities]]
- * [[Data Games export]]
+ * [[WISE integration]]
+
+### On hold
+
+ * [[Plugins API]]
  * [[Transparency in 3D]]
- * [[Plotting redesign for 5.0]]
+ * [[Data Games export]]
  * [[Potential speedups]]
  * [[Internationalization]]
+
+### Completed
+
+ * [[Implementation notes: Tasks]]
+ * [[Plotting redesign for 5.0]]
+
+### Defunct?
+
+ * [[abmplus branch]]
+ * [[HubNet teacher client]]
  * [[Josh's old projects]]
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
