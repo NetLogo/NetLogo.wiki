@@ -41,11 +41,14 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
 
 ## Projects
 
+as of July 2012
+
 ### Active
 
  * [[Model runs]]
  * [[ABMPLUS Priorities]]
  * [[WISE integration]]
+ * [Network extension](https://github.com/NetLogo/Network-Extension)
 
 ### On hold
 
