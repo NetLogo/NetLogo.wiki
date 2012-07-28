@@ -45,10 +45,10 @@ as of July 2012
 
 ### Active
 
- * [[Model runs]]
- * [[ABMPLUS Priorities]]
- * [[WISE integration]]
- * [New network extension](https://github.com/NetLogo/NW-Extension)
+ * [[Model runs]] (Tisue, Payette)
+ * [[ABMPLUS Priorities]] (Bertsche)
+ * [[WISE integration]] (Bertsche)
+ * [New network extension](https://github.com/NetLogo/NW-Extension) (Payette)
 
 ### On hold
 
