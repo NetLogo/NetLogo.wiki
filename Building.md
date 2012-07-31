@@ -2,23 +2,32 @@ To hack on NetLogo, you'll need to know the following.
 
 ## Quick start
 
-```
+```text
 git clone git://github.com/NetLogo/NetLogo.git
 cd NetLogo
-./nightly.sh
+./sbt all
 ```
 
-If this works, it will download stuff, build jars, and run automated tests. The full test suite takes about 20 minutes to run.
+If this works, it will download stuff and build jars and other build products.
+
+To run our automated test suites (takes about 20 minutes):
+
+```text
+./nightly.sh --noclean
+```
 
 To run the GUI:
-```
-make
-bin/sbt go
+```text
+./sbt run
 ```
 
 ### A note on permissions
 
 The URL used above with `git clone` is read-only. If you're a committer, use `git@github.com:NetLogo/NetLogo.git` instead. If you're not a committer, but you want a repo you can push changes to, fork this repo on GitHub, then use `git@github.com:YourNameHere/NetLogo.git`.
+
+### A note on branches
+
+The instructions above are for the `master` branch, which will eventually become NetLogo 5.1. If you want to work on `5.0.x`, add `git checkout 5.0.x` after `git clone`, and substitute `bin/sbt` for `./sbt`.
 
 ## Prerequisites
 
@@ -30,7 +39,7 @@ Please see [this page](https://github.com/NetLogo/NetLogo/wiki/Building-on-Windo
 
 #### Mac
 
-On a Mac, Mac OS X 10.7 is recommended.  10.6 will probably work.  10.5 and 10.4 probably won't. You must install the Developer Tools, a free download from [Apple](http://connect.apple.com).
+On a Mac, Mac OS X 10.7 or 10.8 is recommended.  10.6 might work.  You must install the Developer Tools, a free download from [Apple](http://connect.apple.com).
 
 #### Linux
 
