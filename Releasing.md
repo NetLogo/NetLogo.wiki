@@ -1,14 +1,14 @@
 Here's how to build NetLogo release bundles.
 
-Some of this information is usable by anyone, some of it only applies to developers at Northwestern doing official CCL-sanctioned releases.
+Some of this information is usable by anyone. Some of it only applies to developers at Northwestern doing official CCL-sanctioned releases.
 
 As you work through these instructions, look for things which could be more fully automated — and automate them!
 
 ## Prerequisites
 
-You must be on Mac OS X 10.7.  (The dmg-building stuff is Mac-only.)  Well, 10.6 might work.
+You must be on Mac OS X 10.7 or 10.8.  (The dmg-building stuff is Mac-only.)  It wouldn't be surprising if 10.7 stopped working as we continue to update the release script.
 
-(A patch that makes the Linux tarball buildable on Linux would be a welcome contribution.)
+A patch that makes the Linux tarball buildable on Linux would be a welcome contribution.)
 
 ### Install4j
 
@@ -32,9 +32,9 @@ If it doesn't find it, then installing it involves either:
  - from the command line, cd into the untarred source tree, then do:
 
 ```
-	   ./configure --prefix=/usr/local`
-	   make
-	   sudo make install
+./configure --prefix=/usr/local`
+make
+sudo make install
 ```
 
 If you need to look up htmldoc info on the web, be aware that the same company offers both a commercial version and a free, open source version.  They make the free one a bit hard to find, in an effort to steer you towards the paid version.
@@ -43,52 +43,50 @@ If you need to look up htmldoc info on the web, be aware that the same company o
 
 ### Writing release bullets
 
-If this is for public release, construct the release notes from GitHub issues by running the `bin/issues.scala` script. Add them to [[Release notes]].
+If this is for public release, construct the release notes from GitHub Issues by running the `bin/issues.scala` script. Add them to [[Release notes]].
 
-Note that this depends on having issues that are complete and accurate. devel folks are extremely strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.
+Note that this depends on having issues that are complete and accurate. Developers are very strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.
 
-Then, add any changes to the Models Library.  The issue script won't help you with this. An easy way to see what models are new is to look at the diffs in `legal.txt` in the models repo, and look at the git log in the same repo. The release notes don't need to include every little models tweak, but if a bad bug in an existing model was fixed, that's worth mentioning.
+Then, add any changes to the Models Library.  The issue script won't help you with this. An easy way to see what models are new is to look at the diffs in `models/legal.txt`, and look at the git log in the models repo. The release notes don't need to include every little models twea, but if a bad bug in an existing model was fixed, that's worth mentioning.
 
-Also add the release to `docs/versions.html`, but only include the most significant changes. It's sufficient to have all the gory details in the wiki, they don't need to be in the User Manual too. For bugs, a simple `various bugfixes` is usually enough.
+Also add the release to `docs/versions.html`, but only include the most significant changes. It's sufficient to have all the gory details in the wiki; they don't need to be in the User Manual too. For bugs, a simple `various bugfixes` is usually enough here.
 
 ### Bundling a newer Java
 
-Decide if you need to upgrade the bundled Java for Windows users.  Consult http://java.sun.com/javase/6/webnotes/ReleaseNotes.html for details on Java 6 updates. (At some point we should start bundling Java 7 instead.)
+Decide if you need to upgrade the bundled Java for Windows users.  Consult http://java.sun.com/javase/6/webnotes/ReleaseNotes.html for details on Java 6 updates. (At some point in the not too distant future we should start bundling Java 7 instead — perhaps with some 5.0.x release, perhaps not until NetLogo 5.1.)
 
-If it's upgrade time, make a new bundle using install4j on a Windows machine (Project -> Create JRE Bundles). The JDK of the target version should be installed before you can make the vm pack, remember to install the JDK not just the jre so you get the server vm.  For "Custom bundle id", enter "server".
+If it's upgrade time, make a new bundle using Install4j on a Windows machine (Project -> Create JRE Bundles). The JDK of the target version should be installed before you can make the VM pack. Remember to install the JDK not just the JRE, so you get the server VM.  For "Custom bundle id", enter "server".
 
-Note: when you update the vm pack you need to change the version number in release.sh and make the pack available on
+Note: when you update the VM pack you need to change the version number in `release.sh` and make the pack available on
 the ccl server under http://ccl.northwestern.edu/devel/.
 
 ### Model previews
 
 This step can be skipped if it's not a real release.
 
-To build all of the model previews (it takes a while!), run `bin/sbt all-previews`.
+To build all of the model previews (it takes a while!), run `./sbt all-previews`.
 
 ### Version number and copyrights
 
-If needed, update the version number and build date in `resources/system/version.txt` and `project/build.properties`. For a public release the date should be e.g. `Octember 42, 2525`, otherwise put `INTERIM DEVEL BUILD` to avoid confusion between this build and the eventual official build.
+If needed, update the version number and build date in `resources/system/version.txt`. For a public release the date should be e.g. `Octember 42, 2525`, otherwise put `INTERIM DEVEL BUILD` to avoid confusion between this build and the eventual official build.
 
 Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.
 
-If needed, update the copyright year in `org/nlogo/app/AboutWindow.java`, `dist/readme.txt`, `docs/copyright.html`, `system/resources/about.txt`, and at the top of all source files.  If the year changed, it's a good time to make sure all source files have the copyright and GitHub link at the top. (This should be automated, but presently isn't.) Bump the version number in the sample manifest in docs/extension.html (should match the version in org.nlogo.api.APIVersion) (note: this really ought to be handled by release.sh; if you have any extra time, make it be so!)
+If needed, update the copyright year in `src/main/org/nlogo/app/AboutWindow.java`, `dist/readme.txt`, `docs/copyright.html`, and `system/resources/about.txt`.  If the year changed, it's also an opportune time to make sure all source files have the copyright and GitHub link at the top. (This should be automated, but presently isn't.)
 
-Update the version number in `docs/mathematica.html` (this doesn't need to track the specific version number, so e.g. 4.1, 4.1.1, 4.1beta1, etc all should use a URL  that just says 4.1).
+Also bump the version number in the sample manifest in `docs/extension.html` (should match the version in org.nlogo.api.APIVersion) (note: this really ought to be handled by `release.sh`; if you have any extra time, make it be so!)
 
-Update the transition guide URL in `ModelLoader.scala` (this doesn't need to track the complete specific version number either).
+Update the version number in `docs/mathematica.html` (this doesn't need to track the specific version number, so e.g. 5.0, 5.0.1, 5.0beta1, etc all should use a URL that just says 5.0).
+
+Update the transition guide URL in `src/main/org/nlogo/window/ModelLoader.scala` (this doesn't need to track the complete specific version number either).
 
 Update `docs/versions.html` (and consider: if the release is on a branch, does master need to be updated as well?).
 
 Update `docs/requirements.html` if system requirements have changed.
 
-Update the Scala version in `docs/controlling.html`, `docs/extensions.html`, `docs/versions.html`.
-
 ### Release announcement
 
-Add the release bullets to [[Release notes]].
-
-Where do bullets come from? If it's not a prerelease (alpha/beta/RC), the change list should be since the last full release, so it'll come from `docs/versions.html`.  if it's a prerelease, then the change list will either be since the last full release, if it's the first beta, otherwise it's since the previous beta.  in the former case the changes come from `docs/versions.html`; in the latter case from the issue associated with the release milestone on GitHub.
+These are copied from previous release announcements and new text inserted.
 
 For prereleases, don't forget to list all known issues (that is, known regressions) in every release announcement, even if we already mentioned them in the previous announcement; if stuff that people would ordinarily expect to work is broken, normally we remind them about it in every release.
 
