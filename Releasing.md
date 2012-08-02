@@ -258,7 +258,7 @@ If you want the release to work on Java 5 (including Mac OS X 10.5):
 
 For 5.0.x releases, substitute the `5.0.x` branch for `master`.
 
-Run `make`.
+Run `make` (5.0.x) or `./sbt all` (master).
 
 Run `bin/release.sh`.
 
@@ -268,14 +268,14 @@ If you had to change NetLogo.install4j, commit the changes, and if you saved it 
 
 If the permissions on the server don't come out right:
 
- * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/4.1.1`
- * `ssh ccl.northwestern.edu chgrp -R web /usr/local/www/netlogo/4.1.1`
+ * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/5.0.9` (or whatever number)
+ * `ssh ccl.northwestern.edu chgrp -R web /usr/local/www/netlogo/5.0.9` (or whatever number)
 
 ## Tagging
 
 Tag the release in git.  `bin/release.sh` prints the commands for this when it completes.
 
-If you don't feel the release is ready to tag, send yourself an email reminder or something.  It's so easy to forget later.
+If you don't feel the release is ready to tag, send yourself an email reminder or something.  It's super super easy to forget later.
 
 ## Testing
 
@@ -305,27 +305,27 @@ Does BehaviorSpace work?
 
 On Windows, after installing, does double clicking a model file open the new version?
 
-Does it work on Java 5, such as on Mac OS X 10.5?  (It'd be nice if we had an easy way to test this.)
+If you're building on the 5.0.x branch, does it work on Java 5, such as on Mac OS X 10.5?  (It'd be nice if we had an easy way to test this.)
 
 ## Releasing
 
 on `ccl.northwestern.edu`:
 
 ```shell
-  cd /usr/local/www/netlogo/4.1.1
-  chgrp -R web . ; chmod -R g=rwX,o=rX .
+  cd /usr/local/www/netlogo/5.0.9
+  chgrp -R apache . ; chmod -R g=rwX,o=rX .
   cd ..
-  rm 3.1  # remove symbolic link -- check first
-  ln -s 3.1beta5 3.1
+  rm 5.0  # remove symbolic link -- check first
+  ln -s 5.0.9 5.0
   # following only if needed (only if this is now the main,
   #   official, stable, recommended NetLogo version, not a
   #   beta or anything like that)
   #rm docs
-  #ln -s 4.1/docs docs
+  #ln -s 5.0/docs docs
   emacs download.shtml download.cgi   # update
   emacs index.shtml  #  announce new version
   emacs whatsnew.html
-  emacs whatsnew4_0.html
+  emacs whatsnew5_0.html
   #grep for the old version number in /usr/local/www/netlogo/*html
   # only if major release
   # put up new extensions -- note that many of the extensions are now
@@ -355,11 +355,11 @@ on `ccl.northwestern.edu`:
 
 Check that the milestone is marked as closed on GitHub, by reassigning any remaining open tickets to a future milestone.
 
-Update the NetLogo pages, including the download forms; be sure to actually grep for the old version number, because if you don't, you're almost certain to miss some.  Also the what's new notice on the Models Library page.
+Update the NetLogo pages, including the download forms; be sure to actually grep for the old version number, because if you don't, you're almost certain to miss some.  Also the what's new notice on the Models Library page. The NetLogo website is a git repository, so you can use git commands to see what changes took place when previous versions were released. You can also use git to undo mistakes.
 
-Send the release bullets to `ccl@ccl.northwestern.edu`.
+Send an internal release announcement to `ccl@ccl.northwestern.edu`.
 
-Update the public release announcement in `dist/announce.txt`, and send it to Uri for him to send out.
+Send the public release announcement to Uri for him to send out.
 
 **DID YOU TAG THE RELEASE YET?**
 
