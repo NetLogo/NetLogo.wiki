@@ -160,6 +160,15 @@ This is an extension (with only very basic functionality) for creating VRML file
 
 * [info/downloads](https://github.com/NetLogo/VRML-Extension) (for NetLogo 5.0)
 
+### RayTracing
+
+_by Forrest Stonedahl, Rumuo Duan, Uri Wilensky_
+
+The Raytracing extension provides an interface with the popular open-source POV-Ray ray tracing rendering engine.  This allows you to create stunning high-resolution images from NetLogo 3D and the 3D view of NetLogo 2D (with limited shape support).
+
+* [info/downloads](https://github.com/fstonedahl/RayTracing-Extension) (for NetLogo 5.0)
+
+
 ### gs (GraphStream)
 
 _by Stefan Balev_
