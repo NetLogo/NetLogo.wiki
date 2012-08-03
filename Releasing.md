@@ -6,9 +6,9 @@ As you work through these instructions, look for things which could be more full
 
 ## Prerequisites
 
-You must be on Mac OS X 10.7 or 10.8.  (The dmg-building stuff is Mac-only.)  It wouldn't be surprising if 10.7 stopped working as we continue to update the release script.
+The dmg-building stuff is Mac-only, so you must be on Mac OS X 10.8. Well, 10.7 will probably work too, for now anyway.
 
-A patch that makes the Linux tarball buildable on Linux would be a welcome contribution.)
+A patch that makes just the Linux tarball buildable on Linux would be a welcome contribution.
 
 ### Install4j
 
