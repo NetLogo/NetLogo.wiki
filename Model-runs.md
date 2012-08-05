@@ -39,7 +39,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ model run records to memory
 * ✓ GUI: scrubber with view and tick counter
 * ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
-* !! model runs in memory are serialized to save RAM
+* ✓ model runs in memory are serialized to save RAM
 * !! save to disk
 * !! load from disk (headless only, for testing purposes)
 
