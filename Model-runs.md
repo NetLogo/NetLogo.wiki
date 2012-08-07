@@ -43,7 +43,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
 * ✓ model runs in memory are serialized to save RAM
 * ✓ recording optional (in case it causes problems)
-* !! save to disk
+* ✓ save to disk
 
 ### High
 
