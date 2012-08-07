@@ -85,6 +85,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
 * record more than just the variables that directly affect the view?
 * serialization to standard formats such as JSON
+* BehaviorSpace integration
 
 ### Further notes
 
