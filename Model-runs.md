@@ -40,6 +40,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ GUI: scrubber with view and tick counter
 * ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
 * ✓ model runs in memory are serialized to save RAM
+* !! recording optional (in case it causes problems)
 * !! save to disk
 * !! load from disk (headless only, for testing purposes)
 
