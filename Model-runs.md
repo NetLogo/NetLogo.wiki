@@ -66,7 +66,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * annotation: numbered bookmarks on ticks of interests
 * multiple model runs from *current* model remain in memory and accessible
 * multiple model runs from *previous* models opened remain in memory and accessible
-* load saved runs into GUI
+* !! load saved runs into GUI
 * monitors
 * annotation: add text to bookmarks
 * perspectives
