@@ -2,6 +2,8 @@ The NetLogo devel team at Northwestern is making model runs be artifacts that ca
 
 This support exists both headless and in the NetLogo GUI.
 
+It isn't connected to BehaviorSpace (for now) and (for now) only records visible state not the complete world state.
+
 ## How to run it
 
 Development work is happening on the `modelruns` branch.
@@ -40,7 +42,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ GUI: scrubber with view and tick counter
 * ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
 * ✓ model runs in memory are serialized to save RAM
-* !! recording optional (in case it causes problems)
+* ✓ recording optional (in case it causes problems)
 * !! save to disk
 * !! load from disk (headless only, for testing purposes)
 
