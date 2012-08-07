@@ -45,8 +45,8 @@ in descending priority (within sections too, not just a broad 3-level classifica
 
 ### High
 
+* ✓ HubNet-compatible (can record HubNet activities)
 * save to server (WISE? some Play server we build?)
-* HubNet-compatible (can record HubNet activities)
 * Java Web Start
 
 ### Upper Medium
