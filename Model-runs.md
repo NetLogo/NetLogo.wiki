@@ -44,7 +44,6 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ model runs in memory are serialized to save RAM
 * ✓ recording optional (in case it causes problems)
 * !! save to disk
-* !! load from disk (headless only, for testing purposes)
 
 ### High
 
