@@ -77,8 +77,11 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * output area
 * sliders etc (live update on scrub)
 * buttons pop up and down
+* optimize size of run file for network transmission
 * world size & patch size (live update on scrub)
 * command center
+* optimize size of run file, in-memory.
+
 
 ### Possible future directions
 
