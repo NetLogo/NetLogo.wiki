@@ -361,3 +361,29 @@ You may also find it useful to consult the [NetLogo source code](https://github.
 The extensions facility is not yet complete. The API doesn't include everything you might expect to be present. Some facilities exist but are not yet documented. If you don't see a capability you want, please let us know. Do not hesitate to [contact us](http://ccl.northwestern.edu/netlogo/docs/contact.html) with questions, as we may be able to find a workaround or provide additional guidance where our documentation is thin.
 
 Hearing from users of this API will also allow us to appropriately focus our efforts for future releases. We are committed to making NetLogo flexible and extensible, and we very much welcome your feedback.
+
+## Building Pre-Made Extensions with sbt on Windows
+At times you may want to download extension code from GitHub and build it yourself (possibly for the purpose of making modifications).
+The following method will work for extensions built with "sbt package".
+For example:
+https://github.com/NetLogo/GoGo-Extension
+https://github.com/NetLogo/Network-Extension
+https://github.com/NetLogo/Sample-Scala-Extension
+Possibly https://github.com/NetLogo/NW-Extension
+
+First, navigate to the extension that you want to download on GitHub. Download the repository as a ZIP file and unzip it.
+If you wish to modify the code, open the /src directory and modify the text files inside using your text editor or IDE of choice.
+
+Before building the extension, you require certain software packages. Firstly, you need sbt, or the Simple Build Tool, which will allow you to build the extension. Download and run the MSI under the "Windows" section at https://github.com/harrah/xsbt/wiki/Getting-Started-Setup.
+
+Now you must add the sbt folder to your system path. This is so that when you tell the computer to run the program called "sbt," it knows where to find the program you're looking for. The sbt directory will probably be something like C:\Program Files (x86)\sbt. You can look up instructions for modifying your system path online. One way to do it is to navigate to System under the Control Panel, select "Advanced System Settings" on the left, select "Environmental Variables" in the "Advanced" tab, select "PATH" under "System Variables", and select "Edit." Then, add a semicolon at the end of the long text, and copy-paste the directory (C:\Program Files (x86)\sbt or similar).
+
+While you're in \sbt, you may want to run sbt.jar and sbt.bat. This step may or may not do anything.
+
+You also need javac.exe to compile the package. You can download the Java Development Kit, which contains this program, at http://www.oracle.com/technetwork/java/javase/downloads/index.html. If you have issues, version 1.6.0-31, at http://www.oracle.com/technetwork/java/javase/downloads/jdk-6u31-download-1501634.html, may be more successful. Once you download the JDK, add the directory which contains javac.exe to your system path as before: it should be something like C:\Program Files (x86)\Java\jdk1.7.0_03\bin. Check that the directory contains javac.exe.
+
+Finally, download Git from http://git-scm.com/download/win, and add the directory containing git.exe (C:\Program Files (x86)\Git\bin or similar) to your system path.
+
+You are now prepared to build the extension. Open the Command Prompt (search for "cmd" in the Start Menu). Enter the command "cd [directory]" to navigate to the extension (for example, "cd C:\GoGo Extension"). Then enter "sbt package." Your code should compile at this time. If there are errors in your code, the command prompt will output error messages.
+
+You should end up with a .jar file in the extension directory. Copy this .jar file to the appropriate directory in Netlogo (e.g. C:\Program Files (x86)\NetLogo 5.0.1\extensions\gogo). The next time you run NetLogo, you should have the new version of the extension.
