@@ -4,7 +4,12 @@ This support exists both headless and in the NetLogo GUI.
 
 It isn't connected to BehaviorSpace (for now) and (for now) only records visible state not the complete world state.
 
-## How to run it
+## How to run it (snapshot)
+
+installers built August 9, 2012 are available from:  
+http://ccl.northwestern.edu/netlogo/5.1.0-M1/
+
+## How to run it (compile from source)
 
 Development work is happening on the `modelruns` branch.
 
