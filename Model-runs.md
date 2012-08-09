@@ -49,7 +49,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 
 * ✓ HubNet-compatible (can record HubNet activities)
 * ✓ load saved runs into GUI
-* !! model file included in saved run
+* ✓ model file included in saved run
 * save to server (WISE? some Play server we build?)
 * Java Web Start
 
