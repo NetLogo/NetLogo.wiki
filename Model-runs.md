@@ -71,9 +71,9 @@ in descending priority (within sections too, not just a broad 3-level classifica
 ### Lower Medium
 
 * annotation: numbered bookmarks on ticks of interests
+* monitors
 * multiple model runs from *current* model remain in memory and accessible
 * multiple model runs from *previous* models opened remain in memory and accessible
-* monitors
 * annotation: add text to bookmarks
 * perspectives
 
