@@ -45,7 +45,7 @@ as of July 2012
 
 ### Active
 
- * [[Model runs]] (Seth, Nicolas)
+ * [[Model runs]] (Seth, Nicolas, Jason)
  * [[ABMPLUS Priorities]] (Jason)
  * [[WISE integration]] (Jason)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
