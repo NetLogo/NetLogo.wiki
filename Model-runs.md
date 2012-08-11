@@ -64,7 +64,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ drawing layer
 * ✓ links (BEAGLE)
 * ✓ labels
-* ~ sliders etc (state on setup only)
+* ✓ sliders etc (state on setup only)
 * ~ plotting (final state)
 * ~ plotting (all intermediate states too)
 
