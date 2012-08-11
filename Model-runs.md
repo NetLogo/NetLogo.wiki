@@ -67,6 +67,7 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ links (BEAGLE)
 * ✓ labels
 * ✓ sliders etc (state on setup only)
+* tick counter support (don't assume frames = ticks)
 * ~ plotting (final state)
 * ~ plotting (all intermediate states too)
 
