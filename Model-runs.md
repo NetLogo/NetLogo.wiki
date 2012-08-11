@@ -70,7 +70,8 @@ in descending priority (within sections too, not just a broad 3-level classifica
 
 ### Lower Medium
 
-* annotation: numbered bookmarks on ticks of interests
+* text field for free entry of notes/annotations
+* real annotations: numbered bookmarks on ticks of interests
 * multiple model runs from *current* model remain in memory and accessible
 * monitors
 * multiple model runs from *previous* models opened remain in memory and accessible
