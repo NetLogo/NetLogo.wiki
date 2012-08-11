@@ -11,7 +11,7 @@ http://ccl.northwestern.edu/netlogo/5.1.0-M1/
 
 ## How to run it (compile from source)
 
-Development work is happening on the `modelruns` branch.
+Development work is happening on the [modelruns](https://github.com/NetLogo/NetLogo/commits/modelruns) branch.
 
 Here's how to build and run the branch:
 
