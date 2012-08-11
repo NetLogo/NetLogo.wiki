@@ -55,6 +55,8 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ HubNet-compatible (can record HubNet activities)
 * ✓ load saved runs into GUI
 * ✓ model file included in saved run
+* merge onto master
+  * need to hide tab and turn off recording until it's requested from Tools menu
 * save to server (WISE? some Play server we build?)
 * Java Web Start
 
