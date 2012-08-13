@@ -38,7 +38,6 @@ how bad would it be if model runs this fall didn't have...?
 in descending priority (within sections too, not just a broad 3-level classification), we need:
 
 ✓ = “done” = initial support up and running (take with grain of salt)  
-~ = headless only, GUI to come  
 !! = coming soon
 
 ### Very high
@@ -67,9 +66,9 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ links (BEAGLE)
 * ✓ labels
 * ✓ sliders etc (state on setup only)
-* tick counter support (don't assume frames = ticks)
-* ~ plotting (final state)
-* ~ plotting (all intermediate states too)
+* ✓ tick counter support (don't assume frames = ticks)
+* plotting (final state)
+* plotting (all intermediate states too)
 
 ### Lower Medium
 
@@ -91,7 +90,6 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * world size & patch size (live update on scrub)
 * command center
 * optimize size of run file, in-memory.
-
 
 ### Possible future directions
 
