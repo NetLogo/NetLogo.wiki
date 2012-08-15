@@ -1,26 +1,30 @@
-The first law of adding primitives is: **DON'T**. The language is much too big already. In the name of all that is holy, write an extension instead.
+The first law of adding primitives is: **DON'T**. The language is much too big already.
+
+In the name of all that is holy, write an extension instead!
 
 ## Basics
 
 Adding a new command or reporter to NetLogo is fairly straightforward.
 The system has been designed for modular addition of primitives.  Just
-drop your prim into the src/org/nlogo/prim/ directory (or
-src/org/nlogo/prim/gui/ if it's a primitive that requires the GUI
-[applet or application] to be present) and add the prim to
-resources/system/tokens.txt.  (Unless it's a secret or internal
-primitive, don't forget to add it to the User Manual, too!)
+drop your prim into the `headless/src/main/org/nlogo/prim/etc` directory and add the prim to
+`resources/system/tokens.txt` and
+`headless/src/test/org/nlogo/compiler/TestAllSyntaxes.scala`.
+Don't forget to add it to the User Manual, too!
+And add tests to `test/commands` or `test/reporters`.
 
 ## Creating the file
 
 We have adopted certain naming conventions for primitive file names.
+
 * all primitive file names begin with an underscore character "_"
 * primitive file names should be only letters and numbers, all lowercase.
 
 Some examples:
-* _createturtles.java defines "create-turtles" aka "crt"
-* _greaterthan.java defines the ">" operator
-* _repeat.java defines "repeat"
-* _dump.java defines "__dump"  (double underscores are used for undocumented primitives that either aren't ready to be public yet or are never intended to be public)
+
+* `_createturtles.java` defines `create-turtles` aka `crt`
+* `_greaterthan.java` defines the `>` operator
+* `_repeat.java` defines `repeat`
+* `_dump.java` defines `__dump`  (double underscores are used for internal-use-only and/or undocumented primitives)
 
 The easiest way to make a new primitive is to use an old primitive as
 a template.
