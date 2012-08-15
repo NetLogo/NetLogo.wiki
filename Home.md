@@ -56,6 +56,7 @@ as of July 2012
  * [[Data Games export]] (Seth)
  * [[Potential speedups]] (Seth)
  * [[Internationalization]] (Josh, Dhrumil)
+ * [[Web Interface]] (Jason, Philip)
 
 ### Completed
 
