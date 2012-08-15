@@ -20,6 +20,7 @@ The interface also includes a model of the NetLogo view.  Every tick, the Play s
 * Implement buttons, sliders, etc.
 * Consolidate the node server functionality into the Play server
     * Move from socket.io to Websockets
+* Preserve separate sessions on the server for different users
 
 ### Low Priority
 
