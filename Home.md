@@ -57,6 +57,7 @@ as of July 2012
  * [[Potential speedups]] (Seth)
  * [[Internationalization]] (Josh, Dhrumil)
  * [[Web Interface]] (Jason, Philip)
+ * [[Video Extension]] (Jason, Sam)
 
 ### Completed
 
