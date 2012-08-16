@@ -1,7 +1,7 @@
 This interface mimics the NetLogo interface, and currently runs in Chrome, Firefox, and Internet Explorer 9.
 It is implemented with Javascript, though soon this will be converted to Coffescript.  It makes use of the paper.js drawing library and the HTML5 canvas element.
 
-Currently it is hosted [here](github.com/philipwoods/Web-Sockets).
+Currently it is hosted [here](https://github.com/philipwoods/Web-Sockets).
 
 ## Current Features
 
