@@ -22,5 +22,6 @@ This extension is designed to get video from a camera or local media files (e.g.
 * Look into open issues on GitHub repository.
 
 #Low(er) Priority
-* Look into more computer-vision functionality (blob-detection, face/feature-detection, etc.)  Development of these will likely benefit from a dedicated computer-vision library, such as OpenCV.
+* Recording only works with **.ogg** and **.mk4** file formats.  It _should_ theoretically work with others but is not.  Code for recording is from [Andres Colubri's](http://codeanticode.wordpress.com) **GSVideo** and he may have some insight on getting it working.
+* Add more computer-vision functionality (blob-detection, face/feature-detection, etc.)  Development of these will likely benefit from a dedicated computer-vision library, such as OpenCV.
 * Fix aspect ratio so it can dynamically be applied while video is playing (right now, aspect ratio must be applied at pipeline creation.)
