@@ -6,7 +6,7 @@ This extension is designed to get video from a camera or local media files (e.g.
   * Pause/Play video
   * Seek to specific times in the video
   * Loop video
-* Record webcam input to **.ogg** or **.mkv** files
+* Record webcam input to **.ogg** or **.mkv** files (experimental)
 * Perform the following video processing tasks:
   * Contrast adjustment
   * Hue adjustment
