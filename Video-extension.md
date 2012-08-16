@@ -1,4 +1,4 @@
-This extension is designed to get video from a camera or local media files (e.g. wmv, mp4, etc.), perform processing on it, and finally deliver it to NetLogo to be used in models.
+This extension is designed to get video from a camera or local media files (e.g. **wmv**, **mp4**, etc.), perform processing on it, and finally deliver it to NetLogo to be used in models.
 
 ## Current Features
 * Grab individual frames from a webcam
@@ -6,7 +6,7 @@ This extension is designed to get video from a camera or local media files (e.g.
   * Pause/Play video
   * Seek to specific times in the video
   * Loop video
-* Record webcam input to .ogg or .mkv files
+* Record webcam input to **.ogg** or **.mkv** files
 * Perform the following video processing tasks:
   * Contrast adjustment
   * Hue adjustment
