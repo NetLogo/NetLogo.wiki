@@ -346,6 +346,8 @@ You'll need to run your extension's main JAR, and any supporting JARs too, throu
       --no-keep-file-order --unknown-attribute=strip \
       sample.jar.pack.gz sample.jar
 
+If you have any required supporting JARs, you'll need to override the `additionalJars` method on ExtensionManager to return a list of their names.  (see e.g. https://github.com/NetLogo/GIS-Extension/blob/master/src/org/myworldgis/netlogo/GISExtension.java#L189-200)
+
 If your extension is written in Scala, you may not be able to compile against the applet JAR, because we use ProGuard to strip ScalaSig attributes from that JAR, to save space. What this typically causes to fail is implicit conversions, such as the ones in `ScalaConversions` and `LogoList`, since the fact that a method is implicit is stored in the ScalaSig attribute. If you hit this problem, either compile against the regular JAR instead, or explicitly call the implicit methods by name.
 
 #### Documenting your extension
