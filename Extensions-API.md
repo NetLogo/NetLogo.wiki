@@ -350,6 +350,16 @@ If you have any required supporting JARs, you'll need to override the `additiona
 
 If your extension is written in Scala, you may not be able to compile against the applet JAR, because we use ProGuard to strip ScalaSig attributes from that JAR, to save space. What this typically causes to fail is implicit conversions, such as the ones in `ScalaConversions` and `LogoList`, since the fact that a method is implicit is stored in the ScalaSig attribute. If you hit this problem, either compile against the regular JAR instead, or explicitly call the implicit methods by name.
 
+Even if you extension _does_ compile, it might still fail at runtime. And it is not always obvious: some things involving reflection do not work. Structural types use reflection under the hood and are amongst the things that do not work. A pattern like this involves structural types:
+```scala
+val y = new X { def someNewMethod = () }
+```
+This one can usually be replaced by something like:
+```scala
+object y extends X { def someNewMethod = () }
+```
+You might also find other patterns like this. Again, if that is the case, let us know.
+
 #### Documenting your extension
 
 Note that there is no way for the modeler to get a list of commands and reporters provided by an extension, so it's important that you provide adequate documentation.
