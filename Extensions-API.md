@@ -360,6 +360,8 @@ object y extends X { def someNewMethod = () }
 ```
 You might also find other patterns like this. Again, if that is the case, let us know.
 
+For debugging applets, the [Java Console](http://docs.oracle.com/javase/7/docs/technotes/guides/deployment/deployment-guide/console.html) can be very useful: it will allow you to see exceptions that are raised by your code (`java.lang.NoSuchMethodError` exceptions are usually a sign of trying to use something that was stripped away by ProGuard).
+
 #### Documenting your extension
 
 Note that there is no way for the modeler to get a list of commands and reporters provided by an extension, so it's important that you provide adequate documentation.
