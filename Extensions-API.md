@@ -350,7 +350,9 @@ If you have any required supporting JARs, you'll need to override the `additiona
 
 If your extension is written in Scala, you may not be able to compile against the applet JAR, because we use ProGuard to strip ScalaSig attributes from that JAR, to save space. What this typically causes to fail is implicit conversions, such as the ones in `ScalaConversions` and `LogoList`, since the fact that a method is implicit is stored in the ScalaSig attribute. If you hit this problem, either compile against the regular JAR instead, or explicitly call the implicit methods by name.
 
-Even if you extension _does_ compile, it might still fail at runtime. And it is not always obvious: some things involving reflection do not work. Structural types use reflection under the hood and are amongst the things that do not work. A pattern like this involves structural types:
+Even if you extension _does_ compile, it might still fail at runtime. One reason for that is because ProGuard also strips away parts of the Scala library that NetLogo does not use, but when you compile your extension, you compile it against the full Scala library, so you get no compile-time errors.
+
+And it is not always obvious: some things involving reflection do not work. Structural types use reflection under the hood and are amongst the things that do not work. A pattern like this involves structural types:
 ```scala
 val y = new X { def someNewMethod = () }
 ```
@@ -359,6 +361,8 @@ This one can usually be replaced by something like:
 object y extends X { def someNewMethod = () }
 ```
 You might also find other patterns like this. Again, if that is the case, let us know.
+
+If you are with comfortable with [building NetLogo](https://github.com/NetLogo/NetLogo/wiki/Building) yourself, you can also experiment with adding stuff to the `project/proguard/lite.txt` file to change what is included in `NetLogoLite.jar` (see the [ProGuard documentation](http://proguard.sourceforge.net/#manual/usage.html)). We are trying to keep the size of that JAR as small as possible, but open to the idea of adding stuff that really should be there.
 
 For debugging applets, the [Java Console](http://docs.oracle.com/javase/7/docs/technotes/guides/deployment/deployment-guide/console.html) can be very useful: it will allow you to see exceptions that are raised by your code (`java.lang.NoSuchMethodError` exceptions are usually a sign of trying to use something that was stripped away by ProGuard).
 
