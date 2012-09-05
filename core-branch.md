@@ -32,8 +32,8 @@ Kept for now, but perhaps not for much longer:
 
 Already removed:
 
- * most extensions
  * applet
+ * most extensions
  * 3D view
  * NetLogo 3D
  * HubNet
@@ -53,9 +53,6 @@ Already removed:
  * Zoom menu
  * Mathematica link
  * release bundles and installers
- * Java 5 support
- * extensions built against development jar
-  * (instead, they build against a released lite jar)
 
 ## How to build it
 
