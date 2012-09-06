@@ -98,6 +98,9 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * record more than just the variables that directly affect the view?
 * serialization to standard formats such as JSON
 * BehaviorSpace integration
+* improve performance by making more use of parallel processing? parallel collections, doing stuff on background threads, etc.
+ * note also that if the main view was rendered using the view diffs, then the engine wouldn't have to stop while rendering took place
+* compress model runs for disk storage and network transmission using http://docs.oracle.com/javase/6/docs/api/java/util/zip/DeflaterOutputStream.html and DeflaterInputStream?
 
 ### Further notes
 
