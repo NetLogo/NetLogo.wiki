@@ -1,5 +1,9 @@
 For background information on extensions in NetLogo, see the [Extensions](http://ccl.northwestern.edu/netlogo/5.0/docs/extensions.html) section of the User Manual.
 
+Several sample extensions are included with NetLogo. The full Java (or Scala) source code for all of them is hosted [on GitHub](https://github.com/NetLogo/). Most are in the public domain. Some are copyrighted, but under an open-source license.
+
+Many extensions developed by users are available for download from the [[Extensions]] page. Most of them include source code.
+
 To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
 
 ## Writing Extensions
@@ -7,8 +11,6 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
 This section of the User Manual introduces this facility for Java programmers. We'll assume that you know the Java language and related tools and practices.
 
 Our API's are also usable from other languages for the Java Virtual Machine, such as Scala. Following the Java information is a section on how to write an extension in Scala.
-
-For discussion of NetLogo API's and NetLogo development in general, visit [http://groups.google.com/group/netlogo-devel](http://groups.google.com/group/netlogo-devel).
 
 ### Summary
 
@@ -35,12 +37,6 @@ A NetLogo extension consists of a folder with the following contents:
 -   Documentation.
 
 To build your extension, you must include NetLogo.jar in your class path. In addition, the `lib` directory (also from the NetLogo distribution) must be in same location as NetLogo.jar; it contains additional libraries used by `NetLogo.jar`.
-
-### Examples
-
-Several sample extensions are included with NetLogo. The full Java (or Scala) source code for all of them is hosted [on GitHub](https://github.com/NetLogo/). Most are in the public domain. Some are copyrighted, but under an open-source license.
-
-Additional extensions developed outside the CCL are available for download from the [[Extensions]] page. Many of them include source code.
 
 ### Tutorial
 
