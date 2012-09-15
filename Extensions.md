@@ -116,7 +116,13 @@ This extension assumes that functions can be passed to it in the form of NetLogo
 
 ### NetProLogo (NetLogo + Prolog)
 
+_by Juan Galán Páez_
+
 NetProLogo (NetLogo + Prolog) is a NetLogo extension that allows to run Prolog inside NetLogo in order to add the good Prolog features about reasoning to NetLogo agents (turtles, links and patches... or the observer).
+
+On September 2012 we have published the version 0.2 fixing some reported bugs (thanks to the users who sent the reports) and to add some new functionality.
+
+The next version will take sometime, because we are moving to a different Prolog implementation, and the extension must be rebuilt from the beginning. The reason is that the current Prolog implementation only supports basic Prolog functionality and most of the Prolog libraries are not supported. Also the next version will be implemented in Scala instead of Java.
 
 * [info/downloads](http://www.cs.us.es/~fsancho/NetProLogo/) (for NetLogo 5.0 and 4.1)
 
