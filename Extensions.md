@@ -13,6 +13,27 @@ We strongly encourage authors to share their extensions with the community.  Eve
 
 The bundled extensions include the array, table, matrix, gogo, profiler, sound, gis, bitmap, and qtj extensions. For descriptions of these extensions, see the Extensions section of the NetLogo User Manual. Java (or Scala) source code for the extensions bundled with NetLogo is hosted here on GitHub.
 
+## Other CCL extensions
+
+### nw (Network Extension)
+
+A new extension to deal with networks in NetLogo.  It has new, more efficient
+versions of the primitives that already existed in the previous network
+extension (the one currently bundled with NetLogo), but it also adds a
+few centrality measures, clusterers, clique finders and a lot of
+different network generators. It can currently import networks from
+simple matrix files, and export them to matrix files and GraphML­.
+
+* [info/downloads](https://github.com/NetLogo/NW-Extension) (for NetLogo 5.0.1)
+
+### RayTracing
+
+_by Forrest Stonedahl, Rumuo Duan, Uri Wilensky_
+
+The Raytracing extension provides an interface with the popular open-source POV-Ray ray tracing rendering engine.  This allows you to create stunning high-resolution images from NetLogo 3D and the 3D view of NetLogo 2D (with limited shape support).
+
+* [info/downloads](https://github.com/fstonedahl/RayTracing-Extension) (for NetLogo 5.0)
+
 ## Community extensions
 
 ### SQL
@@ -166,15 +187,6 @@ This is an extension (with only very basic functionality) for creating VRML file
 
 * [info/downloads](https://github.com/NetLogo/VRML-Extension) (for NetLogo 5.0)
 
-### RayTracing
-
-_by Forrest Stonedahl, Rumuo Duan, Uri Wilensky_
-
-The Raytracing extension provides an interface with the popular open-source POV-Ray ray tracing rendering engine.  This allows you to create stunning high-resolution images from NetLogo 3D and the 3D view of NetLogo 2D (with limited shape support).
-
-* [info/downloads](https://github.com/fstonedahl/RayTracing-Extension) (for NetLogo 5.0)
-
-
 ### gs (GraphStream)
 
 _by Stefan Balev_
@@ -182,25 +194,6 @@ _by Stefan Balev_
 This extension connects NetLogo to other applications supporting the [NetStream](https://github.com/graphstream/gs-netstream) protocol, such as [GraphStream](http://graphstream-project.org/)-based applications. NetLogo agents can use its primitives to send graph events. By receiving and processing these events, the external application can maintain and analyze a dynamic graph view of a NetLogo simulation. The nodes of this graph correspond to the turtles and its edges are the links between them. The agents can also receive graph events from external applications and use them to take their decisions.
 
 * [info/downloads](https://github.com/graphstream/gs-netlogo/wiki) (for NetLogo 5.0)
-
-### nw (Network Extension)
-
-_by Nicolas Payette_
-
-A new extension to deal with networks in NetLogo. It has new, more
-efficient versions of the primitives that
-already existed in the previous network extension (the one currently
-bundled with NetLogo), but it also adds a few centrality measures,
-clusterers, clique finders and a lot of different network generators.
-It can currently export and import networks to simple matrix files. We
-also plan to add exporting to GraphML very soon, and importing from it
-eventually.
-
-This new extension is still in "alpha" stage, and a bit rough around
-the edges, but we would love to have a few early adopters play around
-with it and report any bugs you find.
-
-* [info/downloads](https://github.com/NetLogo/NW-Extension) (for NetLogo 5.0.1)
 
 ## for NetLogo 4.1 only
 
