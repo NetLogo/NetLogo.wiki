@@ -34,6 +34,38 @@ The Raytracing extension provides an interface with the popular open-source POV-
 
 * [info/downloads](https://github.com/fstonedahl/RayTracing-Extension) (for NetLogo 5.0)
 
+### Goo
+
+_by Seth Tisue and Eric Russell_
+
+This experimental extension lets you manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code. "GUI", hence "Goo".
+
+ * [info/downloads](https://github.com/NetLogo/Goo-Extension/) (for NetLogo 5.0)
+
+### Gradient
+
+_by Daniel Kornhauser_
+
+Introduces the 'scale' primitive into NetLogo, for allowing the creation of color gradients.
+
+ * [info/downloads](https://github.com/NetLogo/Gradient-Extension/) (for NetLogo 5.0)
+
+### Shell
+
+_by Eric Russell_
+
+Invokes external shell commands, reads and sets environment variables.
+
+ * [info/downloads](https://github.com/NetLogo/Shell-Extension/) (for NetLogo 5.0 and 4.1)
+
+### VRML
+
+_by Forrest Stonedahl_
+
+This is an extension (with only very basic functionality) for creating VRML files from NetLogo.  It was designed primarily as a means of exporting 3D shapes from NetLogo so that they could then be printed on a 3D printer.
+
+* [info/downloads](https://github.com/NetLogo/VRML-Extension) (for NetLogo 5.0)
+
 ## Community extensions
 
 ### SQL
@@ -93,14 +125,6 @@ Pathdir provides tools for finding the current working, user and model directori
 
  * [info/downloads](http://sophia.smith.edu/~cstaelin/NetLogo/pathdir.html) (for NetLogo 5.0 and 4.1)
 
-### Goo
-
-_by Seth Tisue and Eric Russell_
-
-This experimental extension lets you manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code. "GUI", hence "Goo".
-
- * [info/downloads](https://github.com/NetLogo/Goo-Extension/) (for NetLogo 5.0)
-
 ### String
 
 _by James Steiner_
@@ -108,22 +132,6 @@ _by James Steiner_
 Extends NetLogo to include several useful string-manipulation primitives (a la the Java standard library).
 
  * [info/downloads](https://github.com/NetLogo/String-Extension/) (for NetLogo 5.0)
-
-### Gradient
-
-_by Daniel Kornhauser_
-
-Introduces the 'scale' primitive into NetLogo, for allowing the creation of color gradients.
-
- * [info/downloads](https://github.com/NetLogo/Gradient-Extension/) (for NetLogo 5.0)
-
-### Shell
-
-_by Eric Russell_
-
-Invokes external shell commands, reads and sets environment variables.
-
- * [info/downloads](https://github.com/NetLogo/Shell-Extension/) (for NetLogo 5.0 and 4.1)
 
 ### numanal (numerical analysis)
 
@@ -178,14 +186,6 @@ The dynamic scheduler extension enables a different approach toward scheduling a
 Sometimes it is more natural or more efficient to instead say "have agent X do Y at time Z". This is what dynamic scheduling enables.  If your model has a lot of conditional overhead yet you know when specific agents should perform specific future actions, check out this extension. 
 
 * [info/downloads](https://github.com/colinsheppard/Dynamic-Scheduler-Extension/) (for NetLogo 5.0)
-
-### VRML
-
-_by Forrest Stonedahl_
-
-This is an extension (with only very basic functionality) for creating VRML files from NetLogo.  It was designed primarily as a means of exporting 3D shapes from NetLogo so that they could then be printed on a 3D printer.
-
-* [info/downloads](https://github.com/NetLogo/VRML-Extension) (for NetLogo 5.0)
 
 ### gs (GraphStream)
 
