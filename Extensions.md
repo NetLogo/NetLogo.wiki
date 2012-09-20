@@ -11,7 +11,7 @@ We strongly encourage authors to share their extensions with the community.  Eve
 
 ## Bundled extensions
 
-The bundled extensions include the array, table, matrix, gogo, profiler, sound, gis, bitmap, and qtj extensions. For descriptions of these extensions, see the Extensions section of the NetLogo User Manual. Java (or Scala) source code for the extensions bundled with NetLogo is hosted here on GitHub.
+For descriptions of the extensions bundled with NetLogo, see the Extensions section of the NetLogo User Manual. Source code (Scala or Java) for the bundled extensions is hosted here on GitHub: [array](https://github.com/NetLogo/Array-Extension), [table](https://github.com/NetLogo/Table-Extension), [matrix](https://github.com/NetLogo/Matrix-Extension), [gogo](https://github.com/NetLogo/GoGo-Extension), [profiler](https://github.com/NetLogo/Profiler-Extension), [sound](https://github.com/NetLogo/Sound-Extension), [gis](https://github.com/NetLogo/GIS-Extension), [bitmap](https://github.com/NetLogo/Bitmap-Extension), and [qtj](https://github.com/NetLogo/QTJ-Extension).
 
 ## Other CCL extensions
 
