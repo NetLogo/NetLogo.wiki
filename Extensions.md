@@ -11,7 +11,7 @@ We strongly encourage authors to share their extensions with the community.  Eve
 
 ## Bundled extensions
 
-For descriptions of the extensions bundled with NetLogo, see the Extensions section of the NetLogo User Manual. Source code (Scala or Java) for the bundled extensions is hosted here on GitHub: [array](https://github.com/NetLogo/Array-Extension), [table](https://github.com/NetLogo/Table-Extension), [matrix](https://github.com/NetLogo/Matrix-Extension), [gogo](https://github.com/NetLogo/GoGo-Extension), [profiler](https://github.com/NetLogo/Profiler-Extension), [sound](https://github.com/NetLogo/Sound-Extension), [gis](https://github.com/NetLogo/GIS-Extension), [bitmap](https://github.com/NetLogo/Bitmap-Extension), and [qtj](https://github.com/NetLogo/QTJ-Extension).
+For descriptions of the extensions bundled with NetLogo, see the Extensions section of the NetLogo User Manual. Source code (Scala or Java) for the bundled extensions is hosted here on GitHub: [array](https://github.com/NetLogo/Array-Extension), [table](https://github.com/NetLogo/Table-Extension), [matrix](https://github.com/NetLogo/Matrix-Extension), [gogo](https://github.com/NetLogo/GoGo-Extension), [profiler](https://github.com/NetLogo/Profiler-Extension), [sound](https://github.com/NetLogo/Sound-Extension), [gis](https://github.com/NetLogo/GIS-Extension), [bitmap](https://github.com/NetLogo/Bitmap-Extension), [qtj](https://github.com/NetLogo/QTJ-Extension) and the old [network](https://github.com/NetLogo/Network-Extension) extension.
 
 ## Other CCL extensions
 
@@ -24,7 +24,9 @@ few centrality measures, clusterers, clique finders and a lot of
 different network generators. It can currently import networks from
 simple matrix files, and export them to matrix files and GraphML­.
 
-* [info/downloads](https://github.com/NetLogo/NW-Extension) (for NetLogo 5.0.1)
+Note that this extension does not work in applets "out of the box" but it _can_ be used in applets provided that you use a special version of `NetLogoLite.jar` that is bundled with it. Please [see the README for details](https://github.com/NetLogo/NW-Extension#using-the-extension-with-applets).
+
+* [info/downloads](https://github.com/NetLogo/NW-Extension) (for NetLogo 5.0.2)
 
 ### RayTracing
 
