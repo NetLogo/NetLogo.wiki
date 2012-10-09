@@ -63,7 +63,7 @@ The whole model runs GUI is in one file, [ReviewTab.scala](https://github.com/Ne
 
 ### Access from APIs
 
-There isn't (yet?) any special provision in either API making access especially convenient, but it's certainly possible and actually pretty straighforward to write code that accesses the model run in memory. Look in `App.app.tabs` to find an instance of `ReviewTab`. From there you can access the `ReviewTabState` which contains the current model run (`type Run = Seq[Array[Byte]]`).
+There isn't (yet?) any special provision in either API making access especially convenient, but it's certainly possible and actually pretty straightforward to write code that accesses the model run in memory. Look in `App.app.tabs` to find an instance of `ReviewTab`. From there you can access the `ReviewTabState` which contains the current model run (`type Run = Seq[Array[Byte]]`). Calling `Serializer.fromBytes` on any of those `Array[Byte]`s will return an `Update` object representing one tick of the run.
 
 ## Done(-ish)
 
