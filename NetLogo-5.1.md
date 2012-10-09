@@ -2,6 +2,8 @@ This summarizes the changes that have been made on the `master` branch, as work 
 
 See also https://github.com/NetLogo/NetLogo/issues?milestone=13&state=open
 
+Branches that we expect will get merged here: `signedjars`, `modelruns`, etc
+
 features:
 
  * added `clear-globals` to language
