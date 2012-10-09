@@ -77,19 +77,20 @@ At present there are eight visitors:
 
 ### Optimizer
 
-'''''input:''''' ''parse tree for a procedure as Object[]''
+Technically this is just a ninth visitor, but it's significant enough to deserve treatment as a phase unto itself.
 
-'''''side effects:''''' ''alters parse tree''
+ * input: `ProcedureDefinition`
+ * side effects: mutates ASTs
 
 Rewrites parts of the parse tree into forms which should run faster.
 
-For example the combination of _any and _with is rewritten to a call to _anywith which exits immediately when an example is found.
+For example the combination of `_any` and `_with` is rewritten to a call to `_anywith` which exits early once an example is found.
 
-Another example is the replacing of "_with(_patches,_equal(_patchvariable:PXCOR,_constinteger:5))" with "_patchcolumn:5".
+Another example is the replacing of `_with(_patches,_equal(_patchvariable:PXCOR,_constdouble:5.0))` with `_patchcolumn:5`.
 
-Each prim, if it is optimizable, knows how to optimize itself, using an optimize0(), optimize1(), or optimize2() method depending on how many inputs it takes.
+Each optimization is a singleton object within Optimizer.
 
-Here's a possibly out of date list of the optimizations performed:
+Here's a probably very out of date list of the optimizations performed:
 
 ```text
 @ = got lost between 4.0 and 4.1 when the optimizer was rewritten from
@@ -151,30 +152,40 @@ avoid constructing list, avoid shuffling (and for some, reduce interpreter overh
 @  (uh oh, there's also "turtlevariabledouble", "turtleorlinkvariable", etc. this gets complicated)
 ```
 
-### TypeParser
+### AgentTypeChecker
 
-'''''input:''''' ''iterator over Procedure objects''
-
-'''''side effects:''''' ''alters Procedure objects''
+ * input: `Seq[ProcedureDefinition]`
+ * side effects: mutates `usableBy` field in `Procedure`s
 
 This phase is unique to NetLogo. It involves figuring out what is observer code, what is turtle code, and what is patch code.  Code can be runnable by all three, or just by two, or just by one.  If it isn't runnable by any agent type, a compiler error occurs.
 
+A long comment at the top of the class explains the details.
+
 ### ArgumentStuffer
+
+ * input: `ProcedureDefinition`
+ * side effects: mutates args arrays in Instructions
+
+Fills the args arrays, in all of the Instructions anywhere in the Procedure, with Reporters.
+
+No real action happens here.  We're basically just discarding the "scaffolding" of the tree of AstNodes, leaving just the Command and Reporter objects themselves.
 
 ### Assembler
 
-'''''input:''''' ''parse tree for a procedure as Object[]''
+ * input: `ProcedureDefinition`
+ * output: stores `Array[Command]` in `code` field of `Procedure`
 
-'''''output:''''' ''Command[]''
-
-No real action happens in this phase.  Mainly we're just discarding the "scaffolding" of the Object[] arrays, leaving just the Command and Reporter objects themselves.
+Mainly we're just discarding the "scaffolding" of the tree of AstNodes, leaving just the Command and Reporter objects themselves.
 
 Exception: optimization of some types of tail recursion happens here, though. (Perhaps that could be reimplemented as a Visitor?)
 
+Most commands are assembled generically, but some commands are “custom assembled”. Typically these are control structures such as `ask` and `while`. Each custom assembled command has an `assemble()` method which directs its own assembly via an `AssemblerAssistant`.
+
 ### Generator
 
-'''''input:''''' ''Procedure''
+ * input: `Procedure`
+ * side effects: alters/replaces `Command` and `Reporter` objects in the procedure's `code` field
 
-'''''side effects:''''' ''alters Procedure object''
+Translates some commands and reporters directly into JVM byte code.  Replaces Command and Reporter instances with instances of built-on-the-fly custom subclasses of GeneratedCommand and GeneratedReporter.
 
-Generator translates NetLogo directly into Java byte code.  It replaces Command and Reporter instances with instances of built-on-the-fly custom subclasses of GeneratedCommand and GeneratedReporter.
+Optional phase, can be disabled. Doesn't run in applet, since applets can't use custom classloaders.
