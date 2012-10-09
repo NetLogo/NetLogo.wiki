@@ -31,8 +31,6 @@ Having trouble? Ask questions on [netlogo-devel](http://groups.google.com/group/
 
 ## Done(-ish)
 
-### High
-
 * ✓ model run records to memory
 * ✓ GUI: scrubber with view and tick counter
 * ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
