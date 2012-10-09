@@ -61,12 +61,12 @@ Having trouble? Ask questions on [netlogo-devel](http://groups.google.com/group/
 * monitors
 * plotting (final state)
 * plotting (all intermediate states too)
-* drawing layer (efficiently)
 * text field for free entry of notes/annotations
 * multiple model runs from *current* model remain in memory and accessible
 
 ### Medium
 
+* drawing layer (efficiently)
 * annotations: attached numbered bookmarks with text to ticks of interests
 * improve performance of (reverse) scrubbing / add big-step-forward, big-step-back buttons
 * multiple model runs from *previous* models opened remain in memory and accessible
