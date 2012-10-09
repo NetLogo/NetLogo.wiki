@@ -29,18 +29,9 @@ Note the new Review tab in the GUI.  Recording is on by default, but there's a c
 
 Having trouble? Ask questions on [netlogo-devel](http://groups.google.com/group/netlogo-devel).
 
-## To do
+## Done(-ish)
 
-for now we're mainly concerned with the fall 2012 ABM+ implementation
-
-how bad would it be if model runs this fall didn't have...?
-
-in descending priority (within sections too, not just a broad 3-level classification), we need:
-
-✓ = “done” = initial support up and running (take with grain of salt)  
-!! = coming soon
-
-### Very high
+### High
 
 * ✓ model run records to memory
 * ✓ GUI: scrubber with view and tick counter
@@ -48,38 +39,40 @@ in descending priority (within sections too, not just a broad 3-level classifica
 * ✓ model runs in memory are serialized to save RAM
 * ✓ recording optional (in case it causes problems)
 * ✓ save to disk
-
-### High
-
 * ✓ HubNet-compatible (can record HubNet activities)
 * ✓ load saved runs into GUI
 * ✓ model file included in saved run
-* merge onto master
-  * need to hide tab and turn off recording until it's requested from Tools menu
-* save to server (WISE? some Play server we build?)
-* Java Web Start
-
-### Upper Medium
-
-* ✓ breeds
-* ✓ drawing layer (inefficiently)
-* ✓ links (BEAGLE)
-* ✓ labels
 * ✓ sliders etc (state on setup only)
 * ✓ tick counter support (don't assume frames = ticks)
+* ✓ view:
+ * ✓ breeds
+ * ✓ drawing layer (inefficiently)
+ * ✓ links (BEAGLE)
+ * ✓ labels
+
+## Todo
+
+### High
+
+* WISE integration
+ * merge with signedjars work
+   * need to hide tab and turn off recording until it's requested from Tools menu
+ * save to server (WISE? some Play server we build?)
+ * Java Web Start
+* don't break when perspectives are used
+* monitors
 * plotting (final state)
 * plotting (all intermediate states too)
 * drawing layer (efficiently)
-
-### Lower Medium
-
 * text field for free entry of notes/annotations
-* annotations: attached numbered bookmarks with text to ticks of interests
 * multiple model runs from *current* model remain in memory and accessible
-* monitors
+
+### Medium
+
+* annotations: attached numbered bookmarks with text to ticks of interests
 * improve performance of (reverse) scrubbing / add big-step-forward, big-step-back buttons
 * multiple model runs from *previous* models opened remain in memory and accessible
-* perspectives
+* perspectives in view
 
 ### Low
 
@@ -110,4 +103,4 @@ in descending priority (within sections too, not just a broad 3-level classifica
   * make sure e.g. name collisions aren't fatal
 * tab or window?
  * Corey: tab is good
- * Corey: maybe make it tab #3, not #4?
+ * Corey: maybe make it tab #3, not #4?## Done
