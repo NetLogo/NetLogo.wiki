@@ -58,6 +58,7 @@ Having trouble? Ask questions on [netlogo-devel](http://groups.google.com/group/
  * save to server (WISE? some Play server we build?)
  * Java Web Start
 * don't break when perspectives are used
+* warn the user before they run out of memory
 * monitors
 * plotting (final state)
 * plotting (all intermediate states too)
