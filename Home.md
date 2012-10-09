@@ -45,6 +45,7 @@ as of July 2012
 
 ### Active
 
+ * [[NetLogo 5.1]] (all)
  * [[Model runs]] (Seth, Nicolas, Jason)
  * [[ABMPLUS Priorities]] (Jason)
  * [[WISE integration]] (Jason)
