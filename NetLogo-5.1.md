@@ -1,4 +1,4 @@
-This summarizes the changes that have been made on the `master` branch, as work towards a possible eventual NetLogo 5.1 release.
+This summarizes the changes that have been made on the `master` branch, as work towards a possible eventual NetLogo 5.1 release. (Nothing is set in stone yet about the version number, timing, feature set, or anything else about this.)
 
 See also https://github.com/NetLogo/NetLogo/issues?milestone=13&state=open
 
