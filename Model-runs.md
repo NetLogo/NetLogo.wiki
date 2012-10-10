@@ -93,7 +93,7 @@ There isn't (yet?) any special provision in either API making access especially 
    * need to hide tab and turn off recording until it's requested from Tools menu
  * save to server (WISE? some Play server we build?)
  * Java Web Start
-* don't break when perspectives are used
+* ✓ don't break when perspectives are used
 * warn the user before they run out of memory
 * monitors
 * plotting (final state)
