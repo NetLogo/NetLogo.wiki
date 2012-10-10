@@ -2,7 +2,7 @@ This summarizes the changes that have been made on the `master` branch, as work 
 
 See also https://github.com/NetLogo/NetLogo/issues?milestone=13&state=open
 
-Branches that we expect will get merged here: `signedjars`, `modelruns`, etc
+Branches that we expect will get merged here: `signedjars`, `modelruns`, `plotting-rewrite`, `scala-2.10`, etc
 
 features:
 
