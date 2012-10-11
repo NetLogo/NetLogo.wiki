@@ -89,6 +89,8 @@ There isn't (yet?) any special provision in either API making access especially 
 * ✓ don't break when perspectives are used
 * ✓ monitors
 
+## To do
+
 ### High
 
 * WISE integration
