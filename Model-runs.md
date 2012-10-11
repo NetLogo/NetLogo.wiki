@@ -65,7 +65,7 @@ The whole model runs GUI is in one file, [ReviewTab.scala](https://github.com/Ne
 
 There isn't (yet?) any special provision in either API making access especially convenient, but it's certainly possible and actually pretty straightforward to write code that accesses the model run in memory. Look in `App.app.tabs` to find an instance of `ReviewTab`. From there you can access the `ReviewTabState` which contains the current model run (`type Run = Seq[Array[Byte]]`). Calling `Serializer.fromBytes` on any of those `Array[Byte]`s will return an `Update` object representing one tick of the run.
 
-## Done(-ish)
+## Done as of last status meeting (Mon Oct 8)
 
 * ✓ model run records to memory
 * ✓ GUI: scrubber with view and tick counter
@@ -84,7 +84,10 @@ There isn't (yet?) any special provision in either API making access especially 
  * ✓ links (BEAGLE)
  * ✓ labels
 
-## Todo
+## Done more recently
+
+* ✓ don't break when perspectives are used
+* ✓ monitors
 
 ### High
 
@@ -93,9 +96,7 @@ There isn't (yet?) any special provision in either API making access especially 
    * need to hide tab and turn off recording until it's requested from Tools menu
  * save to server (WISE? some Play server we build?)
  * Java Web Start
-* ✓ don't break when perspectives are used
 * warn the user before they run out of memory
-* monitors
 * plotting (final state)
 * plotting (all intermediate states too)
 * text field for free entry of notes/annotations
