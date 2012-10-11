@@ -91,13 +91,16 @@ There isn't (yet?) any special provision in either API making access especially 
 
 ## To do
 
-### High
+### Very high
 
 * WISE integration
  * merge with signedjars work
    * need to hide tab and turn off recording until it's requested from Tools menu
  * save to server (WISE? some Play server we build?)
  * Java Web Start
+
+### High
+
 * warn the user before they run out of memory
 * plotting (final state)
 * plotting (all intermediate states too)
