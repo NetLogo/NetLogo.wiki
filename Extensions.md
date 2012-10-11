@@ -123,7 +123,7 @@ _by Charles Staelin_
 
 An extension for working with directories in NetLogo.
 
-Pathdir provides tools for finding the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories.
+Pathdir provides tools for finding the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories. Pathdir also allows one to find the size and modification date of files.
 
  * [info/downloads](http://sophia.smith.edu/~cstaelin/NetLogo/pathdir.html) (for NetLogo 5.0 and 4.1)
 
