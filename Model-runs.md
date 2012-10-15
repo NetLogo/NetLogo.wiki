@@ -111,6 +111,8 @@ There isn't (yet?) any special provision in either API making access especially 
 
 * drawing layer (efficiently)
 * annotations: attached numbered bookmarks with text to ticks of interests
+  * allow external code to retrieve the annotations related to a given time-range given in ticks
+  * allow external code to add an annotation at a specified time
 * improve performance of (reverse) scrubbing / add big-step-forward, big-step-back buttons
 * multiple model runs from *previous* models opened remain in memory and accessible
 * perspectives in view
