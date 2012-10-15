@@ -88,6 +88,7 @@ There isn't (yet?) any special provision in either API making access especially 
 
 * ✓ don't break when perspectives are used
 * ✓ monitors
+* ✓ warn the user before they run out of memory
 
 ## To do
 
@@ -101,7 +102,6 @@ There isn't (yet?) any special provision in either API making access especially 
 
 ### High
 
-* warn the user before they run out of memory
 * plotting (final state)
 * plotting (all intermediate states too)
 * text field for free entry of notes/annotations
