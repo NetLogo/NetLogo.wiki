@@ -89,6 +89,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * ✓ don't break when perspectives are used
 * ✓ monitors
 * ✓ warn the user before they run out of memory
+* ✓ text field for free entry of notes/annotations
 
 ## To do
 
@@ -104,7 +105,6 @@ There isn't (yet?) any special provision in either API making access especially 
 
 * plotting (final state)
 * plotting (all intermediate states too)
-* text field for free entry of notes/annotations
 * multiple model runs from *current* model remain in memory and accessible
 
 ### Medium
