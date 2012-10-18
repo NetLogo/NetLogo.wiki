@@ -18,6 +18,8 @@ coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=12
  * doc: Typo in documentation of max-pzcor  min-pzcor ([#224](https://github.com/NetLogo/NetLogo/issues/224))
  * bug: `mouse-inside?` Sometimes Gives False a Reading ([#226](https://github.com/NetLogo/NetLogo/issues/226))
 
+and perhaps also some models changes TBD?
+
 ## NetLogo 5.0.2
 
 July 27, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=11&state=closed)
