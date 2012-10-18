@@ -18,7 +18,7 @@ coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=12
  * doc: Typo in documentation of max-pzcor  min-pzcor ([#224](https://github.com/NetLogo/NetLogo/issues/224))
  * bug: `mouse-inside?` Sometimes Gives False a Reading ([#226](https://github.com/NetLogo/NetLogo/issues/226))
 
-and perhaps also some models changes TBD?
+and probably also some models changes TBD
 
 some proposed wording for the release announcement:
 
