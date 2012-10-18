@@ -20,6 +20,12 @@ coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=12
 
 and perhaps also some models changes TBD?
 
+some proposed wording for the release announcement:
+
+NetLogo 5.0.3 includes a fix to NetLogo applets to make them compatible with Java 7 on Mac OS X 10.7 and 10.8. A recent Software Update from Apple makes Java 7 the default Java version for applets, so many more users may now encounter the incompatibility in previous NetLogo versions. For their applets to work for all Mac users, applet authors will need to replace the NetLogoLite.jar on their web servers with the new JAR included with 5.0.3.
+
+NetLogo 5.0.3 does *not* contain a fix for the Mountain Lion compatibility issue described at http://ccl.northwestern.edu/netlogo/mountain-lion.shtml . A future 5.0.4 release will include a fix. In the meantime, you can still run any NetLogo version on Mountain Lion by following the instructions at that link.
+
 ## NetLogo 5.0.2
 
 July 27, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=11&state=closed)
