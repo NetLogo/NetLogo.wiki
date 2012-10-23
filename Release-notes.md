@@ -16,7 +16,8 @@ coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=12
  * bug: Locale Errors when opening Headless Model by means of Controlling API (locale=ES) ([#218](https://github.com/NetLogo/NetLogo/issues/218))
  * doc: user-message.html missing from docs/dict ([#221](https://github.com/NetLogo/NetLogo/issues/221))
  * doc: Typo in documentation of max-pzcor  min-pzcor ([#224](https://github.com/NetLogo/NetLogo/issues/224))
- * bug: `mouse-inside?` Sometimes Gives False a Reading ([#226](https://github.com/NetLogo/NetLogo/issues/226))
+ * bug: `mouse-inside?` sometimes gives spurious false reading ([#226](https://github.com/NetLogo/NetLogo/issues/226))
+ * bug: Problem with disabled buttons when using export-world/import-world ([#229](https://github.com/NetLogo/NetLogo/issues/229))
 
 and probably also some models changes TBD
 
