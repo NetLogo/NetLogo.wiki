@@ -4,7 +4,7 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.0.3
 
-coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=12&state=closed)
+October 25, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=12&state=closed)
 
  * enhancement: unbundle API documentation (Scaladoc) ([#194](https://github.com/NetLogo/NetLogo/issues/194))
  * bug: applet doesn't work on Java 7 on Lion and Mountain Lion ([#199](https://github.com/NetLogo/NetLogo/issues/199))
@@ -18,7 +18,9 @@ coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=12
  * doc: Typo in documentation of max-pzcor  min-pzcor ([#224](https://github.com/NetLogo/NetLogo/issues/224))
  * bug: `mouse-inside?` sometimes gives spurious false reading ([#226](https://github.com/NetLogo/NetLogo/issues/226))
  * bug: Problem with disabled buttons when using export-world/import-world ([#229](https://github.com/NetLogo/NetLogo/issues/229))
-
+ * models: new BEAGLE Evolution models: DNA Protein Synthesis ([#230](https://github.com/NetLogo/NetLogo/issues/230))
+ * models: new Connected Chemistry model: Reversible Reaction ([#231](https://github.com/NetLogo/NetLogo/issues/231))
+ * models: Unverified models reviewed and updated to Sample Models: Flocking Vee Formations, GasLab Circular Particles, Language Change, Perceptron ([#232](https://github.com/NetLogo/NetLogo/issues/232))
 and probably also some models changes TBD
 
 some proposed wording for the release announcement:
