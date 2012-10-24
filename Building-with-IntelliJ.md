@@ -95,7 +95,7 @@ On Mac OS X, use Java 1.6.  (The 1.4 and 1.5 directories are fakes, and 1.7 prob
 
 ## Running and debugging
 
-Don't forget to run the command line build (`make`) first before trying to build and run with IntelliJ.
+Don't forget to run the command line build (`sbt all`) first before trying to build and run with IntelliJ.
 
 ### Building
 

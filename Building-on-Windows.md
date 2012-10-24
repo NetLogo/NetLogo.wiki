@@ -18,7 +18,7 @@ The first obstacle that needs to be overcome is Windows' lack of a nice POSIX la
 
     * _git_ - For the initial cloning of the code repository; for version control of any commits/local code updates that you do; to be used by the build system for keeping things up to date; to be used diagnostically by some tests
 
-    * _make_ - For interpreting makefiles (which are the crux of NetLogo's build system)
+    * _make_ - For interpreting makefiles (which some extensions are still built with)
 
     * _python_ - For running some of the scripts that go off during the build
 

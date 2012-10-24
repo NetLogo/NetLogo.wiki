@@ -38,7 +38,7 @@ Both the model and the client should have a plot named plotname. The plot can th
 
 Every model in the models library needs a PNG preview image. This image is used in the Models Library window. The preview image should have the same name, and live in the same directory, as the model, but extension `.png` instead of `.nlogo`.
 
-NetLogo can automatically generate preview images for models.  In the GUI, `__make-preview` makes a new preview image for the currently loaded model. From the command line, `make previews` redoes the whole models library and `make preview` can be used to remake a single preview.
+NetLogo can automatically generate preview images for models.  In the GUI, `__make-preview` makes a new preview image for the currently loaded model. From the command line, `sbt previews` redoes the whole models library and `sbt preview` can be used to remake a single preview.
 
 By default, NetLogo generates a preview image by executing `random-seed 0 setup repeat 75 [ go ]`, and then exporting the contents of the 2D view. You can specify custom preview commands for a particular model by hand-editing the model file and putting your custom preview commands in the section near the end right after the NetLogo version.  (Even if you specify custom commands, NetLogo still does `random-seed 0` before running them, so you don't need to set the random seed yourself unless you don't like 0.)
 
@@ -76,7 +76,7 @@ The features that follow are probably only of interest to Scala/Java developers.
 
 ### Applets/embedding
 
-You can test `org.nlogo.lite.AppletPanel` (used in applets and embedding) by double clicking `NetLogoLite.jar` or running `make golite`; you'll get a file chooser dialog to pick a model; of course this doesn't catch all bugs that might occur when actually embedded in an applet or application, but it's helpful for some kinds of testing.
+You can test `org.nlogo.lite.AppletPanel` (used in applets and embedding) by double clicking `NetLogoLite.jar` or running `sbt run-main org.nlogo.lite.AppletPanel`; you'll get a file chooser dialog to pick a model; of course this doesn't catch all bugs that might occur when actually embedded in an applet or application, but it's helpful for some kinds of testing.
 
 If you pass a model path (relative or absolute) on the command line, that model will be opened.
 
@@ -119,12 +119,11 @@ Model checksums make sure that when we change NetLogo, we don't inadvertently ch
 
  * The file `test/modelchecks.txt` has a list of models and checksums. The first column is the model name; the second column is the checksum of the world after running the model's preview commands, and the third column is the checksum of the contents of the 2D view after running the model's preview commands. 
 
- * To check current checksums against the values saved in `modelchecks.txt`, type `make test-checksums`
+ * To check current checksums against the values saved in `modelchecks.txt`, type `sbt test-checksums`
 
- * `make checksum` adds an entry for a new model, or updates the entry of a model in `modelchecks.txt`. It runs the preview commands for the model and calculates both a checksum of the world and of the contents of the view. Type, for example, 
-  make checksum ARGS="models/Sample\ Models/Biology/Wolf\ Sheep\ Predation.nlogo"
+ * `sbt checksum` adds an entry for a new model, or updates the entry of a model in `modelchecks.txt`. It runs the preview commands for the model and calculates both a checksum of the world and of the contents of the view. Type, for example, in sbt, `checksum "models/Sample\ Models/Biology/Wolf Sheep Predation.nlogo"`
 
- * To generate new checksums for the entire library, type `make checksums`
+ * To generate new checksums for the entire library, type `sbt all-checksums`
 
 ### HubNet stuff
 

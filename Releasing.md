@@ -110,8 +110,8 @@ critical checks, never to be skipped for any external release:
 
 - did nightly.sh pass?
 - run tests:
-  - "make integrate" on a Mac
-  - "make integrate" on Windows
+  - `./nightly.sh` on a Mac
+  - `./nightly.sh` on Windows
   - (ok to skip Linux if Bitten passed)
 - add new team members if any to resources/system/about.txt
 - think: are there any legal issues around the release?  e.g. any
@@ -199,9 +199,9 @@ checks on models:
 - make sure no models use "show", "type", or "print";
   you can test this by removing _show, _type, and _print from
   resources/system/tokens.txt, then running
-  make test1 TEST=headless.TestCompileAll
-- make test-checksums  [if Bitten did this already that's fine]
-- make test-checksums3d  [if Bitten did this already that's fine]
+  sbt 'test-only *TestCompileAll'
+- `sbt test-checksums`  [if Bitten did this already that's fine]
+- `sbt threed test-checksums`  [if Bitten did this already that's fine]
 
 checks on docs:
 - bin/findundocumentedprims.py
@@ -232,7 +232,7 @@ checks on software:
   a hurry)
 - does everything work? even extras like shapes editor,
   BehaviorSpace, system dynamics modeler, 3D, sound...
-- build the jars (use "make alljars");
+- build the jars (use `sbt package`);
   check lite jar to make sure it hasn't swollen unreasonably
   in size since the last build (maybe even look at the contents
   to see if there are class files there that shouldn't be there)
@@ -258,7 +258,7 @@ If you want the release to work on Java 5 (including Mac OS X 10.5):
 
 For 5.0.x releases, substitute the `5.0.x` branch for `master`.
 
-Run `make` (5.0.x) or `./sbt all` (master).
+Run `./sbt all`.
 
 Run `bin/release.sh`.
 

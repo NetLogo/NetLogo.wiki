@@ -162,9 +162,9 @@ To create an extension's JAR file, first compile your classes as usual, either f
 
 **Important:** You must add `NetLogo.jar` (from the NetLogo distribution) to your classpath when compiling, and the lib directory must be accessible in the same location as `NetLogo.jar`.
 
-Each of our sample extensions on GitHub includes a command-line build in a Makefile, invoked with the `make` command.
+Each of our sample extensions on GitHub includes a command-line build, invoked with the `sbt package` or `make` command.
 
-Here's an example of how compiling your extension might look from the command line if you aren't using our Makefile:
+Here's an example of how compiling your extension might look from the command line if you aren't using sbt or make:
 
 ```text
 $ mkdir -p classes     # create the classes subfolder if it does not exist
