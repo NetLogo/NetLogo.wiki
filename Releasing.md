@@ -47,7 +47,7 @@ If this is for public release, construct the release notes from GitHub Issues by
 
 Note that this depends on having issues that are complete and accurate. Developers are very strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.
 
-Then, add any changes to the Models Library.  The issue script won't help you with this. An easy way to see what models are new is to look at the diffs in `models/legal.txt`, and look at the git log in the models repo. The release notes don't need to include every little models twea, but if a bad bug in an existing model was fixed, that's worth mentioning.
+Then, add any changes to the Models Library.  The issue script won't help you with this. An easy way to see what models are new is to look at the diffs in `models/legal.txt`, and look at the git log in the models repo. The release notes don't need to include every little models tweak, but if a bad bug in an existing model was fixed, that's worth mentioning.
 
 Also add the release to `docs/versions.html`, but only include the most significant changes. It's sufficient to have all the gory details in the wiki; they don't need to be in the User Manual too. For bugs, a simple `various bugfixes` is usually enough here.
 
