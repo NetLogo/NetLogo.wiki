@@ -6,7 +6,7 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 October 25, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=12&state=closed)
 
- * enhancement: unbundle API documentation (Scaladoc) ([#194](https://github.com/NetLogo/NetLogo/issues/194))
+ * unbundle API documentation (Scaladoc) ([#194](https://github.com/NetLogo/NetLogo/issues/194))
  * bug: applet doesn't work on Java 7 on Lion and Mountain Lion ([#199](https://github.com/NetLogo/NetLogo/issues/199))
  * bug: can't load widgets containing long strings ([#200](https://github.com/NetLogo/NetLogo/issues/200))
  * bug: taking the mean of an empty list should give a better error message ([#201](https://github.com/NetLogo/NetLogo/issues/201))
@@ -21,7 +21,6 @@ October 25, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milesto
  * models: new BEAGLE Evolution models: DNA Protein Synthesis ([#230](https://github.com/NetLogo/NetLogo/issues/230))
  * models: new Connected Chemistry model: Reversible Reaction ([#231](https://github.com/NetLogo/NetLogo/issues/231))
  * models: Unverified models reviewed and updated to Sample Models: Flocking Vee Formations, GasLab Circular Particles, Language Change, Perceptron ([#232](https://github.com/NetLogo/NetLogo/issues/232))
-and probably also some models changes TBD
 
 ## NetLogo 5.0.2
 
