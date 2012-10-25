@@ -18,7 +18,7 @@ October 25, 2012 - [milestone](https://github.com/NetLogo/NetLogo/issues?milesto
  * doc: Typo in documentation of max-pzcor  min-pzcor ([#224](https://github.com/NetLogo/NetLogo/issues/224))
  * bug: `mouse-inside?` sometimes gives spurious false reading ([#226](https://github.com/NetLogo/NetLogo/issues/226))
  * bug: Problem with disabled buttons when using export-world/import-world ([#229](https://github.com/NetLogo/NetLogo/issues/229))
- * models: new BEAGLE Evolution models: DNA Protein Synthesis ([#230](https://github.com/NetLogo/NetLogo/issues/230))
+ * models: new BEAGLE Evolution model: DNA Protein Synthesis ([#230](https://github.com/NetLogo/NetLogo/issues/230))
  * models: new Connected Chemistry model: Reversible Reaction ([#231](https://github.com/NetLogo/NetLogo/issues/231))
  * models: Unverified models reviewed and updated to Sample Models: Flocking Vee Formations, GasLab Circular Particles, Language Change, Perceptron ([#232](https://github.com/NetLogo/NetLogo/issues/232))
 
