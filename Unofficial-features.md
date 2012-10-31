@@ -38,7 +38,7 @@ Both the model and the client should have a plot named plotname. The plot can th
 
 Every model in the models library needs a PNG preview image. This image is used in the Models Library window. The preview image should have the same name, and live in the same directory, as the model, but extension `.png` instead of `.nlogo`.
 
-NetLogo can automatically generate preview images for models.  In the GUI, `__make-preview` makes a new preview image for the currently loaded model. From the command line, `sbt previews` redoes the whole models library and `sbt preview` can be used to remake a single preview.
+NetLogo can automatically generate preview images for models.  In the GUI, `__make-preview` makes a new preview image for the currently loaded model. From the command line, `./sbt all-previews` redoes the whole models library and `./sbt preview` can be used to remake a single preview.
 
 By default, NetLogo generates a preview image by executing `random-seed 0 setup repeat 75 [ go ]`, and then exporting the contents of the 2D view. You can specify custom preview commands for a particular model by hand-editing the model file and putting your custom preview commands in the section near the end right after the NetLogo version.  (Even if you specify custom commands, NetLogo still does `random-seed 0` before running them, so you don't need to set the random seed yourself unless you don't like 0.)
 
