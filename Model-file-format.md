@@ -65,6 +65,7 @@ max-pycor
 ?
 ?
 tick counter label name
+frame rate
 ```
 
 Information about each interface widget follows after a single blank line. They are each separated by blank lines. The whole section ends with a blank line.
