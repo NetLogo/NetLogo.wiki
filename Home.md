@@ -37,6 +37,7 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
  * [[Code formatting]]
  * [[Continuous integration]] (Jenkins)
  * [[Benchmarking]]
+ * [[Preparing the Models Library for release]]
  * [[Releasing]]
 
 ## Projects
