@@ -90,6 +90,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * ✓ monitors
 * ✓ warn the user before they run out of memory
 * ✓ text field for free entry of notes/annotations
+* ✓ hide tab and turn off recording until it's requested from Tools menu
 
 ## To do
 
@@ -97,7 +98,6 @@ There isn't (yet?) any special provision in either API making access especially 
 
 * WISE integration
  * merge with signedjars work
-   * need to hide tab and turn off recording until it's requested from Tools menu
  * save to server (WISE? some Play server we build?)
  * Java Web Start
 
