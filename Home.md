@@ -47,19 +47,19 @@ as of July 2012
 ### Active
 
  * [[NetLogo 5.1]] (all)
- * [[Model runs]] (Seth, Nicolas, Jason)
+ * [[Model runs]] (Nicolas) (was: Seth)
  * [[ABMPLUS Priorities]] (Jason)
  * [[WISE integration]] (Jason)
+ * [[Web Interface]] (Jason) (was: Philip)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
+ * [[Video extension]] (Jason) (was: Sam)
 
 ### On hold
 
- * [[Plugins API]] (Seth)
  * [[Data Games export]] (Seth)
  * [[Potential speedups]] (Seth)
- * [[Internationalization]] (Josh, Dhrumil)
- * [[Web Interface]] (Jason, Philip)
- * [[Video Extension]] (Jason, Sam)
+ * [[Plugins API]] (was: Seth)
+ * [[Internationalization]] (was: Josh, Dhrumil)
 
 ### Completed
 
