@@ -49,7 +49,7 @@ as of November 2012
  * [[NetLogo 5.1]] (all)
  * [InquirySpace](http://concord.org/projects/inquiryspace) (Seth, Bryan)
  * Tortoise (Seth)
- * [[Teletortoise]] (Jason, Bryan)
+ * [Teletortoise](https://github.com/NetLogo/Teletortoise) (Jason, Bryan)
  * [[Model runs]] (Nicolas) (was: Seth)
  * [[ABMPLUS Priorities]] (Jason)
  * [[WISE integration]] (Jason)
