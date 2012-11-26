@@ -1,3 +1,9 @@
+## Status
+
+(this page and project are obsolete as they have been subsumed into [Teletortoise](https://github.com/NetLogo/Teletortoise))
+
+## Description
+
 This interface mimics the NetLogo interface, and currently runs in Chrome, Firefox, and Internet Explorer 9.
 It is implemented with Javascript, though soon this will be converted to Coffescript.  It makes use of the paper.js drawing library and the HTML5 canvas element.
 
