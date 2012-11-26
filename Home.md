@@ -42,15 +42,17 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
 
 ## Projects
 
-as of July 2012
+as of November 2012
 
 ### Active
 
  * [[NetLogo 5.1]] (all)
+ * [InquirySpace](http://concord.org/projects/inquiryspace) (Seth, Bryan)
+ * Tortoise (Seth)
+ * [[Teletortoise]] (Jason, Bryan)
  * [[Model runs]] (Nicolas) (was: Seth)
  * [[ABMPLUS Priorities]] (Jason)
  * [[WISE integration]] (Jason)
- * [[Web Interface]] (Jason) (was: Philip)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
  * [[Video extension]] (Jason) (was: Sam)
 
@@ -66,6 +68,7 @@ as of July 2012
  * [[Implementation notes: Tasks]] (Seth, Josh)
  * [[Plotting redesign for 5.0]] (Josh)
  * [[Transparency in 3D]] (Sergey)
+ * [[Web Interface]] prototype (Philip, Jason)
 
 ### Defunct?
 
