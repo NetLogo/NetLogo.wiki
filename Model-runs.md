@@ -91,6 +91,10 @@ There isn't (yet?) any special provision in either API making access especially 
 * ✓ warn the user before they run out of memory
 * ✓ text field for free entry of notes/annotations
 * ✓ hide tab and turn off recording until it's requested from Tools menu
+* ✓ multiple model runs from *current* model remain in memory and accessible
+* ✓ naming of runs (kind of: they can be renamed when saved)
+* ✓ improve performance of (reverse) scrubbing / add big-step-forward, big-step-back buttons
+* ✓ multiple model runs from *previous* models opened remain in memory and accessible
 
 ## To do
 
@@ -105,7 +109,6 @@ There isn't (yet?) any special provision in either API making access especially 
 
 * plotting (final state)
 * plotting (all intermediate states too)
-* multiple model runs from *current* model remain in memory and accessible
 
 ### Medium
 
@@ -113,13 +116,10 @@ There isn't (yet?) any special provision in either API making access especially 
 * annotations: attached numbered bookmarks with text to ticks of interests
   * allow external code to retrieve the annotations related to a given time-range given in ticks
   * allow external code to add an annotation at a specified time
-* improve performance of (reverse) scrubbing / add big-step-forward, big-step-back buttons
-* multiple model runs from *previous* models opened remain in memory and accessible
 * perspectives in view
 
 ### Low
 
-* naming of runs
 * output area
 * sliders etc (live update on scrub)
 * buttons pop up and down
