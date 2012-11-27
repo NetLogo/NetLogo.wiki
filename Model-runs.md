@@ -59,7 +59,7 @@ We have leveraged the existing NetLogo regression testing infrastructure to test
 
 ### GUI
 
-The whole model runs GUI is in one file, [ReviewTab.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/src/main/org/nlogo/app/ReviewTab.scala). The `ReviewTab` class has the GUI layouts. Most of the interesting logic is in the `ReviewTabState` class which serves as an intermediary between the GUI code and the underlying mirroring code.
+The whole model runs GUI is in two files, [ReviewTab.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/src/main/org/nlogo/app/ReviewTab.scala) and [ReviewTabState.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/src/main/org/nlogo/app/ReviewTabState.scala). The `ReviewTab` class has the GUI layouts. Most of the interesting logic is in the `ReviewTabState` class which serves as an intermediary between the GUI code and the underlying mirroring code.
 
 ### Access from APIs
 
