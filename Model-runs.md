@@ -101,11 +101,11 @@ There isn't (yet?) any special provision in either API making access especially 
 ### Very high
 
 * WISE integration
- * merge with signedjars work
- * save to server
-   * First target the Play server we built. The assumption is that the integration with the actual WISE server will work in a very similar way once it becomes possible.
-   * Could work through an extension that bridges model-runs stuff with the web extension.
- * Java Web Start
+    * merge with signedjars work
+    * save to server
+        * First target the Play server we built. The assumption is that the integration with the actual WISE server will work in a very similar way once it becomes possible.
+        * Could work through an extension that bridges model-runs stuff with the web extension.
+  * Java Web Start
 
 ### High
 
