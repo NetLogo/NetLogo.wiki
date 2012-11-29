@@ -148,5 +148,6 @@ There isn't (yet?) any special provision in either API making access especially 
   * will this even be possible, RAM-wise?
   * make sure e.g. name collisions aren't fatal
 * tab or window?
- * Corey: tab is good
- * Corey: maybe make it tab #3, not #4?## Done
+    * Corey: tab is good
+    * <s>Corey: maybe make it tab #3, not #4?## Done</s>
+        * The fact that the tab is hidden until requested makes this inconvenient. It would have to insert itself between *Info* and *Code*, and the numbering of these two would change. Tab #4 it is.
