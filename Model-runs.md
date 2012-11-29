@@ -102,20 +102,23 @@ There isn't (yet?) any special provision in either API making access especially 
 
 * WISE integration
  * merge with signedjars work
- * save to server (WISE? some Play server we build?)
+ * save to server
+   * First target the Play server we built. The assumption is that the integration with the actual WISE server will work in a very similar way once it becomes possible.
+   * Could work through an extension that bridges model-runs stuff with the web extension.
  * Java Web Start
 
 ### High
 
-* plotting (final state)
-* plotting (all intermediate states too)
+* plotting (including all intermediate states)
 
 ### Medium
 
-* drawing layer (efficiently)
 * annotations: attached numbered bookmarks with text to ticks of interests
   * allow external code to retrieve the annotations related to a given time-range given in ticks
   * allow external code to add an annotation at a specified time
+* drawing layer (efficiently)
+  * requires event sourcing the drawing actions like we did for plot actions
+  * to keep in mind: will this have an impact on HubNet drawing layer mirroring?
 * perspectives in view
 
 ### Low
