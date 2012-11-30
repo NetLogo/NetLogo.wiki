@@ -25,7 +25,7 @@ Here's how to build and run the branch:
 
 The last command should launch the GUI.  It's also the only command you need to repeat in order to launch it again.
 
-Note the new Review tab in the GUI.  Recording is on by default, but there's a checkbox to turn it off.
+To turn on recording, enable the Review tab from the Tools menu.
 
 Having trouble? Ask questions on [netlogo-devel](http://groups.google.com/group/netlogo-devel).
 
