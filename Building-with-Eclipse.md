@@ -40,3 +40,24 @@ That's all there is to it.
 
 ## For the 5.1 branch
 
+Things are a bit messier in 5.1 because of the main/headless subproject split. We'll assume that you have the `master` branched cloned in `~/workspace/nl.master` and compiling with sbt. We are going to have to create two separate Eclipse projects: one for the "main" NetLogo project (basically, the one with all the GUI stuff) and one for the "headless" NetLogo project (actually the core NetLogo engine). We'll name those projects `nl.master` and `nl.master.headless` in Eclipse.
+
+Go to your `~/workspace/nl.master` directory and run:
+
+`./sbt "eclipse skip-parents=false"`
+
+Notice the use of the `skip-parents=false` option. If you don't specify that, sbteclipse will generate only the `headless` subproject. (You can find more details about that in the [sbteclipse documentation](https://github.com/typesafehub/sbteclipse/wiki/Using-sbteclipse).)
+
+If everything worked correctly, sbt should tell you:
+```
+[info] Successfully created Eclipse project files for project(s):
+[info] headless
+[info] NetLogo
+```
+
+The next step is to import both projects into Eclipse. In Eclipse, choose **File / Import... / General / Existing Projects Into Workspace**. If you select `~/workspace/nl.master` as the root directory, Eclipse should offer you to import a project named `nl.master`. That's good. Do that.
+
+You will get a bunch of compile errors when Eclipse tries to build the newly imported project, but that is normal. Ignore that for now.
+
+it is now time to import the `headless` subproject. Again, select **File / Import... / General / Existing Projects Into Workspace**, but this time, choose `~/workspace/nl.master/headless` as the root directory. This time, it will offer you to import a project named `headless`. That is, of course, the one you want. Once it is imported, you should probably change the name (**File / Rename...**) to something like `nl.master.headless`, or whatever you prefer.
+
