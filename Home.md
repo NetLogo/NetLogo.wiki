@@ -26,6 +26,7 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
  * [[Building]]
   * [[Building on Windows]]
   * [[Building with IntelliJ]]
+  * [[Building with Eclipse]]
  * [[Architecture]]
   * [[core branch]]
   * [[Package guide]]
