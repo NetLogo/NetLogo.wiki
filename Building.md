@@ -111,7 +111,7 @@ All of our automated tests use the ScalaTest test framework.
 
 ## IDEs
 
-Files for building with IntelliJ IDEA are included.  See [[Building with IntelliJ]].  This supplements the command-line build rather than replacing it; you still need to run SBT in order to do the initial build.
+Files for building with IntelliJ IDEA are included.  See [[Building with IntelliJ]].  This supplements the command-line build rather than replacing it; you still need to run SBT in order to do the initial build. The same can be said for [[Building with Eclipse]].
 
 ## Version control
 
