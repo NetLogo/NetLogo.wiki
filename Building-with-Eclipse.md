@@ -24,6 +24,14 @@ They are, however, fairly easy to generate for a given project if you use the [s
 
 The procedure for generating the NetLogo project files is different depending on the version of NetLogo that you want to build, because NetLogo got split into two different sbt projects on the 5.1 branch (a "main" project, and a "headless" subproject, or however we end up naming it). The 5.0.x branch was one big project. We'll start with that.
 
+The following instructions will assumed that you have already cloned a NetLogo branch and that you have the sbt build working. See [[Building]] if that is not yet the case.
+
 ## For the 5.0.x branch
+
+Go to your main repo directory and ask sbt to run the `eclipse` command:
+
+`./sbt eclipse`
+
+This will generate both the Eclispe `.project` and `.classpath` files based on the sbt definition of the NetLogo project. Next, go into Eclipse and choose **File / Import... / General / Existing Projects Into Workspace**. Choose your main repo directory as the projects root directory. Eclipse should find the project files and import NetLogo as a perfectly working Eclipse project. That's all there is to it.
 
 ## For the 5.1 branch
