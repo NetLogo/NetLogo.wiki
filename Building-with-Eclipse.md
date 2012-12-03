@@ -32,6 +32,11 @@ Go to your main repo directory and ask sbt to run the `eclipse` command:
 
 `./sbt eclipse`
 
-This will generate both the Eclispe `.project` and `.classpath` files based on the sbt definition of the NetLogo project. Next, go into Eclipse and choose **File / Import... / General / Existing Projects Into Workspace**. Choose your main repo directory as the projects root directory. Eclipse should find the project files and import NetLogo as a perfectly working Eclipse project. That's all there is to it.
+This will generate both the Eclipse `.project` and `.classpath` files based on the sbt definition of the NetLogo project. Next, go into Eclipse and choose **File / Import... / General / Existing Projects Into Workspace**. Choose your main repo directory as the projects root directory. Eclipse should find the project files and import NetLogo as a perfectly working Eclipse project.
+
+You may get a few "The serializable class  does not declare a static final serialVersionUID field of type long" warnings, but you can disable those in the **Java Compiler** section of your Eclipse project properties if they bother you.
+
+That's all there is to it.
 
 ## For the 5.1 branch
+
