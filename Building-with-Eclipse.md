@@ -59,7 +59,7 @@ The next step is to import both projects into Eclipse. In Eclipse, choose **File
 
 You will get a bunch of compile errors when Eclipse tries to build the newly imported project, but that is normal. Ignore that for now.
 
-it is now time to import the `headless` subproject. Again, select **File / Import... / General / Existing Projects Into Workspace**, but this time, choose `~/workspace/nl.master/headless` as the root directory. This time, it will offer you to import a project named `headless`. That is, of course, the one you want. Once it is imported, you should probably change the name (using **File / Rename...**) to something like `nl.master.headless`, or whatever you prefer.
+It is now time to import the `headless` subproject. Again, select **File / Import... / General / Existing Projects Into Workspace**, but this time, choose `~/workspace/nl.master/headless` as the root directory. This time, it will offer you to import a project named `headless`. That is, of course, the one you want. Once it is imported, you should probably change the name (using **File / Rename...**) to something like `nl.master.headless`, or whatever you prefer.
 
 The last step will be to manually edit your `nl.master.headless/.classpath` file. This is because the classpath entries in the sbt definition of the headless subproject use relative paths. Eclipse interprets relative paths in its own special way, and in this context, it does not work.
 
@@ -100,7 +100,7 @@ Both projects should now build correctly (albeit with a few warnings that you ca
 
 # Compiling with Eclipse vs. TestCompileBenchmarks
 
-If you compile NetLogo with Eclipse and you then run the unit tests with `./sbt test`, you may notice that the `TestCompileBenchmarks` is failing.
+If you compile NetLogo with Eclipse and you then run the unit tests with `./sbt test`, you may notice that the `TestCompileBenchmarks` test is failing.
 
 Here is what is happening:
 
