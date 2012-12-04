@@ -611,3 +611,63 @@ hmm, maybe asks of a single agent could be run in exclusive mode?
  - mostly it's just the slowness of calling all the _perform methods,
    it seems
 ```
+
+```
+
+do this sooner rather than later:
+https://ccl.northwestern.edu/internal/wiki/index.php/Speedup_ideas#In__ask.perform.28.29.2C_don.27t_construct_one-agent_agentsets
+
+don't forget checkAgentType() -- big speedup there. well,
+maybe only 5%? 5% is pretty good though!
+
+could we optimize our own "byte code"?  e.g. replace gotos to dones with
+dones...  I bet I could think of more such optimizations. these would
+synergize with Forrest's work.
+
+we should optimize "patches with [distancexy < " like in-radius is
+optimized
+also need to optimize "patches with [distance myself < ..."
+do both < and <=, and the reverse forms... yuk
+what if the ".." depends on the other patch?  huge yukkkkk
+
+TreeAgentSet uses a TreeMap instead of a TreeSet even though the only
+reason we ever need a Map is to do lookups on who number in the set of
+all turtles -- never any other set.  do we care? is it important?
+should we change TreeMap to TreeSet and then make other provisions for
+doing lookup by who number?  (in theory we could write our own thing
+that walked the tree and found the right turtle in O(log n) time without
+having an actual key object in hand, but can we do that without having
+access to TreeSet internals?)
+
+the comment in TreeAgentSet says
+"we use a tree map here so that regardless of what order the turtles
+are put in they come out in the same order (by who number) otherwise
+we get different results after an import and export."  if the only
+time we need the turtles in order is at export time, then surely
+we could just sort them at export time if we needed to..?  then maybe
+we wouldn't need a tree at all, a hash table would do fine
+
+generator stuff:
+- the generator has to generate the polymorphic
+  sort.report() instead of the AgentSet one, even
+  though the return type of OF is known in this case.
+  how hard would it be to do that much type inference,
+  at least?
+    sort [my-in-links] of turtle 0 => []
+- are we slowing it down by doing too much *inlining*?  e.g. of really
+  long perform/report methods
+
+use a quadtree to speed up arbitrary agent/agent distance calculations
+in NetLogo?
+
+do we have an inefficiency where fdinternal calls jump(0) after counting
+down from the input to fd?  no, but it does call _fdinternal.perform()
+one extra unneeded time
+
+add optimized forms of OF? (e.g. _ofdouble? but _ofdouble is hard because of the polymorphism)
+
+the way repeat is implemented assumes we're running parallel -- if we
+weren't we wouldn't need a stack -- maybe should check and implement
+differently if running w/o-i.  and maybe there are other similar
+commands that could also be sped up.
+```
