@@ -1,4 +1,4 @@
-Right now, this page is relatively incomplete. If you have questions regarding the use of NetLogo with Eclipse, please direct them to the [netlogo-devel](https://groups.google.com/forum/#!forum/netlogo-devel) group and, hopefully, discussions that happen there will serve as a basis for updating this page. Or if you have anything that you would like to add directly to this this page, then by all means, please do!
+If you have questions regarding the use of NetLogo with Eclipse, please direct them to the [netlogo-devel](https://groups.google.com/forum/#!forum/netlogo-devel) group and, hopefully, discussions that happen there will serve as a basis for updating this page. Or if you have anything that you would like to add directly to this this page, then by all means, please do!
 
 # Getting Eclipse and the Scala IDE
 
