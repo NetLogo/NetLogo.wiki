@@ -59,5 +59,40 @@ The next step is to import both projects into Eclipse. In Eclipse, choose **File
 
 You will get a bunch of compile errors when Eclipse tries to build the newly imported project, but that is normal. Ignore that for now.
 
-it is now time to import the `headless` subproject. Again, select **File / Import... / General / Existing Projects Into Workspace**, but this time, choose `~/workspace/nl.master/headless` as the root directory. This time, it will offer you to import a project named `headless`. That is, of course, the one you want. Once it is imported, you should probably change the name (**File / Rename...**) to something like `nl.master.headless`, or whatever you prefer.
+it is now time to import the `headless` subproject. Again, select **File / Import... / General / Existing Projects Into Workspace**, but this time, choose `~/workspace/nl.master/headless` as the root directory. This time, it will offer you to import a project named `headless`. That is, of course, the one you want. Once it is imported, you should probably change the name (using **File / Rename...**) to something like `nl.master.headless`, or whatever you prefer.
 
+The last step will be to manually edit your `nl.master.headless/.classpath` file. This is because the classpath entries in the sbt definition of the headless subproject use relative paths. Eclipse interprets relative paths in its own special way, and in this context, it does not work.
+
+The generated `.classpath` file looks something like:
+
+```
+<classpath>
+  <classpathentry output="target/classes" path="src/main" kind="src"></classpathentry>
+  <classpathentry output="target/test-classes" path="src/test" kind="src"></classpathentry>
+  <classpathentry path="../lib_managed/jars/asm/asm-all/asm-all-3.3.1.jar" kind="lib"></classpathentry>
+  <classpathentry path="../lib_managed/jars/org.picocontainer/picocontainer/picocontainer-2.13.6.jar" kind="lib"></classpathentry>
+  <classpathentry kind="con" path="org.scala-ide.sdt.launching.SCALA_CONTAINER"></classpathentry>
+  <classpathentry path="../lib_managed/jars/org.jmock/jmock/jmock-2.5.1.jar" kind="lib"></classpathentry>
+  <!-- A BUNCH OF OTHER ENTRIES -->
+  <classpathentry path="../lib_managed/jars/org.scalatest/scalatest_2.9.2/scalatest_2.9.2-1.8.jar" kind="lib"></classpathentry>
+  <classpathentry path="org.eclipse.jdt.launching.JRE_CONTAINER" kind="con"></classpathentry>
+  <classpathentry path="bin" kind="output"></classpathentry>
+</classpath>
+```
+What you need to do is simply to replace every occurrence of `..` with `/nl.master` (or whatever you named your main project). Note that Eclipse interprets `/` as being the root of its workspace, not the root of your file system. In any case, you should end up with something like:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+  <classpathentry kind="src" output="target/classes" path="src/main"/>
+  <classpathentry kind="src" output="target/test-classes" path="src/test"/>
+  <classpathentry kind="lib" path="/nl.master/lib_managed/jars/asm/asm-all/asm-all-3.3.1.jar"/>
+  <classpathentry kind="lib" path="/nl.master/lib_managed/jars/org.picocontainer/picocontainer/picocontainer-2.13.6.jar"/>
+  <classpathentry kind="con" path="org.scala-ide.sdt.launching.SCALA_CONTAINER"/>
+  <classpathentry kind="lib" path="/nl.master/lib_managed/jars/org.jmock/jmock/jmock-2.5.1.jar"/>
+  <!-- A BUNCH OF OTHER ENTRIES -->
+  <classpathentry kind="lib" path="/nl.master/lib_managed/jars/org.scalatest/scalatest_2.9.2/scalatest_2.9.2-1.8.jar"/>
+  <classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+  <classpathentry kind="output" path="bin"/>
+</classpath>
+```
