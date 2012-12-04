@@ -82,7 +82,6 @@ The generated `.classpath` file looks something like:
 What you need to do is simply to replace every occurrence of `..` with `/nl.master` (or whatever you named your main project). Note that Eclipse interprets `/` as being the root of its workspace, not the root of your file system. In any case, you should end up with something like:
 
 ```
-<?xml version="1.0" encoding="UTF-8"?>
 <classpath>
   <classpathentry kind="src" output="target/classes" path="src/main"/>
   <classpathentry kind="src" output="target/test-classes" path="src/test"/>
@@ -96,3 +95,5 @@ What you need to do is simply to replace every occurrence of `..` with `/nl.mast
   <classpathentry kind="output" path="bin"/>
 </classpath>
 ```
+
+Both projects should now build correctly (albeit with a few warnings that you can disable in your Eclipse project properties' **Java Compiler** section).
