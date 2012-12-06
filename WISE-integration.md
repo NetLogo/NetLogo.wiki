@@ -1,4 +1,4 @@
-At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abmplus/) grant, we are building support for NetLogo to be used in the context of the [WISE4 environment](https://github.com/WISE-Community/WISE/wiki).
+At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abmplus/) grant (aka ModelSim), we are building support for NetLogo to be used in the context of the [WISE4 environment](https://github.com/WISE-Community/WISE/wiki).
 
 The NetLogo applet has previously been integrated into the WISE4 environment, but we have decided that our activities will not use applets at all, but will use Java Web Start instead.
 
@@ -42,6 +42,7 @@ Preliminary work is happening:
 
  * on the [signedjars branch](https://github.com/NetLogo/NetLogo/tree/signedjars) in this repository
  * on a trial WISE server at Northwestern, http://abmplus.tech.northwestern.edu:8080/webapp/
+ * in the [SimServer repository](https://github.com/NetLogo/SimServer)
 
 [Concord Consortium](http://www.concord.org/) has delivered numerous curricular projects using Java Web Start and/or applets. We're consulting Concord and some of their [open source projects](http://source.concord.org/) for help with technical details.
 
