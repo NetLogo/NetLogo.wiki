@@ -85,6 +85,8 @@ You should run `./sbt all` once to get started.  Running `./nightly.sh` (or `./n
 
 After having run `./sbt all` once, often you can just work in SBT. `./sbt` to start it up, then `test`, `test-fast`, `package` (builds JARs), `run`, etc.
 
+`run` runs the GUI, `headless/run` runs the NetLogo shell (org.nlogo.headless.Shell), which is like a terminal-based Command Center.
+
 ### Headless subproject
 
 We use sbt's subproject feature to separate the code for the NetLogo GUI from the rest of the code. The core code is in the `headless` subproject. You can restrict most sbt commands to just the subproject by prefacing the command with `headless/`. So for example, `headless/test` will run only the headless tests, without even attempting to recompile the GUI code. This is useful, for example, if you want to work on the headless code without worrying yet about what impact your changes have on the GUI code.
