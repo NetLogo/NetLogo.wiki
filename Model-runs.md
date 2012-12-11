@@ -134,6 +134,7 @@ There isn't (yet?) any special provision in either API making access especially 
 ### Unprioritized items
 
 * Suggestion from Aditi: show if recording is on or off from the interface tab (maybe by adding something to the header of the review tab).
+* The "memory used by run" field is currently inaccurate due to the addition of the frame cache and the storing of plotting actions. Also, I got an unjustified "Memory is getting low message" on the lab Mac. All of this should be looked at.
 
 ### Possible future directions
 
