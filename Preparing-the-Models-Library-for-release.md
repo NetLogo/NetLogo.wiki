@@ -246,13 +246,15 @@ git commit -m "update models submodule"
 ```
 
 You can see which `models` commit the main repo now points to by doing:
-
-`git ls-tree HEAD models`
+```
+git ls-tree HEAD models
+```
 
 This should be the same commit as the current HEAD of the `models` repo, which you can look at by doing:
-
-`cd models`
-`git log -1`
+```
+cd models
+git log -1
+```
 
 ### Updating the multiply categorized models in `bin/release.sh`
 
