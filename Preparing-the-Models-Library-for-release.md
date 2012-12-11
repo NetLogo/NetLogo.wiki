@@ -81,7 +81,7 @@ If you have made this far without being too confused, we are actually ready to s
 
 This is the step where you actually update the models library. You may add brand new models, overwrite existing ones with new versions or just move some files around.
 
-If a model was promoted form under development, you should remove it from the `NetLogo under development models` folder in dropbox at the same time.
+If a model was promoted form under development, you should remove it from the `NetLogo under development models` folder in Dropbox at the same time.
 
 If you are thorough, you will do a separate git commit for each model that you update. If you are lazy, you can do just one commit at the end.
 
@@ -167,7 +167,6 @@ It finds models with the following problems:
 
 Finds spelling mistakes in models. You can make false positives go away by adding words to `dist/modelwords.txt`.
 
-
 **If you have made any changes to the models after running the scripts, be sure to commit those.**
 
 ## Make sure each model has a suitable preview image
@@ -241,8 +240,10 @@ As we mentionned earlier, the `models` repo acts as a git submodule in the main 
 
 To commit these changes, simply do:
 
-`git add models`
-`git commit -m "update models submodule"`
+```
+git add models
+git commit -m "update models submodule"
+```
 
 You can see which `models` commit the main repo now points to by doing:
 
