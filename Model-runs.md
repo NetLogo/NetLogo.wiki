@@ -131,6 +131,10 @@ There isn't (yet?) any special provision in either API making access especially 
 * command center
 * optimize size of run file, in-memory.
 
+### Unprioritized items
+
+* Suggestion from Aditi: show if recording is on or off from the interface tab (maybe by adding something to the header of the review tab).
+
 ### Possible future directions
 
 * add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
