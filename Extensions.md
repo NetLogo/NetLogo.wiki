@@ -197,6 +197,14 @@ This extension connects NetLogo to other applications supporting the [NetStream]
 
 * [info/downloads](https://github.com/graphstream/gs-netlogo/wiki) (for NetLogo 5.0)
 
+### NetCDF
+
+_by David Kaplan_
+
+Extension for reading data from NetCDF files (.nc extension; often used for atmospheric or oceanographic data) into NetLogo.  The extension is able to read data from multiple NetCDF files into nested NetLogo lists.
+
+* [info/download](https://groups.google.com/d/topic/netlogo-devel/XKR6Pn2F2ms/discussion)
+
 ## for NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.0.
