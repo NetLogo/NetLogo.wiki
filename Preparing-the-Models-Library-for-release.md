@@ -204,8 +204,9 @@ A final step: if there are new models will have automatically generated previews
 You can also find a bit of info about checksums in the **Model checksums** section of the [unofficial features wiki page](https://github.com/NetLogo/NetLogo/wiki/Unofficial-features). Actually, you should read that before you go on. Checksums are built using a models' preview commands and used for testing. All models that were changed need to have their checksums updated.
 
 If lots of models have changed, it may be simpler to just regenerate all checksums. From the main repo, you can do:
-
-`./sbt all-checksums`
+```
+./sbt all-checksums
+```
 
 If you've only changed a couple, it may be quicker to do it piecemeal. Doing it from the **sbt** prompt will make dealing with spaces in model names easier:
 
@@ -235,11 +236,11 @@ There are three things that need to be done in the main repo:
 As we mentionned earlier, the `models` repo acts as a git submodule in the main `5.0.x` repo. This means that the main repo points to a particular commit in the `models` repo. We need to update it up to point to the latest commit.
 
 **git** should already be aware that some changes have been made in the submodule. If you go to the main repo and do `git status` you should see:
-
-`#	modified:   models (new commits)`
+```
+#	modified:   models (new commits)
+```
 
 To commit these changes, simply do:
-
 ```
 git add models
 git commit -m "update models submodule"
