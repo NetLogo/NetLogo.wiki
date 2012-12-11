@@ -236,9 +236,8 @@ There are three things that need to be done in the main repo:
 As we mentionned earlier, the `models` repo acts as a git submodule in the main `5.0.x` repo. This means that the main repo points to a particular commit in the `models` repo. We need to update it up to point to the latest commit.
 
 **git** should already be aware that some changes have been made in the submodule. If you go to the main repo and do `git status` you should see:
-```
-#	modified:   models (new commits)
-```
+
+`#	modified:   models (new commits)`
 
 To commit these changes, simply do:
 ```
