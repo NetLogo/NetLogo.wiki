@@ -112,14 +112,13 @@ There isn't (yet?) any special provision in either API making access especially 
 * plotting (including all intermediate states)
 
 ### Medium
-
-* annotations: attached numbered bookmarks with text to ticks of interests
+* Annotations: attached numbered bookmarks with text to ticks of interests
   * allow external code to retrieve the annotations related to a given time-range given in ticks
   * allow external code to add an annotation at a specified time
-* drawing layer (efficiently)
+* Drawing layer (efficiently)
   * requires event sourcing the drawing actions like we did for plot actions
   * to keep in mind: will this have an impact on HubNet drawing layer mirroring?
-* perspectives in view
+* Perspectives in view
 
 ### Low
 
@@ -130,6 +129,9 @@ There isn't (yet?) any special provision in either API making access especially 
 * world size & patch size (live update on scrub)
 * command center
 * optimize size of run file, in-memory.
+* bring back "memory used by runs" meter.
+  * The memory used by runs has become harder to calculate since the addition of the frame cache and the sorting of plotting actions. I'm putting this item at the end of the priority list since other changes could make it pointless to tackle this early.
+  * A "free memory" meter could also be used in addition to or instead of it.
 
 ### Unprioritized items
 * make interface panel scrollable in the review tab
