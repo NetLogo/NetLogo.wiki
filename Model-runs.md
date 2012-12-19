@@ -110,9 +110,9 @@ There isn't (yet?) any special provision in either API making access especially 
         * Add `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension) (Jason).
     * WebStart
         * Make sure modelruns work in WebStart.
-            * That may require merging modelruns and signedjars work together (Nicolas/Jason).
+            * That may require merging `modelruns` and `signedjars` work together (Nicolas/Jason).
         * Allow importing of a run at startup through WebStart.
-            * The combination of the `import` primitive in the web extension and the `get` primitive in the [Props extension](https://github.com/NetLogo/Props-Extension) should give us that for free.
+            * The combination of the forthcoming `import-run` primitive in the web extension and the `get` primitive in the [Props extension](https://github.com/NetLogo/Props-Extension) should give us that for free.
 
 ### High
 
