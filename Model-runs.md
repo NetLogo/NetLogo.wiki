@@ -164,6 +164,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * improve performance by making more use of parallel processing? parallel collections, doing stuff on background threads, etc.
  * note also that if the main view was rendered using the view diffs, then the engine wouldn't have to stop while rendering took place
 * compress model runs for disk storage and network transmission using http://docs.oracle.com/javase/6/docs/api/java/util/zip/DeflaterOutputStream.html and DeflaterInputStream?
+* Suggestion from Firat: add "Record every _n_ ticks" option. Could be useful for huge models that need to run for a long time. Technically non-problematic: that's already what happens if you turn the recording on/off during a single run. Plotting actions would need to accumulate (which they do). Same for drawing layer actions once we have them­.
 
 ### Further notes
 
