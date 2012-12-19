@@ -129,6 +129,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * world size & patch size (live update on scrub)
 * command center
 * optimize size of run file, in-memory.
+  * Serialize plotting actions in memory? (Not sure that is worth it.)
 * bring back "memory used by runs" meter.
   * The memory used by runs has become harder to calculate since the addition of the frame cache and the sorting of plotting actions. I'm putting this item at the end of the priority list since other changes could make it pointless to tackle this early.
   * A "free memory" meter could also be used in addition to or instead of it.
@@ -140,7 +141,6 @@ There isn't (yet?) any special provision in either API making access especially 
 * When offering to save changes before closing a run, either respect 'Cancel' or don't offer it.
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
 * Suggestion from Aditi: show if recording is on or off from the interface tab (maybe by adding something to the header of the review tab).
-* The "memory used by run" field is currently inaccurate due to the addition of the frame cache and the storing of plotting actions. Also, I got an unjustified "Memory is getting low message" on the lab Mac. All of this should be looked at.
 
 ### Possible future directions
 
