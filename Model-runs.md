@@ -110,10 +110,10 @@ There isn't (yet?) any special provision in either API making access especially 
 ### High
 
 * Plotting (including all intermediate states)
-  * Current status:
-    * Plotting itself works in the `modelruns-with-plots` branch.
-    * Plotting actions are loaded/saved from/to file.
-    * Rescaling of the x/y-axis does not work yet.
+    * Current status:
+      * Plotting itself works in the `modelruns-with-plots` branch.
+      * Plotting actions are loaded/saved from/to file.
+      * Rescaling of the x/y-axis does not work yet.
 
 ### Medium
 * Annotations: attached numbered bookmarks with text to ticks of interests
