@@ -44,7 +44,7 @@ The first obstacle that needs to be overcome is Windows' lack of a nice POSIX la
 
 * You'll also need to get some environment variables set up through Windows (after which, any open Cygwin windows will need to be closed and reopened, so that the environment variables can propagate into Cygwin).  To open the environment variable editor, go to **Start Menu/Windows Orb** => **Control Panel** => **System** => **Advanced** => **Environment Variables** (those directions may vary slightly from one version of Windows to another).
 
-    * Append <code>;<b>%JAVA%</b>\lib</code> to the `PATH` variable.
+    * Append <code>;<b>%JAVA%</b>\bin</code> to the `PATH` variable.
 
     * Create/set your `JAVA_HOME` with the value of <code><b>%JAVA%</b></code>
 
