@@ -92,7 +92,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * ✓ text field for free entry of notes/annotations
 * ✓ hide tab and turn off recording until it's requested from Tools menu
 * ✓ multiple model runs from *current* model remain in memory and accessible
-* ✓ naming of runs (kind of: they can be renamed when saved)
+* ✓ naming of runs (they can be renamed when saved and there is a rename button)
 * ✓ improve performance of (reverse) scrubbing / add big-step-forward, big-step-back buttons
 * ✓ multiple model runs from *previous* models opened remain in memory and accessible
 
