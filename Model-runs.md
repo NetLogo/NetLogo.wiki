@@ -135,11 +135,12 @@ There isn't (yet?) any special provision in either API making access especially 
   * A "free memory" meter could also be used in addition to or instead of it.
 
 ### Unprioritized items
-* make interface panel scrollable in the review tab
+* Make interface panel scrollable in the review tab
 * A model loaded from a run is untitled:
   * Load a run, switch to Interface tab, click [Setup], come back to Review: new run is untitled. This is because the current NetLogo model has been loaded from a run and there is no `.nlogo` file associated with it. There is probably a simple way around this.
 * When offering to save changes before closing a run, either respect 'Cancel' or don't offer it.
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
+* Z-Order of widgets. Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code.
 * Suggestion from Aditi: show if recording is on or off from the interface tab (maybe by adding something to the header of the review tab).
 
 ### Possible future directions
