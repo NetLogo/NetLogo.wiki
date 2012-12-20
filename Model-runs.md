@@ -65,6 +65,8 @@ The whole model runs GUI is in two files, [ReviewTab.scala](https://github.com/N
 
 There isn't (yet?) any special provision in either API making access especially convenient, but it's certainly possible and actually pretty straightforward to write code that accesses the model run in memory. Look in `App.app.tabs` to find an instance of `ReviewTab`. From there you can access the `ReviewTabState` which contains the current model run (`type Run = Seq[Array[Byte]]`). Calling `Serializer.fromBytes` on any of those `Array[Byte]`s will return an `Update` object representing one tick of the run.
 
+(Note: preceding paragraph not quite up to date with `modelruns-with-plots` branch)
+
 ## Done as of last status meeting (Mon Oct 8)
 
 * ✓ model run records to memory
@@ -149,6 +151,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * Make interface panel scrollable in the review tab
 * A model loaded from a run is untitled:
   * Load a run, switch to Interface tab, click [Setup], come back to Review: new run is untitled. This is because the current NetLogo model has been loaded from a run and there is no `.nlogo` file associated with it. There is probably a simple way around this.
+  * Other use case: load model A, record a run, load model B, record a run, switch back to A in the run tab, record a new run: new run is "Untitled".
 * When offering to save changes before closing a run, either respect 'Cancel' or don't offer it.
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
 * Z-Order of widgets.
