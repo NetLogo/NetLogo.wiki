@@ -154,6 +154,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * Z-Order of widgets.
   * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code.
 * Suggestion from Aditi: show if recording is on or off from the interface tab (maybe by adding something to the header of the review tab).
+* Suggestion from Seth: Maybe the scrubber thingy should be disabled unless there are at least two frames, instead of enabling it as soon as there is one?
 
 ### Possible future directions
 
