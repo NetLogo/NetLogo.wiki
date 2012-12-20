@@ -164,6 +164,7 @@ There isn't (yet?) any special provision in either API making access especially 
   * Another idea: use some sort of soft hash map for the cache so memory could be freed if needed.
 * Failing test:
   * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests (don't know why).
+
 ### Possible future directions
 
 * add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
