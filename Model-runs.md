@@ -159,6 +159,9 @@ There isn't (yet?) any special provision in either API making access especially 
 * Suggestion from Aditi: show if recording is on or off from the interface tab (maybe by adding something to the header of the review tab).
 * Deal with zooming issues. It currently doesn't play well with display in the review tab...
 * Suggestion from Seth: Maybe the scrubber thingy should be disabled unless there are at least two frames, instead of enabling it as soon as there is one?
+* Frame caching:
+  * Current interval for caching frames is 5. There is a trade-off between memory and speed, so it might be worth tweaking or making configurable.
+  * Another idea: use a WeakHashMap for the cache so memory could be freed if needed.
 
 ### Possible future directions
 
