@@ -156,14 +156,19 @@ There isn't (yet?) any special provision in either API making access especially 
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
 * Z-Order of widgets.
   * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code.
-* Suggestion from Aditi: show if recording is on or off from the interface tab (maybe by adding something to the header of the review tab).
-* Deal with zooming issues. It currently doesn't play well with display in the review tab...
-* Suggestion from Seth: Maybe the scrubber thingy should be disabled unless there are at least two frames, instead of enabling it as soon as there is one?
+* Suggestion from Aditi:
+  * show if recording is on or off from the interface tab (maybe by adding something to the header of the review tab).
+* Deal with zooming issues:
+  * It currently doesn't play well with display in the review tab...
 * Frame caching:
   * Current interval for caching frames is 5. There is a trade-off between memory and speed, so it might be worth tweaking or making configurable.
   * Another idea: use some sort of soft hash map for the cache so memory could be freed if needed.
 * Failing test:
   * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests (don't know why).
+
+#### Done
+
+* ✓ Suggestion from Seth: Maybe the scrubber thingy should be disabled unless there are at least two frames, instead of enabling it as soon as there is one?
 
 ### Possible future directions
 
