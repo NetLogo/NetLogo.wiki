@@ -161,7 +161,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * Suggestion from Seth: Maybe the scrubber thingy should be disabled unless there are at least two frames, instead of enabling it as soon as there is one?
 * Frame caching:
   * Current interval for caching frames is 5. There is a trade-off between memory and speed, so it might be worth tweaking or making configurable.
-  * Another idea: use a WeakHashMap for the cache so memory could be freed if needed.
+  * Another idea: use some sort of soft hash map for the cache so memory could be freed if needed.
 
 ### Possible future directions
 
