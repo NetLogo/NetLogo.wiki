@@ -181,6 +181,7 @@ There isn't (yet?) any special provision in either API making access especially 
         * if you close a run, the review UI remains populated with the last state of the run.  then, if you try closing again, you get an error ([screenshot](http://snag.gy/sR6vZ.jpg)).
         * at that point if you load a run and turn recording on, you don't actually get a recording.  In general, if you don't hit Setup, you don't get a new model run object, and so you can lose your data.  (that is, a new run object is not created until both "recording" is selected AND Setup is run.)
         * HOWEVER, I found that if you hit "close all" when the "stale" image of the closed run is on screen, you still get an error but the review tab successfully goes back to gray (no run loaded) state.  at THAT point if you check "recording" and then hit Go, you get a new run object that starts at the model's current tick state, as desired.
+* Add "Hide review tab" option to the Tools menu.
 
 #### Done
 
