@@ -120,9 +120,16 @@ There isn't (yet?) any special provision in either API making access especially 
 
 * Plotting (including all intermediate states)
     * Current status:
-      * Plotting itself works in the `modelruns-with-plots` branch.
+      * Plotting itself works in the `modelruns` branch.
       * Plotting actions are loaded/saved from/to file.
       * Rescaling of the x/y-axis does not work yet.
+* Frame caching:
+    * Current interval for caching frames is 5. There is a trade-off between memory and speed, and the current value is much too heavy on memory.
+    * Idea: use some sort of soft hash map for the cache so memory could be freed if needed.
+    * Ideas from Seth:
+        * Put a lid on the total number of key frames for the entire run.  Say, 10.  Then no more than 10% of the run will ever need to be replayed when you scrub backwards.
+        * Preferentially keep frames *before* and *near* the cursor in the cache.  So if I'm at frame 100, then it's very good to have frame 95 in the cache, less important to have frame 50, and nearly useless to have frame 105.
+        * The computing of frames from diffs is a great candidate for moving to a background thread.  (By itself that doesn't help conserve space, but it might help preserve UI responsiveness even with less caching.)
 
 ### Medium
 * Annotations: attached numbered bookmarks with text to ticks of interests
@@ -160,9 +167,6 @@ There isn't (yet?) any special provision in either API making access especially 
     * show if recording is on or off from the interface tab (maybe by adding something to the header of the review tab).
 * Deal with zooming issues:
     * It currently doesn't play well with display in the review tab...
-* Frame caching:
-    * Current interval for caching frames is 5. There is a trade-off between memory and speed, so it might be worth tweaking or making configurable.
-    * Another idea: use some sort of soft hash map for the cache so memory could be freed if needed.
 * Failing test:
     * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests (don't know why).
 * From Corey:
