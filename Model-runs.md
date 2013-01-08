@@ -123,6 +123,10 @@ There isn't (yet?) any special provision in either API making access especially 
       * Plotting itself works in the `modelruns` branch.
       * Plotting actions are loaded/saved from/to file.
       * Rescaling of the x/y-axis does not work yet.
+    * Other notes from Seth on the plotting rewrite:
+      * The Histogram action should probably go away since we aren't going to want histogramming logic on the client.  Instead, the `histogram` command should result in a whole flurry of individual actions (reset the pen, plot each bar).
+      * One of the actions is only there to support the `__plot-pen-hide` and  `__plot-pen-show` primitives which are undocumented and should maybe just be axed.
+      * The new code may be triggering excessive repainting of plots, impairing performance, since `repaintIfNeeded()` no longer has a `dirty()` flag it can check.  You'll need to find some sort of solution for this (at least before this went into general releases, not sure if ModelSim cares).  Originally we had calls to `Plot.makeDirty()` scattered around the code, which was error-prone (see e.g. ticket #1004 in the old tickets database).  Now that we have these events, perhaps any plotting event at all should mark the plot as dirty (needing repaint)? That might be correct and would be a lot simpler than the old scheme.
 * Frame caching:
     * Current interval for caching frames is 5. There is a trade-off between memory and speed, and the current value is much too heavy on memory.
     * Idea: use some sort of soft hash map for the cache so memory could be freed if needed.
