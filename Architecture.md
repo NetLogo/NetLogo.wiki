@@ -10,7 +10,7 @@ The packages are arranged in ascending layers of increasing functionality. Lower
 
 Dependencies are transitive, so if A may depend on B and B may depend on C, then it's implicitly allowed for A to depend on C, too.
 
-The [Package guide](wiki/Package guide) says what each package does.
+The [[Package guide]] says what each package does.
 
 ## Dependency injection
 
