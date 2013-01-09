@@ -199,6 +199,9 @@ There isn't (yet?) any special provision in either API making access especially 
  * note also that if the main view was rendered using the view diffs, then the engine wouldn't have to stop while rendering took place
 * compress model runs for disk storage and network transmission using http://docs.oracle.com/javase/6/docs/api/java/util/zip/DeflaterOutputStream.html and DeflaterInputStream?
 * Suggestion from Firat: add "Record every _n_ ticks" option. Could be useful for huge models that need to run for a long time. Technically non-problematic: that's already what happens if you turn the recording on/off during a single run. Plotting actions would need to accumulate (which they do). Same for drawing layer actions once we have them­.
+* build a general API to interact with runs through NetLogo code
+* allow loading the state from the current run into the interface
+  * (maybe there is a simple way to do this by running something like `export-world` on our `FakeWorld` and then `import-world` in "real" World.)
 
 ### Further notes
 
