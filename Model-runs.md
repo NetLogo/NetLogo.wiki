@@ -184,6 +184,8 @@ There isn't (yet?) any special provision in either API making access especially 
 * Add "Hide review tab" option to the Tools menu.
 * Continuous updates don't work with runs.
     * This is by design, and unlikely to change. However, we should make sure that such a model plays well with runs. For example, loading and starting the Termites model with Wolf-Sheep still recording messed up the current Wolf-Sheep run. Not sure what happens there exactly, and the latter problem may be more general than the continuous update thing, but it should be looked into.
+* Migration to Scala 2.10
+    * Seth created a `modelruns-2.10` branch, but we have a significant performance regression. See [this discussion](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/CfQXwpcAA6w).
 
 #### Done
 
