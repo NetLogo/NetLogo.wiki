@@ -257,8 +257,8 @@ You can also use `test-only` to run just one test suite, or test suites matching
 
 ## Primitives
 
-see [Primitives](wiki/Primitives)
+see [[Primitives]]
 
 ## Compiler
 
-see [Compiler architecture](wiki/Compiler-architecture)
+see [[Compiler architecture]]

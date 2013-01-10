@@ -27,7 +27,7 @@ At this point, you should try to build NetLogo:
 ./sbt all
 ```
 
-Hopefully, all will go well. If it doesn't, [this wiki page](https://github.com/NetLogo/NetLogo/wiki/Building) is your best bet for help.
+Hopefully, all will go well. If it doesn't, the [[Building]] page is your best bet for help.
 
 Now since we are going to presumably update some models, we need to make sure that you are able to push to remote models repo. At this point, it is not yet the case. If you do:
 
@@ -171,7 +171,7 @@ Finds spelling mistakes in models. You can make false positives go away by addin
 
 ## Make sure each model has a suitable preview image
 
-You can find information about preview images in the **Preview images** section of the [unofficial features wiki page](https://github.com/NetLogo/NetLogo/wiki/Unofficial-features).
+You can find information about preview images in the **Preview images** section of [[Unofficial features]].
 
 To generate a preview image for a model, you will need to use **sbt**. In addition to building NetLogo, **sbt** is used to run various tasks related to that process. Generating preview images is one of those tasks.
 
@@ -193,7 +193,7 @@ preview "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"
 
 If you find a model (among those you modified or added) that does not have a suitable preview image, there are two ways to go about it:
 
-- Tweak the model's preview commands to get a usable image. (You do that directly in the model file: see [unofficial features wiki page](https://github.com/NetLogo/NetLogo/wiki/Unofficial-features)) Once you have one you don't do anything with it since the devel team member who builds the release will generate the same image themselves on their own machine. Just don't forget to commit your changes.
+- Tweak the model's preview commands to get a usable image. (You do that directly in the model file: see [[Unofficial features]].) you have one you don't do anything with it since the devel team member who builds the release will generate the same image themselves on their own machine. Just don't forget to commit your changes.
 
 - In the manual case, you can make an image yourself by any method, add it to the repo, and in the model's preview commands (again, directly in the model file) put `need-to-manually-make-preview-for-this-model` (There are many examples of this in the repo.)
 
@@ -201,7 +201,7 @@ A final step: if there are new models will have automatically generated previews
 
 ## Update the models checksums
 
-You can also find a bit of info about checksums in the **Model checksums** section of the [unofficial features wiki page](https://github.com/NetLogo/NetLogo/wiki/Unofficial-features). Actually, you should read that before you go on. Checksums are built using a models' preview commands and used for testing. All models that were changed need to have their checksums updated.
+You can also find a bit of info about checksums in the **Model checksums** section of [[Unofficial features]]. Actually, you should read that before you go on. Checksums are built using a models' preview commands and used for testing. All models that were changed need to have their checksums updated.
 
 If lots of models have changed, it may be simpler to just regenerate all checksums. From the main repo, you can do:
 ```
@@ -268,7 +268,7 @@ If any new names should be added to the credits in `resources/system/about.txt`,
 
 When we release a NetLogo version, we use GitHub tickets ("issues") to document any changes that were made since the previous version. That includes changes to the Models Library.
 
-Make separate tickets for any models changes that are significant enough to merit being listed in the release bullets at [https://github.com/NetLogo/NetLogo/wiki/Release-notes]. See previous release for example tickets. The release bullets don't need to include every little models tweak, but if a bad bug in an existing model was fixed, that's worth mentioning. Also make sure the tickets have the right milestone set; this is what makes them show up when we run `bin/issues.scala` on the release branch (currently the `5.0.x` branch).  Devel runs that script and then pastes the result into the wiki; this is then used as the basis for `docs/versions.html` and for the release announcement Uri will email out.
+Make separate tickets for any models changes that are significant enough to merit being listed in the release bullets at [[Release notes]]. See previous release for example tickets. The release bullets don't need to include every little models tweak, but if a bad bug in an existing model was fixed, that's worth mentioning. Also make sure the tickets have the right milestone set; this is what makes them show up when we run `bin/issues.scala` on the release branch (currently the `5.0.x` branch).  Devel runs that script and then pastes the result into the wiki; this is then used as the basis for `docs/versions.html` and for the release announcement Uri will email out.
 
 ## Doing a final check
 

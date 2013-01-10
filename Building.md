@@ -35,7 +35,7 @@ The URL used above with `git clone` is read-only. If you're a committer, use `gi
 
 #### Windows
 
-Please see [this page](https://github.com/NetLogo/NetLogo/wiki/Building-on-Windows).
+Please see [[Building on Windows]].
 
 #### Mac
 
