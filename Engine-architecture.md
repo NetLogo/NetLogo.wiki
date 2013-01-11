@@ -30,6 +30,6 @@ Most of the language execution engine is here. Important classes include:
 
 A fairly small package containing only two classes, JobManager and JobThread. JobManager implements `nvm.JobManagerInterface`. The other parts of NetLogo only know about that interface; they don't know what implements it.
 
-JobManager has methods for adding and removing jobs and for halting the engine. JobThread actually runs the jobs (by making calls into the `nvm` package).
+JobManager has methods for adding and removing jobs and for halting the engine. JobThread actually runs the jobs (by making calls into the `nvm` package). There is exactly one job thread per workspace. (A workspace represents an open model.)
 
 Jobs can be added from any thread, but they always run on the job thread, which is always a separate thread that only runs NetLogo code.
