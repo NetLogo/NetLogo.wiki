@@ -1,5 +1,7 @@
 The compiler is in the `org.nlogo.compiler`, `org.nlogo.generator`, and `org.nlogo.lex` packages.
 
+See also [[Engine architecture]], since the design of the compiler and the design of the engine are of course intertwined.
+
 ## Main entry points
 
 The primary class is Compiler, which implements CompilerInterface. The main entry points  are compileProgram() and compileMoreCode(). These correspond to two different modes of operation: we're either compiling the entire Code tab, or we're compiling an additional snippet of code (e.g. code in a button, or typed into the Command Center) which is compiled with reference to an already-compiled Code tab.
