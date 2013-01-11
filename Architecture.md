@@ -259,6 +259,6 @@ You can also use `test-only` to run just one test suite, or test suites matching
 
 see [[Primitives]]
 
-## Compiler
+## Compiler and engine
 
-see [[Compiler architecture]]
+see [[Compiler architecture]] and [[Engine architecture]]
