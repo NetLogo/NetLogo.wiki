@@ -31,6 +31,8 @@ a template.
 
 ## Coding notes
 
+You'll want to at least skim [[Engine architecture]].
+
 NOTE: sorry, this section is out of date [[User:SethTisue|SethTisue]] 15:47, 4 Apr 2008 (CDT)
 
 a prim must be either a command or a reporter -- specify which
