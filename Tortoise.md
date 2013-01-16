@@ -14,6 +14,8 @@ Work on Tortoise is happening on the [tortoise branch](https://github.com/NetLog
 
 Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel).
 
+Development work is partly under the umbrella of the NSF-funded [InquirySpace](http://concord.org/projects/inquiryspace) project with our partners Concord Consortium and KCP Technologies.
+
 ## Architecture
 
 The compiler will be written in Scala and will reuse the early phases of the existing NetLogo compiler.
