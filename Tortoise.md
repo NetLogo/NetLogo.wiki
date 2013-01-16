@@ -20,7 +20,7 @@ Development work is partly under the umbrella of the NSF-funded [InquirySpace](h
 
 ## Architecture
 
-The compiler will be written in Scala and will reuse the early phases of the existing NetLogo compiler.
+The compiler will be written in Scala 2.10 and will reuse the early phases of the existing NetLogo compiler.
 
 The runtime will be written in CoffeeScript.
 
@@ -33,6 +33,8 @@ We aim to generate JavaScript code that will run in modern browsers. For testing
 ## Building and running
 
 Tortoise isn't yet separate from the rest of NetLogo, so the build instructions are the same as NetLogo's, just on the `tortoise` branch. See [[Building]].
+
+The `tortoise` branch is branched off `modelruns-2.10`, which is branched off `modelruns`, which is branched off `master`.
 
 For now all of the source code is in `headless/src/test/org/nlogo/tortoise`. The main file is `Compiler.scala`.
 
