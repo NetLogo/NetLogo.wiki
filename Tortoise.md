@@ -28,6 +28,8 @@ We aim to generate JavaScript code that will run in modern browsers. For testing
 
 Tortoise isn't yet separate from the rest of NetLogo, so the build instructions are the same as NetLogo's, just on the `tortoise` branch. See [[Building]].
 
+For now all of the source code is in `headless/src/test/org/nlogo/tortoise`. The main file is `Compiler.scala`.
+
 To run tests, run `sbt` then type `test-only *.tortoise.*`
 
 The tests in `CompilerTests` verify that the compiler produces the expected JavaScript output.
