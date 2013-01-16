@@ -41,7 +41,8 @@ The tests in `TestTortoise` actually run the generated JavaScript using Rhino, r
  * January 16, 2013: compiling NetLogo arithmetic expressions to JavaScript (+, -, *, /)
  * January 15, 2013: compiling NetLogo literals to JavaScript literals (numbers, strings, booleans, and lists)
  * January 2013: work on Tortoise proper begins
- * late 2012: preparatory compiler refactoring and StructureParser rewrite
+ * late 2012: preparatory compiler refactoring and StructureParser rewrite (Seth)
  * 2012: initial version of Teletortoise up and running (Jason, Philip, Bryan, Seth)
- * 2012: model runs nearly ready for prime time (Seth, Nicolas)
+ * 2012: model runs GUI (Nicolas)
+ * 2012: model runs rewrite, headless (Seth, Nicolas)
  * 2011: preliminary work on model runs (Josh Cough, Seth)
