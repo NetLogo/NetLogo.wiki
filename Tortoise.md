@@ -52,6 +52,7 @@ The tests in `TestTortoise` actually run the generated JavaScript using Rhino, r
 
 ### Preliminaries
 
+ * January 2013: research/testing on Rhino and Nashorn (Seth)
  * late 2012: preparatory compiler refactoring and StructureParser rewrite (Seth)
  * 2012: NetLogo model replications in CoffeeScript (Bryan, Owen)
  * 2012: initial version of Teletortoise up and running (Jason, Philip, Bryan, Seth)
