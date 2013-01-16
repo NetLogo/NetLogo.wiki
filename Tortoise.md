@@ -6,7 +6,7 @@ Work on Tortoise is still in its early stages. This will take a while.
 
 ## License
 
-Tortoise is open-source software, just like the rest of NetLogo. ([license]([LICENSE](https://github.com/NetLogo/NetLogo/blob/master/LICENSE))
+Tortoise is open-source software, just like the rest of NetLogo. ([license](https://github.com/NetLogo/NetLogo/blob/master/LICENSE))
 
 Community participation is welcome.
 
