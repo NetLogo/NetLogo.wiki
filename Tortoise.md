@@ -46,8 +46,10 @@ The tests in `TestTortoise` actually run the generated JavaScript using Rhino, r
 
 ## Progress log
 
- * January 16, 2013: compiling NetLogo arithmetic expressions to JavaScript (+, -, *, /)
- * January 15, 2013: compiling NetLogo literals to JavaScript literals (numbers, strings, booleans, and lists)
+ * January 16, 2013: compiled commands can generate output
+ * January 16, 2013: compiler handles NetLogo commands
+ * January 16, 2013: compiler handles NetLogo arithmetic expressions (+, -, *, /)
+ * January 15, 2013: compiler handles NetLogo literals (numbers, strings, booleans, and lists)
  * January 2013: work on Tortoise proper begins
 
 ### Preliminaries
