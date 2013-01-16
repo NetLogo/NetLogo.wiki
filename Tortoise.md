@@ -2,7 +2,15 @@ Tortoise is the code name for the NetLogo-to-JavaScript compiler and runtime. (I
 
 ## License
 
-Tortoise is open-source software, just like the rest of NetLogo. Community participation is welcome.
+Tortoise is open-source software, just like the rest of NetLogo. ([license]([LICENSE](https://github.com/NetLogo/NetLogo/blob/master/LICENSE))
+
+Community participation is welcome.
+
+## Development
+
+Work on Tortoise is happening on the [tortoise branch](https://github.com/NetLogo/NetLogo/tree/tortoise) in the main NetLogo repository. The code is in the `org.nlogo.tortoise` package.
+
+Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel).
 
 ## Architecture
 
@@ -16,11 +24,15 @@ For now the compiler generates JavaScript directly. We're also considering gener
 
 We aim to generate JavaScript code that will run in modern browsers. For testing purposes during development, we're using [Rhino](https://developer.mozilla.org/en-US/docs/Rhino) to run the JavaScript. (We may eventually replace Rhino with [Nashorn](http://openjdk.java.net/projects/nashorn/).)
 
-## Development
+## Building and running
 
-Work on Tortoise is happening on the [tortoise branch](https://github.com/NetLogo/NetLogo/tree/tortoise) in the main NetLogo repository. The code is in the `org.nlogo.tortoise` package.
+Tortoise isn't yet separate from the rest of NetLogo, so the build instructions are the same as NetLogo's, just on the `tortoise` branch. See [[Building]].
 
-Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel).
+To run tests, run `sbt` then type `test-only *.tortoise.*`
+
+The tests in `CompilerTests` verify that the compiler produces the expected JavaScript output.
+
+The tests in `TestTortoise` actually run the generated JavaScript using Rhino, run the original code in NetLogo, and verify that the results are the same both ways.
 
 ## Progress log
 
