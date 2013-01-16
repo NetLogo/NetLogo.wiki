@@ -50,5 +50,5 @@ The tests in `TestTortoise` actually run the generated JavaScript using Rhino, r
  * late 2012: preparatory compiler refactoring and StructureParser rewrite (Seth)
  * 2012: initial version of Teletortoise up and running (Jason, Philip, Bryan, Seth)
  * 2012: model runs GUI (Nicolas)
- * 2012: model runs rewrite, headless (Seth, Nicolas)
+ * 2012: model runs rewrite (Seth, Nicolas)
  * 2011: preliminary work on model runs (Josh Cough, Seth)
