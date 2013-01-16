@@ -1,5 +1,7 @@
 Tortoise is the code name for the NetLogo-to-JavaScript compiler and runtime. (It will probably be called something else eventually.)
 
+Tortoise seeks to replace the NetLogo applet, since applet technology is dying.
+
 ## License
 
 Tortoise is open-source software, just like the rest of NetLogo. ([license]([LICENSE](https://github.com/NetLogo/NetLogo/blob/master/LICENSE))
