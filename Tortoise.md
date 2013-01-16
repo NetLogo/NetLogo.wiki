@@ -1,0 +1,33 @@
+Tortoise is the code name for the NetLogo-to-JavaScript compiler and runtime. (It will probably be called something else eventually.)
+
+## License
+
+Tortoise is open-source software, just like the rest of NetLogo. Community participation is welcome.
+
+## Architecture
+
+The compiler will be written in Scala and will reuse the early phases of the existing NetLogo compiler.
+
+The runtime will be written in CoffeeScript.
+
+Eventually Tortoise will share a browser-based front end with [Teletortoise](https://github.com/NetLogo/Teletortoise). Running a Tortoise model will generate a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
+
+For now the compiler generates JavaScript directly. We're also considering generating CoffeeScript instead, then compiling that to JavaScript.
+
+We aim to generate JavaScript code that will run in modern browsers. For testing purposes during development, we're using [Rhino](https://developer.mozilla.org/en-US/docs/Rhino) to run the JavaScript. (We may eventually replace Rhino with [Nashorn](http://openjdk.java.net/projects/nashorn/).)
+
+## Development
+
+Work on Tortoise is happening on the [tortoise branch](https://github.com/NetLogo/NetLogo/tree/tortoise) in the main NetLogo repository. The code is in the `org.nlogo.tortoise` package.
+
+Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel).
+
+## Progress log
+
+ * January 16, 2013: compiling NetLogo arithmetic expressions to JavaScript (+, -, *, /)
+ * January 15, 2013: compiling NetLogo literals to JavaScript literals (numbers, strings, booleans, and lists)
+ * January 2013: work on Tortoise proper begins
+ * late 2012: preparatory compiler refactoring and StructureParser rewrite
+ * 2012: initial version of Teletortoise up and running (Jason, Philip, Bryan, Seth)
+ * 2012: model runs nearly ready for prime time (Seth, Nicolas)
+ * 2011: preliminary work on model runs (Josh Cough, Seth)
