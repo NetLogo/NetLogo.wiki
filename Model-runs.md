@@ -73,12 +73,10 @@ There isn't (yet?) any special provision in either API making access especially 
 
 * Web integration for ModelSim
     * Note: the first target is the Play server that Jason built. WISE currently doesn't have the need functionality, but it is assumed that, if it eventually does, it will work the same way.
-    * Export runs:
-        * Make the serialized model runs currently loaded in memory easily accessible through the API (Nicolas).
-        * Add `export-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension) (Jason).
-    * Import runs:
-        * Make a method to easily load a serialized run in memory accessible through the API (Nicolas).
-        * Add `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension) (Jason).
+    * Import/Export runs:
+        * Expose currently loaded runs and save/load methods through an API (Nicolas).
+            * Ongoing. See [discussion on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/Rt0v4UuNkao)
+        * Add `export-run` and `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension) (Jason).
     * WebStart
         * Make sure modelruns work in WebStart.
             * That may require merging `modelruns` and `signedjars` work together (Nicolas/Jason).
