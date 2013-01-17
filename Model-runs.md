@@ -109,7 +109,7 @@ There isn't (yet?) any special provision in either API making access especially 
 
 ----
 
-April 1st target
+Everything down to here, plus most bugs, is targeted for April 1st.
 
 ----
 
