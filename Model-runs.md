@@ -67,37 +67,6 @@ There isn't (yet?) any special provision in either API making access especially 
 
 (Note: preceding paragraph not quite up to date with `modelruns-with-plots` branch)
 
-## Done as of last status meeting (Mon Oct 8)
-
-* ✓ model run records to memory
-* ✓ GUI: scrubber with view and tick counter
-* ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
-* ✓ model runs in memory are serialized to save RAM
-* ✓ recording optional (in case it causes problems)
-* ✓ save to disk
-* ✓ HubNet-compatible (can record HubNet activities)
-* ✓ load saved runs into GUI
-* ✓ model file included in saved run
-* ✓ sliders etc (state on setup only)
-* ✓ tick counter support (don't assume frames = ticks)
-* ✓ view:
- * ✓ breeds
- * ✓ drawing layer (inefficiently)
- * ✓ links (BEAGLE)
- * ✓ labels
-
-## Done more recently
-
-* ✓ don't break when perspectives are used
-* ✓ monitors
-* ✓ warn the user before they run out of memory
-* ✓ text field for free entry of notes/annotations
-* ✓ hide tab and turn off recording until it's requested from Tools menu
-* ✓ multiple model runs from *current* model remain in memory and accessible
-* ✓ naming of runs (they can be renamed when saved and there is a rename button)
-* ✓ improve performance of (reverse) scrubbing / add big-step-forward, big-step-back buttons
-* ✓ multiple model runs from *previous* models opened remain in memory and accessible
-
 ## To do
 
 ### Very high
@@ -190,6 +159,31 @@ There isn't (yet?) any special provision in either API making access especially 
 #### Done
 
 * ✓ Suggestion from Seth: Maybe the scrubber thingy should be disabled unless there are at least two frames, instead of enabling it as soon as there is one?
+* ✓ don't break when perspectives are used
+* ✓ monitors
+* ✓ warn the user before they run out of memory
+* ✓ text field for free entry of notes/annotations
+* ✓ hide tab and turn off recording until it's requested from Tools menu
+* ✓ multiple model runs from *current* model remain in memory and accessible
+* ✓ naming of runs (they can be renamed when saved and there is a rename button)
+* ✓ improve performance of (reverse) scrubbing / add big-step-forward, big-step-back buttons
+* ✓ multiple model runs from *previous* models opened remain in memory and accessible
+* ✓ model run records to memory
+* ✓ GUI: scrubber with view and tick counter
+* ✓ GUI: static export-interface snapshot from tick 0 (so settings are visible)
+* ✓ model runs in memory are serialized to save RAM
+* ✓ recording optional (in case it causes problems)
+* ✓ save to disk
+* ✓ HubNet-compatible (can record HubNet activities)
+* ✓ load saved runs into GUI
+* ✓ model file included in saved run
+* ✓ sliders etc (state on setup only)
+* ✓ tick counter support (don't assume frames = ticks)
+* ✓ view:
+ * ✓ breeds
+ * ✓ drawing layer (inefficiently)
+ * ✓ links (BEAGLE)
+ * ✓ labels
 
 ### Possible future directions
 
