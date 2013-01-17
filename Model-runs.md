@@ -130,7 +130,6 @@ There isn't (yet?) any special provision in either API making access especially 
 ### Unprioritized items
 
 #### Bugs
-* Make interface panel scrollable in the review tab
 * A model loaded from a run is untitled:
   * Load a run, switch to Interface tab, click [Setup], come back to Review: new run is untitled. This is because the current NetLogo model has been loaded from a run and there is no `.nlogo` file associated with it. There is probably a simple way around this.
   * Other use case: load model A, record a run, load model B, record a run, switch back to A in the run tab, record a new run: new run is "Untitled".
@@ -150,7 +149,7 @@ There isn't (yet?) any special provision in either API making access especially 
     * This is by design, and unlikely to change. However, we should make sure that such a model plays well with runs. For example, loading and starting the Termites model with Wolf-Sheep still recording messed up the current Wolf-Sheep run. Not sure what happens there exactly, and the latter problem may be more general than the continuous update thing, but it should be looked into.
 
 #### Features
-
+* Make interface panel scrollable in the review tab
 * show if recording is on or off from the interface tab, maybe by adding something to the header of the review tab. (Aditi)
 * add a play button that runs the model run like a movie. Scrubbing is critical to have, but it might also be important to be able to watch it as a movie. (Corey)
 * Add "Hide review tab" option to the Tools menu.
