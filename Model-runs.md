@@ -106,6 +106,13 @@ There isn't (yet?) any special provision in either API making access especially 
 * Annotations: attached numbered bookmarks with text to ticks of interests
   * allow external code to retrieve the annotations related to a given time-range given in ticks
   * allow external code to add an annotation at a specified time
+
+----
+
+April 1st target
+
+----
+
 * Drawing layer (efficiently)
   * requires event sourcing the drawing actions like we did for plot actions
   * to keep in mind: will this have an impact on HubNet drawing layer mirroring?
