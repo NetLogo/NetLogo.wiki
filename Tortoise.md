@@ -34,9 +34,9 @@ We aim to generate JavaScript code that will run in modern browsers. For testing
 
 Tortoise isn't yet separate from the rest of NetLogo, so the build instructions are the same as NetLogo's, just on the `tortoise` branch. See [[Building]].
 
-The `tortoise` branch is branched off `modelruns-2.10`, which is branched off `modelruns`, which is branched off `master`.
+The `tortoise` branch is branched off `master`. We periodically merge `master` onto `tortoise`.
 
-For now all of the source code is in `headless/src/test/org/nlogo/tortoise`. The main file is `Compiler.scala`.
+For now all of the source code is in `headless/src/test/org/nlogo/tortoise`. The main file is `Compiler.scala`. Support for individual primitives is in `Prims.scala`.
 
 To run tests, run `sbt` then type `test-only *.tortoise.*`
 
