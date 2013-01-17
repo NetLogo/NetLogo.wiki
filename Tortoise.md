@@ -22,6 +22,8 @@ Development work is partly under the umbrella of the NSF-funded [InquirySpace](h
 
 The compiler will be written in Scala 2.10 and will reuse the early phases of the existing NetLogo compiler.
 
+Since the compiler will only run on the JVM, compilation can't happen in the browser. It must happen ahead of time, or if the on-the-fly compilation is needed, it will happen server-side. (In the long run, it might become possible to compile Scala to JavaScript, in which case compilation could happen in the browser again.)
+
 The runtime will be written in CoffeeScript.
 
 Eventually Tortoise will share a browser-based front end with [Teletortoise](https://github.com/NetLogo/Teletortoise). Running a Tortoise model will generate a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
