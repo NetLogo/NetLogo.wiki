@@ -128,6 +128,8 @@ There isn't (yet?) any special provision in either API making access especially 
   * A "free memory" meter could also be used in addition to or instead of it.
 
 ### Unprioritized items
+
+#### Bugs
 * Make interface panel scrollable in the review tab
 * A model loaded from a run is untitled:
   * Load a run, switch to Interface tab, click [Setup], come back to Review: new run is untitled. This is because the current NetLogo model has been loaded from a run and there is no `.nlogo` file associated with it. There is probably a simple way around this.
@@ -136,25 +138,26 @@ There isn't (yet?) any special provision in either API making access especially 
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
 * Z-Order of widgets.
     * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code.
-* Suggestion from Aditi:
-    * show if recording is on or off from the interface tab (maybe by adding something to the header of the review tab).
 * Deal with zooming issues:
     * It currently doesn't play well with display in the review tab...
 * Failing test:
     * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests (don't know why).
-* From Corey:
-    * a play button that runs the model run like a movie (scrubbing is critical to have, but it might also be important to be able to watch it as a movie)
-    * i have a question about what the ideal handling of the following scenario is:  user records some ticks, then turns off recording for a while, and then turns recording on again.  The question i have is, should there be some indication that there is a gap between frames?  i have a strong use case for this ('sandbox' models where the user is constructing a virtual experiment, and then running that experiment), but i need to see how users work with it in real practice.
-        * Maybe a visual marker along the scrubber?
-    * GUI bug:
-        * if you close a run, the review UI remains populated with the last state of the run.  then, if you try closing again, you get an error ([screenshot](http://snag.gy/sR6vZ.jpg)).
-        * at that point if you load a run and turn recording on, you don't actually get a recording.  In general, if you don't hit Setup, you don't get a new model run object, and so you can lose your data.  (that is, a new run object is not created until both "recording" is selected AND Setup is run.)
-        * HOWEVER, I found that if you hit "close all" when the "stale" image of the closed run is on screen, you still get an error but the review tab successfully goes back to gray (no run loaded) state.  at THAT point if you check "recording" and then hit Go, you get a new run object that starts at the model's current tick state, as desired.
-* Add "Hide review tab" option to the Tools menu.
+* GUI bug:
+    * if you close a run, the review UI remains populated with the last state of the run.  then, if you try closing again, you get an error ([screenshot](http://snag.gy/sR6vZ.jpg)).
+    * at that point if you load a run and turn recording on, you don't actually get a recording.  In general, if you don't hit Setup, you don't get a new model run object, and so you can lose your data.  (that is, a new run object is not created until both "recording" is selected AND Setup is run.)
+    * HOWEVER, I found that if you hit "close all" when the "stale" image of the closed run is on screen, you still get an error but the review tab successfully goes back to gray (no run loaded) state.  at THAT point if you check "recording" and then hit Go, you get a new run object that starts at the model's current tick state, as desired.
 * Continuous updates don't work with runs.
     * This is by design, and unlikely to change. However, we should make sure that such a model plays well with runs. For example, loading and starting the Termites model with Wolf-Sheep still recording messed up the current Wolf-Sheep run. Not sure what happens there exactly, and the latter problem may be more general than the continuous update thing, but it should be looked into.
 
-#### Done
+#### Features
+
+* show if recording is on or off from the interface tab, maybe by adding something to the header of the review tab. (Aditi)
+* add a play button that runs the model run like a movie. Scrubbing is critical to have, but it might also be important to be able to watch it as a movie. (Corey)
+* Add "Hide review tab" option to the Tools menu.
+* I have a question about what the ideal handling of the following scenario is:  user records some ticks, then turns off recording for a while, and then turns recording on again.  The question i have is, should there be some indication that there is a gap between frames?  i have a strong use case for this ('sandbox' models where the user is constructing a virtual experiment, and then running that experiment), but i need to see how users work with it in real practice. (Corey)
+    * Maybe a visual marker along the scrubber?
+
+### Done
 
 * ✓ Migration to Scala 2.10
 * ✓ Suggestion from Seth: Maybe the scrubber thingy should be disabled unless there are at least two frames, instead of enabling it as soon as there is one?
