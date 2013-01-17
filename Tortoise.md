@@ -46,6 +46,7 @@ The tests in `TestTortoise` actually run the generated JavaScript using Rhino, r
 
 ## Progress log
 
+ * January 16, 2013: added stub engine (written in CoffeeScript)
  * January 16, 2013: compiled commands can generate output
  * January 16, 2013: compiler handles NetLogo commands
  * January 16, 2013: compiler handles NetLogo arithmetic expressions (+, -, *, /)
