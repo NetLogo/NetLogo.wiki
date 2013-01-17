@@ -147,6 +147,7 @@ There isn't (yet?) any special provision in either API making access especially 
     * HOWEVER, I found that if you hit "close all" when the "stale" image of the closed run is on screen, you still get an error but the review tab successfully goes back to gray (no run loaded) state.  at THAT point if you check "recording" and then hit Go, you get a new run object that starts at the model's current tick state, as desired.
 * Continuous updates don't work with runs.
     * This is by design, and unlikely to change. However, we should make sure that such a model plays well with runs. For example, loading and starting the Termites model with Wolf-Sheep still recording messed up the current Wolf-Sheep run. Not sure what happens there exactly, and the latter problem may be more general than the continuous update thing, but it should be looked into.
+    * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
 
 #### Features
 * Make interface panel scrollable in the review tab
