@@ -29,6 +29,10 @@ The runtime will be written in CoffeeScript. These efforts to replicate NetLogo 
  * AgentScript: https://github.com/backspaces/agentscript (Owen Densmore)
  * WebLogo: https://bitbucket.org/qiemem/weblogo (Bryan Head)
 
+Also relevant, this suite of CoffeeScript and/or JavaScript-based "interactives":
+
+ * Lab: http://lab.concord.org/readme.html (Concord Consortium) — see “Examples” section
+
 Eventually Tortoise will share a browser-based front end with [Teletortoise](https://github.com/NetLogo/Teletortoise). Running a Tortoise model will generate a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
 
 For now the compiler generates JavaScript directly. We're also considering generating CoffeeScript instead, then compiling that to JavaScript.
