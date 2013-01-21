@@ -55,6 +55,8 @@ The tests in `TestTortoise` actually run the generated JavaScript using Rhino, r
 
 ## Progress log
 
+ * January 20, 2013: support for `let`, `while`, procedure calls
+ * January 20, 2013: cut dependency on JVM compiler back end
  * January 16, 2013: added stub engine (written in CoffeeScript, using coffeescripted-sbt)
  * January 16, 2013: compiled commands can generate output
  * January 16, 2013: compiler handles NetLogo commands
