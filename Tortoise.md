@@ -4,7 +4,7 @@ Tortoise seeks to replace the NetLogo applet, since applets don't work on mobile
 
 Work on Tortoise is still in its early stages. This will take a while.
 
-See also [[Teletortoise]].
+See also [Teletortoise](https://github.com/NetLogo/Teletortoise).
 
 ## License
 
