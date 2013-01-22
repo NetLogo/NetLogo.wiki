@@ -4,7 +4,7 @@ Tortoise seeks to replace the NetLogo applet, since applets don't work on mobile
 
 Work on Tortoise is still in its early stages. This will take a while.
 
-See also [Teletortoise](https://github.com/NetLogo/Teletortoise).
+See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 
 ## License
 
@@ -35,7 +35,7 @@ Also relevant, this suite of CoffeeScript and/or JavaScript-based "interactives"
 
  * Lab: http://lab.concord.org/readme.html (Concord Consortium) — see “Examples” section
 
-Eventually Tortoise will share a browser-based front end with [Teletortoise](https://github.com/NetLogo/Teletortoise). Running a Tortoise model will generate a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
+Eventually Tortoise will share a browser-based front end with Teletortoise. Running a Tortoise model will generate a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
 
 For now the compiler generates JavaScript directly. We're also considering generating CoffeeScript instead, then compiling that to JavaScript.
 
