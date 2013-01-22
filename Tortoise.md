@@ -4,6 +4,8 @@ Tortoise seeks to replace the NetLogo applet, since applets don't work on mobile
 
 Work on Tortoise is still in its early stages. This will take a while.
 
+See also [[Teletortoise]].
+
 ## License
 
 Tortoise is open-source software under a GPL license, just like the rest of NetLogo. ([license details](https://github.com/NetLogo/NetLogo/blob/master/LICENSE))
