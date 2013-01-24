@@ -49,14 +49,17 @@ The `tortoise` branch is branched off `master`. We periodically merge `master` o
 
 For now all of the source code is in `headless/src/test/org/nlogo/tortoise`. The main file is `Compiler.scala`. Support for individual primitives is in `Prims.scala`.
 
-To run tests, run `sbt` then type `test-only *.tortoise.*`
+To run tests, run `sbt` then type `headless/test-only *.tortoise.*`
 
 The tests in `CompilerTests` verify that the compiler produces the expected JavaScript output.
 
 The tests in `TestTortoise` actually run the generated JavaScript using Rhino, run the original code in NetLogo, and verify that the results are the same both ways.
 
+There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ that automatically runs just the Tortoise tests (not the whole NetLogo test suite) whenever code is checked in on the `tortoise` branch.
+
 ## Progress log
 
+ * January 21–23, 2013: beefing up engine side (turtle birth death & motion, patches, `ask`)
  * January 20, 2013: support for `let`, `while`, `if`, `ifelse`, procedure calls
  * January 20, 2013: cut dependency on JVM compiler back end
  * January 16, 2013: added stub engine (written in CoffeeScript, using coffeescripted-sbt)
