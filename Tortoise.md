@@ -22,11 +22,11 @@ Development work is partly under the umbrella of the NSF-funded [InquirySpace](h
 
 ## Architecture
 
-The compiler will be written in Scala 2.10 and will reuse the early phases of the existing NetLogo compiler.
+The Tortoise compiler is written in Scala 2.10 and reuses the early phases of the existing NetLogo compiler.
 
-Since the compiler will only run on the JVM, compilation can't happen in the browser. It must happen ahead of time, or if the on-the-fly compilation is needed, it will happen server-side. (In the long run, it might become possible to compile Scala to JavaScript, in which case compilation could happen in the browser again.)
+Since the compiler only runs on the JVM, compilation can't happen in the browser. It must happen ahead of time, or if the on-the-fly compilation is needed, it must happen server-side. (In the long run, it might become possible to compile Scala to JavaScript, in which case compilation could happen in the browser again. And/or, we might also eventually build a desktop app that bundles a JavaScript-based client with a JVM-based “server” that actually runs locally behind the scenes.)
 
-The runtime will be written in CoffeeScript. These efforts to replicate NetLogo models in CoffeeScript should be useful:
+The runtime is written in CoffeeScript. These efforts to replicate NetLogo models in CoffeeScript should be useful:
 
  * AgentScript: https://github.com/backspaces/agentscript (Owen Densmore)
  * WebLogo: https://bitbucket.org/qiemem/weblogo (Bryan Head)
@@ -37,9 +37,9 @@ Also relevant, this suite of CoffeeScript and/or JavaScript-based "interactives"
 
 Eventually Tortoise will share a browser-based front end with Teletortoise. Running a Tortoise model will generate a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
 
-For now the compiler generates JavaScript directly. We're also considering generating CoffeeScript instead, then compiling that to JavaScript.
+For now the compiler generates JavaScript directly. (We're also considering generating CoffeeScript instead, then compiling that to JavaScript.)
 
-We aim to generate JavaScript code that will run in modern browsers. For testing purposes during development, we're using [Rhino](https://developer.mozilla.org/en-US/docs/Rhino) to run the JavaScript. (We may eventually replace Rhino with [Nashorn](http://openjdk.java.net/projects/nashorn/).)
+We aim to generate JavaScript code that will run in modern browsers. For testing purposes during development, we're using [Rhino](https://developer.mozilla.org/en-US/docs/Rhino) to run the JavaScript. (We may eventually replace Rhino with [Nashorn](http://openjdk.java.net/projects/nashorn/), since Nashorn should be faster and support newer versions of JavaScript.)
 
 ## Building and running
 
@@ -59,6 +59,7 @@ There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ th
 
 ## Progress log
 
+ * January 24, 2013: generate JSON updates suitable for feeding to Teletortoise front end (work in progress)
  * January 21–23, 2013: beefing up engine side (turtle birth death & motion, patches, `ask`)
  * January 20, 2013: support for `let`, `while`, `if`, `ifelse`, procedure calls
  * January 20, 2013: cut dependency on JVM compiler back end
