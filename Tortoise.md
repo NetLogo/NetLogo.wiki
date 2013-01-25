@@ -59,7 +59,8 @@ There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ th
 
 ## Progress log
 
- * January 24, 2013: generate JSON updates suitable for feeding to Teletortoise front end (work in progress)
+ * January 24–5, 2013: generate JSON updates suitable for feeding to Teletortoise front end (work in progress)
+ * January 24, 2013: for random numbers, use MersenneTwisterFast when on Rhino
  * January 21–23, 2013: beefing up engine side (turtle birth death & motion, patches, `ask`)
  * January 20, 2013: support for `let`, `while`, `if`, `ifelse`, procedure calls
  * January 20, 2013: cut dependency on JVM compiler back end
