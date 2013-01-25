@@ -47,7 +47,7 @@ Tortoise isn't yet separate from the rest of NetLogo, so the build instructions 
 
 The `tortoise` branch is branched off `master`. We periodically merge `master` onto `tortoise`.
 
-For now all of the source code is in `headless/src/test/org/nlogo/tortoise`. The main file is `Compiler.scala`. Support for individual primitives is in `Prims.scala`.
+All the source code is in `headless/src/{main,test}/org/nlogo/tortoise` and `headless/src/main/coffee`. The main files are `Compiler.scala` and `engine.coffee`.
 
 To run tests, run `sbt` then type `headless/test-only *.tortoise.*`
 
@@ -59,9 +59,8 @@ There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ th
 
 ## Progress log
 
- * January 24–5, 2013: generate JSON updates suitable for feeding to Teletortoise front end (work in progress)
- * January 24, 2013: for random numbers, use MersenneTwisterFast when on Rhino
- * January 24, 2013: global variables
+ * January 24–25, 2013: generate JSON updates suitable for feeding to Teletortoise front end
+ * January 24, 2013: global variables, random numbers
  * January 21–23, 2013: beefing up engine side (turtle birth death & motion, patches, `ask`)
  * January 20, 2013: support for `let`, `while`, `if`, `ifelse`, procedure calls
  * January 20, 2013: cut dependency on JVM compiler back end
