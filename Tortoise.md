@@ -51,11 +51,13 @@ The `tortoise` branch is branched off `master`. We periodically merge `master` o
 
 All the source code is in `headless/src/{main,test}/org/nlogo/tortoise` and `headless/src/main/coffee`. The main files are `Compiler.scala` and `engine.coffee`.
 
-To run tests, run `sbt` then type `headless/test-only *.tortoise.*`
+To run tests, run `./sbt` then type `headless/test-only *.tortoise.*`
 
 The tests in `CompilerTests` verify that the compiler produces the expected JavaScript output.
 
 The tests in `TestTortoise` actually run the generated JavaScript using Rhino, run the original code in NetLogo, and verify that the results are the same both ways.
+
+After `./sbt headless/package` you can run `bin/tortoise.sh` to interactively type NetLogo commands into Tortoise.
 
 There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ that automatically runs just the Tortoise tests (not the whole NetLogo test suite) whenever code is checked in on the `tortoise` branch.
 
@@ -63,10 +65,14 @@ There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ th
 
 On the `tortoise` branch in the Teletortoise repo.
 
-How to run: install Play 2.1-RC2, then `play run`, then visit http://localhost:9000/local in your browser.
+How to run: install Play 2.1-RC2 (2.0 won't work), then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
 
 ## Progress log
 
+ * January 25, 2013: initial integration with Teletortoise front end
+ * January 25, 2013: `tortoise.sh` shell script for a Tortoise REPL
+ * January 25, 2013: `left`, `right`, `back`
+ * January 25, 2013: better turtle variable support
  * January 24–25, 2013: generate JSON updates suitable for feeding to Teletortoise front end
  * January 24, 2013: global variables, random numbers
  * January 21–23, 2013: beefing up engine side (turtle birth death & motion, patches, `ask`)
