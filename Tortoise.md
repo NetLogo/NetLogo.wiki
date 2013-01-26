@@ -43,6 +43,8 @@ We aim to generate JavaScript code that will run in modern browsers. For testing
 
 ## Building and running
 
+### Tortoise shell
+
 Tortoise isn't yet separate from the rest of NetLogo, so the build instructions are the same as NetLogo's, just on the `tortoise` branch. See [[Building]].
 
 The `tortoise` branch is branched off `master`. We periodically merge `master` onto `tortoise`.
@@ -56,6 +58,12 @@ The tests in `CompilerTests` verify that the compiler produces the expected Java
 The tests in `TestTortoise` actually run the generated JavaScript using Rhino, run the original code in NetLogo, and verify that the results are the same both ways.
 
 There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ that automatically runs just the Tortoise tests (not the whole NetLogo test suite) whenever code is checked in on the `tortoise` branch.
+
+### Tortoise in-browser
+
+On the `tortoise` branch in the Teletortoise repo.
+
+How to run: install Play 2.1-RC2, then `play run`, then visit http://localhost:9000/local in your browser.
 
 ## Progress log
 
