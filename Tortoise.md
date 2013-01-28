@@ -26,7 +26,9 @@ You will notice that Tortoise is very slow. (In anticipation of this was the nam
 
 ## Development
 
-Work on Tortoise is happening on the [tortoise branch](https://github.com/NetLogo/NetLogo/tree/tortoise) in the main NetLogo repository. The code is in the `org.nlogo.tortoise` package.
+Work on the Tortoise compiler and engine is happening on the [tortoise branch](https://github.com/NetLogo/NetLogo/tree/tortoise) in the main NetLogo repository. The code is in the `org.nlogo.tortoise` package.
+
+Work on the Tortoise browser front end is happening on the [tortoise branch](https://github.com/NetLogo/Teletortoise/tree/tortoise) in the Teletortoise repository.
 
 Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel).
 
