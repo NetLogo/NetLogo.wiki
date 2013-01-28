@@ -69,6 +69,10 @@ How to run: install Play 2.1-RC2 (2.0 won't work), then `play run`, then visit [
 
 ## Progress log
 
+ * January 28, 2013: deployed on Linode
+ * January 28, 2013: Termites model works now
+ * January 28, 2013: more prims `sprout`, `<=`, `>=`
+ * January 27, 2013: more prims `setxy`, `random-xcor`, `random-ycor`
  * January 27, 2013: first complete model working (Life). works in browser too.
  * January 27, 2013: more prims: `and`, `or`, `self`, `with`. agent variable fixes. agents are printable.
  * January 25, 2013: initial integration with Teletortoise front end
