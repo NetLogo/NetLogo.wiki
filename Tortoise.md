@@ -12,6 +12,18 @@ Tortoise is open-source software under a GPL license, just like the rest of NetL
 
 Community participation is welcome.
 
+## Try it
+
+On your phone, tablet, or computer, visit:
+
+ * http://li425-91.members.linode.com:9000/local
+
+The Termites model is preloaded; type `setup` and `go` in the command center to run it.
+
+You can also type arbitrary commands in the command center, though the supported subset of the NetLogo language is still quite small.
+
+You will notice that Tortoise is very slow. (In anticipation of this was the name chosen.) Be patient; it will get faster later this year.
+
 ## Development
 
 Work on Tortoise is happening on the [tortoise branch](https://github.com/NetLogo/NetLogo/tree/tortoise) in the main NetLogo repository. The code is in the `org.nlogo.tortoise` package.
