@@ -61,8 +61,6 @@ We aim to generate JavaScript code that will run in modern browsers. For testing
 
 Tortoise isn't yet separate from the rest of NetLogo, so the build instructions are the same as NetLogo's, just on the `tortoise` branch. See [[Building]].
 
-The `tortoise` branch is branched off `master`. We periodically merge `master` onto `tortoise`.
-
 All the source code is in `headless/src/{main,test}/org/nlogo/tortoise` and `headless/src/main/coffee`. The main files are `Compiler.scala` and `engine.coffee`.
 
 To run tests, run `./sbt` then type `headless/test-only *.tortoise.*`
@@ -77,12 +75,13 @@ There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ th
 
 ### Tortoise in-browser
 
-On the `tortoise` branch in the Teletortoise repo.
+On the `master` branch in the Teletortoise repo. (Tortoise and Teletortoise share the same server; they are kept separate by having different URLs. Teletortoise is at `/`, Tortoise is at `/local`.)
 
 How to run: install Play 2.1-RC2 (2.0 won't work), then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
 
 ## Progress log
 
+ * January 29, 2013: turtle death works in browser
  * January 28, 2013: deployed on Linode
  * January 28, 2013: Termites model works now
  * January 28, 2013: more prims `sprout`, `<=`, `>=`
