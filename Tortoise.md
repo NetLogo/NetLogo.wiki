@@ -14,7 +14,7 @@ Community participation is welcome.
 
 ## Try it
 
-On your phone, tablet, or computer, visit:
+On your computer or iOS device (sorry no Android support yet), visit:
 
  * http://li425-91.members.linode.com:9000/local
 
