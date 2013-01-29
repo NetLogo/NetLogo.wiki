@@ -22,7 +22,7 @@ The Termites model is preloaded; type `setup` and `go` in the command center to 
 
 You can also type arbitrary commands in the command center, though the supported subset of the NetLogo language is still quite small.
 
-You will notice that Tortoise is very slow. (In anticipation of this was the name chosen.) Be patient; it will get faster later this year.
+You will notice that Tortoise is very slow. (In anticipation of this was the code name chosen.) Bear with us; it will get faster later this year.
 
 ## Development
 
