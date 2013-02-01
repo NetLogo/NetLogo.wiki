@@ -65,21 +65,23 @@ The whole model runs GUI is in two files, [ReviewTab.scala](https://github.com/N
 
 There isn't (yet?) any special provision in either API making access especially convenient, but it's certainly possible and actually pretty straightforward to write code that accesses the model run in memory. Look in `App.app.tabs` to find an instance of `ReviewTab`. From there you can access the `ReviewTabState` which contains the current model run (`type Run = Seq[Array[Byte]]`). Calling `Serializer.fromBytes` on any of those `Array[Byte]`s will return an `Update` object representing one tick of the run.
 
-(Note: preceding paragraph not quite up to date with `modelruns-with-plots` branch)
+(Note: preceding paragraph not quite up to date.)
 
 ## To do
 
 ### Very high
 
-* Web integration for ModelSim
+* Web integration for ModelSim (Jason)
     * Note: the first target is the Play server that Jason built. WISE currently doesn't have the need functionality, but it is assumed that, if it eventually does, it will work the same way.
     * Import/Export runs:
-        * Expose currently loaded runs and save/load methods through an API (Nicolas).
-            * Ongoing. See [discussion on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/Rt0v4UuNkao)
-        * Add `export-run` and `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension) (Jason).
+        * Add `export-run` and `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension).
+        * Note: the following hooks should make this task possible:
+            * `ReviewTabs.loadedRuns: Seq[api.ModelRun]`
+            * `ReviewTabs.loadRun(inputStream: java.io.InputStream): Unit`
+            * `api.ModelRun.save(outputStream: java.io.OutputStream): Unit`
     * WebStart
         * Make sure modelruns work in WebStart.
-            * That may require merging `signedjars` into master (Jason).
+            * That may require merging `signedjars` into master.
         * Allow importing of a run at startup through WebStart.
             * The combination of the forthcoming `import-run` primitive in the web extension and the `get` primitive in the [Props extension](https://github.com/NetLogo/Props-Extension) should give us that for free.
 
@@ -161,6 +163,7 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * And explanations here: https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/vryBBUitGPc
     * Remaining possible improvement:
         * The computing of frames from diffs is a great candidate for moving to a background thread.  (By itself that doesn't help conserve space, but it might help preserve UI responsiveness even with less caching.)
+* ✓ Expose currently loaded runs and save/load methods through an API.
 * ✓ Migration to Scala 2.10
 * ✓ Suggestion from Seth: Maybe the scrubber thingy should be disabled unless there are at least two frames, instead of enabling it as soon as there is one?
 * ✓ don't break when perspectives are used
