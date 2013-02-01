@@ -94,13 +94,6 @@ There isn't (yet?) any special provision in either API making access especially 
       * The Histogram action should probably go away since we aren't going to want histogramming logic on the client.  Instead, the `histogram` command should result in a whole flurry of individual actions (reset the pen, plot each bar).
       * One of the actions is only there to support the `__plot-pen-hide` and  `__plot-pen-show` primitives which are undocumented and should maybe just be axed.
       * The new code may be triggering excessive repainting of plots, impairing performance, since `repaintIfNeeded()` no longer has a `dirty()` flag it can check.  You'll need to find some sort of solution for this (at least before this went into general releases, not sure if ModelSim cares).  Originally we had calls to `Plot.makeDirty()` scattered around the code, which was error-prone (see e.g. ticket #1004 in the old tickets database).  Now that we have these events, perhaps any plotting event at all should mark the plot as dirty (needing repaint)? That might be correct and would be a lot simpler than the old scheme.
-* Frame caching:
-    * Current interval for caching frames is 5. There is a trade-off between memory and speed, and the current value is much too heavy on memory.
-    * Idea: use some sort of soft hash map for the cache so memory could be freed if needed.
-    * Ideas from Seth:
-        * Put a lid on the total number of key frames for the entire run.  Say, 10.  Then no more than 10% of the run will ever need to be replayed when you scrub backwards.
-        * Preferentially keep frames *before* and *near* the cursor in the cache.  So if I'm at frame 100, then it's very good to have frame 95 in the cache, less important to have frame 50, and nearly useless to have frame 105.
-        * The computing of frames from diffs is a great candidate for moving to a background thread.  (By itself that doesn't help conserve space, but it might help preserve UI responsiveness even with less caching.)
 
 ### Medium
 * Annotations: attached numbered bookmarks with text to ticks of interests
@@ -163,7 +156,11 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * Maybe a visual marker along the scrubber?
 
 ### Done
-
+* ✓ Frame caching.
+    * See this commit: https://github.com/NetLogo/NetLogo/commit/e2050d7ba38c3fd12214524fe74e15c39e0a353f
+    * And explanations here: https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/vryBBUitGPc
+    * Remaining possible improvement:
+        * The computing of frames from diffs is a great candidate for moving to a background thread.  (By itself that doesn't help conserve space, but it might help preserve UI responsiveness even with less caching.)
 * ✓ Migration to Scala 2.10
 * ✓ Suggestion from Seth: Maybe the scrubber thingy should be disabled unless there are at least two frames, instead of enabling it as soon as there is one?
 * ✓ don't break when perspectives are used
