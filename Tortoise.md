@@ -81,6 +81,7 @@ How to run: install Play 2.1-RC2 (2.0 won't work), then `play run`, then visit [
 
 ## Progress log
 
+ * Feburary 2, 2013: greatly improved overall speed
  * January 29, 2013: turtle death works in browser
  * January 28, 2013: deployed on Linode
  * January 28, 2013: Termites model works now
