@@ -6,23 +6,25 @@ Work on Tortoise is still in its early stages. This will take a while.
 
 See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 
-## License
-
-Tortoise is open-source software under a GPL license, just like the rest of NetLogo. ([license details](https://github.com/NetLogo/NetLogo/blob/master/LICENSE))
-
-Community participation is welcome.
-
 ## Try it
 
-On your computer or iOS device (sorry no Android support yet), visit:
+On your computer or iOS device (sorry no Android support yet), press:
+
+[![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000)
 
  * http://li425-91.members.linode.com:9000/local
+
+(not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
 The Termites model is preloaded; type `setup` and `go` in the command center to run it.
 
 You can also type arbitrary commands in the command center, though the supported subset of the NetLogo language is still quite small.
 
-You will notice that Tortoise is very slow. (In anticipation of this was the code name chosen.) Bear with us; it will get faster later this year.
+## License
+
+Tortoise is open-source software under a GPL license, just like the rest of NetLogo. ([license details](https://github.com/NetLogo/NetLogo/blob/master/LICENSE))
+
+Community participation is welcome.
 
 ## Development
 
