@@ -10,9 +10,7 @@ See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 
 On your computer or iOS device (sorry no Android support yet), press:
 
-[![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000)
-
- * http://li425-91.members.linode.com:9000/local
+[![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/local)
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
