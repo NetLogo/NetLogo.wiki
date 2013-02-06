@@ -108,9 +108,6 @@ Everything down to here, plus most bugs, is targeted for April 1st.
 
 ----
 
-* Drawing layer (efficiently)
-  * requires event sourcing the drawing actions like we did for plot actions
-  * to keep in mind: will this have an impact on HubNet drawing layer mirroring?
 * Perspectives in view
 
 ### Low
@@ -158,6 +155,9 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * Maybe a visual marker along the scrubber?
 
 ### Done
+* ✓ Drawing layer (efficiently)
+  * ✓ requires event sourcing the drawing actions like we did for plot actions
+  * ✓ HubNet drawing layer not broken
 * ✓ Frame caching.
     * See this commit: https://github.com/NetLogo/NetLogo/commit/e2050d7ba38c3fd12214524fe74e15c39e0a353f
     * And explanations here: https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/vryBBUitGPc
