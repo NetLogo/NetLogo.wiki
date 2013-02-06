@@ -77,11 +77,12 @@ There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ th
 
 On the `master` branch in the Teletortoise repo. (Tortoise and Teletortoise share the same server; they are kept separate by having different URLs. Teletortoise is at `/`, Tortoise is at `/local`.)
 
-How to run: install Play 2.1-RC2 (2.0 won't work), then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
+How to run: install Play 2.1.0, then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
 
 ## Progress log
 
- * Feburary 2, 2013: greatly improved overall speed
+ * February 3, 2013: better turtle shapes performance
+ * February 2, 2013: greatly improved overall speed
  * January 29, 2013: turtle death works in browser
  * January 28, 2013: deployed on Linode
  * January 28, 2013: Termites model works now
