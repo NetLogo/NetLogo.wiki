@@ -23,6 +23,7 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
  * [[Licenses]]
  * [[Localization]]
  * [[Syntax highlighting]]
+ * [[Branches]]
  * [[Building]]
   * [[Building on Windows]]
   * [[Building with IntelliJ]]
