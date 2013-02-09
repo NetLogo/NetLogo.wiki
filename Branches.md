@@ -65,7 +65,7 @@ core removes non-essential features (info tab, behaviorspace, sdm, 3d, etc) but 
 * **Active:** Yes
 * **Primary Maintainers:** Jason
 * **Trimmed:** ___Yes___
-* **Purpose:** To be able to generate NetLogo build products that support Java 5
+* **Purpose:** To be able to generate NetLogo 5.0.x builds that support Java 5. see [[Releasing]]
 
 ## master
 * **Active:** Yes
