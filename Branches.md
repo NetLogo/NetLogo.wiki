@@ -23,11 +23,13 @@ This page provides an overview of the multitudinous branches in this repository.
 * **Trimmed:** No
 * **Purpose:** ???
 
-## core
+## core, headless, minimal
 * **Active:** Yes
 * **Primary Maintainers:** Seth
 * **Trimmed:** ___Yes___
 * **Purpose:** Stripping NetLogo down to its core components to make avant-garde development easier
+
+core removes non-essential features (info tab, behaviorspace, sdm, 3d, etc) but keeps the GUI. headless removes all GUI code. minimal strips things down even further (no extensions) and is a suitable place for experimental engine and compiler hacking. see [[core branch]]
 
 ## datagames
 * **Active:** No
@@ -41,17 +43,11 @@ This page provides an overview of the multitudinous branches in this repository.
 * **Trimmed:** ???
 * **Purpose:** Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
 
-## headless
-* **Active:** Yes
-* **Primary Maintainers:** Seth
-* **Trimmed:** ___Yes___
-* **Purpose:** NetLogo without the Swing-related code
-
 ## hubnet-conversions
 * **Active:** No
 * **Primary Maintainers:** Seth
 * **Trimmed:** No
-* **Purpose:** Converting HubNet code to Scala?  Maybe cleaning it up a bit?
+* **Purpose:** Abandoned attempt to convert org.nlogo.hubnet.mirroring to Scala and clean it up as a basis for doing model runs. Instead we ended up writing fresh code as a basis for model runs. This branch could be revived if the HubNet mirroring code turns out to have any future at all, but it probably doesn't.
 
 ## hubnet-protocols
 * **Active:** No
@@ -76,12 +72,6 @@ This page provides an overview of the multitudinous branches in this repository.
 * **Primary Maintainers:** Jason, Nicolas
 * **Trimmed:** No
 * **Purpose:** Forward-looking NetLogo development (modelruns, 5.1+)
-
-## minimal
-* **Active:** Yes
-* **Primary Maintainers:** Seth
-* **Trimmed:** ___Yes___
-* **Purpose:** The minimal working NetLogo application
 
 ## modelruns
 * **Active:** Yes
