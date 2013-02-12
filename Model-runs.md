@@ -144,7 +144,7 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * HOWEVER, I found that if you hit "close all" when the "stale" image of the closed run is on screen, you still get an error but the review tab successfully goes back to gray (no run loaded) state.  at THAT point if you check "recording" and then hit Go, you get a new run object that starts at the model's current tick state, as desired.
 * Continuous updates don't work with runs.
     * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
-    * TLDR: recording should probably be triggered also be triggered by `display`.
+    * TLDR: recording should probably also be triggered by `display`.
 
 #### Features
 * Make interface panel scrollable in the review tab
