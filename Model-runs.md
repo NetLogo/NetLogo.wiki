@@ -144,6 +144,7 @@ Everything down to here, plus most bugs, is targeted for April 1st.
 * Continuous updates don't work with runs.
     * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
     * TLDR: recording should probably also be triggered by `display`.
+* Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 
 #### Features
 * Make interface panel scrollable in the review tab
