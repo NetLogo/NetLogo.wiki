@@ -123,9 +123,7 @@ Everything down to here, plus most bugs, is targeted for April 1st.
 ### Unprioritized items
 
 #### Bugs
-* A model loaded from a run is untitled:
-  * Load a run, switch to Interface tab, click [Setup], come back to Review: new run is untitled. This is because the current NetLogo model has been loaded from a run and there is no `.nlogo` file associated with it. There is probably a simple way around this.
-  * Other use case: load model A, record a run, load model B, record a run, switch back to A in the run tab, record a new run: new run is "Untitled".
+
 * When offering to save changes before closing a run, either respect 'Cancel' or don't offer it.
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
 * Z-Order of widgets.
@@ -152,6 +150,9 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * Maybe a visual marker along the scrubber?
 
 ### Done
+* ✓ Fixed - A model loaded from a run is untitled:
+  * Load a run, switch to Interface tab, click [Setup], come back to Review: new run is untitled. This is because the current NetLogo model has been loaded from a run and there is no `.nlogo` file associated with it. There is probably a simple way around this.
+  * Other use case: load model A, record a run, load model B, record a run, switch back to A in the run tab, record a new run: new run is "Untitled".
 * ✓ Fixed excessive repaints:
       * The new code may be triggering excessive repainting of plots, impairing performance, since `repaintIfNeeded()` no longer has a `dirty()` flag it can check.  You'll need to find some sort of solution for this (at least before this went into general releases, not sure if ModelSim cares).  Originally we had calls to `Plot.makeDirty()` scattered around the code, which was error-prone (see e.g. ticket #1004 in the old tickets database).  Now that we have these events, perhaps any plotting event at all should mark the plot as dirty (needing repaint)? That might be correct and would be a lot simpler than the old scheme.
 * ✓ The Histogram action should probably go away since we aren't going to want histogramming logic on the client.  Instead, the `histogram` command should result in a whole flurry of individual actions (reset the pen, plot each bar).
