@@ -92,9 +92,6 @@ There isn't (yet?) any special provision in either API making access especially 
       * Plotting itself works in the `modelruns` branch.
       * Plotting actions are loaded/saved from/to file.
       * Rescaling of the x/y-axis does not work yet.
-    * Other notes from Seth on the plotting rewrite:
-      * One of the actions is only there to support the `__plot-pen-hide` and  `__plot-pen-show` primitives which are undocumented and should maybe just be axed.
-
 
 ### Medium
 * Annotations: attached numbered bookmarks with text to ticks of interests
@@ -219,3 +216,6 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * Corey: tab is good
     * <s>Corey: maybe make it tab #3, not #4?## Done</s>
         * The fact that the tab is hidden until requested makes this inconvenient. It would have to insert itself between *Info* and *Code*, and the numbering of these two would change. Tab #4 it is.
+* Note from Seth on the plotting rewrite:
+  * One of the actions is only there to support the `__plot-pen-hide` and  `__plot-pen-show` primitives which are undocumented and should maybe just be axed.
+  * Nicolas: As it stands, these primitives are used in the Gridlock HubNet activity in the model library. Maybe they are not strictly needed there, but this is something to address before/if we ever ax them.
