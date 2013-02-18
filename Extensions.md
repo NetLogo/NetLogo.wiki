@@ -205,6 +205,14 @@ Extension for reading data from NetCDF files (.nc extension; often used for atmo
 
 * [info/download](https://groups.google.com/d/topic/netlogo-devel/XKR6Pn2F2ms/discussion)
 
+### MATLAB
+
+_by Matt Biggs_
+
+Extension for accessing [Matlab](http://www.mathworks.com/products/matlab/) from a NetLogo script. Includes primitives for passing data back and forth between NetLogo and Matlab, and the evaluation of any valid Matlab commands, including running scripts and packages available in the user's Matlab environment.
+
+* [info/download](https://github.com/mbi2gs/netlogo-matlab-extension/wiki)
+
 ## for NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.0.
