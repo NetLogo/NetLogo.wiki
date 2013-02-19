@@ -132,10 +132,6 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * It currently doesn't play well with display in the review tab...
 * Failing test:
     * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests (don't know why).
-* GUI bug:
-    * if you close a run, the review UI remains populated with the last state of the run.  then, if you try closing again, you get an error ([screenshot](http://snag.gy/sR6vZ.jpg)).
-    * at that point if you load a run and turn recording on, you don't actually get a recording.  In general, if you don't hit Setup, you don't get a new model run object, and so you can lose your data.  (that is, a new run object is not created until both "recording" is selected AND Setup is run.)
-    * HOWEVER, I found that if you hit "close all" when the "stale" image of the closed run is on screen, you still get an error but the review tab successfully goes back to gray (no run loaded) state.  at THAT point if you check "recording" and then hit Go, you get a new run object that starts at the model's current tick state, as desired.
 * Continuous updates don't work with runs.
     * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
     * TLDR: recording should probably also be triggered by `display`.
@@ -150,6 +146,10 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * Maybe a visual marker along the scrubber?
 
 ### Done
+* ✓ Fixed - GUI bug:
+    * if you close a run, the review UI remains populated with the last state of the run.  then, if you try closing again, you get an error ([screenshot](http://snag.gy/sR6vZ.jpg)).
+    * at that point if you load a run and turn recording on, you don't actually get a recording.  In general, if you don't hit Setup, you don't get a new model run object, and so you can lose your data.  (that is, a new run object is not created until both "recording" is selected AND Setup is run.)
+    * HOWEVER, I found that if you hit "close all" when the "stale" image of the closed run is on screen, you still get an error but the review tab successfully goes back to gray (no run loaded) state.  at THAT point if you check "recording" and then hit Go, you get a new run object that starts at the model's current tick state, as desired.
 * ✓ Fixed - A model loaded from a run is untitled:
   * Load a run, switch to Interface tab, click [Setup], come back to Review: new run is untitled. This is because the current NetLogo model has been loaded from a run and there is no `.nlogo` file associated with it. There is probably a simple way around this.
   * Other use case: load model A, record a run, load model B, record a run, switch back to A in the run tab, record a new run: new run is "Untitled".
