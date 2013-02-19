@@ -81,7 +81,7 @@ There isn't (yet?) any special provision in either API making access especially 
             * `api.ModelRun.save(outputStream: java.io.OutputStream): Unit`
     * WebStart
         * Make sure modelruns work in WebStart.
-            * That may require merging `signedjars` into master.
+            * That required merging runs into `signed-5.1`.
         * Allow importing of a run at startup through WebStart.
             * The combination of the forthcoming `import-run` primitive in the web extension and the `get` primitive in the [Props extension](https://github.com/NetLogo/Props-Extension) should give us that for free.
 
