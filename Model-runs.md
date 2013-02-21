@@ -124,7 +124,7 @@ Everything down to here, plus most bugs, is targeted for April 1st.
 
 #### Bugs
 
-* When offering to save changes before closing a run, either respect 'Cancel' or don't offer it.
+* When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it.
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
 * Z-Order of widgets.
     * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code.
