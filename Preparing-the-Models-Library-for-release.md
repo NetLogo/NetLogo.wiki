@@ -197,7 +197,7 @@ If you find a model (among those you modified or added) that does not have a sui
 
 - In the manual case, you can make an image yourself by any method, add it to the repo, and in the model's preview commands (again, directly in the model file) put `need-to-manually-make-preview-for-this-model` (There are many examples of this in the repo.)
 
-A final step: if there are new models will have automatically generated previews (whether you have tweaked the preview commands or not), you need to add the `.png` files to `models/.gitignore`, so that they _don't_ get saved in the repo. If you go to the `models` directory and do `git status`, you'll see those that git would be adding: just copy the paths of those that should not be there to `.gitignore`. If you re-run `git status` after that, they should not appear anymore.
+A final step: if there are new models that will have automatically generated previews (whether you have tweaked the preview commands or not), you need to add the `.png` files to `models/.gitignore`, so that they _don't_ get saved in the repo. If you go to the `models` directory and do `git status`, you'll see those that git would be adding: just copy the paths of those that should not be there to `.gitignore`. If you re-run `git status` after that, they should not appear anymore.
 
 ## Update the models checksums
 
