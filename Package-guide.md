@@ -60,6 +60,10 @@ classes used only in applets or the embedded interface tab
 
 support for logging of end-user actions in the application (or embedded component) for research purposes
 
+### `mc`
+
+Stands for "Modeling Commons".  This code primarily relates to/performs the "Upload to Modeling Commons..." menu option.  Largely consists of a slew of dialog boxes and HTTP abstractions.
+
 ### `nvm`
 
 Stands for "NetLogo Virtual Machine". This is the model execution engine. Important classes include Job, Context, and Activation. Context represents the current state of execution of a particular agent on a particular job. See also `org.nlogo.job`.
