@@ -91,6 +91,12 @@ core removes non-essential features (info tab, behaviorspace, sdm, 3d, etc) but 
 * **Trimmed:** ___Yes___
 * **Purpose:** Creating a version of NetLogo that is distributable through Java WebStart
 
+## signed-5.1
+* **Active:** Yes
+* **Primary Maintainers:** Jason
+* **Trimmed:** ___Yes___
+* **Purpose:** Creating a version of NetLogo 5.1 that is distributable through Java WebStart and includes model runs
+
 ## tortoise
 * **Active:** Yes
 * **Primary Maintainers:** Seth, Josh
