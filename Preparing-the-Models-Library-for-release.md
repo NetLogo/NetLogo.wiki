@@ -225,6 +225,8 @@ At some point later in the process, you are going to run the `notarize` script t
 
 An entry needs to be added to `legal.txt` for each new model, and some modified models might need to be updated. If you have moved a model from one folder to another, you should also make sure that this is reflected here.
 
+You should also make sure that none of the new or updated models contain a copyright notice at the end of the code tab or the info tab. It is the job of the notarize script to add those. The `.nlogo` files in the models repository should not have them.
+
 Further instructions are included in the `legal.txt` file itself.
 
 Don't forget to commit your changes to `legal.txt`.
