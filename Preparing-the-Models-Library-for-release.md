@@ -75,7 +75,7 @@ git checkout master
 
 Again, make sure you are in the `models` folder. Checking out `master` in the main repo would not help you. (Note that both the `master` branch and the `5.0.x` branch of NetLogo use the `master` branch of the models library.)
 
-If you have made this far without being too confused, we are actually ready to start _doing_ stuff!
+If you have made it this far without being too confused, we are actually ready to start _doing_ stuff!
 
 ## Adding or updating models in the library
 
