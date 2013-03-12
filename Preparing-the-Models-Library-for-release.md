@@ -123,35 +123,31 @@ Here is the list of the scripts and what they check for:
 
 (Feel free to add more detail as to what each script does and, more importantly, what should be done if problems are found.)
 
-### `findbadpatchsizes.scala`
+### `./models/bin/findbadpatchsizes.scala`
 
 Checks if any models have non-integer patch sizes.
 
-### `findbadshapes.scala`
-
-Checks if any models have empty Polygon objects in them.
-
-### `findbadwhatisit.scala`
+### `./models/bin/findbadwhatisit.scala`
 
 Checks if any models have too-long first paragraphs of info tabs.
 
-### `findtabsinmodels.scala`
+### `./models/bin/findtabsinmodels.scala`
 
 Checks if any models have tabs characters in them.
 
-### `findindentedinfo.scala`
+### `./models/bin/findindentedinfo.scala`
 
 Checks if any models use indentation in the info tab (which won't show up in the HTML view).
 
-### `findbadinfoheaders.scala`
+### `./models/bin/findbadinfoheaders.scala`
 
 Checks if any models have nonstandard info tab headers.
 
-### `findbadinterfaces.scala`
+### `./models/bin/findbadinterfaces.scala`
 
 Checks if any models have malformed interface tab sections.
 
-### `findbadgraphicswindow.scala`
+### `./models/bin/findbadgraphicswindow.scala`
 
 Checks for wrongly sized graphics windows.
 
