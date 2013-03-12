@@ -83,8 +83,6 @@ This is the step where you actually update the models library. You may add brand
 
 If a model was promoted form under development, you should remove it from the `NetLogo under development models` folder in Dropbox at the same time.
 
-The `index.txt` needs to be updated to include the new models or reflect any re-categorization of a model (e.g., moving it out of `unverified`.) You should run NetLogo (`./sbt run` from the main repo) and check that each model appears in the model library and is loadable from there. 
-
 If you are thorough, you will do a separate git commit for each model that you update. If you are lazy, you can do just one commit at the end, but making separate commits makes it easier to rollback one if you made a mistake.
 
 You don't have to push everything to Assembla just yet. You can do that just before updating the submodule pointer in the main repo.
@@ -204,6 +202,8 @@ A final step: if there are new models that will have automatically generated pre
 ## Update the models checksums
 
 You can also find a bit of info about checksums in the **Model checksums** section of [[Unofficial features]]. Actually, you should read that before you go on. Checksums are built using a models' preview commands and used for testing. All models that were changed need to have their checksums updated.
+
+Before doing this step, however, you need to run `./sbt all` from the main repo. This is because `./sbt all` updates `index.txt`, and the checksum generator uses information that comes from that file, so unless the file is updated, the checksums won't take new or updated models into account.
 
 If lots of models have changed, it may be simpler to just regenerate all checksums. From the main repo, you can do:
 ```
