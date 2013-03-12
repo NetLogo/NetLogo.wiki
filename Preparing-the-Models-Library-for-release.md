@@ -143,7 +143,7 @@ Checks if any models have nonstandard info tab headers.
 
 Checks if any models have malformed interface tab sections.
 
-### `./models/bin/findbadgraphicswindow.scala`
+### `./models/bin/findbadgraphicswindows.scala`
 
 Checks for wrongly sized graphics windows.
 
