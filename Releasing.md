@@ -148,8 +148,6 @@ checks on code:
   doing strict floating point
 - run bin/findbadsource.scala to find various problems with Scala
   and Java source files
-- run bin/findbadcollections.scala to see if any java files
-  are using the old outdated collections classes
 - if you're really feeling ambitious, then
   in Eclipse, turn on more compiler warnings, then see if any of
   them catch stuff
