@@ -135,10 +135,6 @@ Checks if any models have too-long first paragraphs of info tabs.
 
 Checks if any models have tabs characters in them.
 
-### `./models/bin/findindentedinfo.scala`
-
-Checks if any models use indentation in the info tab (which won't show up in the HTML view).
-
 ### `./models/bin/findbadinfoheaders.scala`
 
 Checks if any models have nonstandard info tab headers.
