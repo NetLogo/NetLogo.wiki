@@ -74,8 +74,6 @@ Consider updating the version compatibility tests in `org.nlogo.api.VersionTests
 
 If needed, update the copyright year in `src/main/org/nlogo/app/AboutWindow.java`, `dist/readme.txt`, `docs/copyright.html`, and `resources/system/about.txt`.  If the year changed, it's also an opportune time to make sure all source files have the copyright and GitHub link at the top. (This should be automated, but presently isn't.)
 
-Also bump the version number in the sample manifest in `docs/extension.html` (should match the version in org.nlogo.api.APIVersion) (note: this really ought to be handled by `release.sh`; if you have any extra time, make it be so!)
-
 Update the version number in `docs/mathematica.html` (this doesn't need to track the specific version number, so e.g. 5.0, 5.0.1, 5.0beta1, etc all should use a URL that just says 5.0).
 
 Update the transition guide URL in `src/main/org/nlogo/window/ModelLoader.scala` (this doesn't need to track the complete specific version number either).
