@@ -55,7 +55,7 @@ Also add the release to `docs/versions.html`, but only include the most signific
 
 Decide if you need to upgrade the bundled Java for Windows users.  Consult http://java.sun.com/javase/6/webnotes/ReleaseNotes.html for details on Java 6 updates. (At some point in the not too distant future we should start bundling Java 7 instead — perhaps with some 5.0.x release, perhaps not until NetLogo 5.1.)
 
-If it's upgrade time, make a new bundle using Install4j on a Windows machine (Project -> Create JRE Bundles). The JDK of the target version should be installed before you can make the VM pack. Remember to install the JDK not just the JRE, so you get the server VM.  For "Custom bundle id", enter "server".
+If it's upgrade time, make a new bundle using Install4j on a Windows machine (Project -> Create JRE Bundles). The JDK of the target version should be installed before you can make the VM pack. Make sure it's the `x86` JDK, for maximum compatibility (for as long as we continue to support 32-bit Windows, at least). Remember to install the JDK not just the JRE, so you get the server VM.  For "Custom bundle id", enter "server".
 
 Note: when you update the VM pack you need to change the version number in `release.sh` and make the pack available on
 the ccl server under http://ccl.northwestern.edu/devel/.
