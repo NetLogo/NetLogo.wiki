@@ -207,6 +207,7 @@ Everything down to here, plus most bugs, is targeted for April 1st.
 * build a general API to interact with runs through NetLogo code
 * allow loading the state from the current run into the interface
   * (maybe there is a simple way to do this by running something like `export-world` on our `FakeWorld` and then `import-world` in "real" World.)
+* Suggestion from Christine: it would be really cool to be able to see two runs side-by-side, and compare them.
 
 ### Further notes
 
