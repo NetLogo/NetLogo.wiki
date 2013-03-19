@@ -4,7 +4,25 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.0.4
 
-coming soon - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=15&state=closed)
+March 19, 2013 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=15&state=closed)
+
+* bug: Mountain Lion thinks the NetLogo .dmg is “damaged” ([#189](https://github.com/NetLogo/NetLogo/issues/189))
+* bug: Code tab name for include file doesn't appear in Tabs menu ([#240](https://github.com/NetLogo/NetLogo/issues/240))
+* bug: equality operator incorrectly handles agents and agentsets in some cases ([#242](https://github.com/NetLogo/NetLogo/issues/242))
+* bug: 5.0.2 regression: task creation slow when combined with `let` inside `ask` ([#255](https://github.com/NetLogo/NetLogo/issues/255))
+* bug: 5.0 regression: missing @throws annotations for methods called from Java ([#264](https://github.com/NetLogo/NetLogo/issues/264))
+* bug: `export-world` Fails to Catch IO-Related Exception ([#267](https://github.com/NetLogo/NetLogo/issues/267))
+* bug: regression in controlling API: HeadlessWorkspace.clearLastLogoException doesn't do anything ([#271](https://github.com/NetLogo/NetLogo/issues/271))
+* bug: NetLogo Breaks When Failing to Load Model from URL ([#295](https://github.com/NetLogo/NetLogo/issues/295))
+* docs: broken code example in NetLogo Dictionary for *nobody* ([#303](https://github.com/NetLogo/NetLogo/issues/303))
+* enhancement: Windows: upgrade Install4J to 5.1.x ([#234](https://github.com/NetLogo/NetLogo/issues/234))
+* enhancement: allow uploading to the Modeling Commons ([#272](https://github.com/NetLogo/NetLogo/issues/272))
+* enhancement: GoGo extension: improved stability, servomotor support ([#294](https://github.com/NetLogo/NetLogo/issues/294))
+* models: Add Membrane Formation ([#289](https://github.com/NetLogo/NetLogo/issues/289))
+* models: Add Voronoi - Emergent ([#289](https://github.com/NetLogo/NetLogo/issues/289))
+* models: Promote/Overhaul models: Artificial Neural Net, Chemical Equilibrium, Dice, Grain Growth, Hotelling's Law, and Sandpile ([#289](https://github.com/NetLogo/NetLogo/issues/289))
+* models: Touch up various models ([#289](https://github.com/NetLogo/NetLogo/issues/289))
+
 
 ## NetLogo 5.0.3
 
