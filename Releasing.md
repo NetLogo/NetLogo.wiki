@@ -16,7 +16,7 @@ Building the Windows installer is optional, but to build it, you must have Insta
 
 You can download Install4j from http://www.ej-technologies.com/download/install4j/files.php. The script checks to be sure you have the right version, so run or look at the script to find out which version is currently expected. The release building script expects to find install4j in `/Applications`. The folder can be copied from machine to machine.
 
-A license key, owned by Uri, is in Seth's possession.
+A license key, owned by Uri, is in Jason's possession.
 
 ### htmldoc
 
