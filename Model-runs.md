@@ -97,6 +97,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * Annotations: attached numbered bookmarks with text to ticks of interests
   * allow external code to retrieve the annotations related to a given time-range given in ticks
   * allow external code to add an annotation at a specified time
+* Drawing layer: add ability to serialize an image inside ImportDrawing action. See discussion at: https://github.com/NetLogo/NetLogo/commit/5f71f122ad54bef540fc30b7f084c41287277750
 
 ----
 
