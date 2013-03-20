@@ -6,9 +6,9 @@ As you work through these instructions, look for things which could be more full
 
 ## Prerequisites
 
-You must be on Mac OS X 10.8.
+The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.7+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  Jason is currently the sole CCL proprietor of the necessary provisioning profile and password.  If Jason and Nicolas abruptly die and you don't know where to get the necessary certificate, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).
 
-A patch that makes just the Linux tarball buildable on Linux would be a welcome contribution.
+Additionally, a patch that makes just the Linux tarball buildable on Linux would be a welcome contribution.
 
 ### Install4j
 
@@ -20,7 +20,7 @@ A license key, owned by Uri, is in Jason's possession.
 
 ### htmldoc
 
-You must have the exact right version of htmldoc in your path. `release.sh` will test for this and complain if it doesn't find it.
+You must have the exact right version of `htmldoc` in your path. `release.sh` will test for this and complain if it doesn't find it.
 
 If it doesn't find it, then installing it involves either:
 
@@ -37,40 +37,41 @@ make
 sudo make install
 ```
 
-If you need to look up htmldoc info on the web, be aware that the same company offers both a commercial version and a free, open source version.  They make the free one a bit hard to find, in an effort to steer you towards the paid version.
+If you need to look up `htmldoc` info on the web, be aware that the same company offers both a commercial version and a free, open source version.  They make the free one a bit hard to find, in an effort to steer you towards the paid version.
 
 ## Preparing
 
 ### Writing release bullets
 
-If this is for public release, construct the release notes from GitHub Issues by running the `bin/issues.scala` script. Add them to [[Release notes]].
+If this is for public release, construct the release notes from GitHub Issues by running the `bin/issues.scala` script. Add them to [[Release notes]].  It's wise to use [[Release Notes]] as a basis for the release announcement that will be negotiated with Uri.
 
-Note that this depends on having issues that are complete and accurate. Developers are very strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.
+<b><u>Note</u></b>: Leveraging `bin/issues.scala` depends on having issues that are complete and accurate. Developers are very strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.
 
-Then, add any changes to the Models Library.  The issue script won't help you with this. An easy way to see what models are new is to look at the diffs in `models/legal.txt`, and look at the git log in the models repo. The release notes don't need to include every little models tweak, but if a bad bug in an existing model was fixed, that's worth mentioning.
+Then, add any changes to the Models Library. You can probably get the Model Czar to supply you with this information.
 
-Also add the release to `docs/versions.html`, but only include the most significant changes. It's sufficient to have all the gory details in the wiki; they don't need to be in the User Manual too. For bugs, a simple `various bugfixes` is usually enough here.
+Also add the release notes to `docs/versions.html`, but only include the most significant changes. It's sufficient to have all the gory details in the wiki; they don't need to be in the User Manual too. For bugs, a simple `various bugfixes` is usually enough here.
 
 ### Bundling a newer Java
 
-Decide if you need to upgrade the bundled Java for Windows users.  Consult http://java.sun.com/javase/6/webnotes/ReleaseNotes.html for details on Java 6 updates. (At some point in the not too distant future we should start bundling Java 7 instead — perhaps with some 5.0.x release, perhaps not until NetLogo 5.1.)
+Decide if you need to upgrade the bundled Java for Windows users—you probably do, unless you know that the latest version of Java will not help, or will make things worse.  Consult http://java.sun.com/javase/6/webnotes/ReleaseNotes.html for details on Java 6 updates. (At some point in the not too distant future we should start bundling Java 7 instead—probably not until NetLogo 5.1.)
 
-If it's upgrade time, make a new bundle using Install4j on a Windows machine (Project -> Create JRE Bundles). The JDK of the target version should be installed before you can make the VM pack. Make sure it's the `x86` JDK, for maximum compatibility (for as long as we continue to support 32-bit Windows, at least). Remember to install the JDK not just the JRE, so you get the server VM.  For "Custom bundle id", enter "server".
+If it's upgrade time, make a new bundle using Install4j __on a Windows machine__ (Project -> Create JRE Bundles).  (The option won't be there in the Mac version of Install4J.) In order to make a VM pack with Install4J, you must first install onto your machine the JDK that you want to bundle. Make sure that it's the `x86` JDK, for maximum compatibility (for as long as we continue to support 32-bit Windows, at least). Remember to install the JDK—not just the JRE—so can you get the server VM.  When Install4J prompts you for a "Custom bundle id", enter "server".
 
-Note: when you update the VM pack you need to change the version number in `release.sh` and make the pack available on
-the ccl server under http://ccl.northwestern.edu/devel/.
+When you update the VM pack, you need to make it available on the ccl server under `http://ccl.northwestern.edu/devel/` and update the JRE URL in `release.sh` to point to it.
 
 ### Model previews
 
 This step can be skipped if it's not a real release.
 
-To build all of the model previews (it takes a while!), run `./sbt all-previews`.
+To build all of the model previews—it takes a while!—run `./sbt all-previews`.
+
+__Look carefully for any preview-generation attempt that might throw an exception—especially in a recently overhauled model.__  If you find yourself confused about a preview problem, see the "Make sure each model has a suitable preview image" section of [this page](https://github.com/NetLogo/NetLogo/wiki/Preparing-the-Models-Library-for-release).
 
 ### Version number and copyrights
 
-If needed, update the version number and build date in `resources/system/version.txt`. For a public release the date should be e.g. `Octember 42, 2525`, otherwise put `INTERIM DEVEL BUILD` to avoid confusion between this build and the eventual official build.
+If needed, update the version number and build date in `resources/system/version.txt`. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`).  For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
 
-Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  (Also consider not updating it.)
+Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  (Also consider not updating them.)
 
 If needed, update the copyright year in `src/main/org/nlogo/app/AboutWindow.java`, `dist/readme.txt`, `docs/copyright.html`, and `resources/system/about.txt`.  If the year changed, it's also an opportune time to make sure all source files have the copyright and GitHub link at the top. (This should be automated, but presently isn't.)
 
@@ -84,7 +85,7 @@ Update `docs/requirements.html` if system requirements have changed.
 
 ### Release announcement
 
-These are copied from previous release announcements and new text inserted.
+These are copied from previous release announcements with version numbers changed and release bullets replaced.  A mild negotiation/approval process regarding this announcement will occur between Uri and the release manager.
 
 For prereleases, don't forget to list all known issues (that is, known regressions) in every release announcement, even if we already mentioned them in the previous announcement; if stuff that people would ordinarily expect to work is broken, normally we remind them about it in every release.
 
@@ -116,11 +117,6 @@ critical checks, never to be skipped for any external release:
   new third party software? any updated third party software whose
   legal info might have changed? If you add something it goes in 3
   places readme, about box, and copyright.html
-- make sure all models have proper entries in legal.txt, by doing a dry run
-  of bin/release.sh and making sure the bin/notarize.scala step doesn't
-  bomb out.  even if you skip this it'll happen anyway when you really
-  build, but you might want to run it now ahead of time just so you
-  don't get a nasty surprise later when time may be short.
 
 ===
 the rest of these checks are less critical and can often be
@@ -128,22 +124,11 @@ skipped for non-high-stakes, non-public releases
 ===
 
 checks on code:
-- use "organize imports" in Eclipse
-- grep -r FIXMMH src
-  grep -r TODO src
-  grep -r zzz src
-- make sure all removeNotify methods do a thread check if necessary,
-  since in an applet context removeNotify won't necessarily be run
-  from the event thread, as it normally would
-- are there any classes/methods that now need to be explicitly listed in
-  proguard/lite.txt or proguard/hubnet.txt?  (or anything
-  that no longer needs to be, or shouldn't be, explicitly listed?)
 - check that any classes that have serial version IDs have had
   those IDs changed if the classes have changed in ways that
   break serialization (note that you must check all superclasses
   as well)
   grep serialVersionUID src/**/*.java
-- change the hubnet server discovery port number?
 - run bin/findbadmath.scala to see if any java files aren't
   doing strict floating point
 - run bin/findbadsource.scala to find various problems with Scala
@@ -154,50 +139,6 @@ checks on code:
 - if any of the above checks failed & you fixed it, return
   to the top of the list and run them all again to make sure
   your fixes didn't cause new problems
-
-checks on models:
-- make sure no models have this comment:
-  ;; DOESN'T COMPILE IN CURRENT BUILD
-  if any do, fix them so they do compile!
-  grep -ri "DOESN'T COMPILE" models
-- grep for deprecated prims:
-  grep -lrI -- -nowrap models
-- are any of the models marked as being created in later versions
-  (that we entered into version.txt but then never built)?
-  if so, fix (and make sure the model works!)
-- do any of the models use secret prims?
-  grep -r __\[a-z\] models
-- grep the models for non-integer patch sizes and fix them
-  (use bin/findbadpatchsizes.scala)
-- run bin/findbadshapes.scala to see if any models have empty
-  Polygon objects in them
-- run bin/findbadwhatisit.scala to find too-long first paragraphs
-  of info tabs
-- run bin/findtabsinmodels.scala to see if any models have tabs
-  characters in them
-- run bin/findindentedinfo.scala to see if any models use indentation
-  in the info tab (which won't show up in the HTML view)
-- run bin/findbadinfoheaders.scala to see if any models have
-  nonstandard info tab headers
-- run bin/findbadinterfaces.scala to see if any models have
-  malformed interface tab sections
-- run bin/findbadgraphicswindows.scala to see if any models
-  have wrongly sized graphics windows
-- don't do "set breed" if you can do hatch-BREED or sprout-BREED
-  instead
-- run bin/spellcheckmodels.scala to do just that; you can make
-  false positives go away by adding words to dist/modelwords.txt
-- do any models have any of these mistakes?
-  grep -rl Netlogo models
-  grep -rl Hubnet models
-  grep -rli "model name here" models
-  grep -rli "modelnamehere" models
-- make sure no models use "show", "type", or "print";
-  you can test this by removing _show, _type, and _print from
-  resources/system/tokens.txt, then running
-  sbt 'test-only *TestCompileAll'
-- `sbt test-checksums`  [if Bitten did this already that's fine]
-- `sbt threed test-checksums`  [if Bitten did this already that's fine]
 
 checks on docs:
 - bin/findundocumentedprims.py
@@ -234,9 +175,6 @@ checks on software:
   to see if there are class files there that shouldn't be there)
 
 other:
-- is there a newer java distribution we can bundle? you can change it
-directly in release.sh (we're using the @@@ notation in the install4j
-config file)
 - newer Quaqua, Log4j, JOGL, asm, JMF, PicoContainer, others?
 ```
 
@@ -246,13 +184,8 @@ You may want to do a fresh checkout instead of using an old one.  Use `git log` 
 
 If you want the release to work on Java 5 (including Mac OS X 10.5):
 
- * `git fetch`
- * `git checkout java5`
- * `git merge origin/master`
- * and continue the build on the `java5` branch. see Trac issues #844, #1186
- * as you're building, you may discover some change to something is needed. if so, to keep the history on master clean it's best to commit the change to master first, then merge it onto the `java5` branch
-
-For 5.0.x releases, substitute the `5.0.x` branch for `master`.
+ * Merge the relevant branch onto `java5` and continue the build there. see Trac issues #844, #1186
+ * As you're building, you may discover some change to something is needed.  If so, to keep the history on your working branch clean, and because you can't directly merge `java5` onto most branches, you might prefer to commit the change to the working branch first, then merge it onto `java5`.  It's also fine to commit to `java5` and `cherry-pick` the commit over to the working branch, as well.
 
 Run `./sbt all`.
 
@@ -269,13 +202,15 @@ If the permissions on the server don't come out right:
 
 ## Tagging
 
-Tag the release in git.  `bin/release.sh` prints the commands for this when it completes.
+Tag the release in git—even release candidates.  `bin/release.sh` prints the commands for this when it completes.
 
-If you don't feel the release is ready to tag, send yourself an email reminder or something.  It's super super easy to forget later.
+If you don't feel the release is ready to tag, send yourself an email reminder or something.  It's super super easy to forget later.  It's such a trivial thing to do, though, that you should probably just do it right away, and, if you mess up, just tag the next build as a new release candidate.
 
 ## Testing
 
 Look at the Windows install log. Were there errors?
+
+Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in the other two modes?
 
 Are the version number (twice) and build date right in the readme?
 
@@ -313,28 +248,10 @@ on `ccl.northwestern.edu`:
   cd ..
   rm 5.0  # remove symbolic link -- check first
   ln -s 5.0.9 5.0
-  # following only if needed (only if this is now the main,
-  #   official, stable, recommended NetLogo version, not a
-  #   beta or anything like that)
-  #rm docs
-  #ln -s 5.0/docs docs
-  emacs download.shtml download.cgi   # update
-  emacs index.shtml  #  announce new version
-  emacs whatsnew.html
-  emacs whatsnew5_0.html
-  #grep for the old version number in /usr/local/www/netlogo/*html
-  # only if major release
-  # put up new extensions -- note that many of the extensions are now
-  # included in the download you need not upload or add links to these
-  # tarballs, instead, make sure to name which extension are included.
-  # Other extensions (currently Speech and Palette, should be put up in
-  # the extensions directory and linked to from extensionss.shtml with a
-  # short description.
+  # `grep -R` for files referencing the previous version of NetLogo and bump there where appropriate
+  # However, don't blindly delete occurrences of the previous version number;
+  # some (such as in `oldversions.html`) are to coexist with the new version number
   # make sure the Models Library and Community Models pages
-  # is still OK -- change symoblic links
-  # ln -s ../4.1/models models/models
-  # ln -s ../4.1/NetLogoLite.jar models/NetLogoLite.jar
-  # ln -s ../../4.1/NetLogoLite.jar models/community/NetLogoLite.jar 
   # hand update models/index.cgi with "Added on ..."
   # files that probably have an old version number
   # faq.html, behaviorspace.html , hubnet.html,
@@ -353,15 +270,11 @@ Check that the milestone is marked as closed on GitHub, by reassigning any remai
 
 Update the NetLogo pages, including the download forms; be sure to actually grep for the old version number, because if you don't, you're almost certain to miss some.  Also the what's new notice on the Models Library page. The NetLogo website is a git repository, so you can use git commands to see what changes took place when previous versions were released. You can also use git to undo mistakes.
 
-Send an internal release announcement to `ccl@ccl.northwestern.edu`.
-
 Send the public release announcement to Uri for him to send out.
 
 **DID YOU TAG THE RELEASE YET?**
 
 ## After releasing
-
-Ask ccl-tech to roll over the download log?
 
 Bump the version number again in version.txt and change the build date back to `INTERIM DEVEL BUILD`.
 
