@@ -211,6 +211,13 @@ If you've only changed a couple, it may be quicker to do it piecemeal. Doing it 
 
 **sbt** takes care of updating `models/test/checksums.txt` (or `checksums3d.txt`). The only thing left for you to do is to make sure `./sbt test-checksums` still passes.
 
+### A note about previews and checksums 3D models
+
+These have to be done separately (there is, in fact, a `checksums3d.txt` file). The process is the same, but you have to start sbt with:
+```
+./sbt -Dorg.nlogo.is3d=true
+```
+
 ## Updating `legal.txt` to reflect the new or changed models
 
 At some point later in the process, you are going to run the `notarize` script that adds copyright notices the models. This script uses the information in `legal.txt` (located in the root `models` directory) to do it's job.
