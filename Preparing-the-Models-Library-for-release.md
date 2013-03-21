@@ -193,14 +193,13 @@ A final step: if there are new models that will have automatically generated pre
 
 ## Update the models checksums
 
-You can also find a bit of info about checksums in the **Model checksums** section of [[Unofficial features]]. Actually, you should read that before you go on. Checksums are built using a models' preview commands and used for testing. All models that were changed need to have their checksums updated.
-
-Before doing this step, however, you need to run `./sbt all` from the main repo. This is because `./sbt all` updates `index.txt`, and the checksum generator uses information that comes from that file, so unless the file is updated, the checksums won't take new or updated models into account.
+You can also find a bit of info about checksums in the **Model checksums** section of [[Unofficial features]]. Actually, you should read that before you go on. Checksums are built by running a models' preview commands and taking the SHA hashes of the resulting world (via `export-world`) and view image. All models that were changed need to have their checksums updated.
 
 If lots of models have changed, it may be simpler to just regenerate all checksums. From the main repo, you can do:
 ```
 ./sbt all-checksums
 ```
+Note, however that `all-checksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (you can `echo "" > test/checksums.txt`) and let `all-checksums` regenerate the whole thing.
 
 If you've only changed a couple, it may be quicker to do it piecemeal. Doing it from the **sbt** prompt will make dealing with spaces in model names easier:
 
@@ -208,6 +207,7 @@ If you've only changed a couple, it may be quicker to do it piecemeal. Doing it 
 ./sbt
 > checksum "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"
 ```
+(In this case, you **will** need to delete the old checksums manually from `checksums.txt`.)
 
 **sbt** takes care of updating `models/test/checksums.txt`. The only thing left for you to do is to make sure `./sbt test-checksums` still passes.
 
