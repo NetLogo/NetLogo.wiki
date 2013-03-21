@@ -209,7 +209,7 @@ If you've only changed a couple, it may be quicker to do it piecemeal. Doing it 
 > checksum "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"
 ```
 
-**sbt** takes care of updating `models/test/checksums.txt` (or `checksums3d.txt`). The only thing left for you to do is to make sure `./sbt test-checksums` still passes.
+**sbt** takes care of updating `models/test/checksums.txt`. The only thing left for you to do is to make sure `./sbt test-checksums` still passes.
 
 ### A note about previews and checksums 3D models
 
