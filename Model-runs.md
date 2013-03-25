@@ -69,22 +69,6 @@ There isn't (yet?) any special provision in either API making access especially 
 
 ## To do
 
-### Very high
-
-* Web integration for ModelSim (Jason)
-    * Note: the first target is the Play server that Jason built. WISE currently doesn't have the need functionality, but it is assumed that, if it eventually does, it will work the same way.
-    * Import/Export runs:
-        * Add `export-run` and `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension).
-        * Note: the following hooks should make this task possible:
-            * `ReviewTabs.loadedRuns: Seq[api.ModelRun]`
-            * `ReviewTabs.loadRun(inputStream: java.io.InputStream): Unit`
-            * `api.ModelRun.save(outputStream: java.io.OutputStream): Unit`
-    * WebStart
-        * Make sure modelruns work in WebStart.
-            * That required merging runs into `signed-5.1`.
-        * Allow importing of a run at startup through WebStart.
-            * The combination of the forthcoming `import-run` primitive in the web extension and the `get` primitive in the [Props extension](https://github.com/NetLogo/Props-Extension) should give us that for free.
-
 ### High
 
 * Plotting (including all intermediate states)
@@ -148,6 +132,15 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * Maybe a visual marker along the scrubber?
 
 ### Done
+* ✓ Web integration for ModelSim (Jason)
+  * Import/Export runs:
+      * Add `export-run` and `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension/commit/5d16232beae3945f625218c1b1c79274d06a812c).
+    * WebStart
+        * Make sure modelruns work in WebStart.
+            * That required [merging runs into `signed-5.1`](https://github.com/NetLogo/NetLogo/commit/696b6a09b108c5d979bee86b7d4ddb9e5f1eef9a).
+        * Allow importing of a run at startup through WebStart.
+            * The combination of the `import-run` primitive in the web extension and the `get` primitive in the [Props extension](https://github.com/NetLogo/Props-Extension) gives us that for free.
+
 * ✓ Fixed - GUI bug:
     * if you close a run, the review UI remains populated with the last state of the run.  then, if you try closing again, you get an error ([screenshot](http://snag.gy/sR6vZ.jpg)).
     * at that point if you load a run and turn recording on, you don't actually get a recording.  In general, if you don't hit Setup, you don't get a new model run object, and so you can lose your data.  (that is, a new run object is not created until both "recording" is selected AND Setup is run.)
