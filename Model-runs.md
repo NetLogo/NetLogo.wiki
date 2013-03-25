@@ -127,14 +127,14 @@ There isn't (yet?) any special provision in either API making access especially 
 
 ### Done
 * ✓ Trigger recording on calls to `display` [(commit)](https://github.com/NetLogo/NetLogo/commit/e90fe00361cde4fa78df0a8f579dd9cc05ad84f9)
- * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
- * Continuous updates per se are still not supported, but they are not really appropriate for model runs anyway so they probably never will be.
+    * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
+    * Continuous updates per se are still not supported, but they are not really appropriate for model runs anyway so they probably never will be.
 * ✓ Web integration for ModelSim (Jason)
-  * Add `export-run` and `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension/commit/5d16232beae3945f625218c1b1c79274d06a812c).
-  * Make sure modelruns work in WebStart.
-    * That required [merging runs into `signed-5.1`](https://github.com/NetLogo/NetLogo/commit/696b6a09b108c5d979bee86b7d4ddb9e5f1eef9a).
-  * Allow importing of a run at startup through WebStart.
-    * The combination of the `import-run` primitive in the web extension and the `get` primitive in the [Props extension](https://github.com/NetLogo/Props-Extension) gives us that for free.
+    * Add `export-run` and `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension/commit/5d16232beae3945f625218c1b1c79274d06a812c).
+    * Make sure modelruns work in WebStart.
+        * That required [merging runs into `signed-5.1`](https://github.com/NetLogo/NetLogo/commit/696b6a09b108c5d979bee86b7d4ddb9e5f1eef9a).
+    * Allow importing of a run at startup through WebStart.
+        * The combination of the `import-run` primitive in the web extension and the `get` primitive in the [Props extension](https://github.com/NetLogo/Props-Extension) gives us that for free.
 * ✓ Fixed - GUI bug:
  * if you close a run, the review UI remains populated with the last state of the run.  then, if you try closing again, you get an error ([screenshot](http://snag.gy/sR6vZ.jpg)).
  * at that point if you load a run and turn recording on, you don't actually get a recording.  In general, if you don't hit Setup, you don't get a new model run object, and so you can lose your data.  (that is, a new run object is not created until both "recording" is selected AND Setup is run.)
