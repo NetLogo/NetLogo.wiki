@@ -120,6 +120,10 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests (don't know why).
 * Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 
+#### Performance
+
+* Massive drawing layer updates are slow. See the `Fireworks.nlogo`.
+
 #### Features
 * Make interface panel scrollable in the review tab
 * show if recording is on or off from the interface tab, maybe by adding something to the header of the review tab. (Aditi)
