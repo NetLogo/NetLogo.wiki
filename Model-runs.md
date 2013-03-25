@@ -73,15 +73,14 @@ There isn't (yet?) any special provision in either API making access especially 
 
 * Plotting (including all intermediate states)
     * Current status:
-      * Plotting itself works in the `modelruns` branch.
-      * Plotting actions are loaded/saved from/to file.
+      * ✓ Plotting itself works in the `modelruns` branch.
+      * ✓ Plotting actions are loaded/saved from/to file.
       * Rescaling of the x/y-axis does not work yet.
 
 ### Medium
 * Annotations: attached numbered bookmarks with text to ticks of interests
   * allow external code to retrieve the annotations related to a given time-range given in ticks
   * allow external code to add an annotation at a specified time
-* Drawing layer: add ability to serialize an image inside ImportDrawing action. See discussion at: https://github.com/NetLogo/NetLogo/commit/5f71f122ad54bef540fc30b7f084c41287277750
 
 ----
 
@@ -93,6 +92,7 @@ Everything down to here, plus most bugs, is targeted for April 1st.
 
 ### Low
 
+* Drawing layer: add ability to serialize an image inside ImportDrawing action. See discussion at: https://github.com/NetLogo/NetLogo/commit/5f71f122ad54bef540fc30b7f084c41287277750
 * output area
 * sliders etc (live update on scrub)
 * buttons pop up and down
@@ -118,9 +118,6 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * It currently doesn't play well with display in the review tab...
 * Failing test:
     * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests (don't know why).
-* Continuous updates don't work with runs.
-    * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
-    * TLDR: recording should probably also be triggered by `display`.
 * Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 
 #### Features
@@ -132,6 +129,9 @@ Everything down to here, plus most bugs, is targeted for April 1st.
     * Maybe a visual marker along the scrubber?
 
 ### Done
+* ✓ Trigger recording on calls to `display` [(commit)](https://github.com/NetLogo/NetLogo/commit/e90fe00361cde4fa78df0a8f579dd9cc05ad84f9)
+    * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
+    * Continuous updates per se are still not supported, but they are not really appropriate for model runs anyway so they probably never will be.
 * ✓ Web integration for ModelSim (Jason)
   * Import/Export runs:
       * Add `export-run` and `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension/commit/5d16232beae3945f625218c1b1c79274d06a812c).
