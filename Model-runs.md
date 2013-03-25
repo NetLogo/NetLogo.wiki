@@ -69,24 +69,17 @@ There isn't (yet?) any special provision in either API making access especially 
 
 ## To do
 
-### High
+### Very High
 
-* Plotting (including all intermediate states)
-    * Current status:
-      * ✓ Plotting itself works in the `modelruns` branch.
-      * ✓ Plotting actions are loaded/saved from/to file.
-      * Rescaling of the x/y-axis does not work yet.
-
-### Medium
+* Plotting
+  * ✓ Plotting itself works in the `modelruns` branch.
+  * ✓ Plotting actions are loaded/saved from/to file.
+  * Rescaling of the x/y-axis does not work yet.
 * Annotations: attached numbered bookmarks with text to ticks of interests
   * allow external code to retrieve the annotations related to a given time-range given in ticks
   * allow external code to add an annotation at a specified time
 
-----
-
-Everything down to here, plus most bugs, is targeted for April 1st.
-
-----
+### Medium
 
 * Perspectives in view
 
@@ -117,7 +110,7 @@ Everything down to here, plus most bugs, is targeted for April 1st.
 * Deal with zooming issues:
     * It currently doesn't play well with display in the review tab...
 * Failing test:
-    * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests (don't know why).
+    * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests because it is [excluded from checksums](https://github.com/NetLogo/NetLogo/commit/dccc71743f2c373f973c7b3ccfc6fcc45b2db2d4).
 * Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 
 #### Performance
@@ -134,21 +127,18 @@ Everything down to here, plus most bugs, is targeted for April 1st.
 
 ### Done
 * ✓ Trigger recording on calls to `display` [(commit)](https://github.com/NetLogo/NetLogo/commit/e90fe00361cde4fa78df0a8f579dd9cc05ad84f9)
-    * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
-    * Continuous updates per se are still not supported, but they are not really appropriate for model runs anyway so they probably never will be.
+ * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
+ * Continuous updates per se are still not supported, but they are not really appropriate for model runs anyway so they probably never will be.
 * ✓ Web integration for ModelSim (Jason)
-  * Import/Export runs:
-      * Add `export-run` and `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension/commit/5d16232beae3945f625218c1b1c79274d06a812c).
-    * WebStart
-        * Make sure modelruns work in WebStart.
-            * That required [merging runs into `signed-5.1`](https://github.com/NetLogo/NetLogo/commit/696b6a09b108c5d979bee86b7d4ddb9e5f1eef9a).
-        * Allow importing of a run at startup through WebStart.
-            * The combination of the `import-run` primitive in the web extension and the `get` primitive in the [Props extension](https://github.com/NetLogo/Props-Extension) gives us that for free.
-
+ * Add `export-run` and `import-run` primitive to the [web extension](https://github.com/NetLogo/Web-Extension/commit/5d16232beae3945f625218c1b1c79274d06a812c).
+ * Make sure modelruns work in WebStart.
+  * That required [merging runs into `signed-5.1`](https://github.com/NetLogo/NetLogo/commit/696b6a09b108c5d979bee86b7d4ddb9e5f1eef9a).
+ * Allow importing of a run at startup through WebStart.
+  * The combination of the `import-run` primitive in the web extension and the `get` primitive in the [Props extension](https://github.com/NetLogo/Props-Extension) gives us that for free.
 * ✓ Fixed - GUI bug:
-    * if you close a run, the review UI remains populated with the last state of the run.  then, if you try closing again, you get an error ([screenshot](http://snag.gy/sR6vZ.jpg)).
-    * at that point if you load a run and turn recording on, you don't actually get a recording.  In general, if you don't hit Setup, you don't get a new model run object, and so you can lose your data.  (that is, a new run object is not created until both "recording" is selected AND Setup is run.)
-    * HOWEVER, I found that if you hit "close all" when the "stale" image of the closed run is on screen, you still get an error but the review tab successfully goes back to gray (no run loaded) state.  at THAT point if you check "recording" and then hit Go, you get a new run object that starts at the model's current tick state, as desired.
+ * if you close a run, the review UI remains populated with the last state of the run.  then, if you try closing again, you get an error ([screenshot](http://snag.gy/sR6vZ.jpg)).
+ * at that point if you load a run and turn recording on, you don't actually get a recording.  In general, if you don't hit Setup, you don't get a new model run object, and so you can lose your data.  (that is, a new run object is not created until both "recording" is selected AND Setup is run.)
+ * HOWEVER, I found that if you hit "close all" when the "stale" image of the closed run is on screen, you still get an error but the review tab successfully goes back to gray (no run loaded) state.  at THAT point if you check "recording" and then hit Go, you get a new run object that starts at the model's current tick state, as desired.
 * ✓ Fixed - A model loaded from a run is untitled:
   * Load a run, switch to Interface tab, click [Setup], come back to Review: new run is untitled. This is because the current NetLogo model has been loaded from a run and there is no `.nlogo` file associated with it. There is probably a simple way around this.
   * Other use case: load model A, record a run, load model B, record a run, switch back to A in the run tab, record a new run: new run is "Untitled".
