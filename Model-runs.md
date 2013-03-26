@@ -116,6 +116,9 @@ There isn't (yet?) any special provision in either API making access especially 
 #### Performance
 
 * Massive drawing layer updates are slow. See `Fireworks.nlogo`.
+* One possible way to improve general feeling of responsiveness: delegate frame reconstruction to a background thread, and only ask for a new frame if the previous requested one has finished constructing. This way:
+    * even though the interface panel would lag behind, the scrubber cursor wouldn't
+    * if a user scrubs all the way to end and back, we might avoid constructing some useless frames located after the final position.
 
 #### Features
 * Make interface panel scrollable in the review tab
@@ -124,6 +127,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * Add "Hide review tab" option to the Tools menu.
 * I have a question about what the ideal handling of the following scenario is:  user records some ticks, then turns off recording for a while, and then turns recording on again.  The question i have is, should there be some indication that there is a gap between frames?  i have a strong use case for this ('sandbox' models where the user is constructing a virtual experiment, and then running that experiment), but i need to see how users work with it in real practice. (Corey)
     * Maybe a visual marker along the scrubber?
+* Display of decimals for ticks could be more sophisticated than that, e.g.: show decimals only if this run contains non-integer ticks.
 
 ### Done
 * ✓ Trigger recording on calls to `display` [(commit)](https://github.com/NetLogo/NetLogo/commit/e90fe00361cde4fa78df0a8f579dd9cc05ad84f9)
