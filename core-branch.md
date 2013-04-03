@@ -14,6 +14,10 @@ We hope it will be useful to NetLogo developers:
  * ...as a more pleasant place for anyone to begin work on proposed new features
  * ...as smaller and easier to port to new systems and environments
 
+## Alternatives
+
+Note that on master (but not the 5.0.x branch) there is a headless subproject in the sbt build. If you just want to work while ignoring GUI stuff, not even worrying about whether the GUI code even still compiles, just work in that subproject. (Type `project headless` after sbt starts, or just prefix particular commands with `headless/`, so for example `headless/test`.)
+
 ## Features present and missing
 
 Kept features include:
