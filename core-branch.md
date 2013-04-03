@@ -1,5 +1,7 @@
 The `core` branch in Git contains a reduced version of NetLogo from which many features have been removed.
 
+The `headless` and `minimal` branches have even more stuff removed.
+
 ## Why?
 
 The core branch is not a lightweight _distribution_ of NetLogo; it is a lightweight _sandbox_ for NetLogo development.
@@ -65,3 +67,14 @@ To build the code and run it, see [[Building]].  The "Quickstart" instructions a
 We haven't made any binary distributions, and the branch contains no provision for making any. The normal expectation is that this is for developers who will build it themselves from source.
 
 However, you can always resort to the hacky — and much, much faster! — way of bringing code into an existing NetLogo installation by running `sbt package` to create a fresh copy of `NetLogo.jar`, and then using that to overwrite the `NetLogo.jar` located in that existing installation of NetLogo on your computer.  Then, you can run that NetLogo installation as you normally would (though, again, be aware that your NetLogo application will have a very stripped-down feature set).  Hooray!  You now have a "core NetLogo" installation!
+
+## Headless branch
+
+Branches off `core`, removes the entire GUI.
+
+## Minimal branch
+
+Branches off `headless`, removes these further nonessential features:
+
+ * bundled extensions
+ * bytecode generator
