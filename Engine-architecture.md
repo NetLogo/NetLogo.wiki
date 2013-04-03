@@ -42,6 +42,8 @@ You fire up NetLogo, type `ask patches [ set pcolor red ]` into the Command Cent
 
 Touching only lightly on GUI aspects, mainly focusing on the engine:
 
+### Procedure wrapper
+
 The NetLogo compiler can't compile standalone snippets of code, only entire procedure definitions. `app.CommandLine` (the part of `app.CommandCenter` that accepts input) wraps the code you typed in a procedure definition, as follows:
 
 ```
@@ -58,17 +60,23 @@ Some notes on the wrapping:
  * `__observercode` is an internal observer-only primitive that does nothing except, by its observer-only-ness, force the rest of the procedure body to be interpreted as observer code
  * Since this a top-level procedure with no enclosing procedure for it to return to, we need `__done` at the end so execution stops before running off the end.
 
+### Compilation
+
 CommandLine then raises a `window.CompileMoreSourceEvent` to hand the procedure definition off to the compiler. A middleman class, `window.CompilerManager`, will receive the event and actually invoke the compiler for us.
  
 The compiler has two entry points, one (`compileProgram`) for compiling the Code tab, and the other (`compileMoreCode`) for compiling additional, auxiliary procedure definitions. `compileMoreCode` returns an `nvm.CompilerResults` object, which CompilerManager then relays back to CommandLine via a `window.CompiledEvent`.
 
 CompilerResults is a wrapper containing an `nvm.Procedure` object containing compiled code. This Procedure object is what we'll need to hand the engine in order to run the code.
 
+### Job creation
+
 CommmandLine doesn't know how to interact directly with the engine, but instead raises a `window.AddJobEvent` (containing the Procedure) which is handled by `window.GUIWorkspace`. GUIWorkspace calls `job.JobManager.addJob` on the Procedure.
 
 At this point we're still on the AWT Event Thread. But we can't actually run NetLogo code on that thread, because then the GUI would lock up while it run. So the code will actually run on a background thread, an instance of `job.JobThread`. JobManager wraps the Procedure in a `job.Job` and adds it to `JobThread.primaryJobs`, which is a synchronized `java.util.ArrayList`, synchronized so it's OK that we're writing to it from one thread and reading it from another.
 
 (Why "primary" jobs? For historical reasons, monitor jobs are "secondary" jobs and all other jobs are "primary". Don't worry about it right now.)
+
+### Job execution
 
 JobThread was already created and started when NetLogo first started.  If there are no jobs for it run, it sleeps, waiting for someone to call `notify()` on `JobThread.newJobsCondition`. JobManager does this. The AWT event thread is now done and returns to the AWT's top level event loop, ready to process any further user actions in the GUI.
 
@@ -90,8 +98,43 @@ Command has many subclasses, and in each subclass, `perform()` does something di
 
 Rather than discuss what happens in detail inside `_ask.perform()` now, we'll return to it later. For now, suppose that the ask finishes, all the patches run the code in the body of the ask, and all the patches turn red. `perform()` methods are expected to move the instruction pointer to the next Command themselves, so when Control returns to `Context.step()`, ip is 1 `activation.procedure.code[ip]` is an instance of `__done`.
 
-So we call `__done.perform()`, which sets the `context.finished` flag to `true'. `Context.stepConcurrent` checks this flag as it loops, and seeing it is now true, exits. `ConcurrentJob.step` knows whether any unfinished contexts remain, and if none remain, it exits too and tells JobThread the job is done. JobThread removes the Job from `JobThread.primaryJobs`. Since primaryJobs is now empty, JobThread goes back to sleep.
+So we call `__done.perform()`, which sets the `context.finished` flag to `true`. `Context.stepConcurrent` checks this flag as it loops, and seeing it is now true, exits. `ConcurrentJob.step` knows whether any unfinished contexts remain, and if none remain, it exits too and tells JobThread the job is done. JobThread removes the Job from `JobThread.primaryJobs`. Since primaryJobs is now empty, JobThread goes back to sleep.
+
+### Job completion
 
 But before going to sleep, it does one last thing: notify GUIWorkspace that the job is done, by calling its `ownerFinished` method. GUIWorkspace responds by updating the view and emitting a `window.JobRemovedEvent` on the event thread so that if the job's creator cares  that execution finished, it can do something.  But actually `app.CommandLine` doesn't care when a command the user typed finishes executing, so it ignores the JobRemovedEvent.
 
-(MORE TO COME)
+### What about ask?
+
+So that's everything... except the big part we skipped over, which is, what actually happens in the body of `ask`?
+
+Just briefly (I can expand this on request), `_ask.perform` itself creates a new Job object. But there's no need to add it to `JobThread.primaryJobs`, because we are going to the run the job immediately using `ExclusiveJob.run()`. The body of `run()` is very similar to the body of `ConcurrentJob.run()` except that instead of making a fresh Context for each agent, we just use the same Context over and over again, modifying `context.agent` each time. (This reuse is a performance optimization.) `ConcurrentJob.run()` calls `Context.runExclusive()`, which is almost identical to `Context.stepConcurrent`.
+
+(FURTHER DETAIL ON REQUEST)
+
+### Exploring further
+
+To see what the compiler does, it's helpful to examine its output. Bytecode generation tends to obscure the structure, so unless you're specifically interested in the bytecode, you'll want to disable bytecode generation. (NetLogo runs just fine with bytecode generation disabled; code runs slower, that's all.)  Use the `nogen` command in sbt prior to `run` to disable the generator.
+
+With the generator disabled, if I type this in the command center:
+
+```
+print __dump1 ask patches [ set pcolor red ]
+```
+
+The result I get is:
+
+```
+Command Center:[]{O---}:
+[0]_print
+      _dump1
+[1]_ask:+4
+      _patches
+[2]_setpatchvariable:PCOLOR
+      _constdouble:15.0
+[3]_done
+[4]_done
+[5]_return
+```
+
+The numbers here are the indices of the Commmand objects in `Procedure.code` — the successive values that `Context.ip` will take on. Arguments to the Commands are indicated by nested indentation. `ask:+4` means that when the ask completes, ip will have 4 added to it to go to the next command. The first `_done` is inside the body of the ask. The second `_done` terminates the procedure as a whole. The `_return` at the end is never executed, since this is a top level job.
