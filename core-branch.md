@@ -30,11 +30,12 @@ Kept features include:
  * headless BehaviorSpace
  * extensions API and a few extensions
 
-Kept for now, but perhaps not for much longer:
+Kept for now, but perhaps not indefinitely:
 
+ * model runs (Review tab)
  * bytecode generator
  * ask-concurrent
- * continuous updates
+ * continuous view updates
 
 Already removed:
 
@@ -59,6 +60,7 @@ Already removed:
  * Zoom menu
  * Mathematica link
  * release bundles and installers
+ * upload to Modeling Commons
 
 ## How to build it
 
