@@ -72,6 +72,26 @@ At this point we're still on the AWT Event Thread. But we can't actually run Net
 
 JobThread was already created and started when NetLogo first started.  If there are no jobs for it run, it sleeps, waiting for someone to call `notify()` on `JobThread.newJobsCondition`. JobManager does this. The AWT event thread is now done and returns to the AWT's top level event loop, ready to process any further user actions in the GUI.
 
-Meanwhile JobThread wakes up and enters `JobThread.runPrimaryJobs`...
+Meanwhile JobThread wakes up and enters `JobThread.runPrimaryJobs`. Before calling `Job.step()` on the Job it fetches from primaryJobs, it locks the `agent.World` object.  (By convention, nobody is supposed to read or write from any of the data structures in the agent package without first locking World.)
+
+`nvm.Job.step()` is abstract because Job has two concrete subclasses, `ConcurrentJob` and `ExclusiveJob`. `ConcurrentJob` exists to support interleaving of execution inside `ask-concurrent`, as well as the similar interleaving that can occur in a turtle, patch, or link forever button. The jobs created by regular `ask` are "exclusive" jobs, meaning each agent gets exclusive control of execution in turn, no interleaving.
+
+For historical reasons, all top level jobs are ConcurrentJobs, even if they aren't doing agent interleaving. So the flow of execution passes to `ConcurrentJob.step()`.
+
+A Job is run by all of the agents in an agentset. That agentset might only contain a single agent, but still, we must put that agent in an agentset in order to run the job. For each agent in the job, we make an `nvm.Context` object to represent the current state of execution in that job for that agent. So the first thing `ConcurrentJob.step()` does is see if we have already made Context objects, and if we haven't, call `ConcurrentJob.initialize()` to make them. In this case, we're making a single Context object referring to the observer. We also make an `nvm.Activation` object to represent the invocation of the Procedure we are running.
+
+Now we're ready to actually execute some NetLogo code.
+
+The Procedure we are running contains an `Array[Command]` containing compiled code. `Context.ip`, where "ip" stands for "instruction pointer", is an integer index into that array. We're at the beginning of the procedure, so `ip` is currently 0.
+
+`ConcurrentJob.step()` loops through all of its Contexts (here, we have only one) and calls `stepConcurrent` on each context. `Context.stepConcurrent` retrieves the Command in the Procedure that the instruction pointer points to and calls its `perform()` method.
+
+Command has many subclasses, and in each subclass, `perform()` does something different.  Here we are running `prim._ask.perform`, since that's the first thing in the compiled code.
+
+Rather than discuss what happens in detail inside `_ask.perform()` now, we'll return to it later. For now, suppose that the ask finishes, all the patches run the code in the body of the ask, and all the patches turn red. `perform()` methods are expected to move the instruction pointer to the next Command themselves, so when Control returns to `Context.step()`, ip is 1 `activation.procedure.code[ip]` is an instance of `__done`.
+
+So we call `__done.perform()`, which sets the `context.finished` flag to `true'. `Context.stepConcurrent` checks this flag as it loops, and seeing it is now true, exits. `ConcurrentJob.step` knows whether any unfinished contexts remain, and if none remain, it exits too and tells JobThread the job is done. JobThread removes the Job from `JobThread.primaryJobs`. Since primaryJobs is now empty, JobThread goes back to sleep.
+
+But before going to sleep, it does one last thing: notify GUIWorkspace that the job is done, by calling its `ownerFinished` method. GUIWorkspace responds by updating the view and emitting a `window.JobRemovedEvent` on the event thread so that if the job's creator cares  that execution finished, it can do something.  But actually `app.CommandLine` doesn't care when a command the user typed finishes executing, so it ignores the JobRemovedEvent.
 
 (MORE TO COME)
