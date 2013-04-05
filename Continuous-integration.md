@@ -16,10 +16,8 @@ To start and stop builds, make configuration changes, and so on, security is con
 
 Jenkins is currently running on monk2.ccl.northwestern.edu under the user tisue, and is started like this:
 
-    /home/tisue/jenkins.sh
+    /opt/jenkins/jenkins.sh
 
-Jenkins configuration, and all of its projects can be found in:
+Jenkins configuration, and all the rest of its files, can be found in:
 
-    /home/tisue/.jenkins
-
-(To run Jenkins as another user, this directory would need to be copied to that users home directory, as Jenkins automatically looks there for it. There is probably a way to start Jenkins with a different directory.)
+    /opt/jenkins/jenkins
