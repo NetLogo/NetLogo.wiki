@@ -104,7 +104,6 @@ There isn't (yet?) any special provision in either API making access especially 
 
 * When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it.
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
-* Record one run. Load new model. Don't start recording. No way to go back to model of previously recorded run.
 * Z-Order of widgets.
     * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code.
 * Deal with zooming issues:
@@ -130,6 +129,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * Display of decimals for ticks could be more sophisticated than that, e.g.: show decimals only if this run contains non-integer ticks.
 
 ### Done
+* ✓ Minor bug fix: Record one run. Load new model. Don't start recording. No way to go back to model of previously recorded run. [(commit)](https://github.com/NetLogo/NetLogo/commit/71c57ecebfc99cd82db435f370c513dc762d575c)
 * ✓ Trigger recording on calls to `display` [(commit)](https://github.com/NetLogo/NetLogo/commit/e90fe00361cde4fa78df0a8f579dd9cc05ad84f9)
     * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
     * Continuous updates per se are still not supported, but they are not really appropriate for model runs anyway so they probably never will be.
