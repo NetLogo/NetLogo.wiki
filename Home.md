@@ -72,7 +72,7 @@ as of April 2013
  * [[Transparency in 3D]] (Sergey)
  * [[Web Interface]] prototype (Philip, Jason)
 
-### Defunct?
+### Moribund
 
  * [[abmplus branch]] (Josh, Sergey)
  * [[HubNet teacher client]] (Josh, Sergey)
