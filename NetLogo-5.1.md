@@ -8,6 +8,7 @@ features:
 
  * model runs / Review tab
   * ongoing work on `modelruns` branch occasionally merged onto master
+ * [[Teletortoise]] support
  * added `clear-globals` to language
 
 unfeatures:
