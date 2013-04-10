@@ -6,6 +6,12 @@ Work on Tortoise is still in its early stages. This will take a while.
 
 See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 
+## Status
+
+a short slide deck summarizing our progress on Tortoise (as of February 2013) is here:
+
+ * https://docs.google.com/presentation/d/1uaePkjQbj0SKoP-CIlvsnRCuGl_Oi8UW_IGWMSIxWNE/edit?usp=sharing
+
 ## Try it
 
 On your computer or iOS device (sorry no Android support yet), press:
