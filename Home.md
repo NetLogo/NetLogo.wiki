@@ -44,22 +44,22 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
 
 ## Projects
 
-as of November 2012
+as of April 2013
 
 ### Active
 
  * [[NetLogo 5.1]] (all)
  * [InquirySpace](http://concord.org/projects/inquiryspace) (Seth, Bryan)
- * [[Tortoise]] (Seth, ???)
- * [Teletortoise](https://github.com/NetLogo/Teletortoise) (Jason, Bryan)
+ * [[Tortoise]] (Seth, Jason, Bryan)
+ * [Teletortoise](https://github.com/NetLogo/Teletortoise) (Jason, Bryan, Seth)
  * [[Model runs]] (Nicolas) (was: Seth)
  * [[ABMPLUS Priorities]] (Jason)
  * [[WISE integration]] (Jason)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
- * [[Video extension]] (Jason) (was: Sam)
 
 ### On hold
 
+ * [[Video extension]] (Jason) (was: Sam)
  * [[Data Games export]] (Seth)
  * [[Potential speedups]] (Seth)
  * [[Plugins API]] (was: Seth)
