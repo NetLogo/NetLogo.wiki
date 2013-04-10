@@ -54,7 +54,6 @@ as of April 2013
  * [Teletortoise](https://github.com/NetLogo/Teletortoise) (Jason, Bryan, Seth)
  * [[Model runs]] (Nicolas) (was: Seth)
  * [[ABMPLUS Priorities]] (Jason)
- * [[WISE integration]] (Jason)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
 
 ### On hold
@@ -67,6 +66,7 @@ as of April 2013
 
 ### Completed
 
+ * [[WISE integration]] (Jason)
  * [[Implementation notes: Tasks]] (Seth, Josh)
  * [[Plotting redesign for 5.0]] (Josh)
  * [[Transparency in 3D]] (Sergey)
