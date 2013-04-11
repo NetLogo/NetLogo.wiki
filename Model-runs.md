@@ -79,6 +79,10 @@ There isn't (yet?) any special provision in either API making access especially 
   * allow external code to retrieve the annotations related to a given time-range given in ticks
   * allow external code to add an annotation at a specified time
 
+### High
+
+* document in User Manual
+
 ### Medium
 
 * Perspectives in view
