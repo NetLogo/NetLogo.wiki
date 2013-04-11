@@ -55,8 +55,8 @@ If you do have some reason to want to parse, well... parsing NetLogo is rather c
 have a formal specification on how it's done, or even an informal one.
 We only have the Scala code at:
 
-* https://github.com/NetLogo/NetLogo/blob/master/src/main/headless/org/nlogo/compiler/StructureParser.scala
-* https://github.com/NetLogo/NetLogo/blob/master/src/main/headless/org/nlogo/compiler/ExpressionParser.scala
+* https://github.com/NetLogo/NetLogo/blob/master/headless/src/main/org/nlogo/compiler/StructureParser.scala
+* https://github.com/NetLogo/NetLogo/blob/master/headless/src/main/org/nlogo/compiler/ExpressionParser.scala
 
 StructureParser processes declarations and splits the program body up
 into procedures. The 5.0.x StructureParser is a bunch of ad hoc code. The StructureParser on master uses parser combinators and cleanly separates the specification of program structure from implementation specifics, so the grammar it parses can easily be seen in the code.
