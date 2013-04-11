@@ -16,20 +16,20 @@ You'll want to have read this:
 
 The lexical syntax of NetLogo is here:
 
-* https://github.com/NetLogo/NetLogo/blob/master/project/autogen/TokenLexer.flex
+* https://github.com/NetLogo/NetLogo/blob/master/headless/project/TokenLexer.flex
 
 The actual lexer is generated from this specification using JFlex.
 
 To classify identifiers, the lexer calls out to this class:
 
-* https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/lex/TokenMapper.scala
+* https://github.com/NetLogo/NetLogo/blob/master/headless/src/main/org/nlogo/lex/TokenMapper.scala
 
 which has methods like isConstant(), isKeyword(), and so on.
 
 The isCommand() and isReporter() methods consult this file, which
 lists all of the primitive commands and reporters:
 
-* https://github.com/NetLogo/NetLogo/blob/master/resources/system/tokens.txt
+* https://github.com/NetLogo/NetLogo/blob/master/headless/resources/system/tokens.txt
 
 The actual colors used for syntax-highlighting are here:
 
@@ -55,20 +55,20 @@ If you do have some reason to want to parse, well... parsing NetLogo is rather c
 have a formal specification on how it's done, or even an informal one.
 We only have the Scala code at:
 
-* https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/compiler/StructureParser.scala
-* https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/compiler/ExpressionParser.scala
+* https://github.com/NetLogo/NetLogo/blob/master/src/main/headless/org/nlogo/compiler/StructureParser.scala
+* https://github.com/NetLogo/NetLogo/blob/master/src/main/headless/org/nlogo/compiler/ExpressionParser.scala
 
 StructureParser processes declarations and splits the program body up
 into procedures. The 5.0.x StructureParser is a bunch of ad hoc code. The StructureParser on master uses parser combinators and cleanly separates the specification of program structure from implementation specifics, so the grammar it parses can easily be seen in the code.
 
 Procedure bodies are parsed by ExpressionParser.  Unit tests for ExpressionParser are here:
 
-* https://github.com/NetLogo/NetLogo/blob/master/src/test/org/nlogo/compiler/ExpressionParserTests.scala
+* https://github.com/NetLogo/NetLogo/blob/master/headless/src/test/org/nlogo/compiler/ExpressionParserTests.scala
 
 ExpressionParser is guided by the Syntax objects for each primitive. The particular syntax for each primitive is in the source file for that primitive, but all the syntaxes are also shown together as text in the following test:
 
-* https://github.com/NetLogo/NetLogo/blob/master/src/test/org/nlogo/compiler/TestAllSyntaxes.scala
+* https://github.com/NetLogo/NetLogo/blob/master/headless/src/test/org/nlogo/compiler/TestAllSyntaxes.scala
 
 For guidance on the meaning of the different syntaxes, see the comments in this source file:
 
-* https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/api/Syntax.scala
+* https://github.com/NetLogo/NetLogo/blob/master/headless/src/main/org/nlogo/api/Syntax.scala
