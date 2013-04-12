@@ -27,3 +27,14 @@ For targeting JavaScript, our programming language of choice is CoffeeScript.  W
 Our web framework of choice for server-based applications is Play 2. We're using WebSockets for client/server communication; not every browser in the field currently, supports them but we expect that will change soon. Using WebSockets has somewhat restricted our choice of virtual server hosting; we tried Heroku and dotCloud but they don't currently offer WebSockets and the workarounds they offer are cumbersome.  Currently we are  hosting our web apps on Linode.
 
 For 2D rendering in-browser we are using Canvas.  We have conducted some performance experiments with SVG+D3 instead, but with disappointing results; still, this is a decision we may revisit in the second project year.
+
+We are targeting modern browsers only, on the assumption that in just a couple years today's cutting edge browsers will be in widespread use.
+
+For testing purposes during development, we're using [Rhino](https://developer.mozilla.org/en-US/docs/Rhino) to run JavaScript code on the JVM. Once our automated tests pass on Rhino, we manually test in the browser using Firefox, Chrome, and Safari. (We don't yet have any automated browser-based testing.)
+
+We may eventually replace Rhino with [Nashorn (http://openjdk.java.net/projects/nashorn/).  Nashorn is new and fast-evolving; it should be much faster than Rhino and support newer versions of JavaScript.
+
+## Prototype-building
+
+We have built several prototype systems to evaluate technology choices
+and explore possible designs and architectures. [...]
