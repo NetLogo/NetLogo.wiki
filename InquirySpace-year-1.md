@@ -1,4 +1,4 @@
-This report is dated April 2013.
+This report is dated April 2013. It is unofficial.
 
 For background on the InquirySpace project as a whole, see http://concord.org/projects/inquiryspace.  This report covers the activities of project personnel at Northwestern University.
 
