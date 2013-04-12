@@ -131,4 +131,5 @@ This first version of Tortoise works on both desktop browsers and iOS-based mobi
 
  * Teletortoise: ![Teletortoise](http://f.cl.ly/items/3p2S2C2C2v383u1J2z2z/Teletortoise2.png)
  * Tortoise: ![Tortoise](http://f.cl.ly/items/1I0r173d333c2a3D2w2u/Screen%20Shot%202013-04-11%20at%209.12.54%20PM.png)
- * applet / Data Games integration (I think I sent one to netlogo-devel?)
+ * NetLogo JVM applet embedded in InquirySpace: ![applet](http://f.cl.ly/items/223p2D0o313K2q0r3k2J/embedded-applet.png)
+ * Teletortoise embedded in InquirySpace: ![embedded](http://f.cl.ly/items/0Y3P2A0A0b2H0T0z0f44/inquiryspace-embedded.png)
