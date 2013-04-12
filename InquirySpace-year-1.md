@@ -6,7 +6,7 @@ For background on the InquirySpace project as a whole, see http://concord.org/pr
 
 The Northwestern team's development efforts are focused on producing a version of NetLogo that will backwards-compatibly run existing NetLogo models in-browser on a JavaScript + HTML5 base.
 
-This new version will replace the NetLogo applet, which was our old way of running simulations in the browser.  Applets don't work on mobile devices and are a dying technology even on the desktop, due to security problems, slow load times, and other issues.  They are no longer suitable for use in schools.
+This new version will replace the NetLogo applet, which was our old way of running simulations in the browser.  Our applet ran on the JVM (Java Virtual Machine). But JVM applets don't work on mobile devices and are a dying technology even on the desktop, due to security problems, slow load times, and other issues.  They are no longer suitable for use in schools.
 
 By contrast, JavaScript and HTML5 are secure, nearly universally available, and (in the latest browsers) fast enough to compete with the JVM.
 
