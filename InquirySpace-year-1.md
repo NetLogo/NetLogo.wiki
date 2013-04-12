@@ -98,34 +98,23 @@ For now the compiler generates JavaScript directly. Later, we may change to gene
 
 Since the compiler only runs on the JVM, compilation can't happen in the browser. It must happen ahead of time, or if the on-the-fly compilation is needed, it must happen server-side. (In the long run, it might become possible to compile Scala to JavaScript, in which case compilation could happen in the browser again. And/or, we might also eventually build a desktop app that bundles a JavaScript-based client with a JVM-based “server” that actually runs locally behind the scenes.)
 
-At the end of the first project year, the Tortoise compiler supports the following subset of the language:
+The Tortoise compiler currently supports the following subset of the language:
 
- * full NetLogo syntax
- * procedure definitions
- * ask, while, if, ifelse, repeat
- * set, let
- * globals, turtles-own, patches-own
- * agentsets (limited)
- * More primitives
- * clear-all
- * + – * / = != < > <= >=
- * and or
- * fd lt rt setxy die
- * crt cro sprout
- * self
- * with
- * January 28, 2013: more prims `sprout`, `<=`, `>=`
- * January 27, 2013: more prims `setxy`, `random-xcor`, `random-ycor`
- * January 27, 2013: more prims: `and`, `or`, `self`, `with`
- * January 25, 2013: `left`, `right`, `back`
- * January 24, 2013: global variables, random numbers
- * January 21–23, 2013: beefing up engine side (turtle birth death & motion, patches, `ask`)
- * January 20, 2013: support for `let`, `while`, `if`, `ifelse`, procedure calls
- * January 16, 2013: compiled commands can generate output
- * January 16, 2013: compiler handles NetLogo commands
- * January 16, 2013: compiler handles NetLogo arithmetic expressions (+, -, *, /)
- * January 15, 2013: compiler handles NetLogo literals (numbers, strings, booleans, and lists)
- * The very primitive initial version handles literals (numbers, strings, booleans, lists), arithmetic operators (+, -, *, /), and the output-print command.
+ * complete NetLogo syntax (since the real parser is used)
+ * literals (numbers, strings, booleans, and lists)
+ * procedure definitions (`to` and `to-report`)
+ * `ask`, `while`, `if`, `ifelse`, `repeat`
+ * `set`, `let`
+ * `globals`, `turtles-own`, `patches-own`
+ * `agentsets` (limited functionality)
+ * `clear-all`
+ * `and`, `or`
+ * `forward`, `left`, `rt`, `setxy`, `die`
+ * `create-turtles`, `create-ordered-turtles`, `sprout`
+ * `self`
+ * `with`
+ * arithmetic operators: `+ – * / = != < > <= >=`
+ * `output-print`
 
 Not all of these features are implemented in their full generality, but basic uses are supported.
 
