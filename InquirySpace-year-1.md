@@ -79,7 +79,7 @@ Tortoise is a single-user system, since the simulation is running in the user's 
 
 ## Event-sourcing
 
-Tortoise and Teletortoise are not entirely separate projects. Much of the code will be shared in common. In particular, most of the JavaScript+HTML5 code for the user interface in the browser is the same in both.
+Tortoise and Teletortoise are not entirely separate projects. Much of the code will be shared in common. In particular, the vast majority of the JavaScript+HTML5 code for the user interface in the browser is the same in both, and much of the server-side code for managing user sessions is also shared between them.
 
 This is possible because both Tortoise and the JVM-based NetLogo have an “event-sourced” architecture, where running a simulation generates a stream of state-change events, which can then be received and rendered separately. In Tortoise, the events are both generated and handled by the browser. In Teletortoise, the events come from the server.
 
