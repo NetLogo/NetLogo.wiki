@@ -92,6 +92,28 @@ This event-sourced architecture was originally developed for [[model runs]] reco
 
 ## Tortoise compiler
 
+The Tortoise compiler is written in Scala 2.10 and reuses the early phases of the existing NetLogo compiler. This year we substantially reworked several major components of the compiler in order to make them usable by Tortoise, most significantly, a full rewrite of the first phase of the NetLogo parser. The various phases of compilation were refactored and divided into a “front end” and “back end”, with the front end consisting of only the phases used by Tortoise.
+
+For now the compiler generates JavaScript directly. Later, we may change to generating CoffeeScript instead, then compiling that to JavaScript. For now, generating JavaScript directly simplifies our development process.
+
+Since the compiler only runs on the JVM, compilation can't happen in the browser. It must happen ahead of time, or if the on-the-fly compilation is needed, it must happen server-side. (In the long run, it might become possible to compile Scala to JavaScript, in which case compilation could happen in the browser again. And/or, we might also eventually build a desktop app that bundles a JavaScript-based client with a JVM-based “server” that actually runs locally behind the scenes.)
+
+At the end of the first project year, the Tortoise compiler supports the following subset of the language:
+
+ * full NetLogo syntax
+ * procedure definitions
+ * ask, while, if, ifelse, repeat
+ * set, let
+ * globals, turtles-own, patches-own
+ * agentsets (limited)
+ * More primitives
+ * clear-all
+ * + – * / = != < > <= >=
+ * and or
+ * fd lt rt setxy die
+ * crt cro sprout
+ * self
+ * with
  * January 28, 2013: more prims `sprout`, `<=`, `>=`
  * January 27, 2013: more prims `setxy`, `random-xcor`, `random-ycor`
  * January 27, 2013: more prims: `and`, `or`, `self`, `with`
@@ -103,85 +125,29 @@ This event-sourced architecture was originally developed for [[model runs]] reco
  * January 16, 2013: compiler handles NetLogo commands
  * January 16, 2013: compiler handles NetLogo arithmetic expressions (+, -, *, /)
  * January 15, 2013: compiler handles NetLogo literals (numbers, strings, booleans, and lists)
+ * The very primitive initial version handles literals (numbers, strings, booleans, lists), arithmetic operators (+, -, *, /), and the output-print command.
 
-Write a compiler that takes NetLogo code as input and outputs JavaScript
-code (perhaps via CoffeeScript as an intermediary).  The resulting code
-will make calls to the ENGINE.
-
-The compiler itself can be written in Scala and run server-side.  That
-way we can use already-implemented early compiler phases such as the
-lexer and parser.  In principle, only the back end needs to be
-different.  (In practice, the existing front end will need some
-refactoring in order to support the needs of two different back ends.)
-
-The very primitive initial version handles literals (numbers, strings,
-booleans, lists), arithmetic operators (+, -, *, /), and the
-output-print command.  Plus it has silly fake implementations (in
-CoffeeScript) of clear-all, cro, count, turtles.  I say silly/fake
-because they don't use actual turtles yet, they just update or query a
-global turtle count; I just wanted to get some CoffeeScript code in the
-loop (using Doug Tangren's coffeescripted-sbt plugin).
-
-The tests in `CompilerTests` verify that the compiler produces the
-expected JavaScript output.
-
-The tests in `TestTortoise` actually run the generated JavaScript
-using Rhino, run the original code in NetLogo, and verify that the
-results are the same both ways.
-
- * compiler front end (server-side, Scala)
-
-The Tortoise compiler is written in Scala 2.10 and reuses the early phases of the existing NetLogo compiler. This year we substantially reworked several major components of the compiler in order to make them usable by Tortoise, most significantly, a full rewrite of the first phase of the NetLogo parser. The various phases of compilation were refactored and divided into a “front end” and “back end”, with the front end consisting of only the phases used by Tortoise.
-
-For now the compiler generates JavaScript directly. Later, we may change to generating CoffeeScript instead, then compiling that to JavaScript. For now, generating JavaScript directly simplifies our development process.
-
-Since the compiler only runs on the JVM, compilation can't happen in the browser. It must happen ahead of time, or if the on-the-fly compilation is needed, it must happen server-side. (In the long run, it might become possible to compile Scala to JavaScript, in which case compilation could happen in the browser again. And/or, we might also eventually build a desktop app that bundles a JavaScript-based client with a JVM-based “server” that actually runs locally behind the scenes.)
-
-Supported language features
-
-full NetLogo syntax
-procedure definitions
-ask, while, if, ifelse, repeat
-set, let
-globals, turtles-own, patches-own
-agentsets (limited)
-
-
-More primitives
-clear-all
-+ – * / = != < > <= >=
-and or
-fd lt rt setxy die
-crt cro sprout
-self
-with
-Supported models
-Termites
-Life
-(both with some changes)
+Not all of these features are implemented in their full generality, but basic uses are supported.
 
 ## Other Tortoise components
 
-Besides the compiler and the user interface, the other remaining major components of Tortoise are the event coalescer, the engine, and the renderer. The engine represents turtles, patches, links, agentsets, and other NetLogo entities as data structures which are access and manipulated by the JavaScript code generated by the compiler. This code handles things like agent locations and movement, distances and angles, agent variables, agent creation and destruction, agentset operations, world topologies, and so forth.
+Besides the compiler and the user interface, the other remaining major components of Tortoise are the event coalescer, the engine, and the renderer.
 
-So far we have only replicated a small part of NetLogo's agent engine in CoffeeScript. A major challenge for next year will be to greatly expand this subset without doubling our overall development, maintenance, and testing effort. We are investigating technologies that may be able to assist with, such as automated translation of Scala code to JavaScript.
+The engine represents turtles, patches, links, agentsets, and other NetLogo entities as data structures which are access and manipulated by the JavaScript code generated by the compiler. This code handles things like agent locations and movement, distances and angles, agent variables, agent creation and destruction, agentset operations, world topologies, and so forth. So far we have only replicated a small part of NetLogo's agent engine in CoffeeScript. A major challenge for next year will be to greatly expand this subset without doubling our overall development, maintenance, and testing effort. We are investigating technologies that may be able to assist with, such as automated translation of Scala code to JavaScript.
 
- * update coalescer (CoffeeScript)
- * 2D renderer (CoffeeScript)
+The update coalescer receives a stream of events from the engine (the Tortoise engine in the browser, or the Teletortoise engine running on the server) and merges them as they come in, resulting in a representation of the current state of the system as input to the renderer.
 
-## Testing
+The renderer draws the current state of the turtles and patches in an HTML5 Canvas.
 
-testing: investigated Nashorn (Java 8), but it isn't ready yet.  so
-we use Rhino (Java 6/7) to run the JavaScript output of the compiler
-on the JVM using an identical RNG, then also run the original
-NetLogo code in regular NetLogo, and we compare the results to make
-sure they are identical
+All of these components are written in CoffeeScript.
 
 ## Bringing it all together
 
 Our main goal this year was to build a complete, working system as soon as possible, end to end, with a rough minimal version of every component in place, and a basic suite of automated tests passing. We successfully achieved this goal, with the first version of Tortoise going online in February, and initial integration of Teletortoise with the InquirySpace environment achieved shortly thereafter.
 
 The models we have working so far in Tortoise are Life and Termites.  (We plan to tackle Climate Change and Wolf-Sheep Predation next, but to implement these, we'll need to support turtle breeds. Turtle breeds are just one of many NetLogo language features that the compiler doesn't support yet.)
+
+We are using Rhino to run the JavaScript output of the compiler on the JVM using the same RNG as the regular JVM NetLogo, and then we compare the result JSON event stream to make sure they are identical. This ensures that Tortoise and NetLogo behave identically (on identical random number streams).
 
 Even without any significant performance tuning work having been done, Tortoise is already only about 10x-15x slower than the JVM NetLogo. We expect to close much of that gap in year two. (Note this figure is engine performance only; we haven't benchmarked graphics rendering performance yet.)
 
@@ -192,7 +158,7 @@ This first version of Tortoise works on both desktop browsers and iOS-based mobi
  * Tortoise: https://github.com/NetLogo/NetLogo/wiki/Tortoise
  * Teletortoise: https://github.com/NetLogo/Teletortoise/wiki
 
-Just look for the big green "Go" buttons on both pages.
+Just look for a big green "Go" buttons on each page.
 
 ## Screen shots
 
