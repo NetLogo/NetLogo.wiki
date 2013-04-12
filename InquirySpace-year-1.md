@@ -37,7 +37,7 @@ We are targeting modern browsers only, on the assumption that in just a couple y
 
 For testing purposes during development, we're using [Rhino](https://developer.mozilla.org/en-US/docs/Rhino) to run JavaScript code on the JVM. Once our automated tests pass on Rhino, we manually test in the browser using Firefox, Chrome, and Safari. (We don't yet have any automated browser-based testing.)
 
-We may eventually replace Rhino with [Nashorn (http://openjdk.java.net/projects/nashorn/).  Nashorn is new and fast-evolving; it should be much faster than Rhino and support newer versions of JavaScript.
+We may eventually replace Rhino with [Nashorn](http://openjdk.java.net/projects/nashorn/).  Nashorn is new and fast-evolving; it should be much faster than Rhino and support newer versions of JavaScript.
 
 ## Prototype-building
 
