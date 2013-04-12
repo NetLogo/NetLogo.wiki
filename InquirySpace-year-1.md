@@ -55,4 +55,81 @@ To pilot integration of NetLogo with Data Games, we built a JSON data exporter f
 
 Although we aim to jettison applets in the long run, for prototyping we continue to support the applet version of NetLogo, which with our assistance was integrated by Concord Consortium into the InquirySpace environment as a prototype of the eventual overall system. In this applet-based prototype, data from a running NetLogo simulation is displayed live in both graph and table form in Data Games.
 
+## Tortoise and Teletortoise
 
+We are simultaneously pursuing two approaches for running NetLogo simulations in the browser.  Our code names for these two approaches while they are still under development are “Tortoise” qnd “Teletortoise”.
+
+Tortoise is the all-JavaScript, entirely client-side system described above, in which the simulation runs entirely in the browser, using JavaScript for computation and HTML5 for display.
+
+Teletortoise is a hybrid client/server system where the simulation runs on the server using the JVM version of NetLogo, using the browser only to render the results (including live animation of simulation progress).
+
+|               | Tortoise      | Teletortoise |
+| -------------:|:-------------:|:------------:|
+| **compiler**  | server        |   server     |
+| **engine**    | browser       |   server     |
+| **graphics**  | browser       |   browser    |
+
+Our main goal on this grant is to build Tortoise, but Teletortoise is important as well. There are pros and cons to both approaches:
+
+ * Tortoise requires little or no server-based support and is not limited by bandwidth.
+ * On the other hand, Teletortoise supports the full feature set of JVM-based NetLogo now, features that will take years to duplicate in Tortoise. It also supports existing JVM-based extensions.
+ * Teletortoise will serve as the basis for our next-generation HubNet technology for participatory simulations.
+
+Tortoise is a single-user system, since the simulation is running in the user's own browser, but Teletortoise is a multi-user system, where any number of participants can observer and control the same model run together and discuss it in the integrated chat room.
+
+## Event-sourcing
+
+Tortoise and Teletortoise are not entirely separate projects. Much of the code will be shared in common. In particular, most of the JavaScript+HTML5 code for the user interface in the browser is the same in both.
+
+This is possible because both Tortoise and the JVM-based NetLogo have an “event-sourced” architecture, where running a simulation generates a stream of state-change events, which can then be received and rendered separately. In Tortoise, the events are both generated and handled by the browser. In Teletortoise, the events come from the server.
+
+Since server-side NetLogo and Tortoise both generate the same events, the same browser front end can
+be used for display and interaction with either back end. Regardless of where the events are coming from, they can be handled uniformly.
+
+Events can also be recorded and replayed later, so this architecture can be used to play back previously recorded model runs. Event types include agent state changes, drawing events (pen marks and stamps), and plotting events. (This year, we substantially rewrote NetLogo's plotting and drawing subsystems so they generate these new events.)
+
+This event-sourced architecture was originally developed for [[model runs]] recording and replay for our ModelSim grant, but we had in mind all along that we would also use it for Tortoise, Teletortoise, and HubNet.
+
+## Tortoise compiler
+
+ * compiler front end (server-side, Scala)
+
+The Tortoise compiler is written in Scala 2.10 and reuses the early phases of the existing NetLogo compiler. This year we substantially reworked several major components of the compiler in order to make them usable by Tortoise, most significantly, a full rewrite of the first phase of the NetLogo parser. The various phases of compilation were refactored and divided into a “front end” and “back end”, with the front end consisting of only the phases used by Tortoise.
+
+For now the compiler generates JavaScript directly. Later, we may change to generating CoffeeScript instead, then compiling that to JavaScript. For now, generating JavaScript directly simplifies our development process.
+
+Since the compiler only runs on the JVM, compilation can't happen in the browser. It must happen ahead of time, or if the on-the-fly compilation is needed, it must happen server-side. (In the long run, it might become possible to compile Scala to JavaScript, in which case compilation could happen in the browser again. And/or, we might also eventually build a desktop app that bundles a JavaScript-based client with a JVM-based “server” that actually runs locally behind the scenes.)
+
+## Other Tortoise components
+
+Besides the compiler and the user interface, the other remaining major components of Tortoise are the event coalescer, the engine, and the renderer. The engine represents turtles, patches, links, agentsets, and other NetLogo entities as data structures which are access and manipulated by the JavaScript code generated by the compiler. This code handles things like agent locations and movement, distances and angles, agent variables, agent creation and destruction, agentset operations, world topologies, and so forth.
+
+So far we have only replicated a small part of NetLogo's agent engine in CoffeeScript. A major challenge for next year will be to greatly expand this subset without doubling our overall development, maintenance, and testing effort. We are investigating technologies that may be able to assist with, such as automated translation of Scala code to JavaScript.
+
+ * update coalescer (CoffeeScript)
+ * 2D renderer (CoffeeScript)
+
+## Testing
+
+testing: investigated Nashorn (Java 8), but it isn't ready yet.  so
+we use Rhino (Java 6/7) to run the JavaScript output of the compiler
+on the JVM using an identical RNG, then also run the original
+NetLogo code in regular NetLogo, and we compare the results to make
+sure they are identical 
+
+## Bringing it all together
+
+Our main goal this year was to build a complete, working system as soon as possible, end to end, with a rough minimal version of every component in place, and a basic suite of automated tests passing. We successfully achieved this goal, with the first version of Tortoise going online in February.
+
+The models we have working so far are Life and Termites.  (We plan to tackle Climate Change and Wolf-Sheep Predation next, but to implement these, we'll need to support turtle breeds. Turtle breeds are just one of many NetLogo language features that the compiler doesn't support yet.)
+
+Even without any significant performance tuning work having been done, Tortoise is already only about 10x-15x slower than the JVM NetLogo. We expect to close much of that gap in year two. (Note this figure is engine performance only; we haven't benchmarked graphics rendering performance yet.)
+
+This first version of Tortoise works on both desktop browsers and iOS-based mobile devices (iPhones and iPads). It doesn't currently work on Android devices, but we plan to address that in year two.
+
+## Screen shots
+
+ * Teletortoise https://f.cloud.github.com/assets/161079/4022/feb9e892-42f0-11e2-90bb-951351a7051f.png
+ * Tortoise
+ * applet / Data Games integration (I think I sent one to netlogo-devel?)
+ * BehaviorSpace / Data Games integration ("I sent a screen shot of this to the google group just now.")
