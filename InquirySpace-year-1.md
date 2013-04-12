@@ -130,6 +130,5 @@ This first version of Tortoise works on both desktop browsers and iOS-based mobi
 ## Screen shots
 
  * Teletortoise https://f.cloud.github.com/assets/161079/4022/feb9e892-42f0-11e2-90bb-951351a7051f.png
- * Tortoise
+ * Tortoise http://f.cl.ly/items/1I0r173d333c2a3D2w2u/Screen%20Shot%202013-04-11%20at%209.12.54%20PM.png
  * applet / Data Games integration (I think I sent one to netlogo-devel?)
- * BehaviorSpace / Data Games integration ("I sent a screen shot of this to the google group just now.")
