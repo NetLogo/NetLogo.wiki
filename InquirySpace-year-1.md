@@ -17,7 +17,7 @@ Our top priorities for this work are:
 
 ## Development team
 
-Uri Wilensky is overseeing the Northwestern team and directing the design.  Seth Tisue is the technical lead and is doing the main work on the new compiler, with some open-source assistance from Josh Cough. Jason Bertsche is building the server-side web app and the browser front end (the latter based on an initial prototype by Philip Woods).  Bryan Head is writing the Canvas-based renderer and the CoffeeScript agent engine code.  Nicolas Payette is responsible for the event-sourcing code in server-side NetLogo.  Our main technical liaison at Concord Consortium is Stephen Bannasch.
+Uri Wilensky is overseeing the Northwestern team and directing the design.  Seth Tisue is the technical lead and is doing the main work on the new compiler, with some open-source assistance from Josh Cough. Jason Bertsche is building the server-side web app and the browser front end (the latter based on an initial prototype by Philip Woods).  Bryan Head is writing the Canvas-based renderer and the agent engine code.  Nicolas Payette is responsible for the event-sourcing code in server-side NetLogo.  Our main technical liaison at Concord Consortium is Stephen Bannasch.
 
 ## Technology selection
 
