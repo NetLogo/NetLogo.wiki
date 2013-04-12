@@ -75,7 +75,7 @@ Our main goal on this grant is to build Tortoise, but Teletortoise is important 
  * On the other hand, Teletortoise supports the full feature set of JVM-based NetLogo now, features that will take years to duplicate in Tortoise. It also supports existing JVM-based extensions.
  * Teletortoise will serve as the basis for our next-generation HubNet technology for participatory simulations.
 
-Tortoise is a single-user system, since the simulation is running in the user's own browser, but Teletortoise is a multi-user system, where any number of participants can observer and control the same model run together and discuss it in the integrated chat room.
+Tortoise is a single-user system, since the simulation is running in the user's own browser, but Teletortoise is a multi-user system, where any number of participants can observe and control the same model run together and discuss it in the integrated chat room.
 
 ## Event-sourcing
 
