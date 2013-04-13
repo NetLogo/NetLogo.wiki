@@ -118,8 +118,9 @@ There isn't (yet?) any special provision in either API making access especially 
 
 #### Performance
 
-* Massive drawing layer updates are slow. See `Fireworks.nlogo`.
+* Massive drawing layer updates are <s>slow</s>not as fast as they could be. See `Fireworks.nlogo`.
     * This is most probably because a new image is generated for each frame that has drawing actions. I need to find a way to keep an image that is updated in place, but coordinating this with the ability to scrub back and forth is non-trivial.
+    * Note: this was made a lot better (as part of [this commit](https://github.com/NetLogo/NetLogo/commit/e248a5464972e905aa4697a75aed5085399c04cf)) by avoiding some unneeded `BufferedImages <-> Array[Byte]`. The above idea could still improve things, but it is now much less needed than it was.
 * One possible way to improve the general feeling of responsiveness: delegate frame reconstruction to a background thread, and only ask for a new frame if the previously requested one has finished constructing. This way:
     * even though the interface panel would lag behind, the scrubber cursor wouldn't
     * if a user scrubs all the way to end and back, we might avoid constructing some useless frames located after the final position.
