@@ -106,7 +106,6 @@ There isn't (yet?) any special provision in either API making access especially 
 
 #### Bugs
 
-* Recording of plotting actions is turned on even when not using the review tab. See: https://github.com/NetLogo/NetLogo/commit/978cc6490447f306e6702eec3ecb6dd7cbd0ca61#commitcomment-2977932
 * When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it.
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
 * Z-Order of widgets.
@@ -135,6 +134,9 @@ There isn't (yet?) any special provision in either API making access especially 
 * Display of decimals for ticks could be more sophisticated than that, e.g.: show decimals only if this run contains non-integer ticks.
 
 ### Done
+* ✓ Recording of plotting actions is turned on even when not using the review tab.
+    * See: https://github.com/NetLogo/NetLogo/commit/978cc6490447f306e6702eec3ecb6dd7cbd0ca61#commitcomment-2977932
+    * Now [fixed](https://github.com/NetLogo/NetLogo/commit/e248a5464972e905aa4697a75aed5085399c04cf).
 * ✓ Minor bug fix: Record one run. Load new model. Don't start recording. No way to go back to model of previously recorded run. [(commit)](https://github.com/NetLogo/NetLogo/commit/71c57ecebfc99cd82db435f370c513dc762d575c)
 * ✓ Trigger recording on calls to `display` [(commit)](https://github.com/NetLogo/NetLogo/commit/e90fe00361cde4fa78df0a8f579dd9cc05ad84f9)
     * [Seth's take on netlogo-devel](https://groups.google.com/forum/?fromgroups=#!topic/netlogo-devel/R9TmsRnTL_s)
