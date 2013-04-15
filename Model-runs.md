@@ -75,9 +75,6 @@ There isn't (yet?) any special provision in either API making access especially 
   * ✓ Plotting itself works in the `modelruns` branch.
   * ✓ Plotting actions are loaded/saved from/to file.
   * Rescaling of the x/y-axis does not work yet.
-* Annotations: attached numbered bookmarks with text to ticks of interests
-  * allow external code to retrieve the annotations related to a given time-range given in ticks
-  * allow external code to add an annotation at a specified time
 
 ### High
 
@@ -105,7 +102,7 @@ There isn't (yet?) any special provision in either API making access especially 
 ### Unprioritized items
 
 #### Bugs
-
+* Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
 * When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it.
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
 * Z-Order of widgets.
@@ -135,6 +132,9 @@ There isn't (yet?) any special provision in either API making access especially 
 * Display of decimals for ticks could be more sophisticated than that, e.g.: show decimals only if this run contains non-integer ticks.
 
 ### Done
+* ✓ Annotations: attached numbered bookmarks with text to ticks of interests
+  * allow external code to retrieve the annotations related to a given time-range given in ticks
+  * allow external code to add an annotation at a specified time
 * ✓ Recording of plotting actions is turned on even when not using the review tab.
     * See [Seth's comment on a previous commit](https://github.com/NetLogo/NetLogo/commit/978cc6490447f306e6702eec3ecb6dd7cbd0ca61#commitcomment-2977932).
     * Now [fixed](https://github.com/NetLogo/NetLogo/commit/e248a5464972e905aa4697a75aed5085399c04cf).
