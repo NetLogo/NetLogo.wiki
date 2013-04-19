@@ -1,6 +1,4 @@
-(This report is dated April 2013. It is unofficial. It will not be updated after April 2013; other pages in the wiki may have more current information.)
-
-For background on the InquirySpace project as a whole, see http://concord.org/projects/inquiryspace.  This report covers the activities of project personnel at Northwestern University.
+(as of April 2013; other wiki pages may have more current information)
 
 ## Background
 
@@ -13,7 +11,7 @@ By contrast, JavaScript and HTML5 are secure, nearly universally available, and 
 Our top priorities for this work are:
 
  * backwards compatibility with the existing NetLogo language and existing NetLogo models
- * integration with the InquirySpace environment
+ * embeddability, including integration with the [InquirySpace](http://concord.org/projects/inquiryspace) and [Data Games](http://www.kcptech.com/datagames/) environments
 
 ## Development team
 
@@ -21,9 +19,9 @@ Uri Wilensky is overseeing the Northwestern team and directing the design.  Seth
 
 ## Technology selection
 
-We used the initial months of the first project year to evaluate and select technologies.
+The first phase of work involved evaluating and selecting technologies.
 
-Like NetLogo (since 2011), our new work is open source software, under the same license, the GNU GPL (GNU General Public License).  Source code and project documents are in public repositories hosted on GitHub.  Development work is discussed in the open on a public mailing list, netlogo-devel, hosted on Google Groups.
+Like NetLogo (since 2011), our new work is open source software, under the same license, the GNU GPL (GNU General Public License).  Source code, plans, and design documents are in public repositories hosted on GitHub.  Development work is discussed in the open on a public mailing list, netlogo-devel, hosted on Google Groups.
 
 Although the new system is JavaScript-based, we are not abandoning the JVM-based NetLogo, which will continue to exist both on the desktop and server-side.  Server-side code will support the browser-based system.  Nearly all of our JVM-based work is now done in Scala, not Java.  Scala compiles to JVM byte code.  We upgraded this year to JVM version 6 and Scala version 2.10.  Our build system is the Scala-based SBT 0.12.  (This year we completed our transition from Make to SBT.) We run continuous-integration tests on a Jenkins server hosted at Northwestern.
 
@@ -53,7 +51,7 @@ Although we didn't build it ourselves, we've been closely monitoring Redfish Gro
 
 To pilot integration of NetLogo with Data Games, we built a JSON data exporter for BehaviorSpace that output NetLogo parameter-sweeping experiment results in a format that was readable by Data Games to visualize and explore the data in both graph and table form. This worked well and will serve as a basis for future, closer integration between NetLogo and Data Games.
 
-Although we aim to jettison applets in the long run, for prototyping we continue to support the applet version of NetLogo, which with our assistance was integrated by Concord Consortium into the InquirySpace environment as a prototype of the eventual overall system. In this applet-based prototype, data from a running NetLogo simulation is displayed live in both graph and table form in Data Games.
+Although we aim to jettison applets in the long run, for prototyping we continue to support the applet version of NetLogo, which with our assistance was integrated by Concord Consortium into the InquirySpace environment. In this applet-based prototype, data from a running NetLogo simulation is displayed live in both graph and table form in Data Games.
 
 ## Tortoise and Teletortoise
 
@@ -132,7 +130,7 @@ All of these components are written in CoffeeScript.
 
 ## Bringing it all together
 
-Our main goal this year was to build a complete, working system as soon as possible, end to end, with a rough minimal version of every component in place, and a basic suite of automated tests passing. We successfully achieved this goal, with the first version of Tortoise going online in February, and initial integration of Teletortoise with the InquirySpace environment achieved shortly thereafter.
+Our first major goal was to build a complete, working system as soon as possible, end to end, with a rough minimal version of every component in place, and a basic suite of automated tests passing. We successfully achieved this goal, with the first version of Tortoise going online in February, and initial integration of Teletortoise with the InquirySpace environment achieved shortly thereafter.
 
 The models we have working so far in Tortoise are Life and Termites.  (We plan to tackle Climate Change and Wolf-Sheep Predation next, but to implement these, we'll need to support turtle breeds. Turtle breeds are just one of many NetLogo language features that the compiler doesn't support yet.)
 
