@@ -29,7 +29,7 @@ For targeting JavaScript, our programming language of choice is CoffeeScript.  W
 
 Our web framework of choice for server-based applications is Play 2. We're using WebSockets for client/server communication; not every browser in the field currently supports them but we expect that will change soon. Using WebSockets has somewhat restricted our choice of virtual server hosting; we tried Heroku and dotCloud but they don't currently offer WebSockets and the workarounds they offer are cumbersome.  Currently we are  hosting our web apps on Linode.
 
-For 2D rendering in-browser we are using Canvas.  We have conducted some performance experiments with SVG+D3 instead, but with disappointing results; still, this is a decision we may revisit in the second project year.
+For 2D rendering in-browser we are using Canvas.  We have conducted some performance experiments with SVG+D3 instead, but with disappointing results; still, this is a decision we may revisit in the future.
 
 We are targeting modern browsers only, on the assumption that in just a couple years today's cutting edge browsers will be in widespread use.
 
@@ -67,7 +67,7 @@ Teletortoise is a hybrid client/server system where the simulation runs on the s
 | **engine**    | browser       |   server     |
 | **graphics**  | browser       |   browser    |
 
-Our main goal on this grant is to build Tortoise, but Teletortoise is important as well. There are pros and cons to both approaches:
+Both Tortoise and Teletortoise are important to NetLogo's future. Teletortoise isn't just a prototype of the eventual Tortoise system, but will continue to exist on its own. There are pros and cons to both approaches:
 
  * Tortoise requires little or no server-based support and is not limited by bandwidth.
  * On the other hand, Teletortoise supports the full feature set of JVM-based NetLogo now, features that will take years to duplicate in Tortoise. It also supports existing JVM-based extensions.
@@ -136,9 +136,9 @@ The models we have working so far in Tortoise are Life and Termites.  (We plan t
 
 We are using Rhino to run the JavaScript output of the compiler on the JVM using the same RNG as the regular JVM NetLogo, and then we compare the result JSON event stream to make sure they are identical. This ensures that Tortoise and NetLogo behave identically (on identical random number streams).
 
-Even without any significant performance tuning work having been done, Tortoise is already only about 10x-15x slower than the JVM NetLogo. We expect to close much of that gap in year two. (Note this figure is engine performance only; we haven't benchmarked graphics rendering performance yet.)
+Even without any significant performance tuning work having been done, Tortoise is already only about 10x-15x slower than the JVM NetLogo. We expect to close much of that gap in the future. (Note this figure is engine performance only; we haven't benchmarked graphics rendering performance yet.)
 
-This first version of Tortoise works on both desktop browsers and iOS-based mobile devices (iPhones and iPads). It doesn't currently work on Android devices, but we plan to address that in year two.
+This first version of Tortoise works on both desktop browsers and iOS-based mobile devices (iPhones and iPads). It doesn't currently work on Android devices, but we plan to address that.
 
 ## Run them yourself online
 
@@ -151,5 +151,4 @@ Just look for a big green "Go" buttons on each page.
 
  * Teletortoise: ![Teletortoise](http://f.cl.ly/items/3p2S2C2C2v383u1J2z2z/Teletortoise2.png)
  * Tortoise: ![Tortoise](http://f.cl.ly/items/1I0r173d333c2a3D2w2u/Screen%20Shot%202013-04-11%20at%209.12.54%20PM.png)
- * NetLogo JVM applet embedded in InquirySpace: ![applet](http://f.cl.ly/items/223p2D0o313K2q0r3k2J/embedded-applet.png)
  * Teletortoise embedded in InquirySpace: ![embedded](http://f.cl.ly/items/0Y3P2A0A0b2H0T0z0f44/inquiryspace-embedded.png)
