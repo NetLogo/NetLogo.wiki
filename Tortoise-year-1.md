@@ -1,4 +1,4 @@
-(as of April 2013; other wiki pages may have more current information)
+(summary of development activity as of April 2013; other wiki pages may have more current information)
 
 ## Background
 
