@@ -71,10 +71,16 @@ There isn't (yet?) any special provision in either API making access especially 
 
 ### Very High
 
-* Plotting
-  * ✓ Plotting itself works in the `modelruns` branch.
-  * ✓ Plotting actions are loaded/saved from/to file.
-  * Rescaling of the x/y-axis does not work yet.
+Now that plotting and indexed notes are pretty much working, I've moved a few bugs up the priority list. I will try to tackle them in parallel with documenting the review tab in the user manual, and I expect the documentation process to uncover a few bugs as well.
+
+* Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
+* When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it.
+  * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
+* Z-Order of widgets.
+    * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code.
+* Deal with zooming issues:
+    * It currently doesn't play well with display in the review tab...
+* Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 
 ### High
 
@@ -102,16 +108,8 @@ There isn't (yet?) any special provision in either API making access especially 
 ### Unprioritized items
 
 #### Bugs
-* Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
-* When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it.
-  * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
-* Z-Order of widgets.
-    * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code.
-* Deal with zooming issues:
-    * It currently doesn't play well with display in the review tab...
 * Failing test:
     * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests because it is [excluded from checksums](https://github.com/NetLogo/NetLogo/commit/dccc71743f2c373f973c7b3ccfc6fcc45b2db2d4).
-* Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 
 #### Performance
 * A whole bitmap is currently passed as a ReadImage action when using `stamp`. See [discussion on this commit](https://github.com/NetLogo/NetLogo/commit/41754c1914187677d169b3eaba617340da9d653c#commitcomment-2992366).
@@ -132,6 +130,10 @@ There isn't (yet?) any special provision in either API making access especially 
 * Display of decimals for ticks could be more sophisticated than that, e.g.: show decimals only if this run contains non-integer ticks.
 
 ### Done
+* ✓ Plotting
+  * ✓ Plotting itself works in the `modelruns` branch.
+  * ✓ Plotting actions are loaded/saved from/to file.
+  * ✓ Rescaling of the x/y-axis works.
 * ✓ Annotations: attached numbered bookmarks with text to ticks of interests
   * allow external code to retrieve the annotations related to a given time-range given in ticks
   * allow external code to add an annotation at a specified time
