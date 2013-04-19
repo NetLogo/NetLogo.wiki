@@ -130,7 +130,7 @@ All of these components are written in CoffeeScript.
 
 ## Bringing it all together
 
-Our first major goal was to build a complete, working system as soon as possible, end to end, with a rough minimal version of every component in place, and a basic suite of automated tests passing. We successfully achieved this goal, with the first version of Tortoise going online in February, and initial integration of Teletortoise with the InquirySpace environment achieved shortly thereafter.
+Our first major goal was to build a complete, working system as soon as possible, end to end, with a rough minimal version of every component in place, and a basic suite of automated tests passing. We successfully achieved this goal, with the first version of Tortoise going online in February, and initial integration of Teletortoise with the Lab environment achieved shortly thereafter.
 
 The models we have working so far in Tortoise are Life and Termites.  (We plan to tackle Climate Change and Wolf-Sheep Predation next, but to implement these, we'll need to support turtle breeds. Turtle breeds are just one of many NetLogo language features that the compiler doesn't support yet.)
 
