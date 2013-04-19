@@ -81,6 +81,7 @@ Now that plotting and indexed notes are pretty much working, I've moved a few bu
 * Deal with zooming issues:
     * It currently doesn't play well with display in the review tab...
 * Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
+* Changing a plot pen's color in the middle of a run doesn't seem to get recorded and/or replayed properly.
 
 ### High
 
