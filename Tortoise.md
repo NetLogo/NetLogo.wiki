@@ -12,6 +12,10 @@ a short slide deck summarizing our progress on Tortoise (as of February 2013) is
 
  * https://docs.google.com/presentation/d/1uaePkjQbj0SKoP-CIlvsnRCuGl_Oi8UW_IGWMSIxWNE/edit?usp=sharing
 
+a report on our progress as of April 2013 is here:
+
+ * [[Tortoise year 1]]
+
 ## Try it
 
 On your computer or iOS device (sorry no Android support yet), press:
