@@ -82,6 +82,8 @@ Now that plotting and indexed notes are pretty much working, I've moved a few bu
     * It currently doesn't play well with display in the review tab...
 * Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 * Changing a plot pen's color in the middle of a run doesn't seem to get recorded and/or replayed properly.
+* Failing test:
+    * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests because it is [excluded from checksums](https://github.com/NetLogo/NetLogo/commit/dccc71743f2c373f973c7b3ccfc6fcc45b2db2d4).
 
 ### High
 
@@ -107,10 +109,6 @@ Now that plotting and indexed notes are pretty much working, I've moved a few bu
   * A "free memory" meter could also be used in addition to or instead of it.
 
 ### Unprioritized items
-
-#### Bugs
-* Failing test:
-    * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests because it is [excluded from checksums](https://github.com/NetLogo/NetLogo/commit/dccc71743f2c373f973c7b3ccfc6fcc45b2db2d4).
 
 #### Performance
 * A whole bitmap is currently passed as a ReadImage action when using `stamp`. See [discussion on this commit](https://github.com/NetLogo/NetLogo/commit/41754c1914187677d169b3eaba617340da9d653c#commitcomment-2992366).
