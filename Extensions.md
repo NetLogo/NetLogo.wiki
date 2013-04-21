@@ -213,6 +213,14 @@ Extension for accessing [Matlab](http://www.mathworks.com/products/matlab/) from
 
 * [info/download](https://github.com/mbi2gs/netlogo-matlab-extension/wiki)
 
+### Soundx
+
+_by Eyal Ofeck, Sharona T. Levy , Orly Lahav_
+
+The soundx extension enables playing audio files concurrently. It also enables control of gain and pan. This ability can enrich a model with very nice sound effects.
+
+* [info/downloads](https://github.com/eyalof/soundx-files) (for NetLogo 5.0)
+
 ## for NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.0.
