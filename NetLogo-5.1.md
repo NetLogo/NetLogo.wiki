@@ -23,6 +23,8 @@ unfeatures:
  * headless HubNet tests mostly commented out (because of recurring intermittent failures)
  * HubNet plot mirroring in limbo, perhaps dropped
  * Mathematica link in limbo, perhaps unbundled
+ * possible performance regressions (not benchmarked yet)
+ * possible miscellaneous regressions everywhere in the app
 
 build/infrastructure:
 
