@@ -44,6 +44,14 @@ This experimental extension lets you manipulate the GUI widgets in NetLogo's Int
 
  * [info/downloads](https://github.com/NetLogo/Goo-Extension/) (for NetLogo 5.0)
 
+### URL extension
+
+This is a NetLogo extension for working with URLs.
+
+_by Forrest Stonedahl_
+
+ * [info/downloads](https://github.com/NetLogo/URL-Extension?source=cr#netlogo-url-extension)
+
 ### Gradient
 
 _by Daniel Kornhauser_
