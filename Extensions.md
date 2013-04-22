@@ -42,7 +42,7 @@ _by Seth Tisue and Eric Russell_
 
 This experimental extension lets you manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code. "GUI", hence "Goo".
 
- * [info/downloads](https://github.com/NetLogo/Goo-Extension/) (for NetLogo 5.0)
+ * [info/downloads](https://github.com/NetLogo/Goo-Extension/#netlogo-goo-extension) (for NetLogo 5.0)
 
 ### URL extension
 
