@@ -46,9 +46,9 @@ This experimental extension lets you manipulate the GUI widgets in NetLogo's Int
 
 ### URL extension
 
-This is a NetLogo extension for working with URLs.
-
 _by Forrest Stonedahl_
+
+This is a NetLogo extension for working with URLs.
 
  * [info/downloads](https://github.com/NetLogo/URL-Extension?source=cr#netlogo-url-extension)
 
