@@ -20,8 +20,8 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 |:---------------|:---|:---|:---|
 | **NW**         | Network analysis primitives | [Info](https://github.com/NetLogo/NW-Extension#readme) | [Download](https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip) |
 | **RayTracing** | Interface with POV-Ray ray tracing rendering engine | [Info](https://github.com/fstonedahl/RayTracing-Extension#readme) | n/a |
-| **Goo**        | Manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code | [Info] | [Download] |
-| **URL**        | Do HTTP `GET` and `POST` from NetLogo code (now obsoleted by the WEB extension) | [Info] | [Download] |
+| **Goo**        | Manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code | [Info](https://github.com/NetLogo/Goo-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Goo-Extension/goo-20120119.zip) |
+| **URL**        | Do HTTP `GET` and `POST` from NetLogo code (now obsoleted by the WEB extension) | [Info] | [Download]() |
 | **Gradient**   | Introduces the 'scale' primitive into NetLogo, for allowing the creation of color gradients | [Info] | [Download] |
 | **Shell**      | Invokes external shell commands, reads and sets environment variables | [Info] | [Download] |
 | **VRML**       | Create VRML files from NetLogo | [Info] | [Download] |
