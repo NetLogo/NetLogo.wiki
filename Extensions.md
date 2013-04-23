@@ -16,76 +16,15 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 ## Other CCL extensions
 
 
-| Name           | Description | Info | Download  |
-|:---------------|:------------|:-----|:----------|
-| **Goo**        | Manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code | [Info](https://github.com/NetLogo/Goo-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Goo-Extension/goo-20120119.zip) |
-| **Gradient**   | Introduces the 'scale' primitive into NetLogo, for allowing the creation of color gradients | [Info](https://github.com/NetLogo/Gradient-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Gradient-Extension/gradient-20120131.zip) |
-| **NW**         | Network analysis primitives | [Info](https://github.com/NetLogo/NW-Extension#readme) | [Download](https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip) |
-| **RayTracing** | Interface with POV-Ray ray tracing rendering engine | [Info](https://github.com/fstonedahl/RayTracing-Extension#readme) | n/a |
-| **Shell**      | Invokes external shell commands, reads and sets environment variables | [Info](https://github.com/NetLogo/Shell-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Shell-Extension/shell-5.0.zip) |
-| **URL**        | Do HTTP `GET` and `POST` from NetLogo code (now obsoleted by the WEB extension) | [Info](https://github.com/NetLogo/URL-Extension?#readme) | [Download](https://github.com/downloads/NetLogo/URL-Extension/url-for-NetLogo-5.0beta4.zip) |
-| **VRML**       | Create VRML files from NetLogo | [Info](https://github.com/NetLogo/VRML-Extension#readme) | n/a |
-
-### nw (Network Extension)
-
-A new extension to deal with networks in NetLogo.  It has new, more efficient
-versions of the primitives that already existed in the previous network
-extension (the one currently bundled with NetLogo), but it also adds a
-few centrality measures, clusterers, clique finders and a lot of
-different network generators. It can currently import networks from
-simple matrix files, and export them to matrix files and GraphML­.
-
-Note that this extension does not work in applets "out of the box" but it _can_ be used in applets provided that you use a special version of `NetLogoLite.jar` that is bundled with it. Please [see the README for details](https://github.com/NetLogo/NW-Extension#using-the-extension-with-applets).
-
-* [info/downloads](https://github.com/NetLogo/NW-Extension) (for NetLogo 5.0.4)
-
-### RayTracing
-
-_by Forrest Stonedahl, Rumuo Duan, Uri Wilensky_
-
-The Raytracing extension provides an interface with the popular open-source POV-Ray ray tracing rendering engine.  This allows you to create stunning high-resolution images from NetLogo 3D and the 3D view of NetLogo 2D (with limited shape support).
-
-* [info/downloads](https://github.com/fstonedahl/RayTracing-Extension) (for NetLogo 5.0)
-
-### Goo
-
-_by Seth Tisue and Eric Russell_
-
-This experimental extension lets you manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code. "GUI", hence "Goo".
-
- * [info/downloads](https://github.com/NetLogo/Goo-Extension/#netlogo-goo-extension) (for NetLogo 5.0)
-
-### URL extension
-
-_by Forrest Stonedahl_
-
-This is a NetLogo extension for working with URLs.
-
- * [info/downloads](https://github.com/NetLogo/URL-Extension?source=cr#netlogo-url-extension)
-
-### Gradient
-
-_by Daniel Kornhauser_
-
-Introduces the 'scale' primitive into NetLogo, for allowing the creation of color gradients.
-
- * [info/downloads](https://github.com/NetLogo/Gradient-Extension/) (for NetLogo 5.0)
-
-### Shell
-
-_by Eric Russell_
-
-Invokes external shell commands, reads and sets environment variables.
-
- * [info/downloads](https://github.com/NetLogo/Shell-Extension/) (for NetLogo 5.0 and 4.1)
-
-### VRML
-
-_by Forrest Stonedahl_
-
-This is an extension (with only very basic functionality) for creating VRML files from NetLogo.  It was designed primarily as a means of exporting 3D shapes from NetLogo so that they could then be printed on a 3D printer.
-
-* [info/downloads](https://github.com/NetLogo/VRML-Extension) (for NetLogo 5.0)
+| Name           | Description | Author(s) | Info | Download  |
+|:---------------|:------------|:----------|:-----|:----------|
+| **Goo**        | Manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code | Seth Tisue and Eric Russell | [Info](https://github.com/NetLogo/Goo-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Goo-Extension/goo-20120119.zip) |
+| **Gradient**   | Introduces the 'scale' primitive into NetLogo, for allowing the creation of color gradients | Daniel Kornhauser | [Info](https://github.com/NetLogo/Gradient-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Gradient-Extension/gradient-20120131.zip) |
+| **NW**         | Network analysis primitives | [Info](https://github.com/NetLogo/NW-Extension#readme) | Nicolas Payette | [Download](https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip) |
+| **RayTracing** | Interface with POV-Ray ray tracing rendering engine | Forrest Stonedahl, Rumuo Duan, Uri Wilensky | [Info](https://github.com/fstonedahl/RayTracing-Extension#readme) | n/a |
+| **Shell**      | Invokes external shell commands, reads and sets environment variables | Eric Russell | [Info](https://github.com/NetLogo/Shell-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Shell-Extension/shell-5.0.zip) |
+| **URL**        | Do HTTP `GET` and `POST` from NetLogo code (now obsoleted by the WEB extension) | Forrest Stonedahl | [Info](https://github.com/NetLogo/URL-Extension?#readme) | [Download](https://github.com/downloads/NetLogo/URL-Extension/url-for-NetLogo-5.0beta4.zip) |
+| **VRML**       | Create VRML files from NetLogo | [Info](https://github.com/NetLogo/VRML-Extension#readme) | Forrest Stonedahl | n/a |
 
 ## Community extensions
 
