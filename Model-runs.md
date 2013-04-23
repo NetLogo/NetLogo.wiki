@@ -76,28 +76,27 @@ There isn't (yet?) any special provision in either API making access especially 
 
 ### Very High
 
-Now that plotting and indexed notes are pretty much working, I've moved a few bugs up the priority list. I will try to tackle them in parallel with documenting the review tab in the user manual, and I expect the documentation process to uncover a few bugs as well.
-
-* Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
 * When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it.
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
-* Deal with zooming issues:
-    * It currently doesn't play well with display in the review tab...
-* Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
-* Changing a plot pen's color in the middle of a run doesn't seem to get recorded and/or replayed properly.
-* Failing test:
-    * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests because it is [excluded from checksums](https://github.com/NetLogo/NetLogo/commit/dccc71743f2c373f973c7b3ccfc6fcc45b2db2d4).
 
 ### High
 
-* document in User Manual
+* Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
+* document in User Manual (including important known issues)
 
 ### Medium
 
+* A whole bitmap is currently passed as a ReadImage action when using `stamp`. See [discussion on this commit](https://github.com/NetLogo/NetLogo/commit/41754c1914187677d169b3eaba617340da9d653c#commitcomment-2992366).
 * Perspectives in view
+* Changing a plot pen's color in the middle of a run doesn't seem to get recorded and/or replayed properly.
 
 ### Low
 
+* Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
+* Deal with zooming issues:
+ * It currently doesn't play well with display in the review tab...
+* Failing test:
+ * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests because it is [excluded from checksums](https://github.com/NetLogo/NetLogo/commit/dccc71743f2c373f973c7b3ccfc6fcc45b2db2d4).
 * Drawing layer: add ability to serialize an image inside ImportDrawing action. See discussion at: https://github.com/NetLogo/NetLogo/commit/5f71f122ad54bef540fc30b7f084c41287277750
 * output area
 * sliders etc (live update on scrub)
@@ -110,20 +109,12 @@ Now that plotting and indexed notes are pretty much working, I've moved a few bu
 * bring back "memory used by runs" meter.
   * The memory used by runs has become harder to calculate since the addition of the frame cache and the sorting of plotting actions. I'm putting this item at the end of the priority list since other changes could make it pointless to tackle this early.
   * A "free memory" meter could also be used in addition to or instead of it.
-
-### Unprioritized items
-
-#### Performance
-* A whole bitmap is currently passed as a ReadImage action when using `stamp`. See [discussion on this commit](https://github.com/NetLogo/NetLogo/commit/41754c1914187677d169b3eaba617340da9d653c#commitcomment-2992366).
 * Massive drawing layer updates are <s>slow</s> not as fast as they could be. See `Fireworks.nlogo`.
     * This is most probably because a new image is generated for each frame that has drawing actions. I need to find a way to keep an image that is updated in place, but coordinating this with the ability to scrub back and forth is non-trivial.
     * Note: this was made a lot better (as part of [this commit](https://github.com/NetLogo/NetLogo/commit/e248a5464972e905aa4697a75aed5085399c04cf)) by avoiding some unneeded `BufferedImages <-> Array[Byte]` conversions. The above idea could still improve things, but it is now much less needed than it was.
 * One possible way to improve the general feeling of responsiveness: delegate frame reconstruction to a background thread, and only ask for a new frame if the previously requested one has finished constructing. This way:
     * even though the interface panel would lag behind, the scrubber cursor wouldn't
     * if a user scrubs all the way to end and back, we might avoid constructing some useless frames located after the final position.
-
-#### Bugs
-
 * Z-Order of widgets.
     * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code: in the monitor's case, only the value textbox is currently repainted, and widgets other than plots are never repainted. This is probably an issue that should be pushed back until after we have all the widgets updating.
 
