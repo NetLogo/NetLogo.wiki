@@ -225,7 +225,7 @@ Extension for accessing [Matlab](http://www.mathworks.com/products/matlab/) from
 
 _by Eyal Ofeck, Sharona T. Levy , Orly Lahav_
 
-The soundx extension enables playing audio files concurrently. It also enables control of gain and pan. This ability can enrich a model with very nice sound effects.
+The soundx extension enables playing audio files concurrently. It also enables control of gain and pan. This ability can enrich a model with very nice sound effects, having full control of the stereo 'location'(left <-> right) of the sound and its volume which could give the user the feeling of depth or distance within the Netlogo spatial.
 
 * [info/downloads](https://github.com/eyalof/soundx-files) (for NetLogo 5.0)
 
