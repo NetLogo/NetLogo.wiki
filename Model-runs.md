@@ -89,6 +89,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * A whole bitmap is currently passed as a ReadImage action when using `stamp`. See [discussion on this commit](https://github.com/NetLogo/NetLogo/commit/41754c1914187677d169b3eaba617340da9d653c#commitcomment-2992366).
 * Perspectives in view
 * Changing a plot pen's color in the middle of a run doesn't seem to get recorded and/or replayed properly.
+* gray out and/or omit widgets that don't live update, or something? make it so it isn't actively misleading, at least
 
 ### Low
 
@@ -98,9 +99,10 @@ There isn't (yet?) any special provision in either API making access especially 
 * Failing test:
  * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests because it is [excluded from checksums](https://github.com/NetLogo/NetLogo/commit/dccc71743f2c373f973c7b3ccfc6fcc45b2db2d4).
 * Drawing layer: add ability to serialize an image inside ImportDrawing action. See discussion at: https://github.com/NetLogo/NetLogo/commit/5f71f122ad54bef540fc30b7f084c41287277750
-* output area
-* sliders etc (live update on scrub)
-* buttons pop up and down
+* live update of additional widget types:
+ * output area
+ * sliders etc (live update on scrub)
+ * buttons pop up and down
 * optimize size of run file for network transmission
 * world size & patch size (live update on scrub)
 * command center
