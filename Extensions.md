@@ -15,6 +15,10 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 ## Other CCL extensions
 
+| Extension name | Description | Info | Download |
+|:--------------|:-------------:|:------------:|
+| `nw`  | Network analysis primitives | https://github.com/NetLogo/NW-Extension) | https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip |
+
 ### nw (Network Extension)
 
 A new extension to deal with networks in NetLogo.  It has new, more efficient
@@ -26,7 +30,7 @@ simple matrix files, and export them to matrix files and GraphML­.
 
 Note that this extension does not work in applets "out of the box" but it _can_ be used in applets provided that you use a special version of `NetLogoLite.jar` that is bundled with it. Please [see the README for details](https://github.com/NetLogo/NW-Extension#using-the-extension-with-applets).
 
-* [info/downloads](https://github.com/NetLogo/NW-Extension) (for NetLogo 5.0.2)
+* [info/downloads](https://github.com/NetLogo/NW-Extension) (for NetLogo 5.0.4)
 
 ### RayTracing
 
