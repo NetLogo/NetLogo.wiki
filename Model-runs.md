@@ -76,8 +76,6 @@ Now that plotting and indexed notes are pretty much working, I've moved a few bu
 * Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
 * When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it.
   * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
-* Z-Order of widgets.
-    * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code.
 * Deal with zooming issues:
     * It currently doesn't play well with display in the review tab...
 * Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
@@ -118,6 +116,11 @@ Now that plotting and indexed notes are pretty much working, I've moved a few bu
 * One possible way to improve the general feeling of responsiveness: delegate frame reconstruction to a background thread, and only ask for a new frame if the previously requested one has finished constructing. This way:
     * even though the interface panel would lag behind, the scrubber cursor wouldn't
     * if a user scrubs all the way to end and back, we might avoid constructing some useless frames located after the final position.
+
+#### Bugs
+
+* Z-Order of widgets.
+    * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code: in the monitor's case, only the value textbox is currently repainted, and widgets other than plots are never repainted. This is probably an issue that should be pushed back until after we have all the widgets updating.
 
 #### Features
 * Make interface panel scrollable in the review tab
