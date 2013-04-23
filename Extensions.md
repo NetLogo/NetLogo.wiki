@@ -19,11 +19,17 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 |:---------------|:------------|:----------|:-----|:----------|
 | **Goo**        | Manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code | Seth Tisue and Eric Russell | [Info](https://github.com/NetLogo/Goo-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Goo-Extension/goo-20120119.zip) |
 | **Gradient**   | Introduces the `scale` primitive into NetLogo, for allowing the creation of color gradients | Daniel Kornhauser | [Info](https://github.com/NetLogo/Gradient-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Gradient-Extension/gradient-20120131.zip) |
+| **Gst-Video    | A video extension for NetLogo based on the open source media framework GStreamer | Sam Cedarbaum and Jason Bertsche | [Info](https://github.com/NetLogo/Gst-Video-Extension#readme) | (see [info](https://github.com/NetLogo/Gst-Video-Extension#readme)) |
 | **NW**         | Network analysis primitives | Nicolas Payette | [Info](https://github.com/NetLogo/NW-Extension#readme) | [Download](https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip) |
+| **Props**      | Allows you to read and write Java system properties from within NetLogo | Jason Bertsche | [Info](https://github.com/NetLogo/Props-Extension#readme) | (see [info](https://github.com/NetLogo/Props-Extension#readme)) |
 | **RayTracing** | Interface with POV-Ray ray tracing rendering engine | Forrest Stonedahl, Rumuo Duan and Uri Wilensky | [Info](https://github.com/fstonedahl/RayTracing-Extension#readme) | (see [info](https://github.com/fstonedahl/RayTracing-Extension#readme)) |
 | **Shell**      | Invokes external shell commands, reads and sets environment variables | Eric Russell | [Info](https://github.com/NetLogo/Shell-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Shell-Extension/shell-5.0.zip) |
+| **Speech**     | Speech-synthesis for Mac OS X | | [Info](https://github.com/NetLogo/Speech-Extension#readme) | (see [info](https://github.com/NetLogo/Speech-Extension#readme)) |
+| **Test**       | Allows writing unit tests in NetLogo | Josh Cough and Seth Tisue | [Info](https://github.com/NetLogo/Test-Extension#readme) | (see [info](https://github.com/NetLogo/Test-Extension#readme))
 | **URL**        | Do HTTP `GET` and `POST` from NetLogo code (now superseded by the WEB extension) | Forrest Stonedahl | [Info](https://github.com/NetLogo/URL-Extension?#readme) | [Download](https://github.com/downloads/NetLogo/URL-Extension/url-for-NetLogo-5.0beta4.zip) |
 | **VRML**       | Create VRML files from NetLogo | Forrest Stonedahl | [Info](https://github.com/NetLogo/VRML-Extension#readme) | (see [info](https://github.com/NetLogo/VRML-Extension#readme)) |
+| **Web**        | Allows you to hook into NetLogo functionality for various forms of output and export data from NetLogo via HTTP POST | Jason Bertsche | [Info](https://github.com/NetLogo/Web-Extension#readme) | (see [info](https://github.com/NetLogo/Web-Extension#readme)) |
+| **Wiimote**    | Interfacing the Nintendo wiimote with NetLogo | Michelle Wilkerson-Jerde, Gregory Dam, and Nathan Holbert | [Info]https://github.com/NetLogo/Wiimote-Extension#readme | (see [info](https://github.com/NetLogo/Wiimote-Extension#readme)) |
 
 
 ## Community extensions
