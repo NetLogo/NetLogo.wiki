@@ -17,14 +17,14 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 
 | Name           | Description | Info | Download  |
-|:---------------|:---|:---|:---|
+|:---------------|:------------|:-----|:----------|
 | **NW**         | Network analysis primitives | [Info](https://github.com/NetLogo/NW-Extension#readme) | [Download](https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip) |
 | **RayTracing** | Interface with POV-Ray ray tracing rendering engine | [Info](https://github.com/fstonedahl/RayTracing-Extension#readme) | n/a |
 | **Goo**        | Manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code | [Info](https://github.com/NetLogo/Goo-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Goo-Extension/goo-20120119.zip) |
 | **URL**        | Do HTTP `GET` and `POST` from NetLogo code (now obsoleted by the WEB extension) | [Info](https://github.com/NetLogo/URL-Extension?#readme) | [Download](https://github.com/downloads/NetLogo/URL-Extension/url-for-NetLogo-5.0beta4.zip) |
-| **Gradient**   | Introduces the 'scale' primitive into NetLogo, for allowing the creation of color gradients | [Info] | [Download] |
-| **Shell**      | Invokes external shell commands, reads and sets environment variables | [Info] | [Download] |
-| **VRML**       | Create VRML files from NetLogo | [Info] | [Download] |
+| **Gradient**   | Introduces the 'scale' primitive into NetLogo, for allowing the creation of color gradients | [Info](https://github.com/NetLogo/Gradient-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Gradient-Extension/gradient-20120131.zip) |
+| **Shell**      | Invokes external shell commands, reads and sets environment variables | [Info](https://github.com/NetLogo/Shell-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Shell-Extension/shell-5.0.zip) |
+| **VRML**       | Create VRML files from NetLogo | [Info](https://github.com/NetLogo/VRML-Extension#readme) | N/A |
 
 ### nw (Network Extension)
 
