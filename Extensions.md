@@ -20,11 +20,11 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 |:---------------|:------------|:----------|:-----|:----------|
 | **Goo**        | Manipulate the GUI widgets in NetLogo's Interface tab from NetLogo code | Seth Tisue and Eric Russell | [Info](https://github.com/NetLogo/Goo-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Goo-Extension/goo-20120119.zip) |
 | **Gradient**   | Introduces the 'scale' primitive into NetLogo, for allowing the creation of color gradients | Daniel Kornhauser | [Info](https://github.com/NetLogo/Gradient-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Gradient-Extension/gradient-20120131.zip) |
-| **NW**         | Network analysis primitives | [Info](https://github.com/NetLogo/NW-Extension#readme) | Nicolas Payette | [Download](https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip) |
+| **NW**         | Network analysis primitives | Nicolas Payette | [Info](https://github.com/NetLogo/NW-Extension#readme) | [Download](https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip) |
 | **RayTracing** | Interface with POV-Ray ray tracing rendering engine | Forrest Stonedahl, Rumuo Duan, Uri Wilensky | [Info](https://github.com/fstonedahl/RayTracing-Extension#readme) | n/a |
 | **Shell**      | Invokes external shell commands, reads and sets environment variables | Eric Russell | [Info](https://github.com/NetLogo/Shell-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Shell-Extension/shell-5.0.zip) |
 | **URL**        | Do HTTP `GET` and `POST` from NetLogo code (now obsoleted by the WEB extension) | Forrest Stonedahl | [Info](https://github.com/NetLogo/URL-Extension?#readme) | [Download](https://github.com/downloads/NetLogo/URL-Extension/url-for-NetLogo-5.0beta4.zip) |
-| **VRML**       | Create VRML files from NetLogo | [Info](https://github.com/NetLogo/VRML-Extension#readme) | Forrest Stonedahl | n/a |
+| **VRML**       | Create VRML files from NetLogo | Forrest Stonedahl | [Info](https://github.com/NetLogo/VRML-Extension#readme) | n/a |
 
 ## Community extensions
 
