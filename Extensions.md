@@ -17,7 +17,7 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 | Name | Description | Info | Download  |
 |:--|:---|:---|:---|
-| `nw` | Network analysis primitives | [Info](https://github.com/NetLogo/NW-Extension) | [Download](https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip) |
+| `nw` | Network analysis primitives | [Info](https://github.com/NetLogo/NW-Extension#readme) | [Download](https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip) |
 
 ### nw (Network Extension)
 
