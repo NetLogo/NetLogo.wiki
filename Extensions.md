@@ -18,6 +18,7 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 | Name | Description | Info | Download  |
 |:--|:---|:---|:---|
 | `nw` | Network analysis primitives | [Info](https://github.com/NetLogo/NW-Extension#readme) | [Download](https://github.com/downloads/NetLogo/NW-Extension/nw-ext-beta-0.02.zip) |
+| RayTracing | Interface with POV-Ray ray tracing rendering engine | [Info](https://github.com/fstonedahl/RayTracing-Extension#readme) | [Download](https://github.com/fstonedahl/RayTracing-Extension) |
 
 ### nw (Network Extension)
 
