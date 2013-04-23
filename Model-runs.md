@@ -1,4 +1,4 @@
-The NetLogo devel team at Northwestern is making model runs be artifacts that can be recorded, replayed, saved to disk, emailed, etc.
+The NetLogo devel team at Northwestern is making model runs be artifacts that can be recorded, replayed, saved to disk, emailed, etc. This is for possible inclusion in NetLogo 5.1 or some other future release.
 
 This support exists both headless and in the NetLogo GUI.
 
@@ -11,7 +11,7 @@ http://ccl.northwestern.edu/netlogo/5.1.0-M1/
 
 ## How to run it (compile from source)
 
-Development work is happening on the [modelruns](https://github.com/NetLogo/NetLogo/commits/modelruns) branch.
+Development work is happening on the [modelruns](https://github.com/NetLogo/NetLogo/commits/modelruns) branch. This branch is occasionally merged onto master, so master usually has the most recent (semi-)stable version, and modelruns has the current development version.
 
 Here's how to build and run the branch:
 
@@ -23,6 +23,8 @@ Here's how to build and run the branch:
 % ./sbt run
 ```
 
+(substitute `master` for `modelruns` throughout if desired)
+
 The last command should launch the GUI.  It's also the only command you need to repeat in order to launch it again.
 
 To turn on recording, enable the Review tab from the Tools menu.
@@ -31,9 +33,14 @@ Having trouble? Ask questions on [netlogo-devel](http://groups.google.com/group/
 
 ## About the code
 
+The code is in two new packages:
+
+ * `org.nlogo.mirror` (headless)
+ * `org.nlogo.review` (GUI)
+
 ### Mirroring
 
-The data structures underlying model runs are defined in [Mirroring.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/headless/src/main/org/nlogo/mirror/Mirroring.scala). See especially the case classes at the top of the file. THe representation of recordable (“mirrorable”) objects, as defined by the `Mirrorable` trait, is simple and uniform. A mirrorable is just a collection of integer-indexed variables holding `AnyRef`s (`AnyRef` is Scala-ese for `java.lang.Object`).
+The data structures underlying model runs are defined in [Mirroring.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/headless/src/main/org/nlogo/mirror/Mirroring.scala). See especially the case classes at the top of the file. The representation of recordable (“mirrorable”) objects, as defined by the `Mirrorable` trait, is simple and uniform. A mirrorable is just a collection of integer-indexed variables holding `AnyRef`s (`AnyRef` is Scala-ese for `java.lang.Object`).
 
 Note that this code makes no reference to NetLogo specifics (turtles, patches, etc) and has no dependencies (besides the Scala standard library).
 
@@ -59,13 +66,11 @@ We have leveraged the existing NetLogo regression testing infrastructure to test
 
 ### GUI
 
-The whole model runs GUI is in two files, [ReviewTab.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/src/main/org/nlogo/app/ReviewTab.scala) and [ReviewTabState.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/src/main/org/nlogo/app/ReviewTabState.scala). The `ReviewTab` class has the GUI layouts. Most of the interesting logic is in the `ReviewTabState` class which serves as an intermediary between the GUI code and the underlying mirroring code.
+The model runs GUI code is in the `org.nlogo.review` package; the main file is [ReviewTab.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/src/main/org/nlogo/review/ReviewTab.scala). `ReviewTab` has the GUI layouts; much of the interesting logic is in the `ReviewTabState` class which serves as an intermediary between the GUI code and the underlying mirroring code.
 
 ### Access from APIs
 
-There isn't (yet?) any special provision in either API making access especially convenient, but it's certainly possible and actually pretty straightforward to write code that accesses the model run in memory. Look in `App.app.tabs` to find an instance of `ReviewTab`. From there you can access the `ReviewTabState` which contains the current model run (`type Run = Seq[Array[Byte]]`). Calling `Serializer.fromBytes` on any of those `Array[Byte]`s will return an `Update` object representing one tick of the run.
-
-(Note: preceding paragraph not quite up to date.)
+There isn't (yet?) any special provision in either API making access especially convenient, but it's certainly possible and actually pretty straightforward to write code that accesses the model run in memory. Look in `App.app.tabs` to find an instance of `ReviewTab`. From there you can access the `ReviewTabState` which contains a `ModelRun`. (ask on netlogo-devel if you need further info or assistance)
 
 ## To do
 
