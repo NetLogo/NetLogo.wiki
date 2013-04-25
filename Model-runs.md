@@ -74,11 +74,6 @@ There isn't (yet?) any special provision in either API making access especially 
 
 ## To do
 
-### Very High
-
-* When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it.
-  * Right now, it tells you that you are going to loose your changes and offers Yes, No, Cancel. Cancel currently does the same as No. Obviously not a good thing.
-
 ### High
 
 * Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
@@ -130,6 +125,7 @@ There isn't (yet?) any special provision in either API making access especially 
 * Display of decimals for ticks could be more sophisticated than that, e.g.: show decimals only if this run contains non-integer ticks.
 
 ### Done
+* ✓ Fixed: When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it. Before, it told you that you are going to loose your changes and offers Yes, No, Cancel. Cancel did the same as No. Obviously not a good thing.
 * ✓ Plotting
   * ✓ Plotting itself works in the `modelruns` branch.
   * ✓ Plotting actions are loaded/saved from/to file.
