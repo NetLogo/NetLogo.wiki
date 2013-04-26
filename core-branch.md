@@ -80,6 +80,8 @@ Branches off `core`, removes the entire GUI.
 
 Currently Tortoise and Teletortoise use this branch (or branches off it, e.g. `tortoise`).
 
+Here's a PDF of the architecture diagram (the "graffle") on this branch: http://f.cl.ly/items/3j300b2B3X2J130p083A/depend-20130426.pdf
+
 ## Minimal branch
 
 Branches off `headless`, removes these further nonessential features:
