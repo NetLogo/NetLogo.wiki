@@ -78,9 +78,15 @@ However, you can always resort to the hacky — and much, much faster! — way o
 
 Branches off `core`, removes the entire GUI.
 
+Currently Tortoise and Teletortoise use this branch (or branches off it, e.g. `tortoise`).
+
 ## Minimal branch
 
 Branches off `headless`, removes these further nonessential features:
 
  * bundled extensions
  * bytecode generator
+ * model checksums
+ * benchmark dumps
+
+Jenkins can build and test the minimal branch in ~5 minutes, compared to ~30 minutes for headless.
