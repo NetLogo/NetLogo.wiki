@@ -24,7 +24,7 @@ Some additional entry points support things like syntax highlighting, syntax che
 
 Compilation proceeds in phases. Each phase is implemented by a different class. If you read through Compiler.compile(), you will see each phase in order. The phases are: Tokenizer, StructureParser, IdentifierParser, ExpressionParser, Visitors, Optimizer, TypeParser, ArgumentStuffer, Assembler, Generator.
 
-The phases may be divided into two groups, front end and back end. The front end does parsing and semantic analysis; the back end does further semantic analysis and code generation.
+The phases may be divided into two groups, front end and back end. The front end does parsing and semantic analysis; the back end does further semantic analysis, linearization of control structures, and code generation.
 
 The phases are described individually below.
 
