@@ -99,8 +99,8 @@ a longer report on our progress as of April 2013 is here:
 
 ### Log
 
- * March 2013: experimental embedding in Concord Consortium's Lab environment
- * February 2013: compiler integrated with Teletortoise front end and deployed on Linode
+ * April 2013: syntax-highlighting editor (Jason)
+ * March 2013: experimental embedding in Concord Consortium's Lab environment (Bryan)
  * January 2013: Termites and Life models working in-browser (Seth, Jason, Bryan)
  * January 2013: Termites and Life models working headless on Rhino (Seth)
  * January 2013: work on Tortoise proper begins
