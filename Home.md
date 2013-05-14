@@ -54,7 +54,6 @@ as of April 2013
   * [[Tortoise]] (Seth, Jason, Bryan)
   * [Teletortoise](https://github.com/NetLogo/Teletortoise) (Jason, Bryan, Seth)
   * [[Tortoise year 1]]
-  * [[Applet replacement plan]]
  * [[Model runs]] (Nicolas) (was: Seth)
  * [[ABMPLUS Priorities]] (Jason)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
