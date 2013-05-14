@@ -136,6 +136,11 @@ a longer report on our progress as of April 2013 is here:
 
 #### Out of scope?
 
+ * command center
+ * Code tab
+
+#### Farther out of scope
+
  * logging
  * 3D worlds
  * 3D view
