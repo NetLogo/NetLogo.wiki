@@ -89,6 +89,58 @@ a longer report on our progress as of April 2013 is here:
 
  * [[Tortoise year 1]]
 
+### Applet replacement plan
+
+ * agent engine
+   * agentsets
+   * breeds
+   * topologies
+   * links
+   * lists
+   * strings
+   * math, trigonometry, statistics
+   * distances and angles
+   * colors
+   * import-world
+   * export-world
+   * file I/O
+   * miscellaneous primitives
+ * finish renderer
+  * shapes
+  * labels
+  * links
+  * topologies
+  * perspectives
+ * view update subsystem
+ * compiler
+   * refactoring so front end stands alone
+   * control structures
+   * recursion
+   * tasks
+ * plotting:
+   * engine support
+   * front end
+ * interface widgets:
+   * buttons
+   * sliders, switchers, choosers
+   * output area
+   * mouse handling in view
+ * runtime error handling
+ * provide “Save as Tortoise” from desktop app?
+
+#### Out of scope?
+
+ * logging
+ * 3D worlds
+ * 3D view
+ * System Dynamics Modeler
+ * arrays, tables, matrices
+ * GIS
+ * GoGo
+ * movies
+ * network extension
+ * profiler
+
 ### Current work
 
  * compiler refactoring (Seth)
