@@ -96,6 +96,7 @@ a longer report on our progress as of April 2013 is here:
  * front end refactoring (Bryan)
  * experimental in-browser authoring (Bryan)
  * renderer improvements (shapes, links, etc) (Bryan)
+ * Models Library and loading third-party models (Bryan)
 
 ### Log
 
