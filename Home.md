@@ -50,9 +50,11 @@ as of April 2013
 
  * [[NetLogo 5.1]] (all)
  * [InquirySpace](http://concord.org/projects/inquiryspace) (Seth, Bryan)
- * [[Tortoise]] (Seth, Jason, Bryan)
+ * Tortoise and Teletortoise:  
+  * [[Tortoise]] (Seth, Jason, Bryan)
+  * [Teletortoise](https://github.com/NetLogo/Teletortoise) (Jason, Bryan, Seth)
   * [[Tortoise year 1]]
- * [Teletortoise](https://github.com/NetLogo/Teletortoise) (Jason, Bryan, Seth)
+  * [[Applet replacement plan]]
  * [[Model runs]] (Nicolas) (was: Seth)
  * [[ABMPLUS Priorities]] (Jason)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
