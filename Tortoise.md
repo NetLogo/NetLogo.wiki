@@ -103,6 +103,7 @@ a longer report on our progress as of April 2013 is here:
    * colors
    * import-world
    * export-world
+   * world resizing
    * file I/O
    * miscellaneous primitives
  * finish renderer
@@ -125,8 +126,13 @@ a longer report on our progress as of April 2013 is here:
    * sliders, switchers, choosers
    * output area
    * mouse handling in view
- * runtime error handling
+ * other GUI:
+   * speed slider
+   * tick counter
+   * runtime error handling
  * provide “Save as Tortoise” from desktop app?
+  * include info tab
+  * include code
 
 #### Out of scope?
 
