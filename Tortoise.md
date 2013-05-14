@@ -93,6 +93,8 @@ a longer report on our progress as of April 2013 is here:
 
  * compiler refactoring (Seth)
  * Nashorn support (Seth)
+ * HubNet client (Jason)
+ * accounts/login? (Jason)
  * front end refactoring (Bryan)
  * experimental in-browser authoring (Bryan)
  * renderer improvements (shapes, links, etc) (Bryan)
