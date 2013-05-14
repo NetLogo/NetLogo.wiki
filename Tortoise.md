@@ -6,16 +6,6 @@ Work on Tortoise is still in its early stages. This will take a while.
 
 See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 
-## Status
-
-a short slide deck summarizing our progress on Tortoise (as of February 2013) is here:
-
- * https://docs.google.com/presentation/d/1uaePkjQbj0SKoP-CIlvsnRCuGl_Oi8UW_IGWMSIxWNE/edit?usp=sharing
-
-a longer report on our progress as of April 2013 is here:
-
- * [[Tortoise year 1]]
-
 ## Try it
 
 On your computer or iOS device (sorry no Android support yet), press:
@@ -89,35 +79,31 @@ On the `master` branch in the Teletortoise repo. (Tortoise and Teletortoise shar
 
 How to run: install Play 2.1.0, then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
 
-## Progress log
+## Development status
 
- * February 3, 2013: better turtle shapes performance
- * February 2, 2013: greatly improved overall speed
- * January 29, 2013: turtle death works in browser
- * January 28, 2013: deployed on Linode
- * January 28, 2013: Termites model works now
- * January 28, 2013: more prims `sprout`, `<=`, `>=`
- * January 27, 2013: more prims `setxy`, `random-xcor`, `random-ycor`
- * January 27, 2013: first complete model working (Life). works in browser too.
- * January 27, 2013: more prims: `and`, `or`, `self`, `with`. agent variable fixes. agents are printable.
- * January 25, 2013: initial integration with Teletortoise front end
- * January 25, 2013: `tortoise.sh` shell script for a Tortoise REPL
- * January 25, 2013: `left`, `right`, `back`
- * January 25, 2013: better turtle variable support
- * January 24–25, 2013: generate JSON updates suitable for feeding to Teletortoise front end
- * January 24, 2013: global variables, random numbers
- * January 21–23, 2013: beefing up engine side (turtle birth death & motion, patches, `ask`)
- * January 20, 2013: support for `let`, `while`, `if`, `ifelse`, procedure calls
- * January 20, 2013: cut dependency on JVM compiler back end
- * January 16, 2013: added stub engine (written in CoffeeScript, using coffeescripted-sbt)
- * January 16, 2013: compiled commands can generate output
- * January 16, 2013: compiler handles NetLogo commands
- * January 16, 2013: compiler handles NetLogo arithmetic expressions (+, -, *, /)
- * January 15, 2013: compiler handles NetLogo literals (numbers, strings, booleans, and lists)
+a short slide deck summarizing our progress on Tortoise (as of February 2013) is here:
+
+ * https://docs.google.com/presentation/d/1uaePkjQbj0SKoP-CIlvsnRCuGl_Oi8UW_IGWMSIxWNE/edit?usp=sharing
+
+a longer report on our progress as of April 2013 is here:
+
+ * [[Tortoise year 1]]
+
+### Current work
+
+ * compiler refactoring (Seth)
+ * Nashorn support (Seth)
+ * front end refactoring (Bryan)
+ * experimental in-browser authoring (Bryan)
+ * renderer improvements (shapes, links, etc) (Bryan)
+
+### Log
+
+ * March 2013: experimental embedding in Concord Consortium's Lab environment
+ * February 2013: compiler integrated with Teletortoise front end and deployed on Linode
+ * January 2013: Termites and Life models working in-browser (Seth, Jason, Bryan)
+ * January 2013: Termites and Life models working headless on Rhino (Seth)
  * January 2013: work on Tortoise proper begins
-
-### Preliminaries
-
  * January 2013: research/testing on Rhino and Nashorn (Seth)
  * late 2012: preparatory compiler refactoring and StructureParser rewrite (Seth)
  * 2012: NetLogo model replications in CoffeeScript (Bryan, Owen)
