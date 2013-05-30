@@ -17,6 +17,7 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 | Name           | Description | Author(s) | Info | Download  |
 |:---------------|:------------|:----------|:-----|:----------|
+| **Applet**     | Opens up access to applet-specific functionality | Jason Bertsche | [Info](https://github.com/NetLogo/Applet-Extension/#readme) | [Download](http://ccl.northwestern.edu/devel/applet-7f0291d.zip) |
 | **Goo**        | Manipulates the GUI widgets in NetLogo's Interface tab from NetLogo code. | Seth Tisue, Eric Russell | [Info](https://github.com/NetLogo/Goo-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Goo-Extension/goo-20120119.zip) |
 | **Gradient**   | Introduces the `scale` primitive into NetLogo, for allowing the creation of color gradients. | Daniel Kornhauser | [Info](https://github.com/NetLogo/Gradient-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Gradient-Extension/gradient-20120131.zip) |
 | **Gst-Video**  | A video extension for NetLogo based on the open source media framework GStreamer. | Sam Cedarbaum, Jason Bertsche | [Info](https://github.com/NetLogo/Gst-Video-Extension#readme) | [Windows](http://ccl.northwestern.edu/devel/gst-video-windows-0c63f02.zip)<br>[Mac OS](http://ccl.northwestern.edu/devel/gst-video-mac-0c63f02.zip) |
