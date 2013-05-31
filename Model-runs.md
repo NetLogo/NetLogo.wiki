@@ -9,16 +9,16 @@ The following pages give more information about the state of the project:
 * [[Model Runs: About the code]]
 * [[Model Runs: To Do]]
 
-# How to run it
+## How to run it
 
-## Snapshot
+### Snapshot
 
 Installers built August 9, 2012 are available from:  
 http://ccl.northwestern.edu/netlogo/5.1.0-M1/
 
 New installers on the way really soon.
 
-## Compile from source
+### Compile from source
 
 Development work is happening on the [modelruns](https://github.com/NetLogo/NetLogo/commits/modelruns) branch. This branch is occasionally merged onto master, so master usually has the most recent (semi-)stable version, and modelruns has the current development version.
 
