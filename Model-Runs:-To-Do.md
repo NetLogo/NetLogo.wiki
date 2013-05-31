@@ -1,16 +1,16 @@
-# High Priority
+## High Priority
 
 * Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 * document in User Manual (including important known issues)
 
-# Medium Priority
+## Medium Priority
 
 * A whole bitmap is currently passed as a ReadImage action when using `stamp`. See [discussion on this commit](https://github.com/NetLogo/NetLogo/commit/41754c1914187677d169b3eaba617340da9d653c#commitcomment-2992366).
 * Perspectives in view
 * Changing a plot pen's color in the middle of a run doesn't seem to get recorded and/or replayed properly.
 * gray out and/or omit widgets that don't live update, or something? make it so it isn't actively misleading, at least
 
-# Low Priority
+## Low Priority
 
 * Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
 * Deal with zooming issues:
@@ -39,7 +39,7 @@
 * Z-Order of widgets.
     * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code: in the monitor's case, only the value textbox is currently repainted, and widgets other than plots are never repainted. This is probably an issue that should be pushed back until after we have all the widgets updating.
 
-# Possible New Features
+## Possible New Features
 * Make interface panel scrollable in the review tab
 * show if recording is on or off from the interface tab, maybe by adding something to the header of the review tab. (Aditi)
 * add a play button that runs the model run like a movie. Scrubbing is critical to have, but it might also be important to be able to watch it as a movie. (Corey)
@@ -47,8 +47,21 @@
 * I have a question about what the ideal handling of the following scenario is:  user records some ticks, then turns off recording for a while, and then turns recording on again.  The question i have is, should there be some indication that there is a gap between frames?  i have a strong use case for this ('sandbox' models where the user is constructing a virtual experiment, and then running that experiment), but i need to see how users work with it in real practice. (Corey)
     * Maybe a visual marker along the scrubber?
 * Display of decimals for ticks could be more sophisticated than that, e.g.: show decimals only if this run contains non-integer ticks.
+* add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
+* record more than just the variables that directly affect the view?
+* serialization to standard formats such as JSON
+* BehaviorSpace integration
+* improve performance by making more use of parallel processing? parallel collections, doing stuff on background threads, etc.
+ * note also that if the main view was rendered using the view diffs, then the engine wouldn't have to stop while rendering took place
+* compress model runs for disk storage and network transmission using http://docs.oracle.com/javase/6/docs/api/java/util/zip/DeflaterOutputStream.html and DeflaterInputStream?
+* Suggestion from Firat: add "Record every _n_ ticks" option. Could be useful for huge models that need to run for a long time. Technically non-problematic: that's already what happens if you turn the recording on/off during a single run. Plotting actions would need to accumulate (which they do). Same for drawing layer actions once we have them­.
+* build a general API to interact with runs through NetLogo code
+* allow loading the state from the current run into the interface
+  * (maybe there is a simple way to do this by running something like `export-world` on our `FakeWorld` and then `import-world` in "real" World.)
+  * Caveat: only visual state is currently mirrored.
+* Suggestion from Christine: it would be really cool to be able to see two runs side-by-side, and compare them.
 
-# Done Stuff
+## Done Stuff
 * ✓ Fixed: When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it. Before, it told you that you are going to loose your changes and offers Yes, No, Cancel. Cancel did the same as No. Obviously not a good thing.
 * ✓ Plotting
   * ✓ Plotting itself works in the `modelruns` branch.
@@ -117,23 +130,7 @@
  * ✓ links (BEAGLE)
  * ✓ labels
 
-### Possible future directions
-
-* add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
-* record more than just the variables that directly affect the view?
-* serialization to standard formats such as JSON
-* BehaviorSpace integration
-* improve performance by making more use of parallel processing? parallel collections, doing stuff on background threads, etc.
- * note also that if the main view was rendered using the view diffs, then the engine wouldn't have to stop while rendering took place
-* compress model runs for disk storage and network transmission using http://docs.oracle.com/javase/6/docs/api/java/util/zip/DeflaterOutputStream.html and DeflaterInputStream?
-* Suggestion from Firat: add "Record every _n_ ticks" option. Could be useful for huge models that need to run for a long time. Technically non-problematic: that's already what happens if you turn the recording on/off during a single run. Plotting actions would need to accumulate (which they do). Same for drawing layer actions once we have them­.
-* build a general API to interact with runs through NetLogo code
-* allow loading the state from the current run into the interface
-  * (maybe there is a simple way to do this by running something like `export-world` on our `FakeWorld` and then `import-world` in "real" World.)
-  * Caveat: only visual state is currently mirrored.
-* Suggestion from Christine: it would be really cool to be able to see two runs side-by-side, and compare them.
-
-# Further Notes
+## Further Notes
 
 * Note from Seth on the plotting rewrite:
   * One of the actions is only there to support the `__plot-pen-hide` and  `__plot-pen-show` primitives which are undocumented and should maybe just be axed.
