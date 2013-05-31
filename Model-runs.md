@@ -6,8 +6,10 @@ It isn't connected to BehaviorSpace (for now) and (for now) only records visible
 
 ## How to run it (snapshot)
 
-installers built August 9, 2012 are available from:  
+Installers built August 9, 2012 are available from:  
 http://ccl.northwestern.edu/netlogo/5.1.0-M1/
+
+New installers on the way really soon.
 
 ## How to run it (compile from source)
 
