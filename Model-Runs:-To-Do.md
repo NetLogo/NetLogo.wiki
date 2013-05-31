@@ -1,18 +1,16 @@
-## To do
-
-### High
+# High Priority
 
 * Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 * document in User Manual (including important known issues)
 
-### Medium
+# Medium Priority
 
 * A whole bitmap is currently passed as a ReadImage action when using `stamp`. See [discussion on this commit](https://github.com/NetLogo/NetLogo/commit/41754c1914187677d169b3eaba617340da9d653c#commitcomment-2992366).
 * Perspectives in view
 * Changing a plot pen's color in the middle of a run doesn't seem to get recorded and/or replayed properly.
 * gray out and/or omit widgets that don't live update, or something? make it so it isn't actively misleading, at least
 
-### Low
+# Low Priority
 
 * Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
 * Deal with zooming issues:
@@ -41,7 +39,7 @@
 * Z-Order of widgets.
     * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code: in the monitor's case, only the value textbox is currently repainted, and widgets other than plots are never repainted. This is probably an issue that should be pushed back until after we have all the widgets updating.
 
-#### Features
+# Possible New Features
 * Make interface panel scrollable in the review tab
 * show if recording is on or off from the interface tab, maybe by adding something to the header of the review tab. (Aditi)
 * add a play button that runs the model run like a movie. Scrubbing is critical to have, but it might also be important to be able to watch it as a movie. (Corey)
@@ -50,7 +48,7 @@
     * Maybe a visual marker along the scrubber?
 * Display of decimals for ticks could be more sophisticated than that, e.g.: show decimals only if this run contains non-integer ticks.
 
-### Done
+# Done Stuff
 * ✓ Fixed: When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it. Before, it told you that you are going to loose your changes and offers Yes, No, Cancel. Cancel did the same as No. Obviously not a good thing.
 * ✓ Plotting
   * ✓ Plotting itself works in the `modelruns` branch.
@@ -135,16 +133,8 @@
   * Caveat: only visual state is currently mirrored.
 * Suggestion from Christine: it would be really cool to be able to see two runs side-by-side, and compare them.
 
-### Further notes
+# Further Notes
 
-* it's possible we'll need "plus" and "non-plus" versions (configurable via a property in the JNLP), with some stuff disabled, both deliverable via JWS
-* teacher will load all model runs from whole class
-  * will this even be possible, RAM-wise?
-  * make sure e.g. name collisions aren't fatal
-* tab or window?
-    * Corey: tab is good
-    * <s>Corey: maybe make it tab #3, not #4?## Done</s>
-        * The fact that the tab is hidden until requested makes this inconvenient. It would have to insert itself between *Info* and *Code*, and the numbering of these two would change. Tab #4 it is.
 * Note from Seth on the plotting rewrite:
   * One of the actions is only there to support the `__plot-pen-hide` and  `__plot-pen-show` primitives which are undocumented and should maybe just be axed.
   * Nicolas: As it stands, these primitives are used in the Gridlock HubNet activity in the model library. Maybe they are not strictly needed there, but this is something to address before/if we ever ax them.
