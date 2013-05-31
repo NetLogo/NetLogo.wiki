@@ -41,7 +41,7 @@ This page lists what's left to do on [[Model Runs]], what could possibly maybe b
 * Z-Order of widgets.
     * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code: in the monitor's case, only the value textbox is currently repainted, and widgets other than plots are never repainted. This is probably an issue that should be pushed back until after we have all the widgets updating.
 
-## Possible New Features
+## Possible New Features / Future Improvements
 * Make interface panel scrollable in the review tab
 * show if recording is on or off from the interface tab, maybe by adding something to the header of the review tab. (Aditi)
 * add a play button that runs the model run like a movie. Scrubbing is critical to have, but it might also be important to be able to watch it as a movie. (Corey)
