@@ -1,4 +1,4 @@
-This page lists what's left to do on Model Runs, what could possibly maybe be done in the future and part of what has been done in the past. Model Runs users should feel free to modify this page if needed, but we will be progressively transitioning to regular GitHub issues, so if you find a bug, please [fill out a ticket](https://github.com/NetLogo/NetLogo/issues/new).
+This page lists what's left to do on [[Model Runs]], what could possibly maybe be done in the future and part of what has been done in the past. Model Runs users should feel free to modify this page if needed, but we will be progressively transitioning to regular GitHub issues, so if you find a bug, please [fill out a ticket](https://github.com/NetLogo/NetLogo/issues/new).
 
 ## High Priority
 
