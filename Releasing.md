@@ -65,7 +65,7 @@ This step can be skipped if it's not a real release.
 
 To build all of the model previews—it takes a while!—run `./sbt all-previews`.
 
-__Look carefully for any preview-generation attempt that might throw an exception—especially in a recently overhauled model.__  If you find yourself confused about a preview problem, see the "Make sure each model has a suitable preview image" section of [this page](https://github.com/NetLogo/NetLogo/wiki/Preparing-the-Models-Library-for-release).
+__Look carefully for any preview-generation attempt that might throw an exception—especially in a recently overhauled model.__  If you find yourself confused about a preview problem, see [here](https://github.com/NetLogo/NetLogo/wiki/Preparing-the-Models-Library-for-release#make-sure-each-model-has-a-suitable-preview-image).
 
 ### Version number and copyrights
 
