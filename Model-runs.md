@@ -13,10 +13,8 @@ The following pages give more information about the state of the project:
 
 ### Snapshot
 
-Installers built August 9, 2012 are available from:  
-http://ccl.northwestern.edu/netlogo/5.1.0-M1/
-
-New installers on the way really soon.
+Installers built June 5th, 2013 are available from:  
+http://ccl.northwestern.edu/netlogo/5.1.0-M2/
 
 ### Compile from source
 
