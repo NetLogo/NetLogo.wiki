@@ -7,6 +7,7 @@ Documentation for NetLogo developers lives in this wiki. Please help us keep it 
  * [[Unofficial features]]
  * [[Model file format]]
  * [[Multiple views via HubNet]]
+ * [[SimServer, WebStart, and NetLogo in Classrooms]]
 
 The main site for users is [http://ccl.northwestern.edu/netlogo/](http://ccl.northwestern.edu/netlogo/).
 
