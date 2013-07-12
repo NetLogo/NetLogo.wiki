@@ -1,9 +1,5 @@
 (this is a supplement to the [[Building]] page)
 
-## Temporary breakage
-
->At the moment, the master branch does not build on Windows. We upgraded from sbt 0.7 to 0.12 and the new build hasn't been made to work on Windows yet. In the meantime, to build on Windows, just checkout the `5.0.1` tag, which still has the sbt 0.7 build. — Seth Tisue, 28 Jun 2012
-
 ## Background
 
 Overall, the process of getting NetLogo building on Windows isn't pretty; Windows is a few fluffy clouds short of being a development dream world (to say the least), so there's a copious amount of hoop-jumping that must be done in order to get the build running properly on Windows.  Fortunately for you, most of the work has already been done for you, and all that remains is following these instructions (which, admittedly, are pretty lengthy).
