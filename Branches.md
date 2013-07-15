@@ -29,7 +29,7 @@ This page provides an overview of the multitudinous branches in this repository.
 * **Trimmed:** ___Yes___
 * **Purpose:** Stripping NetLogo down to its core components to make avant-garde development easier
 
-core removes non-essential features (info tab, behaviorspace, sdm, 3d, etc) but keeps the GUI. headless removes all GUI code. minimal strips things down even further (no extensions) and is a suitable place for experimental engine and compiler hacking. see [[core branch]]
+core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) but keeps most of the GUI. headless removes all GUI code. minimal strips things down even further (no extensions) and is a suitable place for experimental engine and compiler hacking. see [[core branch]]
 
 ## datagames
 * **Active:** No
