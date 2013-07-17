@@ -2,7 +2,7 @@
 
 in progress:
 
- * refactoring compiler front end, cutting dependencies on JVM back end and engine (Seth)
+ * refactoring compiler front end, cutting dependencies on JVM engine (Seth)
  * clean up headless.lang testing infrastructure (Seth)
  * evaluate Scala-JS (Jason, Seth)
  * cleanup/consolidation and stability of “beak” (Bryan)
