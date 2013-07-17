@@ -45,18 +45,19 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
 
 ## Projects
 
-as of April 2013
+as of July 2013
 
 ### Active
 
  * [[NetLogo 5.1]] (all)
- * [InquirySpace](http://concord.org/projects/inquiryspace) (Seth, Bryan)
- * Tortoise and Teletortoise:  
-  * [[Tortoise]] (Seth, Jason, Bryan)
-  * [Teletortoise](https://github.com/NetLogo/Teletortoise) (Jason, Bryan, Seth)
+ * Tortoise and friends (Seth, Jason, Bryan):
+  * [[Tortoise]]
+  * [Teletortoise](https://github.com/NetLogo/Teletortoise)
+  * [InquirySpace](http://concord.org/projects/inquiryspace)
   * [[Tortoise year 1]]
+  * [[Tortoise year 2]]
  * [[Model runs]] (Nicolas) (was: Seth)
- * [[ABMPLUS Priorities]] (Jason)
+ * [[ABMPLUS Priorities]] (aka ModelSim) (Jason)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
 
 ### On hold
