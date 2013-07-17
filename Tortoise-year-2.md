@@ -39,3 +39,5 @@ done:
         * √ branch Tortoise off headless not master (many fewer distractions there)
         * √ move to Java 7
         * √ drop PicoContainer
+
+for even earlier history, see [[Tortoise year 1]]
