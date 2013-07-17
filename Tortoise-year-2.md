@@ -32,6 +32,8 @@ done:
  * earlier
   * √ syntax highlighting code editor (Jason)
   * √ edit Code tab in-browser (Bryan)
+  * √ all Models Library models available in Teletortoise (Bryan)
+  * √ all turtle shapes now supported (Bryan)
   * √ substantial progress on compiler front end refactoring (Seth)
   * √ assorted devel infrastructure stuff (Seth):
    * √ branch Tortoise off headless not master (many fewer distractions there)
