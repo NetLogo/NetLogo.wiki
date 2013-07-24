@@ -71,6 +71,7 @@ as of July 2013
 
 ### Completed
 
+ * [NetLogo extension plugin](https://github.com/NetLogo/NetLogo-Extension-Plugin) (Jason)
  * [[Tortoise year 1]] (Seth, Jason, Bryan, Josh, et al)
  * [[WISE integration]] / [SimServer](https://github.com/NetLogo/SimServer) (Jason)
  * [[Implementation notes: Tasks]] (Seth, Josh)
