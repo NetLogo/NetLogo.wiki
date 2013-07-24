@@ -72,7 +72,7 @@ as of July 2013
 ### Completed
 
  * [[Tortoise year 1]] (Seth, Jason, Bryan, Josh, et al)
- * [[WISE integration]] (Jason)
+ * [[WISE integration]] / [SimServer](https://github.com/NetLogo/SimServer) (Jason)
  * [[Implementation notes: Tasks]] (Seth, Josh)
  * [[Plotting redesign for 5.0]] (Josh)
  * [[Transparency in 3D]] (Sergey)
