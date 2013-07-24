@@ -62,6 +62,7 @@ as of July 2013
 
 ### On hold
 
+ * Teletortoise-based new-HubNet (Jason)
  * [[NetLogo 5.1]] (all) (version number and feature set TBD)
  * [[Video extension]] (Jason) (was: Sam)
  * [[Data Games export]] (Seth)
