@@ -49,7 +49,6 @@ as of July 2013
 
 ### Active
 
- * [[NetLogo 5.1]] (all)
  * Tortoise and friends (Seth, Jason, Bryan):
   * [[Tortoise]]
    * [[Tortoise year 2]] (in progress)
@@ -63,6 +62,7 @@ as of July 2013
 
 ### On hold
 
+ * [[NetLogo 5.1]] (all) (version number and feature set TBD)
  * [[Video extension]] (Jason) (was: Sam)
  * [[Data Games export]] (Seth)
  * [[Potential speedups]] (Seth)
