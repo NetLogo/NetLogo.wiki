@@ -52,13 +52,14 @@ as of July 2013
  * [[NetLogo 5.1]] (all)
  * Tortoise and friends (Seth, Jason, Bryan):
   * [[Tortoise]]
+   * [[Tortoise year 2]] (in progress)
   * [Teletortoise](https://github.com/NetLogo/Teletortoise)
   * [InquirySpace](http://concord.org/projects/inquiryspace)
-  * [[Tortoise year 1]]
-  * [[Tortoise year 2]]
  * [[Model runs]] (Nicolas) (was: Seth)
  * [[ABMPLUS Priorities]] (aka ModelSim) (Jason)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
+ * [New GoGo extension](https://github.com/NetLogo/GoGo-Lite-Extension) (Jason, Corey)
+ * Alternative 3D visualization (Corey)
 
 ### On hold
 
@@ -70,6 +71,7 @@ as of July 2013
 
 ### Completed
 
+ * [[Tortoise year 1]] (Seth, Jason, Bryan, Josh, et al)
  * [[WISE integration]] (Jason)
  * [[Implementation notes: Tasks]] (Seth, Josh)
  * [[Plotting redesign for 5.0]] (Josh)
