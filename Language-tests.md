@@ -85,6 +85,8 @@ If the test uses a model that isn't used anywhere else (e.g. if it isn't part of
 
 Your extension should be in the extensions directory and have a `tests.txt` file in it containing command tests.  see e.g. `extensions/table/TableExtension.txt`.
 
+Extensions tests don't automatically run in NetLogo 3D if you just use `./sbt "te extension-name"`, but you can run them in 3D separately by doing `env JAVA_OPTS="-Dorg.nlogo.is3d=true" ./sbt "te extension-name"`. Name suffixes like `_2D` and `_3D` are honored for extensions tests.
+
 ### Stack trace tests
 
 It's now possible to test NetLogo stack traces from both reporter and command tests. The easiest way to see how is by example. Here are examples of both:
