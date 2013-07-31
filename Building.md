@@ -2,15 +2,20 @@ To hack on NetLogo, you'll need to know the following.
 
 ## Which branch?
 
-These instructions are for the `master` branch, which will eventually become NetLogo 5.1.  If you want to work in a 5.0.x context instead, you'll want to work on the `5.0.x` branch. For information on how building works on that branch, consult an older revision of this wiki page.
+These instructions are for the `master` branch, which will eventually become NetLogo 5.1.  If you want to work in a 5.0.x context instead, you'll want to work on the `5.0.x` branch.
+
+If you're working on Tortoise and/or Teletortoise, that is happening on the `headless` and `tortoise` branches.
 
 ## Quick start
 
 ```text
 git clone git://github.com/NetLogo/NetLogo.git
 cd NetLogo
+git checkout 5.0.x
 ./sbt all
 ```
+
+Substitute some other branch name for `5.0.x` if appropriate.
 
 If this works, it will download stuff and build jars and other build products.
 
@@ -20,7 +25,7 @@ To run our automated test suites (takes about 20 minutes):
 ./nightly.sh --noclean
 ```
 
-To run the GUI:
+To run the GUI (on branches where there is one):
 ```text
 ./sbt run
 ```
@@ -45,7 +50,7 @@ On a Mac, Mac OS X 10.7 or 10.8 is recommended.  10.6 might work.  You must inst
 
 On Linux, the build has only been tested at Northwestern using a Sun JDK, not OpenJDK.  Who knows, a recent OpenJDK version might work.
 
-Our build script expects the JDK to be in `/usr/lib/jvm/java-6-sun`. This is where the Sun JDK is normally found on Ubuntu. (The easiest way to install the Sun 6 JDK on Ubuntu is to use the script at https://github.com/flexiondotorg/oab-java6. After running the script, run `sudo apt-get install sun-java6-jdk`.)
+Our build script expects the JDK to be in `/usr/lib/jvm/java-6-sun` (or, on `headless` and `tortoise`, something similar for Java 7). This is where the Sun JDK is normally found on Ubuntu. (The easiest way to install the Sun 6 JDK on Ubuntu is to use the script at https://github.com/flexiondotorg/oab-java6. After running the script, run `sudo apt-get install sun-java6-jdk`.)
 
 If don't already have the right JDK in the right location, you can either:
 
@@ -57,37 +62,45 @@ The disadvantage of the last option is that you might need to be careful about n
 
 Some extension builds may also require [curl](http://curl.haxx.se/), which might not be installed by default (on Ubuntu, you can `sudo apt-get install curl`; on Mac OS X, the same if you use Fink, or `brew install curl` if you use Homebrew).
 
-Another issue that you will likely face on Linux is the need for QTJava.jar in order to build the QTJ extension. This file is usually not available on Linux systems, and Apple does not permit us to redistribute it. The easiest way to deal with this is to find QTJava.zip on a Mac or Windows system with QuickTime installed, copy it to your home directory, and rename it to QTJava.jar. The QTJ extension's build will then copy it from there at the time of building.
+Another issue that you will likely face on Linux is the need for QTJava.jar in order to build the QTJ extension (on branches that include it). This file is usually not available on Linux systems, and Apple does not permit us to redistribute it. The easiest way to deal with this is to find QTJava.zip on a Mac or Windows system with QuickTime installed, copy it to your home directory, and rename it to QTJava.jar. The QTJ extension's build will then copy it from there at the time of building.
 
 ### Tools
 
-You'll need a Java 6 JDK (not Java 7), GNU Make, and a Git client.
+You'll need a Java 6 JDK (or Java 7 if you're working on `headless` or `tortoise`), a Git client, and GNU Make (some extension builds on at least some branches may still use it).
 
-You don't need to install Scala or SBT.  The build will pull them down for you and use them, without installing them systemwide.
+You don't need to install Scala or SBT.  The build will pull them down for you and use them, without needing to have them installed systemwide.
 
 ## Java version
 
-On master, we support Java 6 and up for our users.
+On `5.0.x` and `master`, we support Java 6 and up for our users. Developers must run SBT on Java 6, not Java 7.
 
-Developers must run SBT on Java 6, not Java 7.
+On `headless` and `tortoise`, everything is Java 7.
 
 ## Scala version
 
-NetLogo uses Scala 2.9.2 (as of August 2012).
+As of July 2013:
 
-There is an experimental `scala-2.10` branch that will eventually be merged onto master, probably before NetLogo 5.1 is released.  NetLogo 5.0.x will remain on Scala 2.9.x.
+* the `5.0.x` branch uses Scala 2.9.2 (and will likely always remain on 2.9.x)
+* the `master` branch uses Scala 2.10.2 (but might move to 2.11 eventually)
+* the `headless` and `tortoise` branches use Scala 2.10.2 right now, but will very likely move to 2.11
+
+If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
+
+There is an experimental `scala-2.11` branch, branched off `headless`.
 
 ## About the build
 
-Our main build tool is SBT (Simple Build Tool) version 0.12.  (Some of the extensions still have Makefiles instead, though.)  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala.
+Our main build tool is SBT (Simple Build Tool) version 0.12.  (As of July 2013, we have an experimental `sbt-0.13` branch, which some of our branches might move to.)  (Some of the extensions still have Makefiles instead, though.)  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).
 
 You should run `./sbt all` once to get started.  Running `./nightly.sh` (or `./nightly.sh --noclean`) runs `sbt all` and also runs our automated tests.
 
 After having run `./sbt all` once, often you can just work in SBT. `./sbt` to start it up, then `test`, `test-fast`, `package` (builds JARs), `run`, etc.
 
-`run` runs the GUI, `headless/run` runs the NetLogo shell (org.nlogo.headless.Shell), which is like a terminal-based Command Center.
+`master` has a main project and a `headless` subproject.  (`5.0.x` predates this split. `headless` is headless-only, so such a split wouldn't even apply.)
 
-### Headless subproject
+`sbt run` runs the GUI, and (after running `sbt package`) `bin/shell.sh` runs the NetLogo shell (`org.nlogo.headless.Shell`), which is like a terminal-based Command Center.
+
+### Headless subproject (master branch only)
 
 We use sbt's subproject feature to separate the code for the NetLogo GUI from the rest of the code. The core code is in the `headless` subproject. You can restrict most sbt commands to just the subproject by prefacing the command with `headless/`. So for example, `headless/test` will run only the headless tests, without even attempting to recompile the GUI code. This is useful, for example, if you want to work on the headless code without worrying yet about what impact your changes have on the GUI code.
 
@@ -95,7 +108,7 @@ We use sbt's subproject feature to separate the code for the NetLogo GUI from th
 
 Some pieces of the full NetLogo package are kept in separate repositories, using git's submodules feature.
 
-So that the main repo contains only open-source code, the Models Library is kept in a separate public Git repo on Assembla.
+So that the main repo contains only open-source code, the Models Library is kept in a separate public Git repo on Assembla. All of the NetLogo branches use the master branch of this repo.
 
 And each bundled extension lives its in own repo, to make it easier for extension developers to build and fork them individually.
 
