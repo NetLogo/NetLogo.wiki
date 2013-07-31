@@ -38,7 +38,7 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
   * [[HubNet]]
  * [[Scala notes]]
  * [[Code formatting]]
- * [[Continuous integration]] (Jenkins)
+ * [[Continuous integration]] (Travis, Jenkins)
  * [[Benchmarking]]
  * [[Preparing the Models Library for release]]
  * [[Releasing]]
