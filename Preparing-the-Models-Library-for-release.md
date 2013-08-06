@@ -119,6 +119,10 @@ To run these scripts, you must be in the main repo (`cd ..` if you were in the `
 ./models/bin/script_name.scala
 ```
 
+Note that, as of [this commit](https://www.assembla.com/code/models/git/commit/38240cbe3f945b703aa4cbd22f3e28c320b58c19), Scala scripts use `/usr/bin/env` to run your default Scala installation. If you're on Ubuntu (13.04, as of 2013-08-06) this is Scala 2.9.2, and for some reason, scripts using `/usr/bin/env` just hangs or complain about no bangshe (`!#`) if you try to explicitly run `scala /path/to/script.scala`. The one way I found around this is to explicitly run Scala 2.10, e.g.:
+
+    ~/bin/scala-2.10.2/bin/scala models/bin/script-name.scala
+
 Here is the list of the scripts and what they check for:
 
 (Feel free to add more detail as to what each script does and, more importantly, what should be done if problems are found.)
