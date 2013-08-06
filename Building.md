@@ -44,7 +44,7 @@ Please see [[Building on Windows]].
 
 #### Mac
 
-On a Mac, Mac OS X 10.7 or 10.8 is recommended.  10.6 might work.  You must install Xcode, a free download from [Apple](http://connect.apple.com). Once Xcode is installed, you must also run Xcode and install the optional Command Line Tools component.
+On a Mac, Mac OS X 10.8 is required (probably; at least, no effort is going into testing or maintaining the build on older OS versions).  You must install Xcode, a free download from [Apple](http://connect.apple.com). Once Xcode is installed, you must also run Xcode and install the optional Command Line Tools component.
 
 #### Linux
 
@@ -66,7 +66,7 @@ Another issue that you will likely face on Linux is the need for QTJava.jar in o
 
 ### Tools
 
-You'll need a Java 6 JDK (or Java 7 if you're working on `headless` or `tortoise`), a Git client, and GNU Make (some extension builds on at least some branches may still use it).
+You'll need a Java 6 JDK (unless you're working on `headless` or `tortoise`, where you'll need a Java 7 JDK instead), a Git client, and GNU Make (some extension builds on at least some branches may still use it).
 
 You don't need to install Scala or SBT.  The build will pull them down for you and use them, without needing to have them installed systemwide.
 
@@ -146,11 +146,17 @@ JVisualVM is also really useful. It comes with the Mac OS X Developer Tools; typ
 
 ## Building release bundles
 
+### 5.0.x and master branches
+
 `bin/release.sh` handles this.  To build Windows installers you'll need to buy a license for Install4J, which is a commercial product.  The release script will ask you if you want to skip this step and just build a Mac disk image and Linux tarball.
 
 Before running the release script, you may want to build sample model preview images first using `./sbt previews`, if you want the images to be included in the release bundles.
 
 Copious detail on the whole release process is in [[Releasing]].
+
+### Headless branch
+
+`sbt package` builds `target/NetLogoHeadless.jar`.  We don't (as of August 2013) have a system in place yet for publishing these jars anywhere. For now, as a stopgap, we are manually renaming the jar to include the abbreviated SHA1 of the commit it was built from, then manually `scp`ing the jar to the `/usr/local/www/devel` directory on the CCL web server.
 
 ## Source tree
 
@@ -181,8 +187,6 @@ Plus there are some extra files and directories at the root:
 
 ## More SBT tasks
 
-this section isn't necessarily complete or up-to-date
-
  * `tc`: runs org.nlogo.headless.TestCommands (to run one file do e.g. `tc Generator`)
  * `tr`: runs org.nlogo.headless.TestReporters (to run one file do e.g. `tr Lists`)
  * `te`: runs org.nlogo.headless.TestExtensions (to run just one file do e.g. `te array`)
@@ -191,3 +195,15 @@ this section isn't necessarily complete or up-to-date
  * `pmd`: run PMD to check Java source files for flawed/suspicious code
  * `bench`: runs the engine benchmarks
  * `dump`
+
+this list isn't necessarily complete or up-to-date
+
+## Extra scripts
+
+There are also some scripts in the `bin` directory that do useful things. 
+
+ * `bin/shell.sh`: does `run-main org.nlogo.headless.Shell` inside `rlwrap`, so you get a headless "command center" with GNU Readline niceness
+ * `bin/benches.scala`: repeatedly runs our entire benchmark suite. suitable for overnight runs
+ * `bin/profile.scala`: runs benchmark models under the HProf profiler, dumping results to `tmp/profiles`, suitable for viewing with PerfAnal
+
+this list isn't necessarily complete or up-to-date
