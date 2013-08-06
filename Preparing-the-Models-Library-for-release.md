@@ -96,7 +96,7 @@ The original motivation for this step was that the version number saved in the m
 To run the script, from the main repo (i.e., `cd ..` if you were in the `models` directory) type:
 
 ```
-./models/bin/resave-models.scala
+bin/resave-models.scala
 ```
 
 This script opens and saves all models in the library, excluding 3D and HubNet models.
