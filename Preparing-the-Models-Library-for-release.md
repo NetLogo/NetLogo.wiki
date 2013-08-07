@@ -93,21 +93,21 @@ This step requires that the NetLogo version you just cloned be identified as the
 
 The original motivation for this step was that the version number saved in the model file appears on the [Modeling Commons](http://modelingcommons.org) website and it looked weird to have most model from the NetLogo Model Library appear to have been saved with various older earlier versions of NetLogo.
 
-To run the script, from the main repo (i.e., `cd ..` if you were in the `models` directory) type:
+This step is handled by a `ModelResaver` object in the `org.nlogo.tools` package. To run it, fire up `./sbt` from the main repo and type:
 
 ```
-bin/resave-models.scala
+test:run-main org.nlogo.tools.ModelResaver
 ```
 
-This script opens and saves all models in the library, excluding 3D and HubNet models.
+It opens and saves all models in the library, excluding 3D and HubNet models.
 (3D and HubNet are excluded because they are not on the Modeling Commons, but if someone
 wants to bother adding support for those models in this script, it would be a good thing.)
 
-The script fires up the NetLogo GUI because headless NetLogo has no saving facility.
+The `ModelResaver` fires up the NetLogo GUI because headless NetLogo has no saving facility.
 
-It's possible that you see some error message during the process (e.g., "MIDI is not available") but those should not interfere with the script. If some models truly fail, you should get a list of `FAILED MODELS:` at the end of the script.
+It's possible that you see some error message during the process (e.g., "MIDI is not available") but those should not interfere with the process. If some models truly fail, you should get a list of `FAILED MODELS:` at the end.
 
-Assuming the model repo was clean when started the script (it should be), you can check what the script actually did to your model files by going back to the `models` repo (`cd models`) and running `git diff`. If all looks well, just commit everything.
+Assuming the model repo was clean when you started (it should be), you can check what the script actually did to your model files by going back to the `models` repo (`cd models`) and running `git diff`. If all looks well, just commit everything.
 
 ## Run the various checking scripts in the `models/bin` directory
 
