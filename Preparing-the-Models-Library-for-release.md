@@ -211,7 +211,7 @@ If you've only changed a couple, it may be quicker to do it piecemeal. Doing it 
 ./sbt
 > checksum "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"
 ```
-(In this case, you **will** need to delete the old checksums manually from `checksums.txt`.)
+(In this case, you **will** need to delete the old checksums manually from `checksums.txt` for models that have moved.)
 
 **sbt** takes care of updating `test/checksums.txt`. The only thing left for you to do is to make sure `./sbt test-checksums` still passes.
 
