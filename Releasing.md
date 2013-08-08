@@ -198,7 +198,7 @@ If you had to change NetLogo.install4j, commit the changes, and if you saved it 
 If the permissions on the server don't come out right:
 
  * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/5.0.9` (or whatever number)
- * `ssh ccl.northwestern.edu chgrp -R web /usr/local/www/netlogo/5.0.9` (or whatever number)
+ * `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/5.0.9` (or whatever number)
 
 ## Tagging
 
