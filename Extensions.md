@@ -154,15 +154,13 @@ Requires
 
 * [info/downloads](https://github.com/mars0i/uneof) (for NetLogo 5.0.2 beta starting from mid-May 2012)
 
-### dynamic-scheduler
+### time
 
-_by Colin Sheppard_
+_by Colin Sheppard and Steve Railsback_
 
-The dynamic scheduler extension enables a different approach toward scheduling actions in Netlogo. Traditionally, a Netlogo modeler puts a series of actions or procedure calls into the "go" procedure, many of which will have conditional statements to decide which agents should do what. Often the logic goes something like this: "each tick, do X if ABC is true and do Y if DEF is true".  
+The extension provides tools for common date and time operations, discrete event scheduling, and using time-series input data.  This extension replaces (and dramatically improves upon) the previously published "dynamic-scheduler" extension which is now deprecated.
 
-Sometimes it is more natural or more efficient to instead say "have agent X do Y at time Z". This is what dynamic scheduling enables.  If your model has a lot of conditional overhead yet you know when specific agents should perform specific future actions, check out this extension. 
-
-* [info/downloads](https://github.com/colinsheppard/Dynamic-Scheduler-Extension/) (for NetLogo 5.0)
+* [info/downloads](https://github.com/colinsheppard/time/) (for NetLogo 5.0)
 
 ### gs (GraphStream)
 
