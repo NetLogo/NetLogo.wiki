@@ -70,7 +70,7 @@ CompilerResults is a wrapper containing an `nvm.Procedure` object containing com
 
 ### Job creation
 
-CommmandLine doesn't know how to interact directly with the engine, but instead raises a `window.AddJobEvent` (containing the Procedure) which is handled by `window.GUIWorkspace`. GUIWorkspace calls `job.JobManager.addJob` on the Procedure.
+CommandLine doesn't know how to interact directly with the engine, but instead raises a `window.AddJobEvent` (containing the Procedure) which is handled by `window.GUIWorkspace`. GUIWorkspace calls `job.JobManager.addJob` on the Procedure.
 
 At this point we're still on the AWT Event Thread. But we can't actually run NetLogo code on that thread, because then the GUI would lock up while it run. So the code will actually run on a background thread, an instance of `job.JobThread`. JobManager wraps the Procedure in a `job.Job` and adds it to `JobThread.primaryJobs`, which is a synchronized `java.util.ArrayList`, synchronized so it's OK that we're writing to it from one thread and reading it from another.
 
