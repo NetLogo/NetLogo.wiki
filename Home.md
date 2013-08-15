@@ -34,6 +34,7 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
   * [[Package guide]]
   * [[Primitives]]
   * [[Language tests]]
+  * [[Engine architecture]]
   * [[Compiler architecture]]
   * [[HubNet]]
  * [[Scala notes]]
