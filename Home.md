@@ -1,4 +1,6 @@
-Documentation for NetLogo developers lives in this wiki. Please help us keep it accurate and current by making changes and asking questions.
+This wiki supplements the NetLogo User Manual.
+
+Please help us keep these pages current and accurate by making changes and asking questions.
 
 ## For users
 
@@ -11,12 +13,18 @@ Documentation for NetLogo developers lives in this wiki. Please help us keep it 
 
 The main site for users is [http://ccl.northwestern.edu/netlogo/](http://ccl.northwestern.edu/netlogo/).
 
-## API docs
+For live chat about NetLogo, join the `#netlogo` channel on IRC (on the Freenode network).
+
+## For developers
+
+To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
+
+For live chat about NetLogo modeling, development, and API's, join the `#netlogo` channel on IRC (on the Freenode network). There are often members of the NetLogo development team there, especially during business hours in the US Central time zone.
+
+### API docs
 
  * [[Extensions API]]
  * [[Controlling API]]
-
-To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
 
 ## For contributors
 
