@@ -13,8 +13,6 @@ Please help us keep these pages current and accurate by making changes and askin
 
 The main site for users is [http://ccl.northwestern.edu/netlogo/](http://ccl.northwestern.edu/netlogo/).
 
-For live chat about NetLogo, join the `#netlogo` channel on IRC (on the Freenode network).
-
 ## For developers
 
 To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
