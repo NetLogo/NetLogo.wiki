@@ -12,6 +12,8 @@ As of July 2013 we're experimenting with Travis CI as a possible Jenkins replace
 
 Travis builds all branches in the NetLogo repository automatically, as soon as you push the branch to GitHub. (Feel free to use this to test experimental changes before merging them onto a shared branch, or before submitting a pull request.)
 
+There's a [command line client](https://github.com/travis-ci/travis) in addition to the web interface. Useful commands include `travis branches` and `travis logs`.
+
 ### Configuration
 
 The builds are configured by the `.travis.yml` files in the repo root. (The contents of this file may differ from branch to branch, according to that branch's needs.)
