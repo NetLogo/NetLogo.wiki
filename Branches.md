@@ -11,6 +11,12 @@ This page provides an overview of the multitudinous branches in this repository.
 * **Trimmed:** No
 * **Purpose:** NetLogo bugfixes for 5.0.x releases (where `x` > 3)
 
+## 5.0.x-appletland
+* **Active:** Maybe
+* **Primary Maintainers:** Jason
+* **Trimmed:** No
+* **Purpose:** 5.0.x with hodge-podge applet enhancements 
+
 ## abmcorey
 * **Active:** No
 * **Primary Maintainers:** Corey
