@@ -113,6 +113,14 @@ Extends NetLogo to include several useful string-manipulation primitives (a la t
 
  * [info/downloads](https://github.com/NetLogo/String-Extension/) (for NetLogo 5.0)
 
+### Arduino
+
+_by Zach Haga_
+
+Lets you use an Arduino board with NetLogo
+
+ * [info](https://github.com/zhaga/NetLogo-Arduino-extension)
+
 ### numanal (numerical analysis)
 
 _by Charles Staelin_
