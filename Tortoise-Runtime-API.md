@@ -9,16 +9,16 @@ It is currently under discussion the final form of this API.
 # Current API
 
 ## AgentSet
-self: Any = EAS.self
-count(agents: ArrayJS[AgentWrapper]): Int = EAS.count(agents.toUnwrappedSeq)
-ask(agent: AgentWrapper, f: JSFunc): Unit = EAS.ask(Seq(agent.value), f.toThunk[Unit])
-ask(agents: ArrayJS[AgentWrapper], f: JSFunc): Unit = EAS.ask(agents.toUnwrappedSeq, f.toThunk[Unit])
-agentFilter(agents: ArrayJS[AgentWrapper], f: JSFunc): ArrayJS[AgentWrapper] = EAS.agentFilter(agents.toUnwrappedSeq, f.toBooleanThunk)
-die(): Unit = EAS.die()
-getTurtleVariable(varNum: Int): AnyJS = EAS.getTurtleVariable(varNum)
-getPatchVariable(varNum: Int): AnyJS = EAS.getPatchVariable(varNum)
-setTurtleVariable(varNum: Int, value: AnyJS): Unit = EAS.setTurtleVariable(varNum, value)
-setPatchVariable(varNum: Int, value: AnyJS): Unit = EAS.setPatchVariable(varNum, value)
+``self: Any = EAS.self
+``count(agents: ArrayJS[AgentWrapper]): Int = EAS.count(agents.toUnwrappedSeq)
+``ask(agent: AgentWrapper, f: JSFunc): Unit = EAS.ask(Seq(agent.value), f.toThunk[Unit])
+``ask(agents: ArrayJS[AgentWrapper], f: JSFunc): Unit = EAS.ask(agents.toUnwrappedSeq, f.toThunk[Unit])
+``agentFilter(agents: ArrayJS[AgentWrapper], f: JSFunc): ArrayJS[AgentWrapper] = EAS.agentFilter(agents.toUnwrappedSeq, f.toBooleanThunk)
+``die(): Unit = EAS.die()
+``getTurtleVariable(varNum: Int): AnyJS = EAS.getTurtleVariable(varNum)
+``getPatchVariable(varNum: Int): AnyJS = EAS.getPatchVariable(varNum)
+``setTurtleVariable(varNum: Int, value: AnyJS): Unit = EAS.setTurtleVariable(varNum, value)
+``setPatchVariable(varNum: Int, value: AnyJS): Unit = EAS.setPatchVariable(varNum, value)
 
 ## Prims
 fd(dist: Double): Unit = EPrims.fd(dist)
