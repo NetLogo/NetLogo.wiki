@@ -35,6 +35,7 @@ done:
     * √ restructuring of compiler packages (Seth)
     * √ clean up headless.lang testing infrastructure (Seth)
 * August 2013
+    * √ Frank Duncan hire (all)
     * √ get CI builds going on Travis (Seth)
     * √ move to sbt 0.13 (Seth)
 * July 2013
