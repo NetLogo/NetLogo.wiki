@@ -5,6 +5,7 @@ in progress (features):
  * get Climate Change running:
    * prepare a version of the model that needs fewer features (Seth)
    * add any missing prims needed to make it run (Seth)
+   * get it running in-browser (all)
    * add tick counter back in (Frank)
    * add breeds back in (Frank)
    * add scale-color back in
