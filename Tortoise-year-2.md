@@ -16,18 +16,18 @@ in progress (features):
 
 in progress (infrastructure):
 
- * evaluate Scala-JS (Jason)
- * hook Tortoise up to headless.lang testing infrastructure (Seth, Jason)
- * refactoring compiler front end, cutting dependencies on JVM engine (Seth)
- * cleanup/consolidation and stability of “beak” (Bryan)
+ * evaluate Scala-JS (Jason) (ongoing since August 2013)
+ * hook Tortoise up to headless.lang testing infrastructure (Seth, Jason) (ongoing since July 2013)
+ * refactoring compiler front end, cutting dependencies on JVM engine (Seth) (ongoing since late 2012)
+ * cleanup/consolidation and stability of “beak” (Bryan) (ongoing since early 2013?)
 
 other ongoing stuff:
 
 * improve or replace existing CoffeeScript engine code (Frank, Jason)
 * evaluate TypeScript (Bryan)
 * further “beak” improvements (Bryan)
-* continue evaluating Nashorn (Seth)
-* ongoing testing of Scala 2.11 (Seth)
+* continue evaluating Nashorn (Seth) (some work done; on hold for now)
+* ongoing testing of Scala 2.11 (Seth) (sporadic, ongoing)
 
 done:
 
