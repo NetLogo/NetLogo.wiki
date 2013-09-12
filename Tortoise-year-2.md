@@ -3,13 +3,16 @@
 in progress (features):
 
  * get Climate Change running:
-   * prepare a version of the model that needs fewer features (Seth)
-   * add any missing prims needed to make it run (Seth)
-   * get it running in-browser (all)
-   * add tick counter back in (Frank)
-   * add breeds back in (Frank)
-   * add scale-color back in
-   * sliders, plots, monitors?
+   * first with reduced feature set:
+     * prepare a version of the model that needs fewer features (Seth)
+     * add any missing prims needed to make it run (Seth)
+     * get it running in-browser (all)
+   * then with fuller feature set:
+     * add tick counter back in (Frank)
+     * add breeds back in (Frank)
+     * add scale-color back in
+     * anything else to add back in?
+     * sliders, plots, monitors?
 
 in progress (infrastructure):
 
