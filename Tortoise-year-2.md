@@ -19,6 +19,9 @@ in progress (infrastructure):
 
  * evaluate Scala-JS (Jason) (ongoing since August 2013)
  * hook Tortoise up to headless.lang testing infrastructure (Seth, Jason) (ongoing since July 2013)
+   * classify tests as expected to pass or not
+   * runtime error handling
+   * (much else)
  * refactoring compiler front end, cutting dependencies on JVM engine (Seth) (ongoing since late 2012)
  * cleanup/consolidation and stability of “beak” (Bryan) (ongoing since early 2013?)
 
