@@ -159,14 +159,3 @@ and a probably somewhat out of date summary of progress since then:
  * movies
  * network extension
  * profiler
-
-### Current work
-
- * compiler refactoring (Seth)
- * Nashorn support (Seth)
- * HubNet client (Jason)
- * accounts/login? (Jason)
- * front end refactoring (Bryan)
- * experimental in-browser authoring (Bryan)
- * renderer improvements (shapes, links, etc) (Bryan)
- * Models Library and loading third-party models (Bryan)
