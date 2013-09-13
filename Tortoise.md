@@ -8,9 +8,13 @@ See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 
 ## Try it
 
-On your computer or iOS device (sorry no Android support yet), press:
+On your desktop or laptop computer, press:
 
 [![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/local)
+
+iOS support? Not right now, unless https://github.com/NetLogo/Teletortoise/issues/55 has been fixed
+
+Android support? Presumably eventually
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
