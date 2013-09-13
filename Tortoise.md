@@ -89,6 +89,10 @@ a longer report on our progress as of April 2013 is here:
 
  * [[Tortoise year 1]]
 
+and a probably somewhat out of date summary of progress since then:
+
+ * [[Tortoise year 2]]
+
 ### Applet replacement plan
 
  * agent engine
