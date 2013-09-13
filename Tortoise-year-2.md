@@ -1,4 +1,4 @@
-(“beak” refers to the web-based UI shared by Tortoise and Teletortoise)
+(“beak” refers to the web-based UI shared by [[Tortoise]] and Teletortoise)
 
 in progress (features):
 
