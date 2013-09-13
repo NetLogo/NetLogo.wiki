@@ -170,19 +170,3 @@ and a probably somewhat out of date summary of progress since then:
  * experimental in-browser authoring (Bryan)
  * renderer improvements (shapes, links, etc) (Bryan)
  * Models Library and loading third-party models (Bryan)
-
-### Log
-
- * April 2013: syntax-highlighting editor (Jason)
- * March 2013: experimental embedding in Concord Consortium's Lab environment (Bryan)
- * January 2013: Termites and Life models working in-browser (Seth, Jason, Bryan)
- * January 2013: Termites and Life models working headless on Rhino (Seth)
- * January 2013: work on Tortoise proper begins
- * January 2013: research/testing on Rhino and Nashorn (Seth)
- * late 2012: preparatory compiler refactoring and StructureParser rewrite (Seth)
- * 2012: NetLogo model replications in CoffeeScript (Bryan, Owen)
- * 2012: initial version of Teletortoise up and running (Jason, Philip, Bryan, Seth)
- * 2012: model runs GUI (Nicolas)
- * 2012: model runs rewrite (Seth, Nicolas)
- * 2011–2012: research on alt-JS languages (Seth, Jason)
- * 2011: preliminary work on model runs (Josh Cough, Seth)
