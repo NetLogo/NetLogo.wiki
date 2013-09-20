@@ -2,12 +2,12 @@
 
 in progress (features):
 
- * get Climate Change running:
+ * get Wolf Sheep Predation, Climate Change, and similar models running:
    * first by working around missing features:
-     * prepare a version of the model that needs fewer features (Seth)
-     * add any missing prims needed to make it run (Seth)
-     * get it running in-browser (all)
-   * then adding those features back:
+     * prepare versions of the models that need fewer features (Seth, all)
+     * add any missing prims needed to make them run (Seth, all)
+     * get them running in-browser (all)
+   * then add those features back:
      * add tick counter back in (Frank)
      * add breeds back in (Frank)
      * add vertical cylinder and `can-move?` back in
@@ -28,7 +28,7 @@ in progress (infrastructure):
 other ongoing stuff:
 
 * improve or replace existing CoffeeScript engine code (Frank, Jason)
-* evaluate TypeScript (Bryan)
+* evaluate TypeScript and/or Dart (Bryan, all)
 * further “beak” improvements (Bryan)
 * continue evaluating Nashorn (Seth) (some work done; on hold for now)
 * ongoing testing of Scala 2.11 (Seth) (sporadic, ongoing)
@@ -36,6 +36,8 @@ other ongoing stuff:
 done:
 
 * September 2013
+    * √ randomized execution order (Seth)
+    * √ tick counter (Frank)
     * √ restructuring of compiler packages (Seth)
     * √ clean up headless.lang testing infrastructure (Seth)
 * August 2013
