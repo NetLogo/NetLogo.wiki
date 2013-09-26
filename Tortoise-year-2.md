@@ -11,9 +11,9 @@ in progress (features):
      * add tick counter back in (Frank)
      * add breeds back in (Frank)
      * add vertical cylinder and `can-move?` back in
-     * add scale-color back in
      * anything else to add back in?
-     * sliders, plots, monitors?
+     * buttons
+     * sliders, switches, plots, monitors?
 
 in progress (infrastructure):
 
