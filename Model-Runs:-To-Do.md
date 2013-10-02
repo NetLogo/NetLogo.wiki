@@ -20,6 +20,7 @@ This page lists what's left to do on [[Model Runs]], what could possibly maybe b
 * Failing test:
  * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests because it is [excluded from checksums](https://github.com/NetLogo/NetLogo/commit/dccc71743f2c373f973c7b3ccfc6fcc45b2db2d4).
 * Drawing layer: add ability to serialize an image inside ImportDrawing action. See discussion at: https://github.com/NetLogo/NetLogo/commit/5f71f122ad54bef540fc30b7f084c41287277750
+* add `run:add-annotation` primitive? (See: https://groups.google.com/forum/#!topic/netlogo-devel/0nPk6G8siMs)
 * live update of additional widget types:
  * output area
  * sliders etc (live update on scrub)
