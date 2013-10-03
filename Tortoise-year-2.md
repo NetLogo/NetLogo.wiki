@@ -104,6 +104,7 @@ for even earlier history, see [[Tortoise year 1]]
  * provide “Save as Tortoise” from desktop app?
   * include info tab
   * include code
+  * this would probably need to call out to a web-based compilation service since the version of the NetLogo compiler on the headless and tortoise branches has diverged substantially from the one in the Swing version of NetLogo
 
 ### Out of scope?
 
