@@ -32,6 +32,8 @@ Community participation is welcome.
 
 Work on the Tortoise compiler and engine is happening on the [tortoise branch](https://github.com/NetLogo/NetLogo/tree/tortoise) in the main NetLogo repository. The code is in the `org.nlogo.tortoise` package.
 
+There's also a [Tortoise repo](https://github.com/NetLogo/Tortoise) which at the moment is only being use to [track issues](https://github.com/NetLogo/Tortoise/issues).
+
 Work on the Tortoise browser front end is happening on the [master branch](https://github.com/NetLogo/Teletortoise/tree/master) in the Teletortoise repository.
 
 Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel).
@@ -44,7 +46,7 @@ The Tortoise compiler is written in Scala 2.10 and reuses the early phases of th
 
 Since the compiler only runs on the JVM, compilation can't happen in the browser. It must happen ahead of time, or if the on-the-fly compilation is needed, it must happen server-side. (In the long run, it might become possible to compile Scala to JavaScript, in which case compilation could happen in the browser again. And/or, we might also eventually build a desktop app that bundles a JavaScript-based client with a JVM-based “server” that actually runs locally behind the scenes.)
 
-The runtime is written in CoffeeScript. These efforts to replicate NetLogo models in CoffeeScript should be useful:
+The runtime is written in CoffeeScript. (We are also exploring the possibility of switching to a different “alt-JS” language.) These efforts to replicate NetLogo models in CoffeeScript should be useful:
 
  * AgentScript: https://github.com/backspaces/agentscript (Owen Densmore)
  * WebLogo: https://bitbucket.org/qiemem/weblogo (Bryan Head)
@@ -53,7 +55,7 @@ Also relevant, this suite of CoffeeScript and/or JavaScript-based "interactives"
 
  * Lab: http://lab.concord.org/readme.html (Concord Consortium) — see “Examples” section
 
-Eventually Tortoise will share a browser-based front end with Teletortoise. Running a Tortoise model will generate a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
+Tortoise shares a browser-based front end with Teletortoise. Running a Tortoise model generates a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
 
 For now the compiler generates JavaScript directly. (We're also considering generating CoffeeScript instead, then compiling that to JavaScript.)
 
