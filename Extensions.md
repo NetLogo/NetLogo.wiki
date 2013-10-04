@@ -332,6 +332,13 @@ _Note:_ I just figured out that one could do the same by using `sort agentset` w
 
  * [download](http://www.muffel.org/devel/nlogo/agentlist/agentlist.tar.gz) (for NetLogo 4.1)
 
+### Arduino
+_by CoreyBrady_
+
+Provides a no-frills communication link between a NetLogo model and a usb-connected Arduino board.
+
+* source and binaries on GitHub: https://github.com/cbradyatinquire/arduino-extension (for NetLogo 5.0.x)
+
 ## for NetLogo 4.0      
 
 see this [separate page](http://ccl.northwestern.edu/netlogo/extensions_40.shtml)
