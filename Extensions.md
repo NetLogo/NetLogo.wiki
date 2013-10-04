@@ -205,6 +205,14 @@ The soundx extension enables playing audio files concurrently. It also enables c
 
 * [info/downloads](https://github.com/eyalof/soundx-files) (for NetLogo 5.0)
 
+### Arduino
+_by CoreyBrady_
+
+Provides a no-frills communication link between a NetLogo model and a usb-connected Arduino board.
+
+* source and binaries on GitHub: https://github.com/cbradyatinquire/arduino-extension (for NetLogo 5.0.x)
+
+
 ## for NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.0.
@@ -331,13 +339,6 @@ Converts an agentset to a list of agents with a simple primitive `agentset-to-li
 _Note:_ I just figured out that one could do the same by using `sort agentset` which reports a (sorted) list of agents. I will leave the file up for download in case someone is interested in this code as a start for his own extension.
 
  * [download](http://www.muffel.org/devel/nlogo/agentlist/agentlist.tar.gz) (for NetLogo 4.1)
-
-### Arduino
-_by CoreyBrady_
-
-Provides a no-frills communication link between a NetLogo model and a usb-connected Arduino board.
-
-* source and binaries on GitHub: https://github.com/cbradyatinquire/arduino-extension (for NetLogo 5.0.x)
 
 ## for NetLogo 4.0      
 
