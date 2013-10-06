@@ -206,12 +206,12 @@ The soundx extension enables playing audio files concurrently. It also enables c
 * [info/downloads](https://github.com/eyalof/soundx-files) (for NetLogo 5.0)
 
 ### Arduino
-_by CoreyBrady_
 
-Provides a no-frills communication link between a NetLogo model and a usb-connected Arduino board.
+_by Corey Brady_
+
+Provides a no-frills communication link between a NetLogo model and a USB-connected Arduino board.
 
 * source and binaries on GitHub: https://github.com/cbradyatinquire/arduino-extension (for NetLogo 5.0.x)
-
 
 ## for NetLogo 4.1 only
 
