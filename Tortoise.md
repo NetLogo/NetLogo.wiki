@@ -75,9 +75,9 @@ To run tests, run `./sbt` then type `headless/test-only *.tortoise.*`
 
 The tests in `CompilerTests` verify that the compiler produces the expected JavaScript output.
 
-The tests in `TestTortoise` actually run the generated JavaScript using Rhino, run the original code in NetLogo, and verify that the results are the same both ways.
+The tests in `org.nlogo.tortoise.dock.*` actually run the generated JavaScript using Rhino, run the original code in NetLogo, and verify that the results are the same both ways.
 
-After `./sbt headless/package` you can run `bin/tortoise.sh` to interactively type NetLogo commands into Tortoise.
+You can run `bin/tortoise.sh` to interactively type NetLogo commands into Tortoise.
 
 There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ that automatically runs just the Tortoise tests (not the whole NetLogo test suite) whenever code is checked in on the `tortoise` branch.
 
