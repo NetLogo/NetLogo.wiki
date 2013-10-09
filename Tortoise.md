@@ -12,7 +12,7 @@ On your desktop or laptop computer, press one of these three buttons:
 
 [![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/local) [![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/climate) [![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/assets/standalones/standalone-climate.html)
 
-The first button opens the general UI, the second button opens a custom UI for the Climate Change model, and the third button is Climate Change again as a single static page all in one HTML file that doesn't talk to the server.
+The first button opens the general UI, the second button opens a custom UI for the Climate Change model with editable code, and the third button is Climate Change again as a single static page all in one HTML file that doesn't talk to the server.
 
 iOS support? Not right now, unless https://github.com/NetLogo/Teletortoise/issues/55 has been fixed
 
