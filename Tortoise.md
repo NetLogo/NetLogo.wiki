@@ -12,17 +12,11 @@ On your desktop or laptop computer, press one of these three buttons:
 
 [![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/local) [![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/climate) [![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/assets/standalones/standalone-climate.html)
 
-The first button opens the general UI, the second button opens a custom UI for the Climate Change model with editable code, and the third button is Climate Change again as a single static page all in one HTML file that doesn't talk to the server.
-
-iOS support? Not right now, unless https://github.com/NetLogo/Teletortoise/issues/55 has been fixed
-
-Android support? Presumably eventually
+The first button opens the general UI, the second button opens a custom UI for the Climate Change model with editable code, and the third button is Climate Change again as a single static page all in one HTML file that doesn't talk to the server. (The third button has the best chance on working on the most browsers and devices.)
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
-The Termites model is preloaded; type `setup` and `go` in the command center to run it.
-
-You can also type arbitrary commands in the command center, though the supported subset of the NetLogo language is still quite small.
+In the general UI, the Termites model is preloaded; type `setup` and `go` in the command center to run it. You can also type arbitrary commands in the command center, though the supported subset of the NetLogo language is still quite small.
 
 ## License
 
