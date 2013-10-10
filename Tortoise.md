@@ -16,7 +16,7 @@ The first button opens the general UI, the second button opens a custom UI for t
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
-In the general UI, the Termites model is preloaded; type `setup` and `go` in the command center to run it. You can also type arbitrary commands in the command center, though the supported subset of the NetLogo language is still quite small.
+In the general UI, the Termites model is preloaded; type `setup` and `go` in the command center to run it. You can also type arbitrary commands in the command center, though the supported subset of the NetLogo language is still fairly small.
 
 ## License
 
