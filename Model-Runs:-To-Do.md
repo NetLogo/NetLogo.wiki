@@ -26,12 +26,10 @@ This page lists what's left to do on [[Model Runs]], what could possibly maybe b
  * buttons pop up and down
 * optimize size of run file for network transmission
 * world size & patch size (live update on scrub)
-* command center
+* command center (i.e, capture the inputs/outputs from the Command Center; "command center history" tab in review tab)
 * optimize size of run file, in-memory.
   * Serialize plotting actions in memory? (Not sure that is worth it.)
-* bring back "memory used by runs" meter.
-  * The memory used by runs has become harder to calculate since the addition of the frame cache and the sorting of plotting actions. I'm putting this item at the end of the priority list since other changes could make it pointless to tackle this early.
-  * A "free memory" meter could also be used in addition to or instead of it.
+* Add "free memory" meter.
 * Massive drawing layer updates are <s>slow</s> not as fast as they could be. See `Fireworks.nlogo`.
     * This is most probably because a new image is generated for each frame that has drawing actions. I need to find a way to keep an image that is updated in place, but coordinating this with the ability to scrub back and forth is non-trivial.
     * Note: this was made a lot better (as part of [this commit](https://github.com/NetLogo/NetLogo/commit/e248a5464972e905aa4697a75aed5085399c04cf)) by avoiding some unneeded `BufferedImages <-> Array[Byte]` conversions. The above idea could still improve things, but it is now much less needed than it was.
