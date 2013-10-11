@@ -63,6 +63,10 @@ This page lists what's left to do on [[Model Runs]], what could possibly maybe b
   * Caveat: only visual state is currently mirrored.
 * Suggestion from Christine: it would be really cool to be able to see two runs side-by-side, and compare them.
 
+## New stuff that came up with Corey (to prioritize later)
+
+* If you switch between two runs from the same model, you keep your position in the run. If it's different models, you don't.
+
 ## Done Stuff
 * ✓ Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 * ✓ Fixed: When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it. Before, it told you that you are going to loose your changes and offers Yes, No, Cancel. Cancel did the same as No. Obviously not a good thing.
