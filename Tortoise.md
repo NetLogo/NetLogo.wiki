@@ -8,11 +8,12 @@ See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 
 ## Try it
 
-On your desktop or laptop computer, press one of these three buttons:
+On your desktop or laptop computer, follow one of these four links:
 
-[![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/local) [![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/climate) [![go_button1.png](https://f.cloud.github.com/assets/161079/4045/c1b9c474-42f2-11e2-81ff-83ffb6402a5b.png)](http://li425-91.members.linode.com:9000/assets/standalones/standalone-climate.html)
-
-The first button opens the general UI, the second button opens a custom UI for the Climate Change model with editable code, and the third button is Climate Change again as a single static page all in one HTML file that doesn't talk to the server. (The third button has the best chance on working on the most browsers and devices.)
+ * http://li425-91.members.linode.com:9000/local (general UI)
+ * http://li425-91.members.linode.com:9000/climate (Climate Change with editable code)
+ * http://li425-91.members.linode.com:9000/climate (Climate Change, non-editable, as single static page)
+ * http://li425-91.members.linode.com:9000/assets/standalones/standalone-climate.html (Climate Change running embedded in the Lab framework)
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
