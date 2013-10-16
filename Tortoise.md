@@ -10,10 +10,10 @@ See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 
 On your desktop or laptop computer, follow one of these four links:
 
- * http://li425-91.members.linode.com:9000/local (general UI)
- * http://li425-91.members.linode.com:9000/climate (Climate Change with editable code)
- * http://li425-91.members.linode.com:9000/climate (Climate Change, non-editable, as single static page)
- * http://li425-91.members.linode.com:9000/assets/standalones/standalone-climate.html (Climate Change running embedded in the Lab framework)
+ * general UI: http://li425-91.members.linode.com:9000/local
+ * Climate Change (editable code): http://li425-91.members.linode.com:9000/climate
+ * Climate Change (non-editable static page): http://li425-91.members.linode.com:9000/assets/standalones/standalone-climate.html
+ * Climate Change embedded in Lab framework: http://tortoise.labframework.org/embeddable.html#interactives/tortoise/global-climate-with-graph.json
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
