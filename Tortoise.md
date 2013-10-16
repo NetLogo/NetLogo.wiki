@@ -17,7 +17,7 @@ On your desktop or laptop computer, follow one of these four links:
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
-In the general UI, the Termites model is preloaded; type `setup` and `go` in the command center to run it. You can also type arbitrary commands in the command center, though the supported subset of the NetLogo language is still fairly small.
+In the general UI, the Climate Changel model is preloaded; type `setup` and `go` in the command center to run it. You can also type arbitrary commands in the command center, though the supported subset of the NetLogo language is still fairly small.
 
 ## License
 
