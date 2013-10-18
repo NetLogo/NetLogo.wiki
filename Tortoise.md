@@ -8,7 +8,7 @@ See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 
 ## Try it
 
-On your desktop or laptop computer, follow one of these four links:
+On your desktop or laptop computer, follow one of these links:
 
  * general UI: http://li425-91.members.linode.com:9000/local
  * Wolf-Sheep Predation (editable code): http://li425-91.members.linode.com:9000/wolfsheep
