@@ -11,6 +11,7 @@ See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 On your desktop or laptop computer, follow one of these four links:
 
  * general UI: http://li425-91.members.linode.com:9000/local
+ * Wolf-Sheep Predation (editable code): http://li425-91.members.linode.com:9000/wolfsheep
  * Climate Change (editable code): http://li425-91.members.linode.com:9000/climate
  * Climate Change (non-editable static page): http://li425-91.members.linode.com:9000/assets/standalones/standalone-climate.html
  * Climate Change embedded in Lab framework: http://tortoise.labframework.org/embeddable.html#interactives/tortoise/global-climate-with-graph.json
