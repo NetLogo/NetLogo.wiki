@@ -18,7 +18,7 @@ On your computer or mobile device, follow one of these links:
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
-In the general UI, the Climate Changel model is preloaded; type `setup` and `go` in the command center to run it. You can also type arbitrary commands in the command center, though the supported subset of the NetLogo language is still fairly small.
+In the general UI, the Climate Changel model is preloaded; type `setup` and `go` in the command center to run it. You can pick a different model from the menu at the top, but most models don't work yet. You can type arbitrary commands in the command center, too, though the supported subset of the NetLogo language is still fairly small.
 
 ## License
 
