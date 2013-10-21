@@ -39,20 +39,20 @@ git config -l
 You will notice the following line:
 
 ```
-remote.origin.url=git://git.assembla.com/models.git
+remote.origin.url=git://github.com:/NetLogo/models.git
 ```
 
 This is a read-only link. If you try to push anything, the remote will just hangup. You can change it to a write-access link by doing:
 
 ```
-git remote set-url origin git@git.assembla.com:models.git
+git remote set-url origin git@github.com:/NetLogo/models.git
 ```
 
 **Make sure you are in the `models` directory when you do that: you do not want to change the remote for the main repo!**
 
 You can check if the command was successful by running `git config -l` again and see that the url is changed. Assuming you haven't committed anything in the meantime, you can also try `git push` and it will tell you: `Everything up-to-date`.
 
-Note that all of this is useless if you don't have an Assembla account with write access to this repo. Your SSH keys also need to be configured correctly. Someone from the dev team should be able to help you if that is not the case.
+Note that all of this is useless if you don't have an GitHub account with write access to this repo. Your SSH keys also need to be configured correctly. Someone from the dev team should be able to help you if that is not the case.
 
 Now one last thing before we can start updating models. If you do:
 
@@ -85,7 +85,7 @@ If a model was promoted form under development, you should remove it from the `N
 
 If you are thorough, you will do a separate git commit for each model that you update. If you are lazy, you can do just one commit at the end, but making separate commits makes it easier to rollback one if you made a mistake.
 
-You don't have to push everything to Assembla just yet. You can do that just before updating the submodule pointer in the main repo.
+You don't have to push everything to GitHub just yet. You can do that just before updating the submodule pointer in the main repo.
 
 ## Resave models in the library with the latest NetLogo version
 
