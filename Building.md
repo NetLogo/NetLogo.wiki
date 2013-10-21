@@ -108,11 +108,11 @@ We use sbt's subproject feature to separate the code for the NetLogo GUI from th
 
 Some pieces of the full NetLogo package are kept in separate repositories, using git's submodules feature.
 
-So that the main repo contains only open-source code, the Models Library is kept in a separate public Git repo on Assembla. All of the NetLogo branches use the master branch of this repo.
+The Models Library is also in a separate repo. All of the NetLogo branches use the master branch of this repo.
 
-And each bundled extension lives its in own repo, to make it easier for extension developers to build and fork them individually.
+And each bundled extension lives its in own repo, to make it easier for extension developers to build and fork them individually.  (Extensions generally have a branch for each major NetLogo version.)
 
-SBT will automatically pull down read-only copies of all of the external repos.  If you are NetLogo committer, you can run `bin/submodules.sh` to replace the origin URLs with ones you can push to if you have the rights on GitHub and/or Assembla.
+SBT will automatically pull down read-only copies of all of the external repos.  If you are NetLogo committer, you can run `bin/submodules.sh` to replace the origin URLs with ones you can push to if you have the rights on GitHub.
 
 ### Incremental build
 
