@@ -7,8 +7,8 @@ Please help us keep these pages current and accurate by making changes and askin
  * general interest:
   * [[Release notes]]
   * [[Extensions]]
-  * [[Unofficial features]]
  * specific topics:
+  * [[Unofficial features]]
   * [[Model file format]]
   * [[Multiple views via HubNet]]
   * [[SimServer, WebStart, and NetLogo in Classrooms]]
