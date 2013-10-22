@@ -4,12 +4,14 @@ Please help us keep these pages current and accurate by making changes and askin
 
 ## For users
 
- * [[Release notes]]
- * [[Extensions]]
- * [[Unofficial features]]
- * [[Model file format]]
- * [[Multiple views via HubNet]]
- * [[SimServer, WebStart, and NetLogo in Classrooms]]
+ * general interest:
+  * [[Release notes]]
+  * [[Extensions]]
+  * [[Unofficial features]]
+ * specific topics:
+  * [[Model file format]]
+  * [[Multiple views via HubNet]]
+  * [[SimServer, WebStart, and NetLogo in Classrooms]]
 
 The main site for users is [http://ccl.northwestern.edu/netlogo/](http://ccl.northwestern.edu/netlogo/).
 
