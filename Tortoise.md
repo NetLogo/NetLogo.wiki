@@ -11,6 +11,7 @@ See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
 On your computer or mobile device, follow one of these links:
 
  * general UI: http://li425-91.members.linode.com:9000/local
+ * a bunch of models (Ants, B-Z Reaction, Boiling, Climate Change, Fire, Life, Rope, Slime, Termites, Vants, Voting, Wolf Sheep Predation): http://ccl.northwestern.edu/tortoise/2013-10-25/
  * Wolf-Sheep Predation (editable code): http://li425-91.members.linode.com:9000/wolfsheep
  * Climate Change (editable code): http://li425-91.members.linode.com:9000/climate
  * Climate Change (non-editable static page): http://li425-91.members.linode.com:9000/assets/standalones/standalone-climate.html
@@ -30,9 +31,9 @@ Community participation is welcome.
 
 Work on the Tortoise compiler and engine is happening on the [tortoise branch](https://github.com/NetLogo/NetLogo/tree/tortoise) in the main NetLogo repository. The code is in the `org.nlogo.tortoise` package.
 
-There's also a [Tortoise repo](https://github.com/NetLogo/Tortoise) which at the moment is only being use to [track issues](https://github.com/NetLogo/Tortoise/issues).
+There's also a [Tortoise repo](https://github.com/NetLogo/Tortoise) which at the moment is only being used to [track issues](https://github.com/NetLogo/Tortoise/issues).
 
-Work on the Tortoise browser front end is happening on the [master branch](https://github.com/NetLogo/Teletortoise/tree/master) in the Teletortoise repository.
+Work on the browser front end is happening on the [master branch](https://github.com/NetLogo/Teletortoise/tree/master) in the Teletortoise repository.
 
 Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel).
 
@@ -81,7 +82,7 @@ There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ th
 
 On the `master` branch in the Teletortoise repo. (Tortoise and Teletortoise share the same server; they are kept separate by having different URLs. Teletortoise is at `/`, Tortoise is at `/local`.)
 
-How to run: install Play 2.1.0, then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
+How to run: install Play 2.2.0, then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
 
 ## Development status
 
