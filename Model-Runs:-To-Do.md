@@ -2,7 +2,7 @@ This page lists what's left to do on [[Model Runs]], what could possibly maybe b
 
 You can also take a look at the already [[done stuff on Model Runs]].
 
-# Things Needed for a Minimaly Usable Release
+# Things Needed for a Minimally Usable Release
 
 * document in User Manual (including important known issues)
 * Deal with zooming issues:
