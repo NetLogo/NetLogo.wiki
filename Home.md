@@ -64,15 +64,16 @@ as of July 2013
   * [Teletortoise](https://github.com/NetLogo/Teletortoise)
   * [InquirySpace](http://concord.org/projects/inquiryspace)
  * [[Model runs]] (Nicolas) (was: Seth)
- * [[ABMPLUS Priorities]] (aka ModelSim) (Jason)
+ * ModelSim aka [[ABMPLUS Priorities]] (Jason, Corey)
+  * including [[SimServer, WebStart, and NetLogo in Classrooms]]
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
- * [New GoGo extension](https://github.com/NetLogo/GoGo-Lite-Extension) (Jason, Corey)
  * Alternative 3D visualization (Corey)
 
 ### On hold
 
  * Teletortoise-based new-HubNet (Jason)
  * [[NetLogo 5.1]] (all) (version number and feature set TBD)
+ * [New GoGo extension](https://github.com/NetLogo/GoGo-Lite-Extension) (Jason, Corey)
  * [[Video extension]] (Jason) (was: Sam)
  * [[Data Games export]] (Seth)
  * [[Potential speedups]] (Seth)
