@@ -25,8 +25,13 @@ other ongoing stuff:
 * improve or replace existing CoffeeScript engine code (Frank, Jason)
 * evaluate TypeScript and/or Dart (Bryan, all)
 * further “beak” improvements (Bryan)
+* further embeddability (Bryan)
 * continue evaluating Nashorn (Seth) (some work done; on hold for now)
 * ongoing testing of Scala 2.11 (Seth) (sporadic, ongoing)
+
+hopefully eventually:
+* model runs (recording, rewinding, replaying, sharing)
+* in-browser authoring
 
 on hold:
 
@@ -48,6 +53,7 @@ done:
    * √ turtle shapes read from model file (Bryan)
    * √ integration with Lab framework (Bryan, Stephen)
    * √ Travis for continuous integration (Seth)
+   * √ custom UI for Climate Change model (Bryan)
  * September 2013
     * √ randomized execution order (Seth)
     * √ tick counter (Frank)
