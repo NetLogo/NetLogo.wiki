@@ -3,6 +3,10 @@
 in progress (main features):
 
  * get more models running
+  * links
+  * tasks
+  * drawing layer
+  * (a million other things)
  * improve the browser UI
  * improve performance
 
