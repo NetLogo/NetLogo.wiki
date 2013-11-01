@@ -1,45 +1,57 @@
 (“beak” refers to the web-based UI shared by [[Tortoise]] and Teletortoise)
 
-in progress (features):
+in progress (main features):
 
- * get Wolf Sheep Predation, Climate Change, and similar models running:
-   * first by working around missing features:
-     * prepare versions of the models that need fewer features (Seth, all)
-     * add any missing prims needed to make them run (Seth, all)
-     * get them running in-browser (all)
-   * then add those features back:
-     * add tick counter back in (Frank)
-     * add breeds back in (Frank)
-     * add vertical cylinder and `can-move?` back in
-     * anything else to add back in?
-     * buttons
-     * sliders, switches, plots, monitors?
+ * get more models running
+ * improve the browser UI
+ * improve performance
 
 in progress (infrastructure):
 
- * evaluate Scala-JS (Jason) (ongoing since August 2013)
+ * throw out 1st-iteration engine, replace with 2nd-iteration engine (Jason)
+ * generate JavaScript via ASTs, not strings directly (Seth)
+ * RequireJS support, no more globals (Bryan)
  * hook Tortoise up to headless.lang testing infrastructure (Seth, Jason) (ongoing since July 2013)
    * classify tests as expected to pass or not
    * runtime error handling
    * (much else)
  * refactoring compiler front end, cutting dependencies on JVM engine (Seth) (ongoing since late 2012)
- * cleanup/consolidation and stability of “beak” (Bryan) (ongoing since early 2013?)
 
 other ongoing stuff:
 
+* sliders, switches, plots, monitors?
 * improve or replace existing CoffeeScript engine code (Frank, Jason)
 * evaluate TypeScript and/or Dart (Bryan, all)
 * further “beak” improvements (Bryan)
 * continue evaluating Nashorn (Seth) (some work done; on hold for now)
 * ongoing testing of Scala 2.11 (Seth) (sporadic, ongoing)
 
+on hold:
+
+* evaluate Scala-JS (Jason) (since August 2013)
+
 done:
 
-* September 2013
+ * November 2013:
+   * √ basic links support (Frank)
+ * October 2013:
+   * √ merged two JSON serializers (Bryan)
+   * √ many more primitives implemented (Frank, Seth)
+   * √ lots more models work now: Ants, Boiling, B-Z Reaction, Climate Change, Fire, Life, Rope, Sandpile, Slime, Termites, Vants, Voting, Wolf Sheep Predation (run them all [here](http://ccl.northwestern.edu/tortoise/2013-10-25/)) (Frank, Seth)
+   * √ much faster patch rendering, faster rendering overall (Bryan)
+   * √ basic topology support (Frank, Bryan)
+   * √ basic breeds support (Frank)
+   * √ use WebJars to manage JavaScript dependencies (Bryan)
+   * √ compilation via HTTP instead of WebSockets (Bryan)
+   * √ turtle shapes read from model file (Bryan)
+   * √ integration with Lab framework (Bryan, Stephen)
+ * September 2013
     * √ randomized execution order (Seth)
     * √ tick counter (Frank)
     * √ restructuring of compiler packages (Seth)
     * √ clean up headless.lang testing infrastructure (Seth)
+    * √ speed slider (Bryan)
+    * √ beak refactoring and overall stability (Bryan)
 * August 2013
     * √ Frank Duncan hire (all)
     * √ get CI builds going on Travis (Seth)
