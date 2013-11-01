@@ -47,6 +47,7 @@ done:
    * √ compilation via HTTP instead of WebSockets (Bryan)
    * √ turtle shapes read from model file (Bryan)
    * √ integration with Lab framework (Bryan, Stephen)
+   * √ Travis for continuous integration (Seth)
  * September 2013
     * √ randomized execution order (Seth)
     * √ tick counter (Frank)
