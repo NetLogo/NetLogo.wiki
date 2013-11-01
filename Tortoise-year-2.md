@@ -21,7 +21,10 @@ in progress (infrastructure):
 
 other ongoing stuff:
 
+* drawing layer
+ * use drawing actions (from model runs work)
 * sliders, switches, plots, monitors?
+ * use plotting actions (from model runs work) for plots
 * improve or replace existing CoffeeScript engine code (Frank, Jason)
 * evaluate TypeScript and/or Dart (Bryan, all)
 * further “beak” improvements (Bryan)
