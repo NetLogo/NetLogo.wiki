@@ -12,6 +12,7 @@ You can also take a look at the already [[done stuff on Model Runs]].
  * sliders etc (live update on scrub)
  * buttons pop up and down (this one may be more of an "extra-feature" to add later; new action type?)
 * Make interface panel scrollable in the review tab
+* Switching to a different run for the same model should nonetheless stop recording.
 
 # Non-critical Bugs
 
