@@ -22,6 +22,8 @@ On your computer or mobile device, follow one of these links:
 
 In the general UI, the Climate Change model is preloaded; type `setup` and `go` in the command center to run it. You can pick a different model from the menu at the top, but most models don't work yet. You can type arbitrary commands in the command center, too, though the supported subset of the NetLogo language is still fairly small.
 
+Also of interest:  from http://li425-91.members.linode.com:9000/create-standalone you can create a standalone version of any model (assuming the primitives used are supported).
+
 ## License
 
 Tortoise is open-source software under a GPL license, just like the rest of NetLogo. ([license details](https://github.com/NetLogo/NetLogo/blob/master/LICENSE))
