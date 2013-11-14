@@ -103,12 +103,6 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Trimmed:** ___Yes___
 * **Purpose:** Creating a version of NetLogo 5.1 that is distributable through Java WebStart and includes model runs
 
-## tortoise
-* **Active:** Yes
-* **Primary Maintainers:** Seth, Josh
-* **Trimmed:** No
-* **Purpose:** Providing the ability to compile NetLogo commands to JavaScript (for the Tortoise project)
-
 ## unbundle-previews
 * **Active:** No
 * **Primary Maintainers:** Seth
