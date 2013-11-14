@@ -3,6 +3,7 @@
 in progress (main features):
 
  * get more models running
+  * general primitives and language features
   * links, tasks, drawing layer, ...
  * improve the browser UI
   * buttons, sliders, plots, ...
