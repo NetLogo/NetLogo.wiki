@@ -45,6 +45,10 @@ done:
 
  * November 2013:
    * √ basic links support (Frank)
+   * √ run CoffeeScript in Node not Rhino for faster turnaround (Seth)
+   * √ “Show NetLogo Code” button in standalone pages (Seth)
+   * √ “Powered by NetLogo” notice in standalone pages (Seth)
+   * √ Tortoise development moved out of NetLogo repo into its own repo (Seth, Jason)
  * October 2013:
    * √ merged two JSON serializers (Bryan)
    * √ many more primitives implemented (Frank, Seth)
