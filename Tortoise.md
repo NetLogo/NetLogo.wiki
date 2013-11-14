@@ -67,7 +67,7 @@ We aim to generate JavaScript code that will run in modern browsers. For testing
 
 To build Tortoise yourself, first you'll need JDK 7. Check out the Tortoise repo, then to run tests, run `./sbt` then type `test`.
 
-Or, skip the tests and just run `./tortoise.sh` to issue any commands you like to the interactive "Tortoise shell" (ha ha ha).
+Or, skip the tests and just run `./tortoise.sh` to issue any supported NetLogo commands you like to the interactive "Tortoise shell" (ha ha ha).
 
 All the source code is in `src/{main,test}/org/nlogo/tortoise` and `src/main/coffee`. The main files are `Compiler.scala` and `engine.coffee`.
 
