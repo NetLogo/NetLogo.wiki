@@ -32,13 +32,11 @@ Community participation is welcome.
 
 ## Development
 
-Work on the Tortoise compiler and engine is happening on the [tortoise branch](https://github.com/NetLogo/NetLogo/tree/tortoise) in the main NetLogo repository. The code is in the `org.nlogo.tortoise` package.
-
-There's also a [Tortoise repo](https://github.com/NetLogo/Tortoise) which at the moment is only being used to [track issues](https://github.com/NetLogo/Tortoise/issues).
+Work on the Tortoise compiler and engine is happening in the [Tortoise repository on GitHub](https://github.com/NetLogo/Tortoise), including in the [Tortoise issues tracker](https://github.com/NetLogo/Tortoise/issues).
 
 Work on the browser front end is happening on the [master branch](https://github.com/NetLogo/Teletortoise/tree/master) in the Teletortoise repository.
 
-Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel).
+Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel), and in the comment threads of issues and pull requests in the NetLogo, Tortoise, and Teletortoise repositories.
 
 Development work is partly under the umbrella of the NSF-funded [InquirySpace](http://concord.org/projects/inquiryspace) project with our partners Concord Consortium and KCP Technologies.
 
@@ -67,25 +65,23 @@ We aim to generate JavaScript code that will run in modern browsers. For testing
 
 ### Tortoise shell
 
-Tortoise isn't yet separate from the rest of NetLogo, so the build instructions are the same as NetLogo's, just on the `tortoise` branch. See [[Building]].
+To build Tortoise yourself, first you'll need JDK 7. Check out the Tortoise repo, then to run tests, run `./sbt` then type `test`.
 
-All the source code is in `headless/src/{main,test}/org/nlogo/tortoise` and `headless/src/main/coffee`. The main files are `Compiler.scala` and `engine.coffee`.
+Or, skip the tests and just run `./tortoise.sh` to issue any commands you like to the interactive "Tortoise shell" (ha ha ha).
 
-To run tests, run `./sbt` then type `headless/test-only *.tortoise.*`
+All the source code is in `src/{main,test}/org/nlogo/tortoise` and `src/main/coffee`. The main files are `Compiler.scala` and `engine.coffee`.
 
 The tests in `CompilerTests` verify that the compiler produces the expected JavaScript output.
 
 The tests in `org.nlogo.tortoise.dock.*` actually run the generated JavaScript using Rhino, run the original code in NetLogo, and verify that the results are the same both ways.
 
-You can run `bin/tortoise.sh` to interactively type NetLogo commands into Tortoise.
-
-There's a Jenkins job at http://monk2.ccl.northwestern.edu:8080/job/tortoise/ that automatically runs just the Tortoise tests (not the whole NetLogo test suite) whenever code is checked in on the `tortoise` branch.
+Travis-CI runs continuous integration for Tortoise at https://travis-ci.org/NetLogo/Tortoise. A new test run happens whenever code is checked in to the Tortoise repo.
 
 ### Tortoise in-browser
 
 On the `master` branch in the Teletortoise repo. (Tortoise and Teletortoise share the same server; they are kept separate by having different URLs. Teletortoise is at `/`, Tortoise is at `/local`.)
 
-How to run: install Play 2.2.0, then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
+How to run: install Play 2.2.1, then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
 
 ## Development status
 
