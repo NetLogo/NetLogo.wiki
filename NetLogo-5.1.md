@@ -8,7 +8,7 @@ features:
 
  * model runs / Review tab
   * ongoing work on `modelruns` branch occasionally merged onto master
- * [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki) support
+ * [Teletortoise](https://github.com/NetLogo/Galapagos/wiki) support
  * added `clear-globals` to language
 
 unfeatures:

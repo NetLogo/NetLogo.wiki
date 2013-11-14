@@ -61,7 +61,7 @@ as of July 2013
  * Tortoise and friends (Seth, Jason, Bryan):
   * [[Tortoise]]
    * [[Tortoise year 2]] (in progress)
-  * [Teletortoise](https://github.com/NetLogo/Teletortoise)
+  * [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos)
   * [InquirySpace](http://concord.org/projects/inquiryspace)
  * [[Model runs]] (Nicolas) (was: Seth)
  * ModelSim aka [[ABMPLUS Priorities]] (Jason, Corey)

@@ -4,8 +4,6 @@ To hack on NetLogo, you'll need to know the following.
 
 These instructions are for the `master` branch, which will eventually become NetLogo 5.1.  If you want to work in a 5.0.x context instead, you'll want to work on the `5.0.x` branch.
 
-If you're working on Tortoise and/or Teletortoise, that is happening on the `headless` and `tortoise` branches.
-
 ## Quick start
 
 ```text
@@ -50,7 +48,7 @@ On a Mac, Mac OS X 10.8 is required (probably; at least, no effort is going into
 
 On Linux, the build has only been tested at Northwestern using a Sun JDK, not OpenJDK.  Who knows, a recent OpenJDK version might work.
 
-Our build script expects the JDK to be in `/usr/lib/jvm/java-6-sun` (or, on `headless` and `tortoise`, something similar for Java 7). This is where the Sun JDK is normally found on Ubuntu. (The easiest way to install the Sun 6 JDK on Ubuntu is to use the script at https://github.com/flexiondotorg/oab-java6. After running the script, run `sudo apt-get install sun-java6-jdk`.)
+Our build script expects the JDK to be in `/usr/lib/jvm/java-6-sun` (or, on `headless`, something similar for Java 7). This is where the Sun JDK is normally found on Ubuntu. (The easiest way to install the Sun 6 JDK on Ubuntu is to use the script at https://github.com/flexiondotorg/oab-java6. After running the script, run `sudo apt-get install sun-java6-jdk`.)
 
 If don't already have the right JDK in the right location, you can either:
 
@@ -66,7 +64,7 @@ Another issue that you will likely face on Linux is the need for QTJava.jar in o
 
 ### Tools
 
-You'll need a Java 6 JDK (unless you're working on `headless` or `tortoise`, where you'll need a Java 7 JDK instead), a Git client, and GNU Make (some extension builds on at least some branches may still use it).
+You'll need a Java 6 JDK (unless you're working on `headless`, where you'll need a Java 7 JDK instead), a Git client, and GNU Make (some extension builds on at least some branches may still use it).
 
 You don't need to install Scala or SBT.  The build will pull them down for you and use them, without needing to have them installed systemwide.
 
@@ -74,15 +72,15 @@ You don't need to install Scala or SBT.  The build will pull them down for you a
 
 On `5.0.x` and `master`, we support Java 6 and up for our users. Developers must run SBT on Java 6, not Java 7.
 
-On `headless` and `tortoise`, everything is Java 7.
+On `headless`, everything is Java 7.
 
 ## Scala version
 
 As of July 2013:
 
 * the `5.0.x` branch uses Scala 2.9.2 (and will likely always remain on 2.9.x)
-* the `master` branch uses Scala 2.10.2 (but might move to 2.11 eventually)
-* the `headless` and `tortoise` branches use Scala 2.10.2 right now, but will very likely move to 2.11
+* the `master` branch uses Scala 2.10.3 (but might move to 2.11 eventually)
+* the `headless` branch uses Scala 2.10.3 right now, but will very likely move to 2.11
 
 If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
 
@@ -90,7 +88,7 @@ There is an experimental `scala-2.11` branch, branched off `headless`.
 
 ## About the build
 
-Our main build tool is SBT (Simple Build Tool) version 0.12.  (As of July 2013, we have an experimental `sbt-0.13` branch, which some of our branches might move to.)  (Some of the extensions still have Makefiles instead, though.)  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).
+Our main build tool is SBT (Simple Build Tool) version 0.12 (`5.0.x` branch) or 0.13 (other branches).  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).  Note that some extensions still have Makefiles instead of SBT builds.
 
 You should run `./sbt all` once to get started.  Running `./nightly.sh` (or `./nightly.sh --noclean`) runs `sbt all` and also runs our automated tests.
 

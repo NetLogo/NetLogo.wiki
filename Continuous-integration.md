@@ -22,7 +22,7 @@ Build results can be viewed by anyone. (Authentication to change settings, other
 
 ### Compatibility
 
-Currently Travis offers Oracle Java 7 and OpenJDK 6 and 7, but doesn't offer Oracle Java 6, so we're currently only able to build the `headless` branches (and branches branched off it, like `tortoise`).
+Currently Travis offers Oracle Java 7 and OpenJDK 6 and 7, but doesn't offer Oracle Java 6, so we're currently only able to build the `headless` branch.
 
 ## Jenkins details
 

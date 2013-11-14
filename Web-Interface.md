@@ -1,6 +1,6 @@
 ## Status
 
-(this page and project are obsolete as they have been subsumed into [Teletortoise](https://github.com/NetLogo/Teletortoise))
+(this page and project are obsolete as they have been subsumed into [Galapagos](https://github.com/NetLogo/Galapagos))
 
 ## Description
 

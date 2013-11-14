@@ -143,7 +143,7 @@ This first version of Tortoise works on both desktop browsers and iOS-based mobi
 ## Run them yourself online
 
  * Tortoise: https://github.com/NetLogo/NetLogo/wiki/Tortoise
- * Teletortoise: https://github.com/NetLogo/Teletortoise/wiki
+ * Teletortoise: https://github.com/NetLogo/Galapagos/wiki
 
 Just look for a big green "Go" buttons on each page.
 

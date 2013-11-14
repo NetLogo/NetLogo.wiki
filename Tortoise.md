@@ -4,7 +4,7 @@ Tortoise seeks to replace the NetLogo applet, since applets don't work on mobile
 
 Work on Tortoise is still in its early stages. This will take a while.
 
-See also [Teletortoise](https://github.com/NetLogo/Teletortoise/wiki).
+See also [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos/wiki).
 
 ## Try it
 
@@ -34,9 +34,9 @@ Community participation is welcome.
 
 Work on the Tortoise compiler and engine is happening in the [Tortoise repository on GitHub](https://github.com/NetLogo/Tortoise), including in the [Tortoise issues tracker](https://github.com/NetLogo/Tortoise/issues).
 
-Work on the browser front end is happening on the [master branch](https://github.com/NetLogo/Teletortoise/tree/master) in the Teletortoise repository.
+Work on the browser front end is happening on the [master branch](https://github.com/NetLogo/Galapagos/tree/master) in the Galapagos repository.
 
-Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel), and in the comment threads of issues and pull requests in the NetLogo, Tortoise, and Teletortoise repositories.
+Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel), and in the comment threads of issues and pull requests in the NetLogo, Tortoise, and Galapagos repositories.
 
 Development work is partly under the umbrella of the NSF-funded [InquirySpace](http://concord.org/projects/inquiryspace) project with our partners Concord Consortium and KCP Technologies.
 
@@ -79,7 +79,7 @@ Travis-CI runs continuous integration for Tortoise at https://travis-ci.org/NetL
 
 ### Tortoise in-browser
 
-On the `master` branch in the Teletortoise repo. (Tortoise and Teletortoise share the same server; they are kept separate by having different URLs. Teletortoise is at `/`, Tortoise is at `/local`.)
+On the `master` branch in the Galapagos repo. (Tortoise and Teletortoise share the same server; they are kept separate by having different URLs. Teletortoise is at `/`, Tortoise is at `/local`.)
 
 How to run: install Play 2.2.1, then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
 
