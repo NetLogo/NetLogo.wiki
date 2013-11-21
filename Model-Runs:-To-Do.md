@@ -7,6 +7,7 @@ You can also take a look at the already [[done stuff on Model Runs]].
 * document in User Manual (including important known issues)
 * live update of additional widget types:
  * output area
+ * input box (this one is tricky - might be postponed)
 * Switching to a different run for the same model should nonetheless stop recording.
 * Regression: using the review tab somehow makes the model dirty
 
@@ -15,7 +16,7 @@ You can also take a look at the already [[done stuff on Model Runs]].
 * Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
 * If you switch between two runs from the same model, you keep your position in the run. If it's different models, you don't.
 * Z-Order of widgets.
-    * Overlapping widgets currently don't play well with model runs. An example is the Party model, where some monitors are on top of plots. The general solution should involve respecting the z-order of widgets from the model and may require non trivial changes to the review tab's painting code: in the monitor's case, only the value textbox is currently repainted, and widgets other than plots are never repainted. This is probably an issue that should be pushed back until after we have all the widgets updating.
+    * This is mostly fixed. The only lingering issue is that widgets overlapping with a plot get erased by the plot canvas when the latter is moused over.
 
 # New Features - for sure
 
