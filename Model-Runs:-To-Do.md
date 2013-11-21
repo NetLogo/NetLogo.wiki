@@ -15,8 +15,6 @@ You can also take a look at the already [[done stuff on Model Runs]].
 
 * Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
 * If you switch between two runs from the same model, you keep your position in the run. If it's different models, you don't.
-* Z-Order of widgets.
-    * This is mostly fixed. The only lingering issue is that widgets overlapping with a plot get erased by the plot canvas when the latter is moused over.
 
 # New Features - for sure
 
