@@ -1,3 +1,4 @@
+* ✓ Z-Order of widgets.
 * ✓ Make interface panel scrollable in the review tab
 * ✓ Live update of switches, choosers and sliders.
 * ✓ Deal with zooming issues
