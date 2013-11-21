@@ -1,3 +1,4 @@
+* ✓ Output box mirroring.
 * ✓ Z-Order of widgets.
 * ✓ Make interface panel scrollable in the review tab
 * ✓ Live update of switches, choosers and sliders.
