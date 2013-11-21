@@ -5,14 +5,10 @@ You can also take a look at the already [[done stuff on Model Runs]].
 # Things Needed for a Minimally Usable Release
 
 * document in User Manual (including important known issues)
-* Deal with zooming issues:
- * It currently doesn't play well with display in the review tab...
 * live update of additional widget types:
  * output area
- * sliders etc (live update on scrub)
- * buttons pop up and down (this one may be more of an "extra-feature" to add later; new action type?)
-* Make interface panel scrollable in the review tab
 * Switching to a different run for the same model should nonetheless stop recording.
+* Regression: using the review tab somehow makes the model dirty
 
 # Non-critical Bugs
 
