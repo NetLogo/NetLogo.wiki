@@ -1,4 +1,6 @@
-
+* ✓ Make interface panel scrollable in the review tab
+* ✓ Live update of switches, choosers and sliders.
+* ✓ Deal with zooming issues
 * ✓ Interaction with BehaviorSpace: until (if ever) model runs play well with BehaviorSpace, using the latter should turn off recording.
 * ✓ Fixed: When offering to save changes before switching to a different model, either respect 'Cancel' or don't offer it. Before, it told you that you are going to loose your changes and offers Yes, No, Cancel. Cancel did the same as No. Obviously not a good thing.
 * ✓ Plotting
