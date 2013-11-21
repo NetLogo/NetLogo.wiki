@@ -5,9 +5,6 @@ You can also take a look at the already [[done stuff on Model Runs]].
 # Things Needed for a Minimally Usable Release
 
 * document in User Manual (including important known issues)
-* live update of additional widget types:
- * output area
- * input box (this one is tricky - might be postponed)
 * Switching to a different run for the same model should nonetheless stop recording.
 * Regression: using the review tab somehow makes the model dirty
 
@@ -27,6 +24,8 @@ You can also take a look at the already [[done stuff on Model Runs]].
   * add `run:add-annotation` primitive? (See: https://groups.google.com/forum/#!topic/netlogo-devel/0nPk6G8siMs)
 * world size & patch size (live update on scrub) (Does this make sense, or is a new run started when world is resized?)
 * command center (i.e, capture the inputs/outputs from the Command Center; "command center history" tab in review tab; maybe new type of Actions)
+* Mirror input box widget
+  * This one is tricky because the painting code is tangled with user interactions and the fact that there may be different kinds of inputs makes it even harder. Also, it's almost unused in the model library.
 
 # New Features - maybe one day
 
