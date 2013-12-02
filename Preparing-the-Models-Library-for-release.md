@@ -157,7 +157,7 @@ It finds models with the following problems:
 
 ### `spellcheckmodels.scala`
 
-Finds spelling mistakes in models. You can make false positives go away by adding words to `dist/modelwords.txt`.
+Finds spelling mistakes in models. You can make false positives go away by adding words to `dist/modelwords.txt`. Note that the script will catch some false positives that are due to the fact that a `\n` immediately precedes a well spelled word. In this case, the script will report `nword` as a mistake. It would be nice if this was fixed eventually, but so far, we've dealt with cases like this by adding `nword` to `dist/modelwords.txt`.
 
 **If you have made any changes to the models after running the scripts, be sure to commit those.**
 
