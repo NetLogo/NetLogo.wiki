@@ -139,10 +139,6 @@ Checks if any models have too-long first paragraphs of info tabs.
 
 Checks if any models have tabs characters in them.
 
-### `./models/bin/findbadinfoheaders.scala`
-
-Checks if any models have nonstandard info tab headers.
-
 ### `./models/bin/findbadinterfaces.scala`
 
 Checks if any models have malformed interface tab sections.
