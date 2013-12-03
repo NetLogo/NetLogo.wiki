@@ -18,7 +18,9 @@ We don't currently have a CI solution in places for the `5.0.x` and `master` bra
 
 ## Travis details
 
-Travis builds all JDK7-compatible branches in the NetLogo repository automatically, as soon as you push the branch to GitHub. (Feel free to use this to test experimental changes before merging them onto a shared branch, or before submitting a pull request.)
+Travis builds all JDK7-compatible branches in the NetLogo repository automatically, as soon as you push the branch to GitHub. Feel free to use this to test experimental changes before merging them onto a shared branch, or before submitting a pull request.
+
+Travis results for pull requests are automatically added to the pull request's page as soon as they are ready.
 
 There's a [command line client](https://github.com/travis-ci/travis) in addition to the web interface. Useful commands include `travis branches` and `travis logs`.
 
