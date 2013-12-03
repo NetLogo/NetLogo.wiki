@@ -45,6 +45,8 @@ on hold:
 done:
 
  * November 2013:
+   * √ refactored Tortoise compiler produces cleaner JavaScript (Seth)
+   * √ basic support for running language tests (Seth)
    * √ basic links support (Frank)
    * √ run CoffeeScript in Node not Rhino for faster turnaround (Seth)
    * √ “Show NetLogo Code” button in standalone pages (Seth)
