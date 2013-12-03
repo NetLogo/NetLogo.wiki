@@ -79,6 +79,14 @@ Allows the interchange of data with R and the call of R functions from NetLogo.
 
  * [info/downloads](http://netlogo-r-ext.berlios.de/) (for NetLogo 5.0, 4.1, and 4.0)
 
+### BMPSprites
+
+_by Thomas Dickerson_
+
+Exposes tools for loading and working with rasterized sprite sheets. Supports scaling, "chromakey"-style tinting to make select regions match turtle colors, and flipping of sprites.
+
+* [info/downloads](https://github.com/elfprince13/NLBitmapSprites) (for NetLogo 5.0)
+
 ### Graphics
 
 _by J. McKenzie Alexander_
