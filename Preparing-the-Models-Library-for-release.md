@@ -7,11 +7,11 @@ We are going to start from scratch, only assuming that you have a Unix terminal 
 First, let's get a copy of NetLogo from GitHub:
 
 ```
-git clone -b 5.0.x git@github.com:NetLogo/NetLogo.git nl.5.0.x
+git clone -b 5.0.x https://github.com/NetLogo/NetLogo.git nl.5.0.x
 cd nl.5.0.x
 ```
 
-Don't forget the `-b 5.0.x` part. This will tell git to get the `5.0.x` branch. If you just `git clone git@...`, it will get the `master` branch, which is not what we want (though you could also just `git checkout 5.0.x` afterwards).
+Don't forget the `-b 5.0.x` part. This will tell git to get the `5.0.x` branch. If you just `git clone https://...`, it will get the `master` branch, which is not what we want (though you could also just `git checkout 5.0.x` afterwards).
 
 At this point, your `models` directory will be created, but empty. To download the content from the models repo, do:
 
@@ -33,26 +33,17 @@ Now since we are going to presumably update some models, we need to make sure th
 
 ```
 cd models
-git config -l
+git remote show origin
 ```
 
-You will notice the following line:
+You should see the following lines in the output:
 
 ```
-remote.origin.url=git://github.com:/NetLogo/models.git
+  Fetch URL: https://github.com/NetLogo/NetLogo.git
+  Push  URL: https://github.com/NetLogo/NetLogo.git
 ```
 
-This is a read-only link. If you try to push anything, the remote will just hangup. You can change it to a write-access link by doing:
-
-```
-git remote set-url origin git@github.com:/NetLogo/models.git
-```
-
-**Make sure you are in the `models` directory when you do that: you do not want to change the remote for the main repo!**
-
-You can check if the command was successful by running `git config -l` again and see that the url is changed. Assuming you haven't committed anything in the meantime, you can also try `git push` and it will tell you: `Everything up-to-date`.
-
-Note that all of this is useless if you don't have an GitHub account with write access to this repo. Your SSH keys also need to be configured correctly. Someone from the dev team should be able to help you if that is not the case.
+Note that all of this is useless if you don't have an GitHub account with write access to this repo. Someone from the devel team should be able to help you if that is not the case.
 
 Now one last thing before we can start updating models. If you do:
 
@@ -67,7 +58,7 @@ It should tell you:
   master
 ```
 
-We're not on a branch! The reason for this is related to the way git submodules work. A submodule doesn't point to a branch: it points to a particular commit. So your git head is currently at whichever commit the NetLogo `5.0.x` branch points to. This is fine if you plan to leave the model library alone, but that is not our case. We need to be on the models' `master` branch:
+We're not on a branch! The reason for this is related to the way git submodules work. A submodule doesn't point to a branch: it points to a particular commit. So your git head is currently at whichever commit the NetLogo `5.0.x` branch points the submodule to. This is fine if you plan to leave the model library alone, but that is not our case. We need to be on the models' `master` branch:
 
 ```
 git checkout master
@@ -81,7 +72,7 @@ If you have made it this far without being too confused, we are actually ready t
 
 This is the step where you actually update the models library. You may add brand new models, overwrite existing ones with new versions or just move some files around.
 
-If a model was promoted form under development, you should remove it from the `NetLogo under development models` folder in Dropbox at the same time.
+If a model was promoted from under development, you should remove it from the `NetLogo under development models` folder in Dropbox at the same time.
 
 If you are thorough, you will do a separate git commit for each model that you update. If you are lazy, you can do just one commit at the end, but making separate commits makes it easier to rollback one if you made a mistake.
 
