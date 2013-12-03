@@ -12,12 +12,8 @@ in progress (main features):
 in progress (infrastructure):
 
  * throw out 1st-iteration engine, replace with 2nd-iteration engine (Jason)
- * generate JavaScript via ASTs, not strings directly (Seth)
  * RequireJS support, no more globals (Bryan)
- * hook Tortoise up to headless.lang testing infrastructure (Seth, Jason) (ongoing since July 2013)
-   * classify tests as expected to pass or not
-   * runtime error handling
-   * (much else)
+ * further testing infrastructure improvements (all)
  * refactoring compiler front end, cutting dependencies on JVM engine (Seth) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
  * web hosting? (Jason)
 
@@ -52,6 +48,7 @@ done:
    * √ “Show NetLogo Code” button in standalone pages (Seth)
    * √ “Powered by NetLogo” notice in standalone pages (Seth)
    * √ Tortoise development moved out of NetLogo repo into its own repo (Seth, Jason)
+   * √ pilot project for JavaScript generation via ASTs tried, set aside (Seth)
  * October 2013:
    * √ merged two JSON serializers (Bryan)
    * √ many more primitives implemented (Frank, Seth)
