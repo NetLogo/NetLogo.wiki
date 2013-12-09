@@ -344,6 +344,12 @@ You'll need to run your extension's main JAR, and any supporting JARs too, throu
 
 If you have any required supporting JARs, you'll need to override the `additionalJars` method on ExtensionManager to return a list of their names.  (see e.g. https://github.com/NetLogo/GIS-Extension/blob/master/src/org/myworldgis/netlogo/GISExtension.java#L189-200)
 
+If you are with comfortable with [building NetLogo](https://github.com/NetLogo/NetLogo/wiki/Building) yourself, you can also experiment with adding stuff to the `project/proguard/lite.txt` file to change what is included in `NetLogoLite.jar` (see the [ProGuard documentation](http://proguard.sourceforge.net/#manual/usage.html)). We are trying to keep the size of that JAR as small as possible, but open to the idea of adding stuff that really should be there.
+
+For debugging applets, the [Java Console](http://docs.oracle.com/javase/7/docs/technotes/guides/deployment/deployment-guide/console.html) can be very useful: it will allow you to see exceptions that are raised by your code (`java.lang.NoSuchMethodError` exceptions are usually a sign of trying to use something that was stripped away by ProGuard).
+
+##### Extensions written in Scala
+
 If your extension is written in Scala, you may not be able to compile against the applet JAR, because we use ProGuard to strip ScalaSig attributes from that JAR, to save space. What this typically causes to fail is implicit conversions, such as the ones in `ScalaConversions` and `LogoList`, since the fact that a method is implicit is stored in the ScalaSig attribute. If you hit this problem, either compile against the regular JAR instead, or explicitly call the implicit methods by name.
 
 Even if you extension _does_ compile, it might still fail at runtime. One reason for that is because ProGuard also strips away parts of the Scala library that NetLogo does not use, but when you compile your extension, you compile it against the full Scala library, so you get no compile-time errors.
@@ -357,10 +363,6 @@ This one can usually be replaced by something like:
 object y extends X { def someNewMethod = () }
 ```
 You might also find other patterns like this. Again, if that is the case, let us know.
-
-If you are with comfortable with [building NetLogo](https://github.com/NetLogo/NetLogo/wiki/Building) yourself, you can also experiment with adding stuff to the `project/proguard/lite.txt` file to change what is included in `NetLogoLite.jar` (see the [ProGuard documentation](http://proguard.sourceforge.net/#manual/usage.html)). We are trying to keep the size of that JAR as small as possible, but open to the idea of adding stuff that really should be there.
-
-For debugging applets, the [Java Console](http://docs.oracle.com/javase/7/docs/technotes/guides/deployment/deployment-guide/console.html) can be very useful: it will allow you to see exceptions that are raised by your code (`java.lang.NoSuchMethodError` exceptions are usually a sign of trying to use something that was stripped away by ProGuard).
 
 #### Documenting your extension
 
