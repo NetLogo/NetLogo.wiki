@@ -1,3 +1,17 @@
+# General Architecture
+
+In order to allow the replay of a whole model run, we needed to find a way of recording it that would allow reconstructing the visible state of the run at any point in time, while keeping memory and speed requirements inside a reasonable range.
+
+Two different approaches were used to achieve that: “diffing” and “event sourcing”.
+
+By “diffing,” we mean the computing of differences from one state to another. This approach is used to record changes in the visible state of turtles, links, patches, observer, world and the monitor widgets. Those changes are modeled as “births,” “deaths,” and “updates.” The state of the simulation is only scanned for differences when display updates are requested. Those differences are then serialized in memory in a compact custom binary format. The main advantage of this method was that it could be implemented with minimal changes to the core NetLogo engine.
+
+Changes to plots and to the drawing layer, on the other hand, are handled by a separate technique known as “event sourcing.” Whenever something affecting a plot or the drawing layers happens in a simulation, an “action” object describing this change is generated. These objects are stored in “action buffers” and grabbed besides the computed differences when a display update is requested.
+
+Event sourcing has one significant advantage over diffing: it does not require scanning the whole state of the model to detect changes. Implementing it, however, required significant modifications to the subsystems involved. Both plotting and drawing are fairly well isolated subsystems and, as such, good test cases for implementing event sourcing. These implementations having been successful, the option of eventually extending the event sourcing model to other things (e.g., command center i/o?) is on the table.
+
+# About the code itself
+
 The code is in two new packages:
 
  * `org.nlogo.mirror` (headless)
