@@ -19,7 +19,7 @@ You can also take a look at the already [[done stuff on Model Runs]].
   * record the effect of follow, ride, etc. and use it in replay (maybe new kind of Action?)
   * add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
 * Expose full API for building potential extension
-  * add `run:add-annotation` primitive? (See: https://groups.google.com/forum/#!topic/netlogo-devel/0nPk6G8siMs)
+  * there already exists a crude extension with the `runs:add-annotation` primitive: https://github.com/NetLogo/Runs-Extension
 * world size & patch size (live update on scrub) (Does this make sense, or is a new run started when world is resized?)
 * command center (i.e, capture the inputs/outputs from the Command Center; "command center history" tab in review tab; maybe new type of Actions)
 * Mirror input box widget
