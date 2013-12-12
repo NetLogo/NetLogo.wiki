@@ -5,10 +5,6 @@ You can also take a look at the already [[done stuff on Model Runs]].
 # Things Needed for a Minimally Usable Release
 
 * document in User Manual (including important known issues)
-* Switching to a different run for the same model should nonetheless stop recording.
-* Regression: using the review tab somehow makes the model dirty
-* refresh run list after rename
-* bring back numbers in parenthesis for duplicate run names
 
 # Non-critical Bugs
 
