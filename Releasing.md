@@ -248,19 +248,20 @@ on `ccl.northwestern.edu`:
   cd ..
   rm 5.0  # remove symbolic link -- check first
   ln -s 5.0.9 5.0
-  # `grep -R` for files referencing the previous version of NetLogo and bump there where appropriate
-  # However, don't blindly delete occurrences of the previous version number;
-  # some (such as in `oldversions.html`) are to coexist with the new version number
-  # make sure the Models Library and Community Models pages
-  # hand update models/index.cgi with "Added on ..."
-  # files that probably have an old version number
-  # faq.html, behaviorspace.html , hubnet.html,
-  # models/model.cgi and models/community/model.cgi
-  # in models/community/model.cgi make sure to add or
-  # update the case that sets the most up to
-  # to date version of each release (i.e. 3.0 -> 3.0.2). 
-  # There's probably a  better way to do this, if so, do it!
 ```
+
+`grep -R` (or, better yet, `git grep`) for files referencing the previous version of NetLogo and bump there where appropriate.  However, don't blindly delete occurrences of the previous version number; some (such as in `oldversions.html`) are to coexist with the new version number.  Make sure the Models Library and Community Models pages are correct.  Hand-update models/index.cgi with "Added on ...".
+
+Files that probably have an old version number
+  * faq.html
+  * behaviorspace.html
+  * hubnet.html
+  * models/model.cgi
+  * models/community/model.cgi
+
+In `models/community/model.cgi`, make sure to add or update the case that sets the most up-to-date version of each release (i.e. 3.0 -> 3.0.2).
+
+There's probably a better way to do this stuff.  If so, do it!
 
 ## Announcing
 
