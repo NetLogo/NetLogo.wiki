@@ -2,6 +2,32 @@ For less detail, see the [condensed version history](http://ccl.northwestern.edu
 
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.0/docs/transition.html).
 
+## NetLogo 5.0.5
+
+December 20, 2013 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=16&state=closed)
+
+ * bug: "Upload Model to Modeling Commons" Window Is Strangely Resizable ([#304](https://github.com/NetLogo/NetLogo/issues/304))
+ * bug: Modeling Commons Login Window Persists When Cancelled After Logout ([#305](https://github.com/NetLogo/NetLogo/issues/305))
+ * bug: bug: `myself` fails with exception if there is no asking agent (e.g. in agent monitor or command center) ([#323](https://github.com/NetLogo/NetLogo/issues/323))
+ * bug: performance bug: `sentence` is much slower than it could be when one input is very short ([#407](https://github.com/NetLogo/NetLogo/issues/407))
+ * bug: incorrect error position handling for literal lists ([#417](https://github.com/NetLogo/NetLogo/issues/417))
+ * bug: 5.0.5-RC1 not loading window size properly  ([#485](https://github.com/NetLogo/NetLogo/issues/485))
+ * bug: Link Shape editors shows 3 full lines when editing default shape ([#516](https://github.com/NetLogo/NetLogo/issues/516))
+ * bug: Left and right lines reversed in the link shape editor ([#518](https://github.com/NetLogo/NetLogo/issues/518))
+ * bug, models: Missing images for "Bug Hunters Camouflage" under "BEAGLE Evolution\HubNet Activities" ([#308](https://github.com/NetLogo/NetLogo/issues/308))
+ * bug, models: Particles wrongly collide with dark particles in Connected Chemistry Atmosphere ([#432](https://github.com/NetLogo/NetLogo/issues/432))
+ * doc: Modeling Commons doc missing from PDF version of User Manual ([#291](https://github.com/NetLogo/NetLogo/issues/291))
+ * doc: agentset primitives documentation not in alphabetical order ([#333](https://github.com/NetLogo/NetLogo/issues/333))
+ * doc: Documentation Suggests Code That Causes Error on Windows ([#339](https://github.com/NetLogo/NetLogo/issues/339))
+ * doc: confusion in User Manual about what globals `clear-all` clears ([#360](https://github.com/NetLogo/NetLogo/issues/360))
+ * enhancement: nightly.sh does not work on fresh repo (missing QTJava.jar) ([#72](https://github.com/NetLogo/NetLogo/issues/72))
+ * enhancement: GUI: each tab should zoom independently, instead of all zooming together ([#311](https://github.com/NetLogo/NetLogo/issues/311))
+ * enhancement: HubNet View Mirroring Should Be Enabled by Default ([#314](https://github.com/NetLogo/NetLogo/issues/314))
+ * enhancement: when extension not found, offer to take user to extension downloads page ([#328](https://github.com/NetLogo/NetLogo/issues/328))
+ * enhancement: java.lang.ClassCastException on create-links-with n-of 1 neighbors ([#338](https://github.com/NetLogo/NetLogo/issues/338))
+ * enhancement: Publish breed agent set changes for use by the NW extension ([#399](https://github.com/NetLogo/NetLogo/issues/399))
+ * models: models library changes for 5.0.5 ([#316](https://github.com/NetLogo/NetLogo/issues/316))
+
 ## NetLogo 5.0.4
 
 March 19, 2013 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=15&state=closed)
