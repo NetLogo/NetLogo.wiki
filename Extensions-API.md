@@ -402,4 +402,4 @@ Finally, download Git from http://git-scm.com/download/win, and add the director
 
 You are now prepared to build the extension. Open the Command Prompt (search for "cmd" in the Start Menu). Enter the command "cd [directory]" to navigate to the extension (for example, "cd C:\GoGo Extension"). Then enter "sbt package." Your code should compile at this time. If there are errors in your code, the command prompt will output error messages.
 
-You should end up with a .jar file in the extension directory. Copy this .jar file to the appropriate directory in Netlogo (e.g. C:\Program Files (x86)\NetLogo 5.0.1\extensions\gogo). The next time you run NetLogo, you should have the new version of the extension.
+You should end up with a .jar file in the extension directory. Copy this .jar file to the appropriate directory in NetLogo (e.g. C:\Program Files (x86)\NetLogo 5.0.5\extensions\gogo). The next time you run NetLogo, you should have the new version of the extension.

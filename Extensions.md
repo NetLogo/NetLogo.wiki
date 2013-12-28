@@ -209,7 +209,7 @@ Extension for accessing [Matlab](http://www.mathworks.com/products/matlab/) from
 
 _by Eyal Ofeck, Sharona T. Levy , Orly Lahav_
 
-The soundx extension enables playing audio files concurrently. It also enables control of gain and pan. This ability can enrich a model with very nice sound effects, having full control of the stereo 'location'(left <-> right) of the sound and its volume which could give the user the feeling of depth or distance within the Netlogo spatial.
+The soundx extension enables playing audio files concurrently. It also enables control of gain and pan. This ability can enrich a model with very nice sound effects, having full control of the stereo 'location'(left <-> right) of the sound and its volume which could give the user the feeling of depth or distance within the NetLogo spatial.
 
 * [info/downloads](https://github.com/eyalof/soundx-files) (for NetLogo 5.0)
 
@@ -250,7 +250,7 @@ The extension currently allows for 2 different types of sound generation, simple
 
 _by Simon Lynch_
 
-Enables Netlogo agents to send messages to/from other NetLogo agents.
+Enables NetLogo agents to send messages to/from other NetLogo agents.
 
 The download contains:
 
@@ -295,7 +295,7 @@ This extension for accessing MySQL databases can execute SQL commands such as se
 
 _by Adam MacKenzie_
 
-Includes all of the core Netlogo probability distributions, as well as Negative Binomial and Beta distributions.
+Includes all of the core NetLogo probability distributions, as well as Negative Binomial and Beta distributions.
 
 Broadens the scope of Dr. O'Sullivan's "Multiple Random Number Generator".
 
