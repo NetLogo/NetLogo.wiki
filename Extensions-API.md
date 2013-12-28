@@ -206,7 +206,7 @@ observer: [0 1 2 3 4]
 
 Now let's rewrite the extension in Scala.
 
-If you are using Scala, you'll need to make sure you are using Scala 2.9.1.  (NetLogo 5.0 and 5.0.1 use 2.9.1; master uses 2.9.2.  2.9.1 and 2.9.2 are source and binary compatible, so it shouldn't matter which you're using.)
+If you are using Scala, you'll need to make sure you are using Scala 2.9.  (2.9.1, 2.9.2, and 2.9.3 are all acceptable.)  Other versions such as 2.10 will not work.
 
 #### 1. Create extension folder
 
