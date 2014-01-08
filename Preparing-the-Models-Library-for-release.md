@@ -294,7 +294,7 @@ Since you are just testing, you can answer <kbd>N</kbd> to all of those.
 
 It is also possible that you get warned that:
 
-```
+```text
 Mathematica-Link/JLink.jar missing. copy it from a Mathematica installation (or the 4.1 branch, if you're a CCL'er)
 (it's needed to compile the link, but we don't have a license to distribute it)
 ```
