@@ -78,45 +78,6 @@ You should do a separate git commit for every change that you make, and every co
 
 You don't have to push everything to GitHub just yet. You can do that just before updating the submodule pointer in the main repo.
 
-## Resave models in the library with the latest NetLogo version
-
-This step requires that the NetLogo version you just cloned be identified as the version we are about to release, not as the previous one. You can check that by running NetLogo (`nl$ ./sbt run`) and looking at the **About** item in the **Help** menu. If the version number is not updated yet, ask someone from the dev team.
-
-The original motivation for this step was that the version number saved in the model file appears on the [Modeling Commons](http://modelingcommons.org) website and it looked weird to have most model from the NetLogo Model Library appear to have been saved with various older earlier versions of NetLogo.
-
-This step is handled by a `ModelResaver` object in the `org.nlogo.tools` package. To run it, fire up sbt:
-
-```text
-nl$ ./sbt
-```
-
-This will take you to the sbt command prompt, indicated by a `>`. Now run the `ModelResaver`:
-
-```text
-> test:run-main org.nlogo.tools.ModelResaver
-```
-
-It opens and saves all models in the library, excluding 3D and HubNet models.
-(3D and HubNet are excluded because they are not on the Modeling Commons, but if someone
-wants to bother adding support for those models in this script, it would be a good thing.)
-
-The `ModelResaver` fires up the NetLogo GUI because headless NetLogo has no saving facility.
-
-It's possible that you see some error message during the process (e.g., "MIDI is not available") but those should not interfere with the process. If some models truly fail, you should get a list of `FAILED MODELS:` at the end.
-
-Assuming the model repo was clean when you started (it should be), you can check what the script actually did to your model files by going back to the `models` repo and running:
-
-```text
-nl/models$ git diff
-```
-
-If all looks well, just commit everything:
-
-```text
-nl/models$ git add -A
-nl/models$ git commit -m "update model version numbers"
-```
-
 ## Run the various checking scripts in the `models/bin` directory
 
 Those scripts are meant to find potential problems with models.
@@ -199,31 +160,65 @@ If you find a model (among those you modified or added) that does not have a sui
 
 A final step: if there are new models that will have automatically generated previews (whether you have tweaked the preview commands or not), you need to add the `.png` files to `models/.gitignore`, so that they _don't_ get saved in the repo. If you go to the `models` directory and do `git status`, you'll see those that git would be adding: just copy the paths of those that should not be there to `.gitignore`. If you re-run `git status` after that, they should not appear anymore.
 
+## Resave models in the library with the latest NetLogo version
+
+This step requires that the NetLogo version you just cloned be identified as the version we are about to release, not as the previous one. You can check that by running NetLogo (`nl$ ./sbt run`) and looking at the **About** item in the **Help** menu. If the version number is not updated yet, ask someone from the dev team.
+
+The original motivation for this step was that the version number saved in the model file appears on the [Modeling Commons](http://modelingcommons.org) website and it looked weird to have most model from the NetLogo Model Library appear to have been saved with various older earlier versions of NetLogo.
+
+This step is handled by a `ModelResaver` object in the `org.nlogo.tools` package. To run it, fire up sbt:
+
+```text
+nl$ ./sbt
+```
+
+This will take you to the sbt command prompt, indicated by a `>`. Now run the `ModelResaver`:
+
+```text
+> test:run-main org.nlogo.tools.ModelResaver
+```
+
+It opens and saves all models in the library, excluding 3D and HubNet models.
+(3D and HubNet are excluded because they are not on the Modeling Commons, but if someone
+wants to bother adding support for those models in this script, it would be a good thing.)
+
+The `ModelResaver` fires up the NetLogo GUI because headless NetLogo has no saving facility.
+
+It's possible that you see some error message during the process (e.g., "MIDI is not available") but those should not interfere with the process. If some models truly fail, you should get a list of `FAILED MODELS:` at the end.
+
+Assuming the model repo was clean when you started (it should be), you can check what the script actually did to your model files by going back to the `models` repo and running:
+
+```text
+nl/models$ git diff
+```
+
+If all looks well, just commit everything:
+
+```text
+nl/models$ git add -A
+nl/models$ git commit -m "update model version numbers"
+```
+
+Resaving all the models like that with require regenerating all the model checksums, which is the next step in the process anyway.
+
 ## Update the models checksums
 
-You can also find a bit of info about checksums in the **Model checksums** section of [[Unofficial features]]. Actually, you should read that before you go on. Checksums are built by running a models' preview commands and taking the SHA hashes of the resulting world (via `export-world`) and view image. All models that were changed need to have their checksums updated.
+You can also find a bit of info about checksums in the **Model checksums** section of [[Unofficial features]]. Actually, you should read that before you go on. Checksums are built by running a models' preview commands and taking the SHA hashes of the resulting world (via `export-world`) and view image. All models that were changed need to have their checksums updated, and since we updated version numbers in models in the previous step, that's all of them.
 
-If lots of models have changed, it may be simpler to just regenerate all checksums. From the main repo, you can do:
-```
-./sbt all-checksums
+From the main repo, do:
+
+```text
+nl$ ./sbt all-checksums
 ```
 Note, however that `all-checksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (you can `echo "" > test/checksums.txt`) and let `all-checksums` regenerate the whole thing.
 
-If you've only changed a couple, it may be quicker to do it piecemeal. Doing it from the **sbt** prompt will make dealing with spaces in model names easier:
-
-```
-./sbt
-> checksum "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"
-```
-(In this case, you **will** need to delete the old checksums manually from `checksums.txt` for models that have moved.)
-
 **sbt** takes care of updating `test/checksums.txt`. The only thing left for you to do is to make sure `./sbt test-checksums` still passes.
 
-### A note about previews and checksums 3D models
+### A note about previews and checksums for 3D models
 
 These have to be done separately (there is, in fact, a `checksums3d.txt` file). The process is the same, but you have to start sbt with:
 ```
-./sbt -Dorg.nlogo.is3d=true
+nl$ ./sbt -Dorg.nlogo.is3d=true
 ```
 
 ## Updating `legal.txt` to reflect the new or changed models
