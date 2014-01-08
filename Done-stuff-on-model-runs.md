@@ -1,3 +1,4 @@
+* ✓ Perspectives: record the effect of `watch`, `follow` and `ride` and use it in replay
 * ✓ Switching to a different run for the same model should nonetheless stop recording.
 * ✓ Regression: using the review tab somehow makes the model dirty
 * ✓ refresh run list after rename
