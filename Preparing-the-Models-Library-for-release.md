@@ -82,10 +82,10 @@ You don't have to push everything to GitHub just yet. You can do that just befor
 
 Those scripts are meant to find potential problems with models.
 
-To run these scripts, you must be in the main repo (`cd ..` if you were in the `models` directory), and type:
+To run these scripts, you must be in the main repo and type:
 
-```
-./models/bin/script_name.scala
+```text
+nl$ ./models/bin/script_name.scala
 ```
 
 Note that, as of [this commit](https://www.assembla.com/code/models/git/commit/38240cbe3f945b703aa4cbd22f3e28c320b58c19), Scala scripts use `/usr/bin/env` to run your default Scala installation. If you're on Ubuntu (13.04, as of 2013-08-06) this is Scala 2.9.2, and for some reason, scripts using `/usr/bin/env` just hangs or complain about no bangshe (`!#`) if you try to explicitly run `scala /path/to/script.scala`. The one way I found around this is to explicitly run Scala 2.10, e.g.:
@@ -138,8 +138,8 @@ To generate a preview image for a model, you will need to use **sbt**. In additi
 
 To run **sbt**, go the main repo's root directory and do:
 
-```
-./sbt
+```text
+nl$ ./sbt
 ```
 
 This will take you to the **sbt** command prompt. You can get out of **sbt** at any time by typing `exit`.
@@ -148,8 +148,8 @@ If you now type `tasks`, you will get a list of all the tasks that **sbt** suppo
 
 Running `all-previews` will take a while, but might be worth it if you have a bunch of new models. When you are in the refining stage (i.e., tweaking a preview for a specific model), `preview` is your friend:
 
-```
-preview "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"
+```text
+> preview "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"
 ```
 
 If you find a model (among those you modified or added) that does not have a suitable preview image, there are two ways to go about it:
@@ -217,7 +217,7 @@ Note, however that `all-checksums` does **not** automatically delete checksums f
 ### A note about previews and checksums for 3D models
 
 These have to be done separately (there is, in fact, a `checksums3d.txt` file). The process is the same, but you have to start sbt with:
-```
+```text
 nl$ ./sbt -Dorg.nlogo.is3d=true
 ```
 
@@ -246,29 +246,32 @@ As we mentionned earlier, the `models` repo acts as a git submodule in the main 
 `#	modified:   models (new commits)`
 
 To commit these changes, simply do:
-```
-git add models
-git commit -m "update models submodule"
+```text
+nl$ git add models
+nl$ git commit -m "update models submodule"
 ```
 
 You can see which `models` commit the main repo now points to by doing:
-```
-git ls-tree HEAD models
+```text
+nl$ git ls-tree HEAD models
 ```
 
 This should be the same commit as the current HEAD of the `models` repo, which you can look at by doing:
-```
-cd models
-git log -1
+```text
+nl$ cd models
+nl/models$ git log -1
 ```
 
 ### Updating the multiply categorized models in `bin/release.sh`
 
 If any models need to be multiply categorized (e.g. in both **Sample Models** and **Curricular Models**, or in both **Biology** and **Social Science**), make the needed changes to `bin/release.sh`.
 
+Any change to `release.sh` should be reviewed by the developer responsible for building the release.
+
 ### Updating the credits
 
 If any new names should be added to the credits in `resources/system/about.txt`, add them.
+
 ## Doing a final check
 
 At this point you should make sure that you don't have any un-committed changes in either the main or the `models` repo. This would also be a good time to push your changes to GitHub if you have not already done so.
