@@ -16,7 +16,6 @@ You can also take a look at the already [[done stuff on Model Runs]].
 * Add "free memory" meter.
 * add a play button that runs the model run like a movie. Scrubbing is critical to have, but it might also be important to be able to watch it as a movie. (Corey)
 * Perspectives in view
-  * record the effect of follow, ride, etc. and use it in replay (maybe new kind of Action?)
   * add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
 * Expose full API for building potential extension
   * there already exists a crude extension with the `runs:add-annotation` primitive: https://github.com/NetLogo/Runs-Extension
