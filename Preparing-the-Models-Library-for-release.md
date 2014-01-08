@@ -49,7 +49,7 @@ Note that all of this is useless if you don't have an GitHub account with write 
 
 Now one last thing before we can start updating models:
 
-```
+```text
 nl/models$ git branch
 ```
 
@@ -74,22 +74,26 @@ If you have made it this far without being too confused, we are actually ready t
 
 This is the step where you actually update the models library. You may add brand new models, overwrite existing ones with new versions or just move some files around.
 
-If a model was promoted from under development, you should remove it from the `NetLogo under development models` folder in Dropbox at the same time.
-
 If you are thorough, you will do a separate git commit for each model that you update. If you are lazy, you can do just one commit at the end, but making separate commits makes it easier to rollback one if you made a mistake.
 
 You don't have to push everything to GitHub just yet. You can do that just before updating the submodule pointer in the main repo.
 
 ## Resave models in the library with the latest NetLogo version
 
-This step requires that the NetLogo version you just cloned be identified as the version we are about to release, not as the previous one. You can check that by running NetLogo (`./sbt run` from the main repo) and looking at the **About** item in the **Help** menu. If the version number is not updated yet, ask someone from the dev team.
+This step requires that the NetLogo version you just cloned be identified as the version we are about to release, not as the previous one. You can check that by running NetLogo (`nl$ ./sbt run`) and looking at the **About** item in the **Help** menu. If the version number is not updated yet, ask someone from the dev team.
 
 The original motivation for this step was that the version number saved in the model file appears on the [Modeling Commons](http://modelingcommons.org) website and it looked weird to have most model from the NetLogo Model Library appear to have been saved with various older earlier versions of NetLogo.
 
-This step is handled by a `ModelResaver` object in the `org.nlogo.tools` package. To run it, fire up `./sbt` from the main repo and type:
+This step is handled by a `ModelResaver` object in the `org.nlogo.tools` package. To run it, fire up sbt:
 
+```text
+nl$ ./sbt
 ```
-test:run-main org.nlogo.tools.ModelResaver
+
+This will take you to the sbt command prompt, indicated by a `>`. Now run the `ModelResaver`:
+
+```text
+> test:run-main org.nlogo.tools.ModelResaver
 ```
 
 It opens and saves all models in the library, excluding 3D and HubNet models.
@@ -100,7 +104,18 @@ The `ModelResaver` fires up the NetLogo GUI because headless NetLogo has no savi
 
 It's possible that you see some error message during the process (e.g., "MIDI is not available") but those should not interfere with the process. If some models truly fail, you should get a list of `FAILED MODELS:` at the end.
 
-Assuming the model repo was clean when you started (it should be), you can check what the script actually did to your model files by going back to the `models` repo (`cd models`) and running `git diff`. If all looks well, just commit everything.
+Assuming the model repo was clean when you started (it should be), you can check what the script actually did to your model files by going back to the `models` repo and running:
+
+```text
+nl/models$ git diff
+```
+
+If all looks well, just commit everything:
+
+```text
+nl/models$ git add -A
+nl/models$ git commit -m "update model version numbers"
+```
 
 ## Run the various checking scripts in the `models/bin` directory
 
