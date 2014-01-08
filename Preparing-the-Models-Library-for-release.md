@@ -74,6 +74,14 @@ If you have made it this far without being too confused, we are actually ready t
 
 This is the step where you actually update the models library. You may add brand new models, overwrite existing ones with new versions or just move some files around.
 
+To verify the content of a change before committing it, it is often useful to run:
+
+```text
+nl/models$ git diff
+```
+
+Pay special attention to the occasional presence of the "Copyright" notice at the end of the code tab section and the "HOW TO CITE" and "COPYRIGHT AND LICENSE" sections at the end of the info tab section. These should **not** appear in models committed to the library. They are added by the `notarize` script that is run during the release process and this script will fail if these sections are already present in a model. When they end up in a modified model, it is often because the person that made the changes took the model from a released version of the library instead of downloading the model from https://github.com/NetLogo/models like they should have. In any case, these sections should be removed before committing a model to the library.
+
 You should do a separate git commit for every change that you make, and every commit should be linked to [a GitHub issue in the models repo](https://github.com/NetLogo/models/issues). To link a commit to an issue, just include the issue number (e.g., `#42`) in the commit message. These issues don't have to be too detailed, but they should be associated with a NetLogo release milestone, as they are what the dev team will use to build the release notes for a new NetLogo version.
 
 You don't have to push everything to GitHub just yet. You can do that just before updating the submodule pointer in the main repo.
@@ -90,7 +98,9 @@ nl$ ./models/bin/script_name.scala
 
 Note that, as of [this commit](https://www.assembla.com/code/models/git/commit/38240cbe3f945b703aa4cbd22f3e28c320b58c19), Scala scripts use `/usr/bin/env` to run your default Scala installation. If you're on Ubuntu (13.04, as of 2013-08-06) this is Scala 2.9.2, and for some reason, scripts using `/usr/bin/env` just hangs or complain about no bangshe (`!#`) if you try to explicitly run `scala /path/to/script.scala`. The one way I found around this is to explicitly run Scala 2.10, e.g.:
 
-    ~/bin/scala-2.10.2/bin/scala models/bin/script-name.scala
+```text
+~/bin/scala-2.10.2/bin/scala models/bin/script-name.scala
+```
 
 Here is the list of the scripts and what they check for:
 
