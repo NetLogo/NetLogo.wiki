@@ -1,6 +1,6 @@
 Here are the steps that should be followed to prepare the Models Library for a new NetLogo release.
 
-## Setting up a git repo
+## Setting up your local git repository
 
 We are going to start from scratch, only assuming that you have a Unix terminal and **git** working (and a basic knowledge of how to use both).
 
@@ -74,7 +74,7 @@ If you have made it this far without being too confused, we are actually ready t
 
 This is the step where you actually update the models library. You may add brand new models, overwrite existing ones with new versions or just move some files around.
 
-If you are thorough, you will do a separate git commit for each model that you update. If you are lazy, you can do just one commit at the end, but making separate commits makes it easier to rollback one if you made a mistake.
+You should do a separate git commit for every change that you make, and every commit should be linked to [a GitHub issue in the models repo](https://github.com/NetLogo/models/issues). To link a commit to an issue, just include the issue number (e.g., `#42`) in the commit message. These issues don't have to be too detailed, but they should be associated with a NetLogo release milestone, as they are what the dev team will use to build the release notes for a new NetLogo version.
 
 You don't have to push everything to GitHub just yet. You can do that just before updating the submodule pointer in the main repo.
 
@@ -274,13 +274,6 @@ If any models need to be multiply categorized (e.g. in both **Sample Models** an
 ### Updating the credits
 
 If any new names should be added to the credits in `resources/system/about.txt`, add them.
-
-## Updating GitHub issues
-
-When we release a NetLogo version, we use GitHub tickets ("issues") to document any changes that were made since the previous version. That includes changes to the Models Library.
-
-Make separate tickets for any models changes that are significant enough to merit being listed in the release bullets at [[Release notes]]. See previous release for example tickets. The release bullets don't need to include every little models tweak, but if a bad bug in an existing model was fixed, that's worth mentioning. Also make sure the tickets have the right milestone set; this is what makes them show up when we run `bin/issues.scala` on the release branch (currently the `5.0.x` branch).  Devel runs that script and then pastes the result into the wiki; this is then used as the basis for `docs/versions.html` and for the release announcement Uri will email out.
-
 ## Doing a final check
 
 At this point you should make sure that you don't have any un-committed changes in either the main or the `models` repo. This would also be a good time to push your changes to GitHub if you have not already done so.
