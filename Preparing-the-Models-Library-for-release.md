@@ -4,36 +4,38 @@ Here are the steps that should be followed to prepare the Models Library for a n
 
 We are going to start from scratch, only assuming that you have a Unix terminal and **git** working (and a basic knowledge of how to use both).
 
-First, let's get a copy of NetLogo from GitHub:
+First, let's get a copy of NetLogo from GitHub. Move to the directory under which you want to clone NetLogo and run:
 
 ```text
-git clone -b 5.0.x https://github.com/NetLogo/NetLogo.git nl.5.0.x
-cd nl.5.0.x
+$ git clone -b 5.0.x https://github.com/NetLogo/NetLogo.git nl
+$ cd nl
 ```
 
-Don't forget the `-b 5.0.x` part. This will tell git to get the `5.0.x` branch. If you just `git clone https://...`, it will get the `master` branch, which is not what we want (though you could also just `git checkout 5.0.x` afterwards).
+This will put the NetLogo code in the `nl` directory. In the steps that follow, you will have to run some commands from the `nl` directory and other commands from the `models` directory under it. To make clear which location you have to run them from, we will try to prefix commands with either a `nl$` or a `nl/models$` prompt.
+
+Don't forget the `-b 5.0.x` part of the `git clone` command. This will tell git to get the `5.0.x` branch. If you just `git clone https://...`, it will get the `master` branch, which is not what we want (though you could also just `git checkout 5.0.x` afterwards).
 
 At this point, your `models` directory will be created, but empty. To download the content from the models repo, do:
 
-```
-git submodule update --init
+```text
+nl$ git submodule update --init
 ```
 
 This will initialize and update all the NetLogo submodules, including the models library but also the bundled extensions and the Mathematica-Link.
 
 At this point, you should try to build NetLogo:
 
-```
-./sbt all
+```text
+nl$ ./sbt all
 ```
 
 Hopefully, all will go well. If it doesn't, the [[Building]] page is your best bet for help.
 
 Now since we are going to presumably update some models, we need to make sure that you are able to push to remote models repo. If you do:
 
-```
-cd models
-git remote show origin
+```text
+nl$ cd models
+nl/models$ git remote show origin
 ```
 
 You should see the following lines in the output:
@@ -45,26 +47,26 @@ You should see the following lines in the output:
 
 Note that all of this is useless if you don't have an GitHub account with write access to this repo. Someone from the devel team should be able to help you if that is not the case.
 
-Now one last thing before we can start updating models. If you do:
+Now one last thing before we can start updating models:
 
 ```
-git branch
+nl/models$ git branch
 ```
 
-It should tell you:
+...should tell you:
 
 ```text
 * (no branch)
   master
 ```
 
-We're not on a branch! The reason for this is related to the way git submodules work. A submodule doesn't point to a branch: it points to a particular commit. So your git head is currently at whichever commit the NetLogo `5.0.x` branch points the submodule to. This is fine if you plan to leave the model library alone, but that is not our case. We need to be on the models' `master` branch:
+We're not on a branch! The reason for this is related to the way git submodules work. A submodule doesn't point to a branch: it points to a particular commit. So your git head is currently at whichever commit the NetLogo `5.0.x` branch points the `models` submodule to. This is fine if you plan to leave the model library alone, but that is not our case. We need to be on the models' `master` branch:
 
-```
-git checkout master
+```text
+nl/models$ git checkout master
 ```
 
-Again, make sure you are in the `models` folder. Checking out `master` in the main repo would not help you. (Note that both the `master` branch and the `5.0.x` branch of NetLogo use the `master` branch of the models library.)
+Again, make sure you are in the `models` folder. You do **not** want to check out the `master` branch of the main NetLogo repo. (Note that both the `master` branch and the `5.0.x` branch of NetLogo use the `master` branch of the models library.)
 
 If you have made it this far without being too confused, we are actually ready to start _doing_ stuff!
 
