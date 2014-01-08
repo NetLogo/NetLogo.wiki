@@ -6,7 +6,7 @@ We are going to start from scratch, only assuming that you have a Unix terminal 
 
 First, let's get a copy of NetLogo from GitHub:
 
-```
+```text
 git clone -b 5.0.x https://github.com/NetLogo/NetLogo.git nl.5.0.x
 cd nl.5.0.x
 ```
@@ -29,7 +29,7 @@ At this point, you should try to build NetLogo:
 
 Hopefully, all will go well. If it doesn't, the [[Building]] page is your best bet for help.
 
-Now since we are going to presumably update some models, we need to make sure that you are able to push to remote models repo. At this point, it is not yet the case. If you do:
+Now since we are going to presumably update some models, we need to make sure that you are able to push to remote models repo. If you do:
 
 ```
 cd models
@@ -38,9 +38,9 @@ git remote show origin
 
 You should see the following lines in the output:
 
-```
-  Fetch URL: https://github.com/NetLogo/NetLogo.git
-  Push  URL: https://github.com/NetLogo/NetLogo.git
+```text
+  Fetch URL: https://github.com/NetLogo/models.git
+  Push  URL: https://github.com/NetLogo/models.git
 ```
 
 Note that all of this is useless if you don't have an GitHub account with write access to this repo. Someone from the devel team should be able to help you if that is not the case.
@@ -53,7 +53,7 @@ git branch
 
 It should tell you:
 
-```
+```text
 * (no branch)
   master
 ```
