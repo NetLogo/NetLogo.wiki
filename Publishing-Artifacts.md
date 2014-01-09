@@ -1,4 +1,4 @@
-This page will explain the system for publishing artifacts to BinTray, as used by some NetLogo branches and repositories.
+This page will explain the system for publishing artifacts to [BinTray](https://bintray.com/), as used by some NetLogo branches and repositories.
 
 ## BinTray
 
