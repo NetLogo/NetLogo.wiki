@@ -54,7 +54,7 @@ You can also take a look at the already [[done stuff on Model Runs]].
 
 * Changing a plot pen's color in the middle of a run doesn't seem to get recorded and/or replayed properly.
 * Failing test:
- * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are not rendered correctly. It has something to do with the use of custom link shapes. I would need to dive back in the guts of the mirroring code (which I haven't touched in while) to fix this. `Link Breed Example` has the same problem though it is not caught by tests because it is [excluded from checksums](https://github.com/NetLogo/NetLogo/commit/dccc71743f2c373f973c7b3ccfc6fcc45b2db2d4).
+ * There is still the matter of `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are rendered correctly, but some links still show up with a slightly different color, maybe related to transparency issue.
 * Drawing layer: add ability to serialize an image inside ImportDrawing action. See discussion at: https://github.com/NetLogo/NetLogo/commit/5f71f122ad54bef540fc30b7f084c41287277750
 * A whole bitmap is currently passed as a ReadImage action when using `stamp`. See [discussion on this commit](https://github.com/NetLogo/NetLogo/commit/41754c1914187677d169b3eaba617340da9d653c#commitcomment-2992366).
 * Note from Seth on the plotting rewrite:
