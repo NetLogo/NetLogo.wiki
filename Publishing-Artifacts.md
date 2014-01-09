@@ -84,7 +84,7 @@ Then, ensure that the following settings are in your SBT build:
 * `licenses += ([license name], [URL])`
 * `isSnapshot := [probably 'true']`
 * `version := [your project's version number]`
-* `bintrayPublishSettings` (or `bintraySettings`, if you'll also be depending on projects from BinTray)
+* `bintrayPublishSettings` (or `bintraySettings`, if you'll also be _depending on_ projects from BinTray)
 * `PublishVersioned.settings`
 * `bintray.Keys.repository in bintray.Keys.bintray := [the name of your repo on BinTray]`
 * `bintray.Keys.bintrayOrganization in bintray.Keys.bintray := Some([your username or organization name on BinTray])`
