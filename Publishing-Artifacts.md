@@ -89,6 +89,6 @@ Then, ensure that the following settings are in your SBT build:
 * `bintray.Keys.repository in bintray.Keys.bintray := [the name of your repo on BinTray]`
 * `bintray.Keys.bintrayOrganization in bintray.Keys.bintray := Some([your username or organization name on BinTray])`
 
-**WARNING**: Also, setting `artifactName` in your build is generally a bad idea, as I have seen it direly break at least one BinTray repository, causing a mysterious "not valid value in prolog" message when depending on the artifacts uploaded with `artifactName` altered.
+**WARNING**: Also, setting `artifactName` in your build is generally a bad idea, as I have seen it direly break at least one BinTray repository, causing a mysterious "content is not allowed in prolog" message when depending on the artifacts uploaded with `artifactName` altered.  (The immediate cause of the error being that, for whatever reason, SBT pulls down the documentation `.jar` and tries to treat it as an `ivy.xml` file.)
 
 Assuming you have properly created your repository on BinTray, `publish-versioned` should then work seamless for you.
