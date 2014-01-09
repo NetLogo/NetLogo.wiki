@@ -20,7 +20,7 @@ If this works, it will download stuff and build jars and other build products.
 To run our automated test suites (takes about 20 minutes):
 
 ```text
-./nightly.sh --noclean
+./nightly.sh
 ```
 
 To run the GUI (on branches where there is one):
