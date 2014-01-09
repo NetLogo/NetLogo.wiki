@@ -176,7 +176,13 @@ A final step: if there are new models that will have automatically generated pre
 
 ## Resave models in the library with the latest NetLogo version
 
-This step requires that the NetLogo version you just cloned be identified as the version we are about to release, not as the previous one. You can check that by running NetLogo (`nl$ ./sbt run`) and looking at the **About** item in the **Help** menu. If the version number is not updated yet, ask someone from the dev team.
+This step requires that the NetLogo version you just cloned be identified as the version we are about to release, not as the previous one. You can check that by running NetLogo (nl$ ./sbt run) and looking at the **About** item in the **Help** menu or by running:
+
+```text
+nl$ head -1 resources/system/version.txt
+```
+
+If the version number is not updated yet, ask someone from the dev team.
 
 The original motivation for this step was that the version number saved in the model file appears on the [Modeling Commons](http://modelingcommons.org) website and it looked weird to have most model from the NetLogo Model Library appear to have been saved with various older earlier versions of NetLogo.
 
