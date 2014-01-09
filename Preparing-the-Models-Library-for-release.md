@@ -96,6 +96,8 @@ To run these scripts, you must be in the main repo and type:
 nl$ ./models/bin/script_name.scala
 ```
 
+In good Unix fashion, these scripts will terminate without outputing anything if no problems are found.
+
 Note that, as of [this commit](https://www.assembla.com/code/models/git/commit/38240cbe3f945b703aa4cbd22f3e28c320b58c19), Scala scripts use `/usr/bin/env` to run your default Scala installation. If you're on Ubuntu (13.04, as of 2013-08-06) this is Scala 2.9.2, and for some reason, scripts using `/usr/bin/env` just hangs or complain about no bangshe (`!#`) if you try to explicitly run `scala /path/to/script.scala`. The one way I found around this is to explicitly run Scala 2.10, e.g.:
 
 ```text
@@ -136,7 +138,9 @@ It finds models with the following problems:
 
 ### `spellcheckmodels.scala`
 
-Finds spelling mistakes in models. You can make false positives go away by adding words to `dist/modelwords.txt`. Note that the script will catch some false positives that are due to the fact that a `\n` immediately precedes a well spelled word. In this case, the script will report `nword` as a mistake. It would be nice if this was fixed eventually, but so far, we've dealt with cases like this by adding `nword` to `dist/modelwords.txt`.
+Finds spelling mistakes in models. You can make false positives go away by adding words to `dist/modelwords.txt`.
+
+Note that the script will catch some false positives that are due to the fact that a `\n` immediately precedes a well spelled word. In this case, the script will report `nword` as a mistake. It would be nice if this was fixed eventually, but so far, we've dealt with cases like this by adding `nword` to `dist/modelwords.txt`.
 
 **If you have made any changes to the models after running the scripts, be sure to commit those.**
 
