@@ -37,6 +37,7 @@ For live chat about NetLogo modeling, development, and API's, join the `#netlogo
   * [[Building on Windows]]
   * [[Building with IntelliJ]]
   * [[Building with Eclipse]]
+ * [[Publishing Artifacts]]
  * [[Architecture]]
   * [[core branch]]
   * [[Package guide]]
