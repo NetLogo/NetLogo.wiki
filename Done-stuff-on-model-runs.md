@@ -1,3 +1,4 @@
+* ✓ Fixed `Diffusion on a Directed Network.nlogo` not passing the mirroring test. The link arrows are were rendered correctly, but some links still showed up with a slightly different color. Ordering of links in fake link breeds was to blame (f6a6b802fafad9b1f9c3b8d7d7045f38c92d8eed).
 * ✓ Perspectives: record the effect of `watch`, `follow` and `ride` and use it in replay
 * ✓ Switching to a different run for the same model should nonetheless stop recording.
 * ✓ Regression: using the review tab somehow makes the model dirty
