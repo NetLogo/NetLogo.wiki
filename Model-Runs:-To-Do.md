@@ -10,6 +10,7 @@ You can also take a look at the already [[done stuff on Model Runs]].
 
 * Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
 * If you switch between two runs from the same model, you keep your position in the run. If it's different models, you don't.
+* General notes textbox does not wrap at word boundaries.
 
 # New Features - for sure
 
