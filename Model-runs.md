@@ -4,6 +4,10 @@ This support exists both headless and in the NetLogo GUI.
 
 It isn't connected to BehaviorSpace (for now) and (for now) only records visible state not the complete world state.
 
+To learn how to record and review model runs from NetLogo's GUI, see:
+
+* [[NetLogo's Review Tab: User Manual]]
+
 The following pages give more information about the state of the project:
 
 * [[Model Runs: About the code]]
