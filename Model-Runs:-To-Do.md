@@ -2,10 +2,6 @@ This page lists what's left to do on [[Model Runs]], what could possibly maybe b
 
 You can also take a look at the already [[done stuff on Model Runs]].
 
-# Things Needed for a Minimally Usable Release
-
-* document in User Manual (including important known issues)
-
 # Non-critical Bugs
 
 * Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
