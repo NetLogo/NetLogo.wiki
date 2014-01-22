@@ -15,7 +15,8 @@ You can also take a look at the already [[done stuff on Model Runs]].
 * Multiple notes for the same frame should be allowed
   * (it's already possible to do that with `runs:add-annotation` so the interface should be consistent with that)
 * Add "free memory" meter.
-* add a play button that runs the model run like a movie. Scrubbing is critical to have, but it might also be important to be able to watch it as a movie. (Corey)
+* I have a question about what the ideal handling of the following scenario is:  user records some ticks, then turns off recording for a while, and then turns recording on again.  The question i have is, should there be some indication that there is a gap between frames?  i have a strong use case for this ('sandbox' models where the user is constructing a virtual experiment, and then running that experiment), but i need to see how users work with it in real practice. (Corey)
+    * Maybe a visual marker along the scrubber?
 * Perspectives in view
   * add something like HubNet view overrides so you can e.g. follow a particular turtle when replaying
 * Expose full API for building potential extension
@@ -28,14 +29,13 @@ You can also take a look at the already [[done stuff on Model Runs]].
 # New Features - maybe one day
 
 * show if recording is on or off from the interface tab, maybe by adding something to the header of the review tab. (Aditi)
-* I have a question about what the ideal handling of the following scenario is:  user records some ticks, then turns off recording for a while, and then turns recording on again.  The question i have is, should there be some indication that there is a gap between frames?  i have a strong use case for this ('sandbox' models where the user is constructing a virtual experiment, and then running that experiment), but i need to see how users work with it in real practice. (Corey)
-    * Maybe a visual marker along the scrubber?
 * Display of decimals for ticks could be more sophisticated than that, e.g.: show decimals only if this run contains non-integer ticks.
 * Add "Hide review tab" option to the Tools menu.
 * allow loading the state from the current run into the interface
   * (maybe there is a simple way to do this by running something like `export-world` on our `FakeWorld` and then `import-world` in "real" World.)
   * Caveat: only visual state is currently mirrored.
 * Suggestion from Firat: add "Record every _n_ ticks" option. Could be useful for huge models that need to run for a long time. Technically non-problematic: that's already what happens if you turn the recording on/off during a single run. Plotting actions would need to accumulate (which they do). Same for drawing layer actions once we have them­.
+* add a play button that runs the model run like a movie. Scrubbing is critical to have, but it might also be important to be able to watch it as a movie. (Corey)
 
 # Other improvements
 
