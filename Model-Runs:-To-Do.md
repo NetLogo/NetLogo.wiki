@@ -5,12 +5,15 @@ You can also take a look at the already [[done stuff on Model Runs]].
 # Non-critical Bugs
 
 * Multiple line notes not displayed properly in indexed notes JTable (probably needs to write a custom cell renderer/editor for that)
+* Not sure how to reproduce yet, but after editing a not in the separate window and trying to edit again, we got an index of bounds exception)
 * If you switch between two runs from the same model, you keep your position in the run. If it's different models, you don't.
 * General notes textbox does not wrap at word boundaries.
 * The button for deleting notes (![](https://raw.github.com/NetLogo/NetLogo/master/resources/images/delete.gif)) should ask for confirmation.
 
 # New Features - for sure
 
+* Multiple notes for the same frame should be allowed
+  * (it's already possible to do that with `runs:add-annotation` so the interface should be consistent with that)
 * Add "free memory" meter.
 * add a play button that runs the model run like a movie. Scrubbing is critical to have, but it might also be important to be able to watch it as a movie. (Corey)
 * Perspectives in view
