@@ -329,7 +329,25 @@ This scripts adds copyright information to all models in the library (using what
 
 The purpose of running it at this point is just testing, however: it is very important that you *don't commit* any changes to the models once that information has been added, because we **don't** want it to be there in the repo. This means, among other things, that if you have pending changes that you _do_ want to commit, you should do that _before_ notarizing the models. Assuming everything was duly committed before you ran `notarize`, the easiest way to discard the changes it made is to run `git reset --hard` on the model repository.
 
+## Tagging the model library for release
 
+Once a release has been produced by the dev team, the models repository should be tag with the version number of the release so that it's easy to see which commit was used in the release. You can see the already existing tags by running:
+
+```text
+nl/models$ git tag
+```
+
+To add a new tag, use the following command, replacing, of course, `5.0.6` by the right version number:
+
+```text
+nl/models$ git tag -a v5.0.6
+```
+
+This tags your local repo, but the new tag won't be pushed to GitHub until you do:
+
+```text
+nl/models$ git push --tags
+```
 
 ## Final step
 
