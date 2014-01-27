@@ -343,7 +343,7 @@ The purpose of running it at this point is just testing, however: it is very imp
 
 ## Tagging the model library for release
 
-Once a release has been produced by the dev team, the models repository should be tag with the version number of the release so that it's easy to see which commit was used in the release. You can see the already existing tags by running:
+Once a release has been produced by the dev team, the models repository should be tagged with the version number of the release so that it's easy to see which commit was used in the release. You can see the already existing tags by running:
 
 ```text
 nl/models$ git tag
