@@ -68,6 +68,8 @@ nl/models$ git checkout master
 
 Again, make sure you are in the `models` folder. You do **not** want to check out the `master` branch of the main NetLogo repo. (Note that both the `master` branch and the `5.0.x` branch of NetLogo use the `master` branch of the models library.)
 
+You should also generally be careful that the branch checked out in models submodule is not changed without you realizing it. Running `nightly.sh` on the main repo, for example, runs `git submodule update --init`, which checks out whichever commit the submodule points to. So if you run `nightly.sh` at any point, `master` won't be checkout anymore in `models` (and you'll need to check it out again). Running the `extensions` task in `sbt` (or anything that depends on it, including `all`) also has the side effect of running `git submodule update --init`.
+
 If you have made it this far without being too confused, we are actually ready to start _doing_ stuff!
 
 ## Adding or updating models in the library
