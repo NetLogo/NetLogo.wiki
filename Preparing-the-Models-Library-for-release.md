@@ -292,6 +292,16 @@ Any change to `release.sh` should be reviewed by the developer responsible for b
 
 If any new names should be added to the credits in `resources/system/about.txt`, add them.
 
+## Paying special attention to models used for tests
+
+In the `test` directory of the `models` repo, you will find a few files with the `.txt` extension. These files define some [NetLogo language tests](https://github.com/NetLogo/NetLogo/wiki/Language-tests) using models from the library. If any of the models used in these tests are modified, you should make sure that the tests still pass. You can do that by running:
+
+```text
+nl$ ./sbt "test-only *TestModels"
+```
+
+Note that these tests can be brittle. The tests using `Artificial Neural Net - Multilayer.nlogo`, for example, rely on the behavior produced using a specific random seed. If the model is changed ever so slightly, a test might fail. In case of a failure, you will need to figure out if it's a "real" failure (i.e., due to a bug that was introduced somewhere) or if it's just a matter of, say, finding a new random seed that works for this specific test.
+
 ## Doing a final check
 
 At this point you should make sure that you don't have any un-committed changes in either the main or the `models` repo. This would also be a good time to push your changes to GitHub if you have not already done so.
