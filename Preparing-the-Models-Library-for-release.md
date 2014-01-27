@@ -325,7 +325,11 @@ Further instructions for CCLers are [here](https://capture.sesp.northwestern.edu
 
 One of the things `bin/release.sh` does is run `models/bin/notarize.scala`. You can also run `notarize.scala` on its own, for faster testing (`release.sh` is slow) or because you're on a platform where `release.sh` is not working.
 
-This scripts adds copyright information to all models in the library (using what is in `legal.txt` as input). The purpose of running it at this point is just testing: it is very important that you don't commit any changes to the models once that information has been added, because we **don't** want it to be there in the repo. This means, among other things, that if you have pending changes that you _do_ want to commit, you should do that _before_ notarizing the models.
+This scripts adds copyright information to all models in the library (using what is in `legal.txt` as input). The reason for testing is that the script is fairly brittle. For it to work, each model *must* have a `## CREDITS AND REFERENCES` section title at the *end* of it's info tab with *no whitespace after*. If any of these conditions are not met, the script will fail. If it fails, `release.sh` fails as well and the build cannot be produced by the dev team.
+
+The purpose of running it at this point is just testing, however: it is very important that you *don't commit* any changes to the models once that information has been added, because we **don't** want it to be there in the repo. This means, among other things, that if you have pending changes that you _do_ want to commit, you should do that _before_ notarizing the models. Assuming everything was duly committed before you ran `notarize`, the easiest way to discard the changes it made is to run `git reset --hard` on the model repository.
+
+
 
 ## Final step
 
