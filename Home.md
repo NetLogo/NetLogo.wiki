@@ -64,10 +64,10 @@ as of July 2013
    * [[Tortoise year 2]] (in progress)
   * [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos)
   * [InquirySpace](http://concord.org/projects/inquiryspace)
- * [[Model runs]] (Nicolas) (was: Seth)
+ * [[Model runs]] (Corey) (was: Nicolas, Seth)
  * ModelSim aka [[ABMPLUS Priorities]] (Jason, Corey)
   * including [[SimServer, WebStart, and NetLogo in Classrooms]]
- * [New network extension](https://github.com/NetLogo/NW-Extension) (Nicolas)
+ * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.)
  * Alternative 3D visualization (Corey)
 
 ### On hold
