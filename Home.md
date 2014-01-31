@@ -67,7 +67,7 @@ as of July 2013
  * [[Model runs]] (Corey) (was: Nicolas, Seth)
  * ModelSim aka [[ABMPLUS Priorities]] (Jason, Corey)
   * including [[SimServer, WebStart, and NetLogo in Classrooms]]
- * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.)
+ * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.) (was: Nicolas)
  * Alternative 3D visualization (Corey)
 
 ### On hold
