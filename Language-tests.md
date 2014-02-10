@@ -106,3 +106,14 @@ It's now possible to test NetLogo stack traces from both reporter and command te
 ```
 
 Notice the `*` at the start of the test name. this is to prevent it from running with the `run` command, since the resulting stack trace would be slightly different since the top level procedure is `run` instead of `__EVALUATOR`.  It's OK that these tests don't run in `run` mode because we are only testing the stack traces, not the results.
+
+### Debugging with language tests
+
+To print values to standard out from within a test, use `__stdout`. For example,
+
+```
+O> crt 5
+O> __stdout sort turtles
+```
+
+would print `[(turtle 0) (turtle 1) (turtle 2) (turtle 3) (turtle 4)]`.
