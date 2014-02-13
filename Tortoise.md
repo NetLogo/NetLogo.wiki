@@ -11,7 +11,7 @@ See also [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos/wiki).
 On your computer or mobile device, follow one of these links:
 
  * sample models: http://ccl.northwestern.edu/tortoise/2013-10-25/
-  * includes Ants, B-Z Reaction, Boiling, Climate Change, Fire, Life, Rope, Slime, Termites, Vants, Voting, Wolf Sheep Predation
+  * includes Ants, B-Z Reaction, Boiling, Climate Change, Fire, Life, Rope, Sandpile, Slime, Termites, Vants, Voting, Wolf Sheep Predation
  * general UI: http://li425-91.members.linode.com:9000/local
 
 or one of these:
