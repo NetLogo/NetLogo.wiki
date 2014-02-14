@@ -8,6 +8,7 @@ This might interest you if you want to:
  * write __Scala__ and __CoffeeScript__
  * hack on __compilers__ and __interpreters__
  * do __functional programming__
+ * build a __web application__
  * use the __Play__ web framework
  * do your work on __GitHub__ (https://github.com/NetLogo)
 
