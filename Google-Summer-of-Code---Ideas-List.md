@@ -4,7 +4,7 @@ Welcome Google of Summer of Code applicants!
 
 ![banner](https://upload.wikimedia.org/wikipedia/en/4/43/Netlogo.png)
 
-NetLogo is a programming language for kids, teachers, and scientists to build simulations and games.
+NetLogo is a programming language for kids, teachers, and scientists to build simulations and games. Anyone can use it to learn how to program. Teachers use NetLogo simulations to teach science, math, social studies, and other subjects.
 
 Traditional dialects of Logo only have one turtle, or a few.  NetLogo lets you make thousands of turtles and use them to represent people, animals, particles, or anything you can imagine. Turtles can move, grow, interact, reproduce, and die. The NetLogo world also includes patches (the grid cells turtles move over) and links (which connect turtles to each other).
 
