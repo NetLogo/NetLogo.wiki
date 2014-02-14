@@ -110,8 +110,6 @@ JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
 
 ## Tortoise: ScalaJS compiler
 
-More coming soon.
-
 # Questions?
 
 If you have questions, input, or ideas of your own to propose, please send them to the [netlogo-devel](https://groups.google.com/forum/#!forum/netlogo-devel) group.
