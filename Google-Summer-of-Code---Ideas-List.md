@@ -6,7 +6,11 @@ Traditional dialects of Logo only have one turtle, or a few.  NetLogo lets you m
 
 NetLogo is based on the earlier StarLogo language, which came out of the MIT Media Lab. NetLogo began in 1999 and has been open-source software, hosted on GitHub, since 2011.
 
-For more information, visit http://ccl.northwestern.edu/netlogo/ and https://github.com/NetLogo/NetLogo .
+For more information, visit:
+
+ * http://ccl.northwestern.edu/netlogo/
+ * https://en.wikipedia.org/wiki/NetLogo
+ * https://github.com/NetLogo/NetLogo
 
 # What is Tortoise?
 
@@ -27,4 +31,3 @@ More coming soon.
 # Questions?
 
 If you have questions, input, or ideas of your own to propose, please send them to [netlogo-devel](https://groups.google.com/forum/#!forum/netlogo-devel).
-
