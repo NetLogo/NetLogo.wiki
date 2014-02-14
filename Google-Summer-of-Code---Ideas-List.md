@@ -1,4 +1,4 @@
-Welcome Google of Summer of Code applicants! We hope you will apply to work with us.
+Welcome Google of Summer of Code applicants! We invite you to apply to work with us.
 
 # Why choose us?
 
