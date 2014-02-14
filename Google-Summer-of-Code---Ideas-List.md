@@ -80,6 +80,20 @@ For all projects, the main mentor will be [Jason](https://github.com/TheBizzle),
 
 ## Tortoise: plotting
 
+**Brief explanation**:
+
+Bringing the NetLogo modeling environment to the browser means supporting NetLogo's variety of different types of graphs/plots in the browser.  Where one might think that it's as simple as dropping in an existing plotting library, NetLogo updates its plots in realtime and gives models a high degree of control over how plots are changed.  Doing this efficiently and effectively is currently a challenge—if not impossible—with most popular plotting libraries, so we need to find ones that work, integrate them, and maybe fork and enhance them along the way.
+
+**Expected results**:
+
+A collection of one or more pluggable, browser-based plotting solutions for Tortoise.
+
+**Knowledge prerequisite**:
+
+JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
+
+**Skill level**: Medium 
+
 ## Tortoise: drawing layer
 
 ## Tortoise: performance
