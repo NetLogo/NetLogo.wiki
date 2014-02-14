@@ -1,4 +1,15 @@
-Welcome Google of Summer of Code applicants!
+Welcome Google of Summer of Code applicants! We hope you will apply to work with us.
+
+# Why choose us?
+
+This might interest you if you want to:
+ * work with researchers at a university
+ * make things for kids, teachers, and scientists
+ * write Scala and CoffeeScript
+ * hack on compilers and interpreters
+ * do functional programming
+ * use the Play framework
+ * do your work on GitHub (https://github.com/NetLogo)
 
 # What is NetLogo?
 
@@ -41,9 +52,10 @@ Tortoise is our code name for our effort to reimplement NetLogo on a HTML5/JavaS
 
 Working on Tortoise involves the following languages:
 
- * The Tortoise compiler is written in Scala; it compiles NetLogo code to JavaScript.
- * The Tortoise simulation engine is written in CoffeeScript.
- * The Tortoise web UI (aka [Galapagos](https://github.com/NetLogo/Galapagos)) is written in CoffeeScript, HTML5, and CSS.
+ * The Tortoise compiler is in Scala. It compiles NetLogo code to JavaScript.
+ * The Tortoise simulation engine is in CoffeeScript.
+ * The Tortoise web app server-side is in Scala, using the Play framework.
+ * The Tortoise web app client UI uses CoffeeScript, HTML5, and CSS.
 
 We are also considering alternatives to CoffeeScript such as Dart, TypeScript, and Scala.js.
 
