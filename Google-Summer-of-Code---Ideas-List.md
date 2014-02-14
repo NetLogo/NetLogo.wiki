@@ -1,4 +1,4 @@
-== What is NetLogo?
+# What is NetLogo?
 
 NetLogo is a programming language for kids, teachers, and scientists to build simulations and games.
 
@@ -8,7 +8,7 @@ NetLogo is based on the earlier StarLogo language, which came out of the MIT Med
 
 For more information, visit http://ccl.northwestern.edu/netlogo/ and https://github.com/NetLogo/NetLogo .
 
-== What is Tortoise?
+# What is Tortoise?
 
 The original NetLogo implementation is written in Scala and Java and runs on the JVM, with a Swing-based user interface. Simulations created in the desktop application can be saved as Java applets to run in a browser.
 
@@ -16,7 +16,7 @@ Tortoise is our code name for our effort to reimplement NetLogo on a HTML5/JavaS
 
 Tortoise will replace the NetLogo applets, since applets are a dead technology. By contrast, JavaScript and HTML5 are secure, nearly universally available, and (in the latest browsers) fast enough to compete with the JVM.
 
-== Project proposals
+# Project proposals
 
   * Tortoise: plotting
   * Tortoise: drawing layer
@@ -24,7 +24,7 @@ Tortoise will replace the NetLogo applets, since applets are a dead technology. 
 
 More coming soon.
 
-== Questions?
+# Questions?
 
 If you have questions, input, or ideas of your own to propose, please send them to [netlogo-devel](https://groups.google.com/forum/#!forum/netlogo-devel).
 
