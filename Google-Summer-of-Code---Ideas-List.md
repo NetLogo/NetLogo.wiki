@@ -55,6 +55,8 @@ More information on Tortoise (development status, architecture, source code, bui
 
 # Project proposals
 
+For all projects, the main mentor will be [Jason](https://github.com/TheBizzle), with support by [Frank](https://github.com/frankduncan/) and [Bryan](https://github.com/qiemem/).
+
 ## Tortoise: plotting
 
 ## Tortoise: drawing layer
