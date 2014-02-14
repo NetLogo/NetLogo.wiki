@@ -3,13 +3,13 @@ Welcome Google of Summer of Code applicants! We hope you will apply to work with
 # Why choose us?
 
 This might interest you if you want to:
- * work with researchers at a university
- * make things for kids, teachers, and scientists
- * write Scala and CoffeeScript
- * hack on compilers and interpreters
- * do functional programming
- * use the Play web framework
- * do your work on GitHub (https://github.com/NetLogo)
+ * make things for __kids__, __teachers__, and __scientists__
+ * work with __researchers__ at a university
+ * write __Scala__ and __CoffeeScript__
+ * hack on __compilers__ and __interpreters__
+ * do __functional programming__
+ * use the __Play__ web framework
+ * do your work on __GitHub__ (https://github.com/NetLogo)
 
 # What is NetLogo?
 
