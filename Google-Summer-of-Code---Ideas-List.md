@@ -98,6 +98,18 @@ JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
 
 ## Tortoise: performance
 
+## Tortoise: implementing the NetLogo language primitives
+
+## NetLogo: better IDE
+
+## Tortoise: authoring
+
+## Tortoise: UI reimplementation
+
+## Tortoise: web server scaling
+
+## Tortoise: ScalaJS compiler
+
 More coming soon.
 
 # Questions?
