@@ -1,8 +1,8 @@
-![banner](https://upload.wikimedia.org/wikipedia/en/4/43/Netlogo.png)
-
 Welcome Google of Summer of Code applicants!
 
 # What is NetLogo?
+
+![banner](https://upload.wikimedia.org/wikipedia/en/4/43/Netlogo.png)
 
 NetLogo is a programming language for kids, teachers, and scientists to build simulations and games.
 
