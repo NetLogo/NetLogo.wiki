@@ -1,5 +1,7 @@
 ![banner](https://upload.wikimedia.org/wikipedia/en/4/43/Netlogo.png)
 
+Welcome Google of Summer of Code applicants!
+
 # What is NetLogo?
 
 NetLogo is a programming language for kids, teachers, and scientists to build simulations and games.
@@ -37,11 +39,22 @@ The original NetLogo implementation is written in Scala and Java and runs on the
 
 Tortoise is our code name for our effort to reimplement NetLogo on a HTML5/JavaScript base. Tortoise will backwards-compatibly run existing NetLogo models in-browser. Tortoise replaces applets, which are a dead technology. By contrast, JavaScript and HTML5 are secure, nearly universally available, and (in the latest browsers) fast enough to compete with the JVM.
 
+Tortoise is a work in progress, but here are examples we already have working:
+
+ * [Climate Change simulation](http://www.google.com/url?q=http%3A%2F%2Fccl.northwestern.edu%2Fdevel%2FClimateChange%2Fclimatechange.html&sa=D&sntz=1&usg=AFQjCNHbZ9lWSatFv6p6VOwECRzl9QkOcg)
+ * [more simulations](http://ccl.northwestern.edu/tortoise/2013-10-25/) (Ants, B-Z Reaction, Boiling, Climate Change, Fire, Life, Rope, Sandpile, Slime, Termites, Vants, Voting, Wolf Sheep Predation)
+
+More information on Tortoise (development status, architecture, source code, build instructions, etc) is here:
+
+ * https://github.com/NetLogo/NetLogo/wiki/Tortoise
+
 # Project proposals
 
-  * Tortoise: plotting
-  * Tortoise: drawing layer
-  * Tortoise: performance
+## Tortoise: plotting
+
+## Tortoise: drawing layer
+
+## Tortoise: performance
 
 More coming soon.
 
