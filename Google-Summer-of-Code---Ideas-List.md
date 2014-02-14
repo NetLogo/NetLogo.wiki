@@ -42,7 +42,12 @@ Tortoise is our code name for our effort to reimplement NetLogo on a HTML5/JavaS
 Tortoise is a work in progress, but here are examples we already have working:
 
  * [Climate Change simulation](http://www.google.com/url?q=http%3A%2F%2Fccl.northwestern.edu%2Fdevel%2FClimateChange%2Fclimatechange.html&sa=D&sntz=1&usg=AFQjCNHbZ9lWSatFv6p6VOwECRzl9QkOcg)
- * [more simulations](http://ccl.northwestern.edu/tortoise/2013-10-25/) (Ants, B-Z Reaction, Boiling, Climate Change, Fire, Life, Rope, Sandpile, Slime, Termites, Vants, Voting, Wolf Sheep Predation)
+ * [more simulations](http://ccl.northwestern.edu/tortoise/2013-10-25/)
+  * biology: Ants, Slime, Termites, Wolf Sheep Predation
+  * chemistry and physics: B-Z Reaction, Boiling, Rope, Sandpile
+  * earth science: Climate Change, Fire
+  * social science: Voting
+  * computer science: Life, Vants
 
 More information on Tortoise (development status, architecture, source code, build instructions, etc) is here:
 
