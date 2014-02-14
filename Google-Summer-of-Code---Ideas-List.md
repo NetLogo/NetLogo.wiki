@@ -1,8 +1,8 @@
+![banner](https://upload.wikimedia.org/wikipedia/en/4/43/Netlogo.png)
+
 # What is NetLogo?
 
-NetLogo is a programming language for kids, teachers, and scientists to build simulations and games, like these:
-
-![models](http://ccl.northwestern.edu/netlogo/docs/images/thumbnails.png)
+NetLogo is a programming language for kids, teachers, and scientists to build simulations and games.
 
 Traditional dialects of Logo only have one turtle, or a few.  NetLogo lets you make thousands of turtles and use them to represent people, animals, particles, or anything you can imagine. Turtles can move, grow, interact, reproduce, and die. The NetLogo world also includes patches (the grid cells turtles move over) and links (which connect turtles to each other).
 
@@ -14,6 +14,20 @@ For more information, visit:
  * Wikipedia article: https://en.wikipedia.org/wiki/NetLogo
  * development headquarters: https://github.com/NetLogo/NetLogo
  * questions on Stack Overflow: http://stackoverflow.com/questions/tagged/netlogo
+
+# What does it look like?
+
+NetLogo code looks like this:
+
+![code](http://cl.ly/image/3X1c0b222V1Y/Screen%20Shot%202014-02-14%20at%201.49.57%20PM.png)
+
+Running that code produces this:
+
+![DLA Simple](http://cl.ly/image/3M3A3b341v2E/DLA%20Simple%20view.png)
+
+Here are some other models from our Models Library of hundreds of examples:
+
+![models](http://ccl.northwestern.edu/netlogo/docs/images/thumbnails.png)
 
 # What is Tortoise?
 
