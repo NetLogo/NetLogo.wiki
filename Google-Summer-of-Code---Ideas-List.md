@@ -6,7 +6,7 @@ NetLogo is a programming language for kids, teachers, and scientists to build si
 
 Traditional dialects of Logo only have one turtle, or a few.  NetLogo lets you make thousands of turtles and use them to represent people, animals, particles, or anything you can imagine. Turtles can move, grow, interact, reproduce, and die. The NetLogo world also includes patches (the grid cells turtles move over) and links (which connect turtles to each other).
 
-NetLogo is based on the earlier StarLogo language, which came out of the MIT Media Lab. NetLogo began in 1999 and has been open-source software, based at Northwestern University, since 2011.
+NetLogo grew out of the earlier StarLogo language, which came out of the MIT Media Lab. NetLogo began in 1999 and has been open-source software, based at Northwestern University, since 2011.
 
 For more information, visit:
 
