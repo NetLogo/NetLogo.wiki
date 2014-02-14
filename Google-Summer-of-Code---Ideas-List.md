@@ -8,7 +8,7 @@ This might interest you if you want to:
  * write Scala and CoffeeScript
  * hack on compilers and interpreters
  * do functional programming
- * use the Play framework
+ * use the Play web framework
  * do your work on GitHub (https://github.com/NetLogo)
 
 # What is NetLogo?
