@@ -8,9 +8,9 @@ NetLogo is based on the earlier StarLogo language, which came out of the MIT Med
 
 For more information, visit:
 
- * http://ccl.northwestern.edu/netlogo/
- * https://en.wikipedia.org/wiki/NetLogo
- * https://github.com/NetLogo/NetLogo
+ * home page: http://ccl.northwestern.edu/netlogo/
+ * Wikipedia article: https://en.wikipedia.org/wiki/NetLogo
+ * development headquarters: https://github.com/NetLogo/NetLogo
 
 # What is Tortoise?
 
