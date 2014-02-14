@@ -33,7 +33,7 @@ Here are some other models from our Models Library of hundreds of examples:
 
 Tortoise is our code name for our new, browser-based implementation of NetLogo.
 
-The original NetLogo implementation is written in Scala and Java and runs on the JVM, with a Swing-based user interface. Simulations created in the desktop application can be saved as Java applets to run in a browser.
+The original NetLogo implementation is written in Scala and Java and runs on the JVM (Java Virtual Machine), with a Swing-based user interface. Simulations created in the desktop application can be saved as Java applets to run in a browser.
 
 Tortoise is our code name for our effort to reimplement NetLogo on a HTML5/JavaScript base. Tortoise will backwards-compatibly run existing NetLogo models in-browser. Tortoise replaces applets, which are a dead technology. By contrast, JavaScript and HTML5 are secure, nearly universally available, and (in the latest browsers) fast enough to compete with the JVM.
 
