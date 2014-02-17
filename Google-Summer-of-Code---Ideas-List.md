@@ -96,19 +96,117 @@ JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
 
 ## Tortoise: drawing layer
 
+Brief explanation:
+
+Standard NetLogo has a concept of a "drawing layer" where certain things (like turtles' pen trails) are drawn.  We need to add that to the canvas-based view for Tortoise.
+
+Expected results:
+
+Canvas-based support for a separate graphical layer of the Tortoise/NetLogo view where anything can be drawn.
+
+Knowledge prerequisite:
+
+JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
+
+Skill level: Medium
+
 ## Tortoise: performance
+
+Brief explanation:
+
+Simulation engines need to be fast, and Tortoise is no exception here!  The standard, JVM-based version of NetLogo is fast, but Tortoise isn't nearly as fast as it could be.  A wide variety of the Tortoise engine's different bits of functionality need to be improved to run faster.
+
+Expected results:
+
+A faster Tortoise engine.
+
+Knowledge prerequisite:
+
+JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
+
+Skill level: Medium-High
 
 ## Tortoise: implementing the NetLogo language primitives
 
+Brief explanation:
+
+The NetLogo language has [a boatload of built-in language primitives](http://ccl.northwestern.edu/netlogo/docs/dictionary.html).  We want to get (nearly) all of them implemented in Tortoise within the coming months.
+
+Expected results:
+
+Increased support for NetLogo functionality in the JavaScript engine; simple changes to the Scala-based NetLogo-to-JavaScript compiler, morphing NetLogo code to calls into the JavaScript engine.
+
+Knowledge prerequisite:
+
+JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript); Java/Scala.
+
+Skill level: Easy
+
 ## NetLogo: better IDE
+
+Brief explanation:
+
+NetLogo (the JVM-based desktop application) has lot been criticized for its poor IDE support.  Many users wish to be able to work on NetLogo code with the types of features that you would expect in a full-featured IDE (like Eclipse).  However, the NetLogo IDE is quite a ways off from that (though, there is some existing infrastructure for this sort of thing).  This project would involve basically having free reign over the NetLogo "Code" tab and adding whatever functionality interests you to the IDE capabilities of this Swing application.
+
+Expected results:
+
+Better IDE-like capabilities (e.g. "jump to definition", "find usages", "refactor to function", a Vim editor mode, etc.)
+
+Knowledge prerequisite:
+
+Java; Scala; Swing.
+
+Skill level: Medium 
 
 ## Tortoise: authoring
 
+Brief explanation:
+
+Currently, Tortoise doesn't have much support for people to _create_ models.  Instead, most efforts thus far have gone into allowing users to _view_, _run_, and _use_ existing models.  At some point, we will need to supporting _authoring_ models in Tortoise—that is, allowing people to build user interfaces in the browser and write NetLogo code in the browser in a powerful IDE-like environment.
+
+Expected results:
+
+Browser-based authoring tools for Tortoise (e.g. WYSIWYG interface editor, "Code" tab, IDE tools).
+
+Knowledge prerequisite:
+
+JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript); HTML; CSS.
+
+Skill level: Medium 
+
 ## Tortoise: UI reimplementation
 
-## Tortoise: web server scaling
+Brief explanation:
+
+The old, desktop-based version of NetLogo has a crusty old user interface.  We would like for Tortoise to bring NetLogo into the 21st Century is a sleek, pleasant-to-use user interface that picks and chooses between the tasteful and the tasteless of modern GUI design.  A proposed (re-)design will be put forth, and you will be free to help in refining that design and in spearheading the initiative to implement it.
+
+Expected results:
+
+An overhauled, fresh, new, browser-based user interface for our Tortoise.
+
+Knowledge prerequisite:
+
+HTML; CSS; JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
+
+Skill level: Medium-High
 
 ## Tortoise: ScalaJS compiler
+
+Brief explanation:
+
+Currently, the Tortoise compiler runs remotely on a server and compiles clients' code for them upon request.  This is hard to scale and pretty undesirable.  Leveraging [ScalaJS](http://ccl.northwestern.edu/netlogo/docs/dictionary.html), we would like to convert our Scala-based compiler to a ScalaJS-based compiler, so that it can run in the client's browser.
+
+One of the team members has already spent a fair amount of time on working with ScalaJS, so you won't be entirely stumbling around in the dark and trying to figure out how to make the thing work.
+
+Expected results:
+
+A NetLogo-to-JavaScript compiler, written in ScalaJS, that runs entirely in the browser.
+
+Knowledge prerequisite:
+
+Scala; JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
+
+Skill level: Hard
 
 # Questions?
 
