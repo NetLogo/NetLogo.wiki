@@ -155,7 +155,7 @@ Easy
 
 **Brief explanation**:
 
-NetLogo (the JVM-based desktop application) has lot been criticized for its poor IDE support.  Many users wish to be able to work on NetLogo code with the types of features that you would expect in a full-featured IDE (like Eclipse).  However, the NetLogo IDE is quite a ways off from that (though, there is some existing infrastructure for this sort of thing).  This project would involve basically having free reign over the NetLogo "Code" tab and adding whatever functionality interests you to the IDE capabilities of this Swing application.
+NetLogo (the JVM-based desktop application) has often been criticized for its poor IDE support.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse).  However, the NetLogo IDE is quite a ways off from that (though, there is some existing infrastructure for this sort of thing).  This project would involve basically having free reign over the "Code" tab and adding whatever functionality interests you to the IDE capabilities of NetLogo.
 
 **Expected results**:
 
@@ -175,11 +175,11 @@ Medium
 
 **Brief explanation**:
 
-Currently, Tortoise doesn't have much support for people to _create_ models.  Instead, most efforts thus far have gone into allowing users to _view_, _run_, and _use_ existing models.  At some point, we will need to supporting _authoring_ models in Tortoise—that is, allowing people to build user interfaces in the browser and write NetLogo code in the browser in a powerful IDE-like environment.
+Currently, Tortoise doesn't have much support for people to **create** models.  Instead, most efforts thus far have gone into allowing users to **view**, **run**, and **use** existing models.  At some point, we will need to support **authoring** models in Tortoise—that is, allowing people to build user interfaces in the browser and write NetLogo code in the browser in a powerful IDE-like environment.
 
 **Expected results**:
 
-Browser-based authoring tools for Tortoise (e.g. WYSIWYG interface editor, "Code" tab, IDE tools).
+Some browser-based authoring tools for Tortoise (e.g. WYSIWYG interface editor, "Code" tab (with text editor and syntax highlighting), IDE tools).
 
 **Knowledge prerequisite**:
 
@@ -195,11 +195,11 @@ Medium
 
 **Brief explanation**:
 
-The old, desktop-based version of NetLogo has a crusty old user interface.  We would like for Tortoise to bring NetLogo into the 21st Century is a sleek, pleasant-to-use user interface that picks and chooses between the tasteful and the tasteless of modern GUI design.  A proposed (re-)design will be put forth, and you will be free to help in refining that design and in spearheading the initiative to implement it.
+The old, desktop-based version of NetLogo has a crusty old user interface.  We would like for Tortoise to bring NetLogo into the 21st Century with a sleek, pleasant-to-use user interface that picks and chooses from the tasteful and the tasteless of modern GUI design.  We will suggest a (re-)designed GUI, and you will be free to help in refining that design and in spearheading the initiative to implement it.
 
 **Expected results**:
 
-An overhauled, fresh, new, browser-based user interface for our Tortoise.
+An overhauled, fresh, new, browser-based user interface for Tortoise.
 
 **Knowledge prerequisite**:
 
@@ -215,7 +215,7 @@ Medium-High
 
 **Brief explanation**:
 
-Currently, the Tortoise compiler runs remotely on a server and compiles clients' code for them upon request.  This is hard to scale and pretty undesirable.  Leveraging [ScalaJS](http://lampwww.epfl.ch/~doeraene/presentations/scala-js-scaladays2013/#/), we would like to convert our Scala-based compiler to a ScalaJS-based compiler, so that it can run in the client's browser.
+Currently, the Tortoise compiler runs remotely on a server and compiles clients' code for them upon request.  This is hard to scale and pretty undesirable.  Leveraging [ScalaJS](http://lampwww.epfl.ch/~doeraene/presentations/scala-js-scaladays2013/#/), we would like to convert our Scala-based compiler to a ScalaJS-based compiler so that it can run in the client's browser.
 
 One of the team members has already spent a fair amount of time on working with ScalaJS, so you won't be entirely stumbling around in the dark and trying to figure out how to make the thing work.
 
