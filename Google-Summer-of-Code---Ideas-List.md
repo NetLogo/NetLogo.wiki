@@ -90,7 +90,7 @@ A collection of one or more pluggable, browser-based plotting solutions for Tort
 
 **Knowledge prerequisite**:
 
-JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
 
 **Skill level**: Medium 
 
@@ -106,7 +106,7 @@ Canvas-based support for a separate graphical layer of the Tortoise/NetLogo view
 
 Knowledge prerequisite:
 
-JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
 
 Skill level: Medium
 
@@ -122,7 +122,7 @@ A faster Tortoise engine.
 
 Knowledge prerequisite:
 
-JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
 
 Skill level: Medium-High
 
@@ -138,7 +138,8 @@ Increased support for NetLogo functionality in the JavaScript engine; simple cha
 
 Knowledge prerequisite:
 
-JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript); Java/Scala.
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
+  * Java or Scala
 
 Skill level: Easy
 
@@ -154,7 +155,9 @@ Better IDE-like capabilities (e.g. "jump to definition", "find usages", "refacto
 
 Knowledge prerequisite:
 
-Java; Scala; Swing.
+  * Java
+  * Scala
+  * Swing
 
 Skill level: Medium 
 
@@ -170,7 +173,9 @@ Browser-based authoring tools for Tortoise (e.g. WYSIWYG interface editor, "Code
 
 Knowledge prerequisite:
 
-JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript); HTML; CSS.
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
+  * HTML
+  * CSS
 
 Skill level: Medium 
 
@@ -186,7 +191,9 @@ An overhauled, fresh, new, browser-based user interface for our Tortoise.
 
 Knowledge prerequisite:
 
-HTML; CSS; JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
+  * HTML
+  * CSS
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
 
 Skill level: Medium-High
 
@@ -204,7 +211,8 @@ A NetLogo-to-JavaScript compiler, written in ScalaJS, that runs entirely in the 
 
 Knowledge prerequisite:
 
-Scala; JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript).
+  * Scala
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
 
 Skill level: Hard
 
