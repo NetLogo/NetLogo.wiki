@@ -201,7 +201,7 @@ An overhauled, fresh, new, browser-based user interface for our Tortoise.
 
 **Brief explanation**:
 
-Currently, the Tortoise compiler runs remotely on a server and compiles clients' code for them upon request.  This is hard to scale and pretty undesirable.  Leveraging [ScalaJS](http://ccl.northwestern.edu/netlogo/docs/dictionary.html), we would like to convert our Scala-based compiler to a ScalaJS-based compiler, so that it can run in the client's browser.
+Currently, the Tortoise compiler runs remotely on a server and compiles clients' code for them upon request.  This is hard to scale and pretty undesirable.  Leveraging [ScalaJS](http://lampwww.epfl.ch/~doeraene/presentations/scala-js-scaladays2013/#/), we would like to convert our Scala-based compiler to a ScalaJS-based compiler, so that it can run in the client's browser.
 
 One of the team members has already spent a fair amount of time on working with ScalaJS, so you won't be entirely stumbling around in the dark and trying to figure out how to make the thing work.
 
