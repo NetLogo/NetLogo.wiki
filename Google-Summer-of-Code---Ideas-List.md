@@ -92,7 +92,9 @@ A collection of one or more pluggable, browser-based plotting solutions for Tort
 
   * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
 
-**Skill level**: Medium 
+**Skill level**:
+
+Medium 
 
 ## Tortoise: drawing layer
 
@@ -108,7 +110,9 @@ Canvas-based support for a separate graphical layer of the Tortoise/NetLogo view
 
   * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
 
-**Skill level**: Medium
+**Skill level**:
+
+Medium
 
 ## Tortoise: performance
 
@@ -124,7 +128,9 @@ A faster Tortoise engine.
 
   * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
 
-**Skill level**: Medium-High
+**Skill level**:
+
+Medium-High
 
 ## Tortoise: implementing the NetLogo language primitives
 
@@ -141,7 +147,9 @@ Increased support for NetLogo functionality in the JavaScript engine; simple cha
   * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
   * Java or Scala
 
-**Skill level**: Easy
+**Skill level**:
+
+Easy
 
 ## NetLogo: better IDE
 
@@ -159,7 +167,9 @@ Better IDE-like capabilities (e.g. "jump to definition", "find usages", "refacto
   * Scala
   * Swing
 
-**Skill level**: Medium 
+**Skill level**:
+
+Medium 
 
 ## Tortoise: authoring
 
@@ -177,7 +187,9 @@ Browser-based authoring tools for Tortoise (e.g. WYSIWYG interface editor, "Code
   * HTML
   * CSS
 
-**Skill level**: Medium 
+**Skill level**:
+
+Medium 
 
 ## Tortoise: UI reimplementation
 
@@ -195,7 +207,9 @@ An overhauled, fresh, new, browser-based user interface for our Tortoise.
   * CSS
   * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
 
-**Skill level**: Medium-High
+**Skill level**:
+
+Medium-High
 
 ## Tortoise: ScalaJS compiler
 
@@ -214,7 +228,9 @@ A NetLogo-to-JavaScript compiler, written in ScalaJS, that runs entirely in the 
   * Scala
   * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
 
-**Skill level**: Hard
+**Skill level**:
+
+Hard
 
 # Questions?
 
