@@ -112,7 +112,7 @@ Canvas-based support for a separate graphical layer of the Tortoise/NetLogo view
 
 **Skill level**:
 
-Medium
+Easy-Medium
 
 ## Tortoise: performance
 
