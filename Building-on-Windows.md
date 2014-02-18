@@ -1,5 +1,7 @@
 (this is a supplement to the [[Building]] page)
 
+### _Since no one on the core NetLogo development team uses Windows for their development work, we make no guarantees that the functionality actually works at any given time._  It did work for at least some portion of 2012, but, as of February 18th, 2014, it does not.  Issues are usually easily fixed (mild scripting changes, `cygpath` usages), and pull requests that keep it operational are certainly welcome.
+
 ## Background
 
 Overall, the process of getting NetLogo building on Windows isn't pretty; Windows is a few fluffy clouds short of being a development dream world (to say the least), so there's a copious amount of hoop-jumping that must be done in order to get the build running properly on Windows.  Fortunately for you, most of the work has already been done for you, and all that remains is following these instructions (which, admittedly, are pretty lengthy).
