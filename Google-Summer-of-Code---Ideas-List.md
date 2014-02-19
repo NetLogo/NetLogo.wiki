@@ -100,7 +100,15 @@ Medium
 
 **Brief explanation**:
 
-Standard NetLogo has a concept of a "drawing layer" where certain things (like turtles' pen trails) are drawn.  We need to add that to the canvas-based view for Tortoise.
+Standard NetLogo has a concept of a "drawing layer" where certain things:
+
+ * trails drawn by a turtle's pen
+ * “stamped” turtle and link shapes
+ * bitmapped images loaded from disk
+
+are drawn.  We need to add that to the canvas-based view for Tortoise.
+
+The new code should also be able to listen for drawing layer events coming from JVM NetLogo, so the same code will work in Teletortoise, too.
 
 **Expected results**:
 
@@ -149,13 +157,13 @@ Increased support for NetLogo functionality in the JavaScript engine; simple cha
 
 **Skill level**:
 
-Easy
+Easy-Medium
 
 ## NetLogo: better IDE
 
 **Brief explanation**:
 
-NetLogo (the JVM-based desktop application) has often been criticized for its poor IDE support.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse).  However, the NetLogo IDE is quite a ways off from that (though, there is some existing infrastructure for this sort of thing).  This project would involve basically having free reign over the "Code" tab and adding whatever functionality interests you to the IDE capabilities of NetLogo.
+NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse).  However, the NetLogo IDE is quite a ways off from that (though, there is some existing infrastructure for this sort of thing).  This project would involve basically having free reign over the "Code" tab and adding whatever functionality interests you to the IDE capabilities of NetLogo.
 
 **Expected results**:
 
