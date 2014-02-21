@@ -14,6 +14,8 @@ This might interest you if you want to:
 
 # What is NetLogo?
 
+(if you already know, then scroll down for the actual project ideas)
+
 ![banner](https://upload.wikimedia.org/wikipedia/en/4/43/Netlogo.png)
 
 NetLogo is a programming language for kids, teachers, and scientists to build simulations and games. Anyone can use it to learn how to program. Teachers use NetLogo simulations to teach science, math, social studies, and other subjects. Researchers in many fields build simulations and study their behavior.
