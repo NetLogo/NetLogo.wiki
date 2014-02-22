@@ -28,6 +28,7 @@ For live chat about NetLogo modeling, development, and API's, join the `#netlogo
 
 ## For contributors
 
+ * [[Google Summer of Code   Ideas List]]
  * [[Contributing]]
  * [[Licenses]]
  * [[Localization]]
