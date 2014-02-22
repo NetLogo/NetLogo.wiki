@@ -1,5 +1,7 @@
 Welcome Google of Summer of Code applicants! We invite you to apply to work with us.
 
+(If we get accepted as a mentoring organization, that is...)
+
 # Why choose us?
 
 This might interest you if you want to:
