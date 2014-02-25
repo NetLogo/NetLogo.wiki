@@ -40,6 +40,10 @@ Updating to the latest Java is sufficient to accomplish this, because Update 51 
 
 ## FAQ
 
+### Do all these security issues in Java affect the NetLogo desktop application?
+
+Absolutely not.
+
 ### When will your replacement for applets be ready?
 
 We're working on it as hard as we can. We want this as much as you do! But we can't promise a particular timetable.
