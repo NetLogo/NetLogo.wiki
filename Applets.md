@@ -32,15 +32,13 @@ The death blow came in January 2014 when Oracle shipped Java Update 51, which di
 
 Existing applets may be left on line, but users should be warned that running them is not recommended. (This is the approach are we taking on the NetLogo website itself.)
 
+The situation is surely unpleasant and difficult for applet authors, but it is out of the NetLogo team's control.
+
 ### All users should disable applet support in their web browsers.
 
 Updating to the latest Java is sufficient to accomplish this, because Update 51 disables unsigned applets.
 
 ## FAQ
-
-### Why can't the NetLogo team published a signed version of the NetLogo applet?
-
-We can only sign and vouch for our own code.  A NetLogo applet is a mixture: we made NetLogo, but you made your  model. We can't sign your code for yuo.
 
 ### When will your replacement for applets be ready?
 
@@ -49,3 +47,25 @@ We're working on it as hard as we can. We want this as much as you do! But we ca
 We are seeking additional funding to speed up development. Please contact [Uri Wilensky](mailto:uri@northwestern.edu) if you can help.
 
 We are also seeking participation from interested open-source developers. See the [Tortoise repo](https://github.com/NetLogo/NetLogo/wiki/Tortoise) for details. (Tortoise is the code name for our applet replacement project.)
+
+### I'm not worried about security. Can I run NetLogo applets if I really want to?
+
+Yes, you can, by altering the Java security settings on your machine.
+
+The details on how to do this vary from system to system. See [Oracle's documentation](http://www.java.com/en/download/help/jcp_security.xml) on how to access the Java Control Panel's "Security" tab, where you can adjust the overall security level or add security exception URLs.
+
+Another possibility is to install an older version of Java (older than Java 7 Update 51).
+
+These options should not be taken lightly. Oracle ships Java with strict default security settings to protect users from attack.
+
+### Why does it matter if an applet is signed or unsigned?
+
+Signing an applet requires purchasing and registering a signing certificate from a recognized authority. The idea is that criminals won't be willing to do that, because then their malicious code could be traced back to them.
+
+### Why can't the NetLogo team published a signed version of the NetLogo applet?
+
+We can only sign and vouch for our own code.  A NetLogo applet is a mixture: we made NetLogo, but you made your  model. We can't sign code we didn't write and can't vouch for.
+
+### Can I sign my own NetLogo applet?
+
+Yes, but we warn you, doing so is far from easy.
