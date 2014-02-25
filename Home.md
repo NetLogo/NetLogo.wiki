@@ -7,6 +7,7 @@ Please help us keep these pages current and accurate by making changes and askin
  * general interest:
   * [[Release notes]]
   * [[Extensions]]
+  * [[Applets]]
  * specific topics:
   * [[Unofficial features]]
   * [[Model file format]]
