@@ -38,14 +38,14 @@ Updating to the latest Java is sufficient to accomplish this, because Update 51 
 
 ## FAQ
 
+### Why can't the NetLogo team published a signed version of the NetLogo applet?
+
+We can only sign and vouch for our own code.  A NetLogo applet is a mixture: we made NetLogo, but you made your  model. We can't sign your code for yuo.
+
 ### When will your replacement for applets be ready?
 
 We're working on it as hard as we can. We want this as much as you do! But we can't promise a particular timetable.
 
 We are seeking additional funding to speed up development. Please contact [Uri Wilensky](mailto:uri@northwestern.edu) if you can help.
 
-We are also seeking participation from interested open-source developers. See the [Tortoise repo](https://github.com/NetLogo/NetLogo/wiki/Tortoise) for details.
-
-### Why can't the NetLogo team published a signed version of the NetLogo applet?
-
-We can only sign and vouch for our own code.  A NetLogo applet is a mixture: we made NetLogo, but you made your  model. We can't sign your code for yuo.
+We are also seeking participation from interested open-source developers. See the [Tortoise repo](https://github.com/NetLogo/NetLogo/wiki/Tortoise) for details. (Tortoise is the code name for our applet replacement project.)
