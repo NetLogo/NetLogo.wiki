@@ -1,6 +1,8 @@
-Welcome Google of Summer of Code applicants! We invite you to apply to work with us.
+(Our 2014 application to be a mentoring organization wasn't accepted. We plan to try again next year. In the meantime, the project ideas below could be tackled by any interested open-source developer.)
 
-(If we get accepted as a mentoring organization, that is...)
+# Welcome
+
+Welcome Google of Summer of Code applicants! We invite you to apply to work with us.
 
 # Why choose us?
 
