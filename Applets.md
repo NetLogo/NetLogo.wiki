@@ -6,7 +6,7 @@ __Applets are dead.__ They should no longer be used.
 
 Model authors should no longer publish NetLogo applets, and model users should no longer run them. All users should disable applet support in their web browsers.
 
-For now the only recommended way to run a NetLogo model is to download the NetLogo desktop application and open it there.
+__Use the NetLogo desktop application.__ For now, it is the only recommended way to write and run NetLogo models.
 
 Eventually we (the NetLogo team) will replace the NetLogo applet with an alternate JavaScript/HTML5-based solution, but it isn't ready yet.
 
