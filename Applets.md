@@ -12,9 +12,9 @@ Eventually we (the NetLogo team) will replace the NetLogo applet with an alterna
 
 ## The long version
 
-### Java applets are dead technology.
+### Applets are dead.
 
-Applets have been a dying for more than a decade now, from a variety of causes:
+Java applets (such as the NetLogo applet) have been a dying for more than a decade now, from a variety of causes:
 
  * Poor quality, especially long load times
  * Lack of investment from Oracle (the maker of the Java Virtual Machine)
