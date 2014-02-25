@@ -2,7 +2,7 @@
 
 ## The short version
 
-Java applets are dead technology. They should no longer be used.
+__Applets are dead.__ They should no longer be used.
 
 Model authors should no longer publish NetLogo applets, and model users should no longer run them. All users should disable applet support in their web browsers.
 
