@@ -16,11 +16,12 @@ Eventually we (the NetLogo team) will replace the NetLogo applet with an alterna
 
 Applets have been a dying for more than a decade now, from a variety of causes:
 
+ * Poor quality, especially long load times
  * Lack of investment from Oracle (the maker of the Java Virtual Machine)
  * Competition from other solutions for dynamic web content (Flash, Ajax, JavaScript, and so on)
  * Lack of support for applets on popular mobile operating systems (iOS and Android)
+ * Security issues (especially the series of serious security issues with applets discovered in 2012 and 2013)
 
-The death blow was administered by a series of serious security issues with applets discovered in 2012 and 2013. 
 Computer security experts, including the U.S. Department of Homeland Security, now advise all users to disable applet support in their browsers.
 
 The death blow came in January 2014 when Oracle shipped Java Update 51, which disables support for unsigned applets by default.
