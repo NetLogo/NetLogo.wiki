@@ -4,7 +4,7 @@
 
 Java applets are dead technology. They should no longer be used.
 
-We no longer recommend publishing or running NetLogo applets. All users should disable applet support in their web browsers.
+Model authors should no longer publish NetLogo applets, and model users should no longer run them. All users should disable applet support in their web browsers.
 
 For now the only recommended way to run a NetLogo model is to download the NetLogo desktop application and open it there.
 
