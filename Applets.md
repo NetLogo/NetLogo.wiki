@@ -69,3 +69,7 @@ We can only sign and vouch for our own code.  A NetLogo applet is a mixture: we 
 ### Can I sign my own NetLogo applet?
 
 Yes, but we warn you, doing so is far from easy.
+
+You will need access to a code-signing certificate from a root certificate authority. Perhaps your organization already owns such a certificate? If so, you may be able to get permission to use it. If not, you'll need to purchase one, which costs money and takes time; the application process is not trivial.
+ 
+Even once you have the certificate, producing a signed NetLogo applet will involve confronting some technical challenges. See [Oracle's overview](http://www.oracle.com/technetwork/java/javase/tech/java-code-signing-1915323.html); there is plenty of additional information out there on the web. If you need specific technical information about NetLogo in order to make it work, we (the NetLogo team) may be able to assist you, but we are not experts on certificates and signing.  Best of luck.
