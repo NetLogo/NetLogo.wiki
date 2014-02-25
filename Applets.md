@@ -8,7 +8,7 @@ Model authors should no longer publish NetLogo applets, and model users should n
 
 For now the only recommended way to run a NetLogo model is to download the NetLogo desktop application and open it there.
 
-Eventually we will replace the NetLogo applet with an alternate JavaScript/HTML5-based solution, but it isn't ready yet.
+Eventually we (the NetLogo team) will replace the NetLogo applet with an alternate JavaScript/HTML5-based solution, but it isn't ready yet.
 
 ## The long version
 
