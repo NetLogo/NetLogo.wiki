@@ -30,7 +30,7 @@ The death blow came in January 2014 when Oracle shipped Java Update 51, which di
 
 ### Model authors should no longer publish NetLogo applets.
 
-Existing applets may be left on line, but users should be warned that running them is not recommended. (This is the approach are we taking on the NetLogo website itself.)
+Existing applets may be left online, but users should be warned that they won't work for most people and trying to make them work is not recommended. (This is the approach are we taking on the NetLogo website itself.)
 
 The situation is surely unpleasant and difficult for applet authors, but it is out of the NetLogo team's control.
 
