@@ -69,14 +69,14 @@ done:
     * √ clean up headless.lang testing infrastructure (Seth)
     * √ speed slider (Bryan)
     * √ beak refactoring and overall stability (Bryan)
-* August 2013
+ * August 2013
     * √ Frank Duncan hire (all)
     * √ get CI builds going on Travis (Seth)
     * √ move to sbt 0.13 (Seth)
-* July 2013
+ * July 2013
     * √ merge latest headless branch code onto tortoise branch (Seth)
     * √ make T/TT web app work with latest code on headless branch (Jason, Seth)
-* earlier
+ * earlier
     * √ syntax highlighting code editor (Jason)
     * √ edit Code tab in-browser (Bryan)
     * √ all Models Library models available in Teletortoise (Bryan)
