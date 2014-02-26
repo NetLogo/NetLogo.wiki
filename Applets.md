@@ -75,3 +75,5 @@ You will need access to a code-signing certificate from a root certificate autho
 Even once you have the certificate, producing a signed NetLogo applet will involve confronting some technical challenges. See [Oracle's overview](http://www.oracle.com/technetwork/java/javase/tech/java-code-signing-1915323.html); there is plenty of additional information out there on the web. If you need specific technical information about NetLogo in order to make it work, we (the NetLogo team) may be able to assist you. We know NetLogo inside and out, but we are not experts on certificates and signing.
 
 Best of luck.
+
+![Duke](http://cl.ly/image/113R1L3y2E1F/Screen%20Shot%202014-02-25%20at%2010.02.36%20PM.png)
