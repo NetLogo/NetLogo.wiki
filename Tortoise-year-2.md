@@ -40,6 +40,20 @@ on hold:
 
 done:
 
+ * February 2014:
+   * √ Automatic widget generation (Frank)
+   * √ Ramp Game for Concord (Frank, Bryan)
+
+ * January 2014:
+   * √ Climate Change for Concord (Frank, Bryan)
+   * √ Engine optimizations (Bryan)
+   * √ Benchmarking system (Jason)
+
+ * December 2013:
+   * √ Topologies (Frank)
+   * √ Mouse support (Bryan)
+   * √ Graphing with Lab (Bryan, Frank)
+
  * November 2013:
    * √ refactored Tortoise compiler produces cleaner JavaScript (Seth)
    * √ basic support for running language tests (Seth)
