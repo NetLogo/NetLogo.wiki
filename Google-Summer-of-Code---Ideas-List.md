@@ -1,4 +1,3 @@
-(Our 2014 application to be a mentoring organization wasn't accepted. We plan to try again next year. In the meantime, the project ideas below could be tackled by any interested open-source developer.)
 
 # Welcome
 
