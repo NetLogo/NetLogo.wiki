@@ -112,7 +112,7 @@ An extension for working with directories in NetLogo.
 
 Pathdir provides tools for finding the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories. Pathdir also allows one to find the size and modification date of files.
 
- * [info/downloads](https://github.com/cstaelin/Pathdir-Extension) (for NetLogo 5.0)
+ * [info/downloads](https://github.com/cstaelin/Pathdir-Extension/releases) (for NetLogo 5.0)
 
 ### String
 
@@ -156,13 +156,11 @@ The next version will take sometime, because we are moving to a different Prolog
 
 _by Charles Staelin_
 
-The “**stats**” extension provides basic statistical functions for data generated within NetLogo models.  **stats** maintains an internal data table of observations on an arbitrary number of variables and allows the user to find such statistics for the data as the means, medians, quantiles, percentiles, standard deviations, and variance-covariance and correlation matrices; to regress one or more variables on another; and to forecast the value of any variable into the future based on past observations.  Regression statistics include R2, Adjusted R2,  F and the probability of F, and for each of the coefficients, the standard error, T statistic and probability of the T statistic.  **stats** also provides the areas under the normal, student, binomial and Chi-Square distributions, and their inverses.
+The “**stats**” extension provides basic statistical functions for data generated within NetLogo models.  **stats** maintains an internal data table of observations on an arbitrary number of variables and allows the user to find such statistics for the data as the means, medians, quantiles, percentiles, standard deviations, and variance-covariance and correlation matrices; to regress one or more variables on another; and to forecast the value of any variable into the future based on past observations.  Regression statistics include R2, Adjusted R2,  F and the probability of F, and for each of the coefficients, the standard error, T statistic and probability of the T statistic.  **stats** also provides values of and the areas under the normal, student, binomial, gamma, beta and Chi-Square distributions, and, for some, their inverses.
 
 Although **stats** can be used to analyze the overall results of a run of a model, it is intended mostly for the use of “smart” agents who gather and analyze data in order to make decisions.  Agents can maintain their private data tables, or use tables shared as globals, or both.
 
-The **stats** extension makes extensive use of matrix algebra, and therefore uses the same Jama matrix package as is used by the matrix extension. Jama-1.0.2.jar (distributed with this extension or copied from the matrix subdirectory of the NetLogo extensions folder) must be placed in the same subdirectory as stats.jar itself. However, one need not include the matrix extension in one’s NetLogo model to use the stats extension.
-
-* [info/downloads]( http://sophia.smith.edu/~cstaelin/NetLogo.html) (for NetLogo 5.0)
+* [info/downloads](https://github.com/cstaelin/Stats-Extension/releases) (for NetLogo 5.0)
 
 ### uneof
 
