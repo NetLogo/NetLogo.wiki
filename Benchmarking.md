@@ -29,3 +29,10 @@ A little progress report is printed every 10 seconds, so you have something to l
 If you want to run the whole suite, use the script in `models/bin/benches.scala`. It runs the entire benchmark suite repeatedly, so it's suitable for leaving running overnight. The script saves just the results, without the progress reports, to `tmp/bench.txt` for easy retrieval.
 
 Accurate benchmarking is difficult and frustrating. Your results will be more reliable if you quit all other open apps and turn off or unplug your computer's network connection. If you're on Linux or Mac OS X, it's better if you run the benchmarks from the console with no GUI processes whatsoever active on the machine at all. On Linux, kill X11. On Mac OS X, kill the window server by logging out, and then from the login screen, press option-down-arrow followed by option-return, then type `>console` for your user name; the GUI will quit and you should get a plain-text login prompt.
+
+### Extensions
+
+Writing benchmarks for an extension works the same as it would for NetLogo. You can either just put the benchmark model in `models/test/benchmarks`, or you can put it in your extension folder and run it with
+```
+run-main org.nlogo.headless.HeadlessBenchmarker ../../../extension/my-extension/BenchmarkName
+```
