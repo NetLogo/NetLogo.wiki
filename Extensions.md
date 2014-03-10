@@ -17,7 +17,7 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 | Name           | Description | Author(s) | Info | Download  |
 |:---------------|:------------|:----------|:-----|:----------|
-| **Applet**     | Opens up access to applet-specific functionality | Jason Bertsche | [Info](https://github.com/NetLogo/Applet-Extension/#readme) | [Download](http://ccl.northwestern.edu/devel/applet-7f0291d.zip) |
+| **Applet**     | Opens up access to applet-specific functionality. (But applets are deprecated; see [[Applets]].) | Jason Bertsche | [Info](https://github.com/NetLogo/Applet-Extension/#readme) | [Download](http://ccl.northwestern.edu/devel/applet-7f0291d.zip) |
 | **Custom-Logging** | Allows for programmatic logging | Jason Bertsche | [Info](https://github.com/NetLogo/Custom-Logging-Extension/#readme) | [Download](http://ccl.northwestern.edu/devel/custom-logging-fa04969.jar) |
 | **Goo**        | Manipulates the GUI widgets in NetLogo's Interface tab from NetLogo code. | Seth Tisue, Eric Russell | [Info](https://github.com/NetLogo/Goo-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Goo-Extension/goo-20120119.zip) |
 | **Gradient**   | Introduces the `scale` primitive into NetLogo, for allowing the creation of color gradients. | Daniel Kornhauser | [Info](https://github.com/NetLogo/Gradient-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Gradient-Extension/gradient-20120131.zip) |
