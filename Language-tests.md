@@ -1,4 +1,4 @@
-We have a little external DSL that makes it easy to write little self-contained tests that test the behavior of individual NetLogo language constructs, as well as whole models and extensions.
+We have a modest external DSL that makes it easy to write little self-contained tests that test the behavior of individual NetLogo language constructs, as well as whole models and extensions.
 
 ## Where they are
 
@@ -25,7 +25,7 @@ You can run a single group of tests with, for example:
     tm Fire
     te array
 
-All of the language tests are run as part of the sbt commands `test`, `test-medium`, and `test-slow`, and as part of the `nightly.sh` script which runs on [Jenkins](http://monk2.ccl.northwestern.edu:8080/).
+All of the language tests are run as part of the sbt commands `test` and `slow:test`. `tr` and `tc` are part of `medium:test`. All are run by the `nightly.sh` script which runs on Travis-CI (see [[Continuous integration]]).
 
 ## Writing tests
 
