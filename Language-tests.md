@@ -27,6 +27,10 @@ You can run a single group of tests with, for example:
     tm Fire
     te array
 
+These commands also support running a single test, for example:
+
+    tr Numbers::Sqrt3
+
 All of the language tests are run as part of the sbt commands `test` and `slow:test`. `tr` and `tc` are part of `medium:test`. All are run by the `nightly.sh` script which runs on Travis-CI (see [[Continuous integration]]).
 
 ## How to run them (extension builds)
