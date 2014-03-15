@@ -9,6 +9,8 @@ in these directories:
  * `models/test/*.txt`
  * `extensions/*/tests.txt`
 
+On the headless branch, the first two are inside a `resources` directory.
+
 ## How to run them
 
 To run all command or reporter or model or extension tests from sbt:
