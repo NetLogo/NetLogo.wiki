@@ -11,7 +11,7 @@ in these directories:
 
 On the headless branch, the first two are inside a `resources` directory.
 
-## How to run them
+## How to run them (main build)
 
 To run all command or reporter or model or extension tests from sbt:
 
@@ -28,6 +28,16 @@ You can run a single group of tests with, for example:
     te array
 
 All of the language tests are run as part of the sbt commands `test` and `slow:test`. `tr` and `tc` are part of `medium:test`. All are run by the `nightly.sh` script which runs on Travis-CI (see [[Continuous integration]]).
+
+## How to run them (extension builds)
+
+The tests for any extension can be run within the main NetLogo build just by putting the extension directory under `extensions` and using `te` from the NetLogo root directory.
+
+Some extensions have been updated so that the tests can be run within the extension's own build, without having to build NetLogo. As of March 2014, the two extensions that have this are `matrix` (Makefile-based) and `nw` (sbt-based). It would be nice if all the extension builds were updated in this way.
+
+If the extension build is make-based, the shell command to run the tests is `make test`.
+
+If the extension build is sbt-based, the shell command to run the tests is `sbt test`.
 
 ## Writing tests
 
