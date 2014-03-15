@@ -14,7 +14,7 @@ Note that our builds run on their servers; it's free for open source projects li
 
 Currently Travis offers Oracle Java 7 and OpenJDK 6 and 7, but doesn't offer Oracle Java 6, so in the NetLogo repository, we're currently only able to build the `headless` branch and branches derived from it.
 
-We don't currently have a CI solution in places for the `5.0.x` and `master` branches; developers should run the `nightly.sh` script manually. (We used to use Jenkins for this, but it became time-consuming to maintain. If development on these branches becomes more active again, we might resurrect it.)
+We don't currently have a CI solution in places for the `5.0.x` and `master` branches; developers should run the `nightly.sh` script manually. (We used to use Jenkins for this, but it became time-consuming to maintain so, we decided, provisionally at least, to shut it down.)
 
 ## Travis details
 
