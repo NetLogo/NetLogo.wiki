@@ -2,7 +2,7 @@ This page will explain the system for publishing artifacts to [BinTray](https://
 
 ## BinTray
 
-BinTray is a place to which artifacts are uploaded.  If you want to publish artifacts for the NetLogo organization on BinTray, you should create an account on BinTray and let Jason know what your username is, so he can add you.  You shouldn't have to touch BinTray much at all after that.
+BinTray is a place to which artifacts are uploaded.  If you want to publish artifacts for the NetLogo organization on BinTray, you should create an account on BinTray and let Jason know what your username is, so he can add you. (You'll get an invitation by email, which you'll need to accept.) You shouldn't have to touch BinTray much at all after that.
 
 You might notice that all of the existing projects that publish to BinTray or depend on artifacts from BinTray use [the SBT BinTray plugin](https://github.com/softprops/bintray-sbt).  You shouldn't have to deal with this too much, either, as it operates mostly behind-the-scenes.  When you go to publish for the first time (or if you run `bintray::changeCredentials` in SBT before first attempting to publish), you will be asked to enter your BinTray credentials.  Enter your username and the API key that you get from https://bintray.com/profile/edit (in the "API Key" section).  After that one time of entering your credentials, its use should be largely transparent to you.
 
