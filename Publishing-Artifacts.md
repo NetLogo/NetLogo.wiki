@@ -14,7 +14,7 @@ In order to do the actual publishing, you should use the `publish-versioned` tas
 
 > If `isSnapshot` is `false` in the project's build, your artifacts will be published using the build's original value for the `version` setting.  Otherwise, the plugin will call out to Git to determine the SHA of the current commit and append that to the version number, and will also append "-dirty" to the version number if the Git repo has uncommitted changes.
 
-Consequently, you should almost never publish dirty builds, and you should _absolutely never_ make commits that reply upon "dirty" dependencies.  If an artifact is dirty, it's not well-versioned, so using it runs the risk of breaking our whole "reproducible builds" thing.  It's trivial to make a proper commit out of your changes; just do that.
+Consequently, you should almost never publish dirty builds, and you should _absolutely never_ make commits that rely upon "dirty" dependencies.  If an artifact is dirty, it's not well-versioned, so using it runs the risk of breaking our whole "reproducible builds" thing.  It's trivial to make a proper commit out of your changes; just do that.
 
 Regarding `isSnapshot`, virtually the only time you want that to be `false` is if you're making an official release.
 
