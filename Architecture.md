@@ -257,7 +257,10 @@ within SBT,
 
 You can use sbt's standard `test-only` command to run just one test suite, or test suites matching a pattern (use \*).
 
-If you want to run just a single test within a suite, and it isn't a language test, then it's a little trickier. You can't specify the test you want by name. (At least as of March 2014, this remains an unfortunate deficiency in ScalaTest's sbt integration.) Instead, you must "tag" the test you want in the source code, by changing e.g. `test("foo") { ... }` to `test("foo", org.scalatest.Tag("foo")) { ... }`, then run it in sbt with e.g. `test-only *MySuite -- -n foo`.
+If you want to run just a single test within a suite, and it isn't a language test, then it's a little trickier. You have two choices:
+
+ * To specify the test by name, you can bypass the sbt/ScalaTest integration and just run the ScalaTest runner directly, like this: `test:run-main org.scalatest.tools.Runner -o -s my.package.MySuite -t "my test"`
+ * Or, you can "tag" the test(s) you want in the source code, by changing e.g. `test("my test") { ... }` to `test("my test", org.scalatest.Tag("foo")) { ... }`, then run it in sbt with e.g. `test-only *MySuite -- -n foo`.
 
 ## Primitives
 
