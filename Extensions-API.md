@@ -313,6 +313,16 @@ There are special NetLogo primitives to help you as you develop and debug your e
 -   `print __dump-extension-prims` prints information about loaded extension primitives
 -   `__reload-extensions` forces NetLogo to reload all extensions the next time you compile your model. Without this command, changes in your extension JAR will not take effect until you open a model or restart NetLogo.
 
+#### Language Tests
+
+You can run [language test](Language-tests) from within your extension's sbt session. The [NW-Extension](https://github.com/NetLogo/NW-Extension) uses this. See its `build.sbt` for an example.
+
+#### Benchmarking
+
+Similarly, you can run [benchmarks](Benchmarking) from within your extension's sbt session. If you setup language tests for the extension, then just put your benchmark models in the `models/test/benchmarks` subfolder of your extension's root folder. Then you can run them with:
+
+`test:run-main org.nlogo.headless.HeadlessBenchmarker BenchmarkName`
+
 #### Third party JARs
 
 If your extension depends on code stored in a separate JAR, copy the extra JARs into the extension's directory. Whenever an extension is imported, NetLogo makes all the JARs in its folder available to the extension.
