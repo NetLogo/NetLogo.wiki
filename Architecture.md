@@ -255,12 +255,17 @@ within SBT,
 
 `tc`, `tr`, `te`, and `tm` are shortcuts for TestCommands, TestReporters, TestExtensions, and TestModels. They all take an optional argument so you can do e.g. `tc Lists` to just run `test/commands/Lists.txt`, or `tc Lists::Test5` to run just the one test with that name. See [[Language tests]] for more details.
 
-You can use sbt's standard `test-only` command to run just one test suite, or test suites matching a pattern (use \*).
+For other suites besides those special ones you can use sbt's standard `test-only` command to run just one test suite, or test suites matching a pattern (use \*).
 
-If you want to run just a single test within a suite, and it isn't a language test, then it's a little trickier. You have two choices:
+If you want to run only certain tests within a suite, and the suite isn't a language test suite, you can either tag the tests you want to run, or filter them by name.
 
- * To specify the test by name, you can bypass the sbt/ScalaTest integration and just run the ScalaTest runner directly, like this: `test:run-main org.scalatest.tools.Runner -o -s my.package.MySuite -t "my test"`
- * Or, you can "tag" the test(s) you want in the source code, by changing e.g. `test("my test") { ... }` to `test("my test", org.scalatest.Tag("foo")) { ... }`, then run it in sbt with e.g. `test-only *MySuite -- -n foo`.
+Tagging a test involves changing its source code, so e.g. `test("my test") { ... }` becomes `test("my test", org.scalatest.Tag("foo")) { ... }`. Then run it through sbt with e.g. `test-only *MySuite -- -n foo`.
+
+If you want to filter tests by name instead,
+
+ * In the `headless` branch of NetLogo and in the Tortoise repo, ScalaTest now supports this to run only tests with "foo" in the name:
+  * `test-only *MySuite -- -z foo`
+ * In the `5.0.x` branch of NetLogo, we're stuck on an older ScalaTest version so life is harder. You either fall back on the tagging method, or use this ugly workaround: you can bypass the sbt/ScalaTest integration and just run the ScalaTest runner directly, like this: `test:run-main org.scalatest.tools.Runner -o -s my.package.MySuite -z foo`
 
 ## Primitives
 
