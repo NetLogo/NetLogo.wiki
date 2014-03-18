@@ -251,9 +251,13 @@ within SBT,
   * `slow:test` (only the slowest tests)
   * `test` (all the tests in all three categories)
 
-You can also use `test-only` to run just one test suite, or test suites matching a pattern (use \*).
+#### Running just certain tests
 
 `tc`, `tr`, `te`, and `tm` are shortcuts for TestCommands, TestReporters, TestExtensions, and TestModels. They all take an optional argument so you can do e.g. `tc Lists` to just run `test/commands/Lists.txt`. See [[Language tests]] for more details.
+
+You can use sbt's standard `test-only` command to run just one test suite, or test suites matching a pattern (use \*).
+
+If you want to run just a single test within a suite, it's a little trickier. You can't specify the test you want by name. (At least as of March 2014, this remains an unfortunate deficiency in ScalaTest's sbt integration.) Instead, you must "tag" the test you want in the source code, by changing e.g. `test("foo") { ... }` to `test("foo", org.scalatest.Tag("foo")) { ... }`, then run it in sbt with e.g. `test-only *MySuite -- -n foo`.
 
 ## Primitives
 
