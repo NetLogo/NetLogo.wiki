@@ -7,7 +7,7 @@ These instructions are for the `master` branch, which will eventually become Net
 ## Quick start
 
 ```text
-git clone git://github.com/NetLogo/NetLogo.git
+git clone https://github.com/NetLogo/NetLogo.git
 cd NetLogo
 git checkout 5.0.x
 git submodule update --init
@@ -29,10 +29,6 @@ To run the GUI (on branches where there is one):
 ./sbt run
 ```
 
-### A note on permissions
-
-The URL used above with `git clone` is read-only. If you're a committer, use `git@github.com:NetLogo/NetLogo.git` instead. If you're not a committer, but you want a repo you can push changes to, fork this repo on GitHub, then use `git@github.com:YourNameHere/NetLogo.git`.
-
 ## Prerequisites
 
 ### Operating systems
@@ -43,7 +39,7 @@ Please see [[Building on Windows]].
 
 #### Mac
 
-On a Mac, Mac OS X 10.8 is required (probably; at least, no effort is going into testing or maintaining the build on older OS versions).  You must install Xcode, a free download from [Apple](http://connect.apple.com). Once Xcode is installed, you must also run Xcode and install the optional Command Line Tools component.
+On a Mac, Mac OS X 10.8 or 10.9 is required (probably; at least, no effort is going into testing or maintaining the build on older OS versions).  You must install Xcode, a free download from Apple through the App Store. Once Xcode is installed, you must also run Xcode and install the optional Command Line Tools component.
 
 #### Linux
 
@@ -80,8 +76,8 @@ On `headless`, everything is Java 7.
 As of July 2013:
 
 * the `5.0.x` branch uses Scala 2.9.2 (and will likely always remain on 2.9.x)
-* the `master` branch uses Scala 2.10.3 (but might move to 2.11 eventually)
-* the `headless` branch uses Scala 2.10.3 right now, but will very likely move to 2.11
+* the `master` branch uses Scala 2.10.4 (but might move to 2.11 eventually)
+* the `headless` branch uses Scala 2.10.4 right now, but will very likely move to 2.11 soon after it's released
 
 If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
 
