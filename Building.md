@@ -1,11 +1,5 @@
 To hack on NetLogo, you'll need to know the following.
 
-## Which branch?
-
-Most people will want to work on the `5.0.x` branch.
-
-
-
 ## Quick start
 
 ```text
@@ -14,8 +8,6 @@ cd NetLogo
 git submodule update --init
 ./sbt all
 ```
-
-(The `5.0.x` branch will be cloned by default; add `git checkout master` or `git checkout headless` after `cd NetLogo` if desired. `master` may eventually become NetLogo 5.1 or 6.0, and `headless` is the version used by Tortoise and Teletortoise.)
 
 If this works, it will download stuff and build jars and other build products.
 
@@ -29,6 +21,12 @@ To run the GUI (on branches where there is one):
 ```text
 ./sbt run
 ```
+
+### Which branch?
+
+Most people will want to work on the `5.0.x` branch, which is the default.
+
+Other branches include `master` and `headless`. `master` may eventually become NetLogo 5.1 or 6.0, and `headless` is the version used by Tortoise and Teletortoise.
 
 ## Prerequisites
 
