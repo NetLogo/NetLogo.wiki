@@ -27,7 +27,7 @@ Development work is happening on the [modelruns](https://github.com/NetLogo/NetL
 Here's how to build and run the branch:
 
 ```text
-% git clone -b modelruns git://github.com/NetLogo/NetLogo.git nl.modelruns
+% git clone -b modelruns https://github.com/NetLogo/NetLogo.git nl.modelruns
 % cd nl.modelruns
 % git submodule update --init
 % ./sbt all

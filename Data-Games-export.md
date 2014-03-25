@@ -41,7 +41,7 @@ and, opening the twistdown in the table to get access to sub columns:
 For the record, I built the above NetLogo.jar as follows:
 
 ```text
-git clone git://github.com/NetLogo/NetLogo.git nl.datagames
+git clone https://github.com/NetLogo/NetLogo.git nl.datagames
 cd nl.datagames
 git checkout datagames
 make NetLogo.jar

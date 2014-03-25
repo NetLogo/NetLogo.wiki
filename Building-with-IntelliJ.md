@@ -68,7 +68,7 @@ You can use the GitHub plugin, or the plain Git plugin. With the Git plugin the 
 
  * menu: Version Control -> Checkout from Version Control -> Git
  * add a new repository by clicking the + button. This will ask you for a url. 
- * put `git@github.com:NetLogo/NetLogo.git`, or use the URL of your own fork of our repo
+ * put `https://github.com/NetLogo/NetLogo.git`, or use the URL of your own fork of our repo
  
 If all is set up properly you will now be able to browse the NetLogo repo.
 
