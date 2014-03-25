@@ -10,6 +10,7 @@ These instructions are for the `master` branch, which will eventually become Net
 git clone git://github.com/NetLogo/NetLogo.git
 cd NetLogo
 git checkout 5.0.x
+git submodule update --init
 ./sbt all
 ```
 
