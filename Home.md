@@ -22,6 +22,8 @@ To discuss NetLogo development, including usage of NetLogo APIs, browse or join 
 
 For live chat about NetLogo modeling, development, and API's, join the `#netlogo` channel on IRC (on the Freenode network). There are often members of the NetLogo development team there, especially during business hours in the US Central time zone.
 
+[We're hiring!](https://groups.yahoo.com/neo/groups/netlogo-users/conversations/messages/17684)
+
 ### API docs
 
  * [[Extensions API]]
