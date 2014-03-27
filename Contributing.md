@@ -9,4 +9,17 @@ Here are a few ways that your contribution would be most welcome:
 
 We are accepting GitHub pull requests now for review for inclusion in the main NetLogo distribution.
 
+## Extensions
+
 We also hope users will continue to build and contribute extensions. Access to the source code should make it easier for developers to build new kinds of extensions.
+
+## Ideas for open source contributions
+
+Places to get ideas include:
+
+ * [[Google Summer of Code Ideas List]]
+ * https://github.com/NetLogo/NetLogo/issues?state=open
+ * https://github.com/NetLogo/Tortoise/issues?state=open
+ * https://github.com/NetLogo/Galapagos/issues?state=open
+
+It's recommended to discuss possible contributions with the NetLogo team first on https://groups.google.com/d/forum/netlogo-devel‎
