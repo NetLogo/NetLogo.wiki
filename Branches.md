@@ -1,4 +1,18 @@
-This page provides an overview of the multitudinous branches in this repository.  The branches will be described by the following set of properties:
+# Major branches
+
+The three main branches of NetLogo development are 5.0.x, master, and headless.
+
+The default branch is 5.0.x. Further releases in this series are likely.
+
+The master branch contains speculative work that may eventually become a NetLogo 5.1 or 6.0 release. The main feature differentiating it from 5.0.x is [[Model runs]].
+
+The headless branch is the basis for work on Tortoise and Teletortoise.
+
+## All branches
+
+(note, as of March 2014, the following has fallen far out of date)
+
+Below is an overview of the multitudinous branches in this repository.  The branches will be described by the following set of properties:
 
 * **Active:** Whether or not active development still occurs on this branch (within approximately the last four months)
 * **Primary Maintainers:** Who is doing the active development
