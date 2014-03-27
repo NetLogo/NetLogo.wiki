@@ -29,7 +29,7 @@ For live chat about NetLogo modeling, development, and API's, join the `#netlogo
 
 ## For contributors
 
- * [[Google Summer of Code   Ideas List]]
+ * [[Google Summer of Code Ideas List]]
   * (these are open source contributions that could be made by anyone, not just GSoC interns!)
  * [[Contributing]]
  * [[Licenses]]
