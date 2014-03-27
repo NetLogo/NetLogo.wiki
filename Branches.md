@@ -2,7 +2,7 @@
 
 The three main branches of NetLogo development are 5.0.x, master, and headless.
 
-The __default__ branch is 5.0.x. Further releases in this series are likely. Major changes are unlikely; likely changes include more models, more extensions, and bugfixes.
+The default branch is __5.0.x__. Further releases in this series are likely. Major changes are unlikely; likely changes include more models, more extensions, and bugfixes.
 
 The __master__ branch contains speculative work that may eventually become a NetLogo 5.1 or 6.0 release. The main feature differentiating it from 5.0.x is [[Model runs]].
 
