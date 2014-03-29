@@ -63,21 +63,21 @@ Tortoise shares a browser-based front end with Teletortoise. Running a Tortoise 
 
 For now the compiler generates JavaScript directly. (We're also considering generating CoffeeScript instead, then compiling that to JavaScript.)
 
-We aim to generate JavaScript code that will run in modern browsers. For testing purposes during development, we're using [Rhino](https://developer.mozilla.org/en-US/docs/Rhino) to run the JavaScript. (We may eventually replace Rhino with [Nashorn](http://openjdk.java.net/projects/nashorn/), since Nashorn should be faster and support newer versions of JavaScript.)
+We aim to generate JavaScript code that will run in modern browsers. For testing purposes during development, we're using [Nashorn](http://openjdk.java.net/projects/nashorn/).
 
 ## Building and running
 
 ### Tortoise shell
 
-To build Tortoise yourself, first you'll need JDK 7. Check out the Tortoise repo, then to run tests, run `./sbt` then type `test`.
+To build Tortoise yourself, first you'll need JDK 8. Check out the Tortoise repo, then to run tests, run `./sbt` then type `test`.
 
 Or, skip the tests and just run `./tortoise.sh` to issue any supported NetLogo commands you like to the interactive "Tortoise shell" (ha ha ha).
 
-All the source code is in `src/{main,test}/org/nlogo/tortoise` and `src/main/coffee`. The main files are `Compiler.scala` and `engine.coffee`.
+All the source code is in `src/{main,test}/scala` and `src/main/coffee`. The main files are `Compiler.scala` and `engine.coffee`.
 
 The tests in `CompilerTests` verify that the compiler produces the expected JavaScript output.
 
-The tests in `org.nlogo.tortoise.dock.*` actually run the generated JavaScript using Rhino, run the original code in NetLogo, and verify that the results are the same both ways.
+The tests in `org.nlogo.tortoise.dock.*` actually run the generated JavaScript using Nashorn, run the original code in NetLogo, and verify that the results are the same both ways.
 
 Travis-CI runs continuous integration for Tortoise at https://travis-ci.org/NetLogo/Tortoise. A new test run happens whenever code is checked in to the Tortoise repo.
 
@@ -85,19 +85,11 @@ Travis-CI runs continuous integration for Tortoise at https://travis-ci.org/NetL
 
 On the `master` branch in the Galapagos repo. (Tortoise and Teletortoise share the same server; they are kept separate by having different URLs. Teletortoise is at `/`, Tortoise is at `/local`.)
 
-How to run: install Play 2.2.1, then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
+How to run: install Play 2.2.2, then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
 
 ## Development status
 
-a short slide deck summarizing our progress on Tortoise (as of February 2013) is here:
-
- * https://docs.google.com/presentation/d/1uaePkjQbj0SKoP-CIlvsnRCuGl_Oi8UW_IGWMSIxWNE/edit?usp=sharing
-
-a longer report on our progress as of April 2013 is here:
-
- * [[Tortoise year 1]]
-
-and a probably somewhat out of date summary of progress since then:
-
- * [[Tortoise year 2]] (completed)
  * [[Tortoise year 3]] (in progress)
+ * [[Tortoise year 2]] (through February 2014)
+ * [[Tortoise year 1]] (through April 2013)
+   * [slide deck](https://docs.google.com/presentation/d/1uaePkjQbj0SKoP-CIlvsnRCuGl_Oi8UW_IGWMSIxWNE/edit?usp=sharing) (February 2013)
