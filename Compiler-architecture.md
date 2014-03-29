@@ -62,7 +62,7 @@ Converts tokens to parse trees. This is what is usually meant by "parsing". It i
 
 The result type is `Seq[ProcedureDefinition]` rather than just `ProcedureDefinition` because any task bodies inside the procedure result in separate `ProcedureDefinition` objects.
 
-## Back end phases
+## Middle end phases
 
 ### Visitors
 
@@ -168,6 +168,8 @@ avoid constructing list, avoid shuffling (and for some, reduce interpreter overh
 This phase is unique to NetLogo. It involves figuring out what is observer code, what is turtle code, and what is patch code.  Code can be runnable by all three, or just by two, or just by one.  If it isn't runnable by any agent type, a compiler error occurs.
 
 A long comment at the top of the class explains the details.
+
+## Back end phases
 
 ### ArgumentStuffer
 
