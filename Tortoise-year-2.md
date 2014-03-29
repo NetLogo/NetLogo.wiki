@@ -1,4 +1,5 @@
-done:
+for newer history, see [[Tortoise year 3]]  
+for older history, see [[Tortoise year 1]]
 
  * March 2014:
    * √ move to Nashorn and Java 8 (Seth)
@@ -64,5 +65,3 @@ done:
         * √ branch Tortoise off headless not master (many fewer distractions there)
         * √ move to Java 7
         * √ drop PicoContainer
-
-for even earlier history, see [[Tortoise year 1]]
