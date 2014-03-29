@@ -8,6 +8,7 @@ in progress (main features):
  * improve the browser UI
   * buttons, sliders, plots, ...
  * improve engine performance
+ * begin replacing Java applets on CCL site with Tortoise
 
 in progress (infrastructure):
 
