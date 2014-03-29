@@ -24,7 +24,7 @@ or one of these:
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
-In the general UI, the Climate Change model is preloaded; type `setup` and `go` in the command center to run it. You can pick a different model from the menu at the top, but most models don't work yet. You can type arbitrary commands in the command center, too, though the supported subset of the NetLogo language is still fairly small.
+In the general UI, the Climate Change model is preloaded; type `setup` and `go` in the command center to run it. You can pick a different model from the menu at the top, but most models don't work yet. You can type arbitrary commands in the command center, too, only a subset of the language is supported.
 
 Also of interest:  from http://li425-91.members.linode.com:9000/create-standalone you can create a standalone version of any model (assuming the primitives used are supported).
 
