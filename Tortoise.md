@@ -21,7 +21,7 @@ or one of these:
  * Climate Change (non-editable static page): http://li425-91.members.linode.com:9000/assets/standalones/standalone-climate.html
  * Climate Change embedded in Lab framework: http://tortoise.labframework.org/embeddable.html#interactives/tortoise/global-climate-with-graph.json
  * Climate Change alternate UI with plot: http://li425-91.members.linode.com:9000/assets/standalones/CC-EB.html
- * Ramp Game with CODAP (DataGames replacement): http://is.codap.concord.org/?moreGames=%5B%7B%22name%22:%22Climate%20Change%22,%22dimensions%22:%7B%22width%22:664,%22height%22:534%7D,%22url%22:%22DataGames/Games/ccl-northwestern/devel/RampGame/rampgame.html%22%7D%5D
+ * Ramp Game with CODAP (DataGames replacement): http://is.codap.concord.org/?moreGames=%5B%7B%22name%22:%22Ramp%20Game%22,%22dimensions%22:%7B%22width%22:664,%22height%22:534%7D,%22url%22:%22DataGames/Games/ccl-northwestern/devel/RampGame/rampgame.html%22%7D%5D
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
