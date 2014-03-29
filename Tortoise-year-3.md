@@ -16,6 +16,7 @@ in progress (infrastructure):
  * RequireJS support, no more globals (Bryan)
  * further testing infrastructure improvements (Seth, all)
  * refactoring compiler front end, cutting dependencies on JVM engine (Seth) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
+ * refactor nlogo file parsing code (Frank)
  * web hosting? (Jason)
 
 other ongoing stuff:
