@@ -4,7 +4,7 @@ in progress (main features):
 
  * get more models running
   * general primitives and language features
-  * links, link breeds, tasks, drawing layer, ...
+  * links, link breeds, drawing layer, ...
  * improve the browser UI
   * buttons, sliders, plots, ...
  * improve engine performance
@@ -28,7 +28,6 @@ other ongoing stuff:
 * evaluate TypeScript and/or Dart (Bryan, all)
 * further “beak” improvements (Bryan)
 * further embeddability (Bryan)
-* continue evaluating Nashorn (Seth) (some work done; on hold for now)
 * ongoing testing of Scala 2.11 (Seth) (sporadic, ongoing)
 
 hopefully eventually:
@@ -40,6 +39,10 @@ on hold:
 * evaluate Scala-JS (Jason) (since August 2013)
 
 done:
+
+ * March 2014:
+   * √ move to Nashorn and Java 8 (Seth)
+   * √ command tasks, reporter tasks (Seth)
 
  * February 2014:
    * √ Automatic widget generation (Frank)
