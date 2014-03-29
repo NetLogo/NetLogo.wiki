@@ -99,4 +99,5 @@ a longer report on our progress as of April 2013 is here:
 
 and a probably somewhat out of date summary of progress since then:
 
- * [[Tortoise year 2]]
+ * [[Tortoise year 2]] (completed)
+ * [[Tortoise year 3]] (in progress)
