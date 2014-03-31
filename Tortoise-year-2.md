@@ -1,10 +1,6 @@
 for newer history, see [[Tortoise year 3]]  
 for older history, see [[Tortoise year 1]]
 
- * March 2014:
-   * √ move to Nashorn and Java 8 (Seth)
-   * √ command tasks, reporter tasks (Seth)
-
  * February 2014:
    * √ Automatic widget generation (Frank)
    * √ Ramp Game for Concord (Frank, Bryan)
