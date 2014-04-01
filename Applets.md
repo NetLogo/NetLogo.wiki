@@ -50,7 +50,7 @@ We are also seeking participation from interested open-source developers. You ca
 
 ### I'm not worried about security. Can I run NetLogo applets if I really want to?
 
-Yes, you can, by altering the Java security settings on your machine.
+Yes, you can — at least for the time being! — by altering the Java security settings on your machine.
 
 The details on how to do this vary from system to system. See [Oracle's documentation](http://www.java.com/en/download/help/jcp_security.xml) on how to access the Java Control Panel's "Security" tab, where you can adjust the overall security level or add security exception URLs.
 
