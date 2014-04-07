@@ -24,7 +24,7 @@ Some additional entry points support things like syntax highlighting, syntax che
 
 Compilation proceeds in phases. Each phase is implemented by a different class. If you read through Compiler.compile(), you will see each phase in order. The phases are: Tokenizer, StructureParser, IdentifierParser, ExpressionParser, Visitors, Optimizer, TypeParser, ArgumentStuffer, Assembler, Generator.
 
-The phases may be divided into two groups, front end and back end. The front end does parsing and semantic analysis; the back end does further semantic analysis, linearization of control structures, and code generation.
+The phases may informally be divided into three groups: front end, middle end, and back end. The front end does parsing and some semantic analysis; the middle end does AST rewriting and further semantic analysis; the back end does linearization of control structures and code generation.
 
 The phases are described individually below.
 
@@ -213,7 +213,7 @@ Some of the changes on the headless branch are on master too. For a while compil
 Major changes on the headless branch include:
 
  * `dist/depend.graffle` updated for package structure changes. prospective compiler hackers will want to study this.
- * `compile` package split into `parse`, `compile.front`, `compile.middle`, and `compile.back` packages. Some common stuff, including the AST classes for representing procedure bodies, remains in the root `compile` package.
+ * `compile` package split into `parse`, `compile.front`, `compile.middle`, and `compile.back` packages (formalizing the informal division that already existed). Some common stuff, including the AST classes for representing procedure bodies, remains in the root `compile` package.
  * new `parse` package. contains pieces used by `compile.front`. depends only on `api` package, unlike `compile` and `compile.front` which still have grungy ties to `agent` and `nvm`.
  * `StructureParser` rewritten from scratch, using Scala's parser combinators library. top-level `StructureParser` class is in `compile.front`; the combinators live in `parse.StructureCombinators`. `StructureConverter` takes the nice clean top-level AST classes in `parse.StructureDeclarations` and turns them into grungy `api.Program` and `nvm.Procedure` objects 
  * `IdentifierParser` is now called `Namer` and was rewritten by decomposing it into a bunch of independent `NameHandlers`
