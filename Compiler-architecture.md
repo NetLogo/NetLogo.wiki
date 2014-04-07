@@ -217,3 +217,5 @@ Major changes on the headless branch include:
  * `StructureParser` rewritten from scratch, using Scala's parser combinators library. top-level `StructureParser` class is in `compile.front`; the combinators live in `parse.StructureCombinators`. `StructureConverter` takes the nice clean top-level AST classes in `parse.StructureDeclarations` and turns them into grungy `api.Program` and `nvm.Procedure` objects 
  * `IdentifierParser` is now called `Namer` and was rewritten by decomposing it into a bunch of independent `NameHandlers`
 
+The code for the middle and back ends hasn't changed much. The action has all been on the front end because the goal of these changes is to better support Tortoise, and Tortoise only uses the front end. In some instances code that was inappropriate for Tortoise was relocated from the front end to the middle end.
+
