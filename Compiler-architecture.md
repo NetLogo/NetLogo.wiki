@@ -199,3 +199,21 @@ Most commands are assembled generically, but some commands are “custom assembl
 Translates some commands and reporters directly into JVM byte code.  Replaces Command and Reporter instances with instances of built-on-the-fly custom subclasses of GeneratedCommand and GeneratedReporter.
 
 Optional phase, can be disabled. Doesn't run in applet, since applets can't use custom classloaders.
+
+## Headless and master vs. 5.0.x
+
+(hi, this is Seth, writing in the first person. feel free to rewrite in the third person)
+
+The above text describes the compiler on 5.0.x branch.
+
+Since then a lot has changed. But the 5.0.x information remains relevant since 5.0.x will probably be maintained indefinitely and people are still building extensions and so forth for it.
+
+Some of the changes on the headless branch are on master too. For a while compiler refactoring was happening on master, but then it moved to headless, so what was left on master is neither fish nor fowl. My memory of where master got left is hazy since I have barely looked at it in the last year or two. So I'm going to write about the headless branch; some of it may apply to master as well.
+
+Major changes on the headless branch include:
+
+ * `compile` package split into `parse`, `compile.front`, `compile.middle`, and `compile.back` packages. Some common stuff, including the AST classes for representing procedure bodies, remains in the root `compile package.
+ * new `parse` package. contains pieces used by `compile.front`. depends only on `api` package, unlike `compile` and `compile.front` which still have grungy ties to `agent` and `nvm`.
+ * `StructureParser` rewritten from scratch, using Scala's parser combinators library. top-level `StructureParser` class is in `compile.front`; the combinators live in `parse.StructureCombinators`. `StructureConverter` takes the nice clean top-level AST classes in `parse.StructureDeclarations` and turns them into grungy `api.Program` and `nvm.Procedure` objects 
+ * `IdentifierParser` is now called `Namer` and was rewritten by decomposing it into a bunch of independent `NameHandlers`
+
