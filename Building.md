@@ -26,7 +26,7 @@ To run the GUI (on branches where there is one):
 
 Most people will want to work on the `5.0.x` branch, which is the default.
 
-Other branches include `master` and `headless`. `master` may eventually become NetLogo 5.1 or 6.0, and `headless` is the version used by Tortoise and Teletortoise.
+Other branches include `modelruns` and `headless`. `modelruns` may eventually become NetLogo 5.1 or 6.0, and `headless` is the version used by Tortoise and Teletortoise.
 
 ## Prerequisites
 
@@ -66,16 +66,16 @@ You don't need to install Scala or SBT.  The build will pull them down for you a
 
 ## Java version
 
-On `5.0.x` and `master`, we support Java 6 and up for our users. Developers must run SBT on Java 6, not Java 7.
+On `5.0.x` we support Java 5 and up for our users, and on `modelruns`, Java 6 and up.  On both branches developers must run SBT on Java 6, not Java 7.
 
-On `headless`, everything is Java 7.
+On `headless`, everything is Java 8.
 
 ## Scala version
 
-As of July 2013:
+As of April 2014:
 
 * the `5.0.x` branch uses Scala 2.9.2 (and will likely always remain on 2.9.x)
-* the `master` branch uses Scala 2.10.4 (but might move to 2.11 eventually)
+* the `modelruns` branch uses Scala 2.10.4 (but might move to 2.11 eventually)
 * the `headless` branch uses Scala 2.10.4 right now, but will very likely move to 2.11 soon after it's released
 
 If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
@@ -90,11 +90,11 @@ You should run `./sbt all` once to get started.  Running `./nightly.sh` (or `./n
 
 After having run `./sbt all` once, often you can just work in SBT. `./sbt` to start it up, then `test`, `test-fast`, `package` (builds JARs), `run`, etc.
 
-`master` has a main project and a `headless` subproject.  (`5.0.x` predates this split. `headless` is headless-only, so such a split wouldn't even apply.)
+`modelruns` has a main project and a `headless` subproject.  (`5.0.x` predates this split. `headless` is headless-only, so such a split wouldn't even apply.)
 
 `sbt run` runs the GUI, and (after running `sbt package`) `bin/shell.sh` runs the NetLogo shell (`org.nlogo.headless.Shell`), which is like a terminal-based Command Center.
 
-### Headless subproject (master branch only)
+### Headless subproject (modelruns branch only)
 
 We use sbt's subproject feature to separate the code for the NetLogo GUI from the rest of the code. The core code is in the `headless` subproject. You can restrict most sbt commands to just the subproject by prefacing the command with `headless/`. So for example, `headless/test` will run only the headless tests, without even attempting to recompile the GUI code. This is useful, for example, if you want to work on the headless code without worrying yet about what impact your changes have on the GUI code.
 
@@ -102,7 +102,7 @@ We use sbt's subproject feature to separate the code for the NetLogo GUI from th
 
 Some pieces of the full NetLogo package are kept in separate repositories, using git's submodules feature.
 
-The Models Library is also in a separate repo. All of the NetLogo branches use the master branch of this repo.
+The Models Library is also in a separate repo. All of the NetLogo branches use the modelruns branch of this repo.
 
 And each bundled extension lives its in own repo, to make it easier for extension developers to build and fork them individually.  (Extensions generally have a branch for each major NetLogo version.)
 
@@ -140,7 +140,7 @@ JVisualVM is also really useful. It comes with the Mac OS X Developer Tools; typ
 
 ## Building release bundles
 
-### 5.0.x and master branches
+### 5.0.x and modelruns branches
 
 `bin/release.sh` handles this.  To build Windows installers you'll need to buy a license for Install4J, which is a commercial product.  The release script will ask you if you want to skip this step and just build a Mac disk image and Linux tarball.
 

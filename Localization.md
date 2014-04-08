@@ -6,7 +6,7 @@ This document describes the process of localizing NetLogo. Localization is the p
 
 ### 1. Copy the files
 
-Grab GUI_Strings_en.txt and Errors_en.txt from https://github.com/NetLogo/NetLogo/tree/master/dist/i18n, or from your clone of the NetLogo git repo, and copy them to Copy GUI_Strings_ja.txt and Errors_ja.txt
+Grab GUI_Strings_en.txt and Errors_en.txt from https://github.com/NetLogo/NetLogo/tree/5.0.x/dist/i18n, or from your clone of the NetLogo git repo, and copy them to Copy GUI_Strings_ja.txt and Errors_ja.txt
 
 Notice that en is renamed to ja. ja is the language code for Japanese. Localizers will (instead of using ja) have to use the language code for their target language, obviously. Language codes can be found here: http://www.loc.gov/standards/iso639-2/php/code_list.php
 
@@ -66,7 +66,7 @@ If everything went well so far, you should be able to restart NetLogo as normal.
 
 ### 6. Automated support
 
-There is a script https://github.com/NetLogo/NetLogo/blob/master/bin/localize.sh to handle step 4 and and the first parts of step 5 (recreating the jar file) automatically. The script works on Mac OS X or Linux. (It might work on Windows if you run it under Cygwin.) Before running this script, you'll want to back up your NetLogo.jar file first. 
+There is a script https://github.com/NetLogo/NetLogo/blob/5.0.x/bin/localize.sh to handle step 4 and and the first parts of step 5 (recreating the jar file) automatically. The script works on Mac OS X or Linux. (It might work on Windows if you run it under Cygwin.) Before running this script, you'll want to back up your NetLogo.jar file first. 
 
 To run the script execute this command:
 ```

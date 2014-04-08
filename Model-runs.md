@@ -22,7 +22,7 @@ http://ccl.northwestern.edu/netlogo/5.1.0-M2/
 
 ### Compile from source
 
-Development work is happening on the [modelruns](https://github.com/NetLogo/NetLogo/commits/modelruns) branch. This branch is occasionally merged onto master, so master usually has the most recent (semi-)stable version, and modelruns has the current development version.
+Development work is happening on the [modelruns](https://github.com/NetLogo/NetLogo/commits/modelruns) branch.
 
 Here's how to build and run the branch:
 
@@ -33,8 +33,6 @@ Here's how to build and run the branch:
 % ./sbt all
 % ./sbt run
 ```
-
-(substitute `master` for `modelruns` throughout if desired)
 
 The last command should launch the GUI.  It's also the only command you need to repeat in order to launch it again.
 

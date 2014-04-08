@@ -38,16 +38,16 @@ You may get a few "The serializable class  does not declare a static final seria
 
 That's all there is to it.
 
-## For the 5.1 branch
+## For the modelruns branch
 
 
 ***
-**WARNING: we just updated the `master` branch to Scala 2.10. This will require a few changes to these instructions.**
+**WARNING: we just updated the `modelruns` branch to Scala 2.10. This will require a few changes to these instructions.**
 ***
 
-Things are a bit messier in 5.1 because of the main/headless subproject split. We'll assume that you have the `master` branched cloned in `~/workspace/nl.master` and compiling with sbt. We are going to have to create two separate Eclipse projects: one for the "main" NetLogo project (basically, the one with all the GUI stuff) and one for the "headless" NetLogo project (actually the core NetLogo engine). We'll name those projects `nl.master` and `nl.master.headless` in Eclipse.
+Things are a bit messier in 5.1 because of the main/headless subproject split. We'll assume that you have the `modelruns` branched cloned in `~/workspace/nl.master` and compiling with sbt. We are going to have to create two separate Eclipse projects: one for the "main" NetLogo project (basically, the one with all the GUI stuff) and one for the "headless" NetLogo project (actually the core NetLogo engine). We'll name those projects `nl.master` and `nl.master.headless` in Eclipse.
 
-Go to your `~/workspace/nl.master` directory and run:
+Go to your `~/workspace/nl.modelruns` directory and run:
 
 `./sbt "eclipse skip-parents=false"`
 
@@ -60,13 +60,13 @@ If everything worked correctly, sbt should tell you:
 [info] NetLogo
 ```
 
-The next step is to import both projects into Eclipse. In Eclipse, choose **File / Import... / General / Existing Projects Into Workspace**. If you select `~/workspace/nl.master` as the root directory, Eclipse should offer you to import a project named `nl.master`. That's good. Do that.
+The next step is to import both projects into Eclipse. In Eclipse, choose **File / Import... / General / Existing Projects Into Workspace**. If you select `~/workspace/nl.modelruns` as the root directory, Eclipse should offer you to import a project named `nl.master`. That's good. Do that.
 
 You will get a bunch of compile errors when Eclipse tries to build the newly imported project, but that is normal. Ignore that for now.
 
-It is now time to import the `headless` subproject. Again, select **File / Import... / General / Existing Projects Into Workspace**, but this time, choose `~/workspace/nl.master/headless` as the root directory. This time, it will offer you to import a project named `headless`. That is, of course, the one you want. Once it is imported, you should probably change the name (using **File / Rename...**) to something like `nl.master.headless`, or whatever you prefer.
+It is now time to import the `headless` subproject. Again, select **File / Import... / General / Existing Projects Into Workspace**, but this time, choose `~/workspace/nl.modelruns/headless` as the root directory. This time, it will offer you to import a project named `headless`. That is, of course, the one you want. Once it is imported, you should probably change the name (using **File / Rename...**) to something like `nl.master.headless`, or whatever you prefer.
 
-The last step will be to manually edit your `nl.master.headless/.classpath` file. This is because the classpath entries in the sbt definition of the headless subproject use relative paths. Eclipse interprets relative paths in its own special way, and in this context, it does not work.
+The last step will be to manually edit your `nl.modelruns.headless/.classpath` file. This is because the classpath entries in the sbt definition of the headless subproject use relative paths. Eclipse interprets relative paths in its own special way, and in this context, it does not work.
 
 The generated `.classpath` file looks something like:
 
@@ -84,18 +84,18 @@ The generated `.classpath` file looks something like:
   <classpathentry path="bin" kind="output"></classpathentry>
 </classpath>
 ```
-What you need to do is simply to replace every occurrence of `..` with `/nl.master` (or whatever you named your main project). Note that Eclipse interprets `/` as being the root of its workspace, not the root of your file system. In any case, you should end up with something like:
+What you need to do is simply to replace every occurrence of `..` with `/nl.modelruns` (or whatever you named your main project). Note that Eclipse interprets `/` as being the root of its workspace, not the root of your file system. In any case, you should end up with something like:
 
 ```
 <classpath>
   <classpathentry kind="src" output="target/classes" path="src/main"/>
   <classpathentry kind="src" output="target/test-classes" path="src/test"/>
-  <classpathentry kind="lib" path="/nl.master/lib_managed/jars/asm/asm-all/asm-all-3.3.1.jar"/>
-  <classpathentry kind="lib" path="/nl.master/lib_managed/jars/org.picocontainer/picocontainer/picocontainer-2.13.6.jar"/>
+  <classpathentry kind="lib" path="/nl.modelruns/lib_managed/jars/asm/asm-all/asm-all-3.3.1.jar"/>
+  <classpathentry kind="lib" path="/nl.modelruns/lib_managed/jars/org.picocontainer/picocontainer/picocontainer-2.13.6.jar"/>
   <classpathentry kind="con" path="org.scala-ide.sdt.launching.SCALA_CONTAINER"/>
-  <classpathentry kind="lib" path="/nl.master/lib_managed/jars/org.jmock/jmock/jmock-2.5.1.jar"/>
+  <classpathentry kind="lib" path="/nl.modelruns/lib_managed/jars/org.jmock/jmock/jmock-2.5.1.jar"/>
   <!-- A BUNCH OF OTHER ENTRIES -->
-  <classpathentry kind="lib" path="/nl.master/lib_managed/jars/org.scalatest/scalatest_2.9.2/scalatest_2.9.2-1.8.jar"/>
+  <classpathentry kind="lib" path="/nl.modelruns/lib_managed/jars/org.scalatest/scalatest_2.9.2/scalatest_2.9.2-1.8.jar"/>
   <classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
   <classpathentry kind="output" path="bin"/>
 </classpath>

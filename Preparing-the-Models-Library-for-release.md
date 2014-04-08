@@ -13,7 +13,7 @@ $ cd nl
 
 This will put the NetLogo code in the `nl` directory. In the steps that follow, you will have to run some commands from the `nl` directory and other commands from the `models` directory under it. To make clear which location you have to run them from, we will try to prefix commands with either a `nl$` or a `nl/models$` prompt.
 
-Don't forget the `-b 5.0.x` part of the `git clone` command. This will tell git to get the `5.0.x` branch. If you just `git clone https://...`, it will get the `master` branch, which is not what we want (though you could also just `git checkout 5.0.x` afterwards).
+Don't forget the `-b 5.0.x` part of the `git clone` command. This will tell git to get the `5.0.x` branch
 
 At this point, your `models` directory will be created, but empty. To download the content from the models repo, do:
 

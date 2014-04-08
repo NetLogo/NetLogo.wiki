@@ -31,7 +31,7 @@ Also of interest:  from http://li425-91.members.linode.com:9000/create-standalon
 
 ## License
 
-Tortoise is open-source software under a GPL license, just like the rest of NetLogo. ([license details](https://github.com/NetLogo/NetLogo/blob/master/LICENSE))
+Tortoise is open-source software under a GPL license, just like the rest of NetLogo. ([license details](https://github.com/NetLogo/Tortoise/blob/master/LICENSE))
 
 Community participation is welcome.
 

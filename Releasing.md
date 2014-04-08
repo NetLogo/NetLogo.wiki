@@ -79,7 +79,7 @@ Update the version number in `docs/mathematica.html` (this doesn't need to track
 
 Update the transition guide URL in `src/main/org/nlogo/window/ModelLoader.scala` (this doesn't need to track the complete specific version number either).
 
-Update `docs/versions.html` (and consider: if the release is on a branch, does master need to be updated as well?).
+Update `docs/versions.html` (and consider: if the release is on a branch, do other branches need to be updated as well?).
 
 Update `docs/requirements.html` if system requirements have changed.
 

@@ -48,7 +48,7 @@ The .jar file must have the same name as the Tab, and it must be in a directory 
 
 ## Source code
 
-https://github.com/NetLogo/NetLogo/blob/master/src/main/org/nlogo/app/Plugins.scala
+https://github.com/NetLogo/NetLogo/blob/modelruns/src/main/org/nlogo/app/Plugins.scala
 
 This is invoked from `app.App.finishStartup()`, which does:
 

@@ -58,6 +58,6 @@ for older history, see [[Tortoise year 1]]
     * √ all turtle shapes now supported (Bryan)
     * √ substantial progress on compiler front end refactoring (Seth)
     * √ assorted devel infrastructure stuff (Seth):
-        * √ branch Tortoise off headless not master (many fewer distractions there)
+        * √ branch Tortoise off headless not modelruns (many fewer distractions there)
         * √ move to Java 7
         * √ drop PicoContainer

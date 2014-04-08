@@ -60,12 +60,12 @@ To the right are five buttons allowing you to perform the following actions:
 
 Button | Action
 :---: | ---
-![¦<](https://raw.github.com/NetLogo/NetLogo/master/resources/images/all-back.gif) | Go to **first** frame
-![<<](https://raw.github.com/NetLogo/NetLogo/master/resources/images/big-back.gif) | Go **back 5** frames
-![<](https://raw.github.com/NetLogo/NetLogo/master/resources/images/back.gif) | Go **back 1** frame
-![>](https://raw.github.com/NetLogo/NetLogo/master/resources/images/forward.gif) | Go **forward 1** frame
-![>>](https://raw.github.com/NetLogo/NetLogo/master/resources/images/big-forward.gif) | Go **forward 5** frames
-![>¦](https://raw.github.com/NetLogo/NetLogo/master/resources/images/all-forward.gif) | Go to **last** frame
+![¦<](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/all-back.gif) | Go to **first** frame
+![<<](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/big-back.gif) | Go **back 5** frames
+![<](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/back.gif) | Go **back 1** frame
+![>](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/forward.gif) | Go **forward 1** frame
+![>>](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/big-forward.gif) | Go **forward 5** frames
+![>¦](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/all-forward.gif) | Go to **last** frame
 
 ## Navigating between runs
 
@@ -109,13 +109,13 @@ Indexed notes are associated with a particular frame of the current run. To add 
 
 The first two columns indicate the **Frame** and **Ticks** that the note is associated with. In most cases, these numbers will be equal, but as we have seen earlier with the **Fireworks** example, they can sometimes be different.
 
-The **Notes** column doesn't give you a lot of space for editing, but if you want to enter more extensive notes, you can click the button on the right with the little pen: <img src="https://raw.github.com/NetLogo/NetLogo/master/resources/images/edit.gif" alt="pen" />. This will bring up a separate edit window:
+The **Notes** column doesn't give you a lot of space for editing, but if you want to enter more extensive notes, you can click the button on the right with the little pen: <img src="https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/edit.gif" alt="pen" />. This will bring up a separate edit window:
 
 ![Indexed notes editor](https://raw.github.com/NetLogo/NetLogo/modelruns/docs/images/reviewtab/notes_editor.png)
 
 Just click **OK** to save your changes (or **Cancel** if you don't want to save them.)
 
-If you want to delete a note altogether, you can click on the little thrashcan button to the right of it: <img src="https://raw.github.com/NetLogo/NetLogo/master/resources/images/delete.gif" alt="delete" />.
+If you want to delete a note altogether, you can click on the little thrashcan button to the right of it: <img src="https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/delete.gif" alt="delete" />.
 
 One last thing to note about indexed notes is that clicking on one of them will automatically scrub to the corresponding frame in your run. Thus, they can act as some sort of bookmarks, allowing you to quickly jump to points of interest in your runs.
 
@@ -135,11 +135,11 @@ We have already seen what the **Recording** check box is for (i.e., turning reco
 
 Button | Action | Description
 :---: | --- | ---
-![Save](https://raw.github.com/NetLogo/NetLogo/master/resources/images/save.gif) | **Save** the current run. | NetLogo will bring up the regular "Save as..." dialog box and give you a chance to save your run file. The default extension is `.nlrun`, but you can name it however you like. A copy of the model is stored inside the run file.
-![Load](https://raw.github.com/NetLogo/NetLogo/master/resources/images/open.gif) | **Load** a new run. | Brings up a dialog for you to choose the run file that you want to load in memory. The model that the run was generated from is loaded as well.
-![Rename](https://raw.github.com/NetLogo/NetLogo/master/resources/images/edit.gif) | **Rename** the current run. | Brings up a simple input dialog allowing you to enter a new name for the run.
-![Close](https://raw.github.com/NetLogo/NetLogo/master/resources/images/close.gif) | **Close** the current run. | If the run is not saved yet, you will be offered to save it.
-![Close all](https://raw.github.com/NetLogo/NetLogo/master/resources/images/close-all.gif) | **Close all** loaded runs. | For each unsaved run, NetLogo will ask you if you want to save it.
+![Save](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/save.gif) | **Save** the current run. | NetLogo will bring up the regular "Save as..." dialog box and give you a chance to save your run file. The default extension is `.nlrun`, but you can name it however you like. A copy of the model is stored inside the run file.
+![Load](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/open.gif) | **Load** a new run. | Brings up a dialog for you to choose the run file that you want to load in memory. The model that the run was generated from is loaded as well.
+![Rename](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/edit.gif) | **Rename** the current run. | Brings up a simple input dialog allowing you to enter a new name for the run.
+![Close](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/close.gif) | **Close** the current run. | If the run is not saved yet, you will be offered to save it.
+![Close all](https://raw.github.com/NetLogo/NetLogo/modelruns/resources/images/close-all.gif) | **Close all** loaded runs. | For each unsaved run, NetLogo will ask you if you want to save it.
 
 # The **Runs** extension
 

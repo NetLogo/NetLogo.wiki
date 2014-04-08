@@ -1,10 +1,10 @@
 # Major branches
 
-The three main branches of NetLogo development are 5.0.x, master, and headless.
+The three main branches of NetLogo development are 5.0.x, modelruns, and headless.
 
 The default branch is __5.0.x__. Further releases in this series are likely. Major changes are unlikely; likely changes include more models, more extensions, and bugfixes.
 
-The __master__ branch contains speculative work that may eventually become a NetLogo 5.1 or 6.0 release. The main feature differentiating it from 5.0.x is [[Model runs]].
+The __modelruns__ branch contains speculative work that may eventually become a NetLogo 5.1 or 6.0 release. The main feature differentiating it from 5.0.x is [[Model runs]].
 
 The __headless__ branch is the basis for work on Tortoise and Teletortoise. It contains no Swing or any other GUI code.
 
@@ -16,7 +16,7 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 
 * **Active:** Whether or not active development still occurs on this branch (within approximately the last four months)
 * **Primary Maintainers:** Who is doing the active development
-* **Trimmed:** If the branch has a purposely-reduced feature set, it is "trimmed".  Trimmed branches **cannot** safely be merged into `master`, because doing so would subsequently trim `master`'s feature set.
+* **Trimmed:** If the branch has a purposely-reduced feature set, it is "trimmed".  Trimmed branches **cannot** safely be merged into an upstream branch, because doing so would trim that upstream branch's feature set.
 * **Purpose:** The purpose behind creating and maintaining a separate branch for the code therein
 
 ## 5.0.x
@@ -87,17 +87,11 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Trimmed:** ___Yes___
 * **Purpose:** To be able to generate NetLogo 5.0.x builds that support Java 5. see [[Releasing]]
 
-## master
-* **Active:** Yes
-* **Primary Maintainers:** Jason, Nicolas
-* **Trimmed:** No
-* **Purpose:** Forward-looking NetLogo development (modelruns, 5.1+)
-
 ## modelruns
 * **Active:** Yes
-* **Primary Maintainers:** Nicolas
+* **Primary Maintainers:** Corey, Nicolas
 * **Trimmed:** No
-* **Purpose:** Adding recordable model runs to NetLogo
+* **Purpose:** Forward-looking NetLogo development (modelruns, 5.1+)
 
 ## modelruns-2.10
 * **Active:** Yes
