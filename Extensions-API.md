@@ -340,6 +340,8 @@ It's also possible to develop for Java 5 using the Java 6 or later compiler, but
 -   Use the `-source 1.5 -target 1.5` options to javac (or equivalent in your IDE) to tell the newer compiler to emit class files that are compatible with the older Java versions. This ensures that your code doesn't use any Java 6-or-later-only Java language features.
 -   Use the `-bootclasspath` option to javac (or IDE equivalent) to compile against the Java 5 class libraries. (Note that this requires installing Java 5 anyway. Or, if you're on Mac OS X 10.6, you can't actually install Java 5, so you'll have to get a copy of the Java 5 libraries from an older Mac OS X version, or from a Java installation bundle for Linux.) This ensures that your code doesn't make any Java-6-or-later-only Java API calls.
 
+If you don't use `-target 1.5`, the usual result at runtime is a java.lang.UnsupportedClassVersionError with message “Unsupported major.minor version”.
+
 #### Applet support
 
 If you want your extension to work in applets, compile it using `NetLogoLite.jar` instead of `NetLogo.jar`, to be sure you are only referencing classes and methods that are available in the applet jar.
