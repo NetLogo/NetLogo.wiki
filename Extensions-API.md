@@ -318,6 +318,10 @@ It's also possible to develop for Java 5 using the Java 6 or later compiler, but
 
 If you don't use `-target 1.5`, the usual result at runtime is a java.lang.UnsupportedClassVersionError with message “Unsupported major.minor version”.
 
+If for whatever reason you prefer to target Java 6 as your minimum Java version, your extension _will_ work for _most_ NetLogo users.
+
+But if your extension requires Java 7 or Java 8, it _won't_ work for _most_ NetLogo users. Most of our users run NetLogo on Java 6.
+
 #### Debugging extensions
 
 There are special NetLogo primitives to help you as you develop and debug your extension. These are considered experimental and may be changed at a later date. (That's why they have underscores in their name.)
