@@ -162,7 +162,7 @@ To create an extension's JAR file, first compile your classes as usual, either f
 
 **Important:** You must add `NetLogo.jar` (from the NetLogo distribution) to your classpath when compiling, and the lib directory must be accessible in the same location as `NetLogo.jar`.
 
-**Important:** If you're not careful, your extension will assume Java 7 or Java 8, and then it won't work for most NetLogo users.  See the “Supporting old Java versions” section below.
+**Important:** If you're not careful, your extension won't work on Java 5 and/or Java 6, which means it won't work for most NetLogo users.  See the “Supporting old Java versions” section below.
 
 Each of our sample extensions on GitHub includes a command-line build, invoked with the `sbt package` or `make` command.
 
