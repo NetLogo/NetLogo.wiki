@@ -350,7 +350,9 @@ If you plan to distribute your extension to other NetLogo users, make sure to pr
 
 #### Applet support
 
-If you want your extension to work in applets, compile it using `NetLogoLite.jar` instead of `NetLogo.jar`, to be sure you are only referencing classes and methods that are available in the applet jar.
+[We no longer recommend using applets.](https://github.com/NetLogo/NetLogo/wiki/Applets)
+
+But if you want your extension to work in applets, compile it using `NetLogoLite.jar` instead of `NetLogo.jar`, to be sure you are only referencing classes and methods that are available in the applet jar.
 
 To keep the size of `NetLogoLite.jar` down, we use ProGuard to aggressively strip out unreferenced classes and methods. If ProGuard is removing something that your extension needs, let us know.
 
