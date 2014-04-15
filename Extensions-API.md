@@ -305,6 +305,19 @@ Your class manager is instantiated in a fresh JVM classloader at the time a mode
 
 Don't forget to include NetLogo.jar in your class path when compiling. This is the most common mistake made by new extension authors. (If the compiler can't find NetLogo.jar, you'll get error messages about classes in the org.nlogo.api package not being found. If the lib directory isn't in the same location as NetLogo.jar, you'll get errors about other classes not being found.)
 
+#### Supporting old Java versions
+
+NetLogo works with Java 5 and later. If you want your extension to be usable by all NetLogo users, your extension should support Java 5.
+
+The easiest way is to accomplish this is do all your development with the Java 5 JDK.
+
+It's also possible to develop for Java 5 using the Java 6 or later compiler, but you need to do two things:
+
+-   Use the `-source 1.5 -target 1.5` options to javac (or equivalent in your IDE) to tell the newer compiler to emit class files that are compatible with the older Java versions. This ensures that your code doesn't use any Java 6-or-later-only Java language features.
+-   Use the `-bootclasspath` option to javac (or IDE equivalent) to compile against the Java 5 class libraries. (Note that this requires installing Java 5 anyway. Or, if you're on Mac OS X 10.6, you can't actually install Java 5, so you'll have to get a copy of the Java 5 libraries from an older Mac OS X version, or from a Java installation bundle for Linux.) This ensures that your code doesn't make any Java-6-or-later-only Java API calls.
+
+If you don't use `-target 1.5`, the usual result at runtime is a java.lang.UnsupportedClassVersionError with message “Unsupported major.minor version”.
+
 #### Debugging extensions
 
 There are special NetLogo primitives to help you as you develop and debug your extension. These are considered experimental and may be changed at a later date. (That's why they have underscores in their name.)
@@ -328,19 +341,6 @@ Similarly, you can run [benchmarks](Benchmarking) from within your extension's s
 If your extension depends on code stored in a separate JAR, copy the extra JARs into the extension's directory. Whenever an extension is imported, NetLogo makes all the JARs in its folder available to the extension.
 
 If you plan to distribute your extension to other NetLogo users, make sure to provide installation instructions.
-
-#### Supporting old Java versions
-
-NetLogo works with Java 5 and later. If you want your extension to be usable by all NetLogo users, your extension should support Java 5.
-
-The easiest way is to accomplish this is do all your development with the Java 5 JDK.
-
-It's also possible to develop for Java 5 using the Java 6 or later compiler, but you need to do two things:
-
--   Use the `-source 1.5 -target 1.5` options to javac (or equivalent in your IDE) to tell the newer compiler to emit class files that are compatible with the older Java versions. This ensures that your code doesn't use any Java 6-or-later-only Java language features.
--   Use the `-bootclasspath` option to javac (or IDE equivalent) to compile against the Java 5 class libraries. (Note that this requires installing Java 5 anyway. Or, if you're on Mac OS X 10.6, you can't actually install Java 5, so you'll have to get a copy of the Java 5 libraries from an older Mac OS X version, or from a Java installation bundle for Linux.) This ensures that your code doesn't make any Java-6-or-later-only Java API calls.
-
-If you don't use `-target 1.5`, the usual result at runtime is a java.lang.UnsupportedClassVersionError with message “Unsupported major.minor version”.
 
 #### Applet support
 
