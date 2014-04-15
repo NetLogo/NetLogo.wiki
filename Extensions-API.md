@@ -162,6 +162,8 @@ To create an extension's JAR file, first compile your classes as usual, either f
 
 **Important:** You must add `NetLogo.jar` (from the NetLogo distribution) to your classpath when compiling, and the lib directory must be accessible in the same location as `NetLogo.jar`.
 
+**Important:** If you're not careful, your extension will assume Java 7 or Java 8, and then it won't work for most NetLogo users.  See the “Supporting old Java versions” section below.
+
 Each of our sample extensions on GitHub includes a command-line build, invoked with the `sbt package` or `make` command.
 
 Here's an example of how compiling your extension might look from the command line if you aren't using sbt or make:
@@ -206,7 +208,7 @@ observer: [0 1 2 3 4]
 
 Now let's rewrite the extension in Scala.
 
-If you are using Scala, you'll need to make sure you are using Scala 2.9.  (2.9.1, 2.9.2, and 2.9.3 are all acceptable.)  Other versions such as 2.10 will not work.
+If you are using Scala, you'll need to make sure you are using Scala 2.9.  (2.9.1, 2.9.2, and 2.9.3 are all acceptable.)  Other versions such as 2.10 or 2.11 will not work.
 
 #### 1. Create extension folder
 
