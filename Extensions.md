@@ -220,6 +220,15 @@ Provides a no-frills communication link between a NetLogo model and a USB-connec
 
 * source and binaries on GitHub: https://github.com/cbradyatinquire/arduino-extension (for NetLogo 5.0.x)
 
+### File
+
+_by Andreas Ihrig (alias RoboMod)_
+
+Provides new file interactions. So far implemented are filtering file extension for user dialog and reading/managing zip files.
+
+ * [info](https://github.com/RoboMod/NetLogo-File-Extension)
+ * [downloads](https://github.com/RoboMod/NetLogo-File-Extension/releases)
+
 ## for NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.0.
