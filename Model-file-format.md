@@ -39,67 +39,6 @@ This includes exactly the text that will appear in the Code tab.
 
 This includes all the information about what appears in the Interface tab.  See [[ Widget Format ]]
 
-
-```text
-GRAPHICS-WINDOW
-x-coord of upper left corner
-y-coord of upper left corner
-x-coord of lower right corner?
-y-coord of lower right corner?
-?
-?
-patch size in pixels
-?
-font size
-?
-?
-?
-?
-world wrap horiz on?
-world wrap vert on?
-?
-min-pxcor
-max-pxcor
-min-pycor
-max-pycor
-?
-?
-?
-tick counter label name
-frame rate
-```
-
-Information about each interface widget follows after a single blank line. They are each separated by blank lines. The whole section ends with a blank line.
-
-```text
-SLIDER
-x-coord of upper left corner
-y-coord of upper left corner
-x-coord of lower right corner?
-y-coord of lower right corner?
-display-name unused?
-var-name
-min-value
-max-value
-default-value
-increment
-?
-name of units or NIL
-HORIZONTAL or VERTICAL
-
-SWITCH
-x-coord of upper left corner
-y-coord of upper left corner
-x-coord of lower right corner?
-y-coord of lower right corner?
-display-name unused?
-var-name
-WHY IS THIS ONE IF THE SWITCH IS OFF? ANYWAY, THAT'S THE DEAL WITH THIS LINE. '''0=ON, 1=OFF. WTF.'''
-?
-?
-```
-...more widgets. Play around and take a look for the format, or consult the `load` and `save` methods in the NetLogo source code.
-
 ## Info
 
 All of the text that goes in the Info tab.  This tab uses markdown for display.  The default is:
