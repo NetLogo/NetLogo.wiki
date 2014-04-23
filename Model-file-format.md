@@ -37,7 +37,8 @@ This includes exactly the text that will appear in the Code tab.
 
 ## Widgets
 
-This includes all the information about what appears in the Interface tab.
+This includes all the information about what appears in the Interface tab.  See [[ Widget Format ]]
+
 
 ```text
 GRAPHICS-WINDOW
