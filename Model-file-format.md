@@ -1,33 +1,33 @@
-This is an informal specification of the `.nlogo` format.
+This is a formal specification of the `.nlogo` format for version 5.0.5 and tortoise.  While the 5.x line of JVM netlogo is forgiving about some deviations from this format, the tortoise compiler is not.
 
-A model file contains 11 sections, separated by `@#$#@#$#@` dividers.
+A conforming model file contains exactly 12 sections, separated by `@#$#@#$#@` dividers.
 
 The individual sections vary in format.
 
 ```text
-code
+Code
 @#$#@#$#@
-interface
+Interface   
 @#$#@#$#@
-info
+Info
 @#$#@#$#@
-turtle shapes
+Turtle Shapes
 @#$#@#$#@
-NetLogo version
+Version
 @#$#@#$#@
-preview commands
+Preview Commands
 @#$#@#$#@
-system dynamics modeler
+System Dynamics
 @#$#@#$#@
-BehaviorSpace
+Behavior Space
 @#$#@#$#@
-HubNet client
+HubNet Client
 @#$#@#$#@
-link shapes
+Link Shapes
 @#$#@#$#@
-model settings
+Model Settings
 @#$#@#$#@
-reserved by Michelle
+Delta Tick
 @#$#@#$#@
 ```
 
@@ -101,21 +101,50 @@ WHY IS THIS ONE IF THE SWITCH IS OFF? ANYWAY, THAT'S THE DEAL WITH THIS LINE. ''
 
 ## Info
 
-All of the text that goes in the Info tab.
+All of the text that goes in the Info tab.  This tab uses markdown for display.  The default is:
 
 ```text
-VERSION
--------
-$Id$
+## WHAT IS IT?
 
+(a general understanding of what the model is trying to show or explain)
 
-WHAT IS IT?
+## HOW IT WORKS
+
+(what rules the agents use to create the overall behavior of the model)
+
+## HOW TO USE IT
+
+(how to use the model, including a description of each of the items in the Interface tab)
+
+## THINGS TO NOTICE
+
+(suggested things for the user to notice while running the model)
+
+## THINGS TO TRY
+
+(suggested things for the user to try to do (move sliders, switches, etc.) with the model)
+
+## EXTENDING THE MODEL
+
+(suggested things to add or change in the Code tab to make the model more complicated, detailed, accurate, etc.)
+
+## NETLOGO FEATURES
+
+(interesting or unusual features of NetLogo that the model uses, particularly in the Code tab; or where workarounds were needed for missing features)
+
+## RELATED MODELS
+
+(models in the NetLogo Models Library and elsewhere which are of related interest)
+
+## CREDITS AND REFERENCES
+
+(a reference to the model's URL on the web if it has one, as well as any other necessary credits, citations, and links)
 ...
 ```
 
 ## Turtle shapes
 
-Turtle shapes go here. Strangely, if you don't use any shapes but the available defaults, this can be empty. But once you save a custom shape, this populates with lots and lots of shapes, looks like the whole library plus your custom ones.
+Turtle shapes go here. If empty, netlogo provides with the default shapes.  However, once you specify a shape, it includes them all.
 
 ```text
 name-of-shape
@@ -131,7 +160,11 @@ shape-type color-as-int some-bools some-numbers
 
 ## Version
 
-NetLogo version this model was last saved in.
+NetLogo version this model was last saved in.  Generally uses the form:
+
+```text
+NetLogo <Major>.<Minor>.<Patch>
+```
 
 ## Preview commands
 
@@ -151,6 +184,8 @@ Widgets in the same format used for the Interface tab.
 
 ## Link shapes
 
+Like turtle shapes, but for links.
+
 ## Model settings
 
-Right now, just whether snap-to-grid is on, it looks like.
+Right now, just whether snap-to-grid is on, it looks like.  More info needed here.
