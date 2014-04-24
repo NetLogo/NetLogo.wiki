@@ -177,7 +177,7 @@ Integer  // precision
 Reserve
 Integer  // font size
 ```
-Outputs
+Output area
 -------
 ```text
 OUTPUT
@@ -187,7 +187,7 @@ Integer // right
 Integer // bottom
 Integer // font size
 ```
-InputBoxes
+Input boxes
 -------
 
 Valid input box types are "Number", "String", "String (reporter)", "String (command)", "Color" with values being of the types Double, String, String, String, Integer respectively
