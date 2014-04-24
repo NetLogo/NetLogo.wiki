@@ -15,10 +15,10 @@ Each widget consists of fields separated by newlines (with the exception of pens
   * When multiple strings appear on one line, they are quoted to allow spaces, in which case " characters are turned into \"
 * Other - as specified below
 
-The Graphics Window
+The View
 -------------------
 
-The Graphics window includes information about the main view window, as well as some information about the underlying world.
+The view includes settings for the 2D view, as well as some information about the underlying world.
 
 ```text
 GRAPHICS-WINDOW
