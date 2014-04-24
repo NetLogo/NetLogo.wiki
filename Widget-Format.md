@@ -15,8 +15,7 @@ Each widget consists of fields separated by newlines (with the exception of pens
   * When multiple strings appear on one line, they are quoted to allow spaces, in which case " characters are turned into \"
 * Other - as specified below
 
-The View
--------------------
+## View
 
 The view includes settings for the 2D view, as well as some information about the underlying world.
 
@@ -49,8 +48,8 @@ String      // tick counter label
 Double      // frame rate (defaults to 30)
 ```
 
-Buttons
--------
+## Buttons
+
 ```text
 BUTTON
 Integer       // left
@@ -69,8 +68,9 @@ Reserved
 Reserved
 Boolean       // go time (defaults to 1/true)
 ```
-Plot
--------
+
+## Plots
+
 ```text
 PLOT
 Integer             // left
@@ -88,8 +88,9 @@ true/false Boolean  // autoploton
 true/false Boolean  // legend on
 String String       // Two quoted code lines, defaults to "" ""
 ```
-Pens
--------
+
+### Plot pens
+
 Pens are made up of one line each with space separated values, the values are of the following types
 * display - quoted string
 * interval - double
@@ -104,8 +105,9 @@ display interval mode color inLegend setupCode updateCode
 display interval mode color inLegend setupCode updateCode
 ...
 ```
-Text Boxes
--------
+
+## Text boxes
+
 ```text
 TEXTBOX
 Integer  // left
@@ -117,8 +119,9 @@ Integer  // font size
 Double   // color
 Boolean  // transparent
 ```
-Switches
--------
+
+## Switches
+
 ```text
 
 SWITCH
@@ -132,8 +135,9 @@ Inverted Boolean // on (1 is off, 0 is on)
 Reserved
 Reserved
 ```
-Choosers
--------
+
+## Choosers
+
 ```text
 CHOOSER
 Integer  // left
@@ -145,8 +149,9 @@ String   // varname
 String   // choices as a list of logo objects
 Integer  // current choice
 ```
-Sliders
--------
+
+## Sliders
+
 ```text
 SLIDER
 Integer  // left
@@ -163,8 +168,9 @@ Reserved
 String   // units
 VERTICAl/HORIZONTAL // orientation
 ```
-Monitors
--------
+
+## Monitors
+
 ```text
 MONITOR
 Integer  // left
@@ -177,8 +183,9 @@ Integer  // precision
 Reserve
 Integer  // font size
 ```
-Output area
--------
+
+## Output area
+
 ```text
 OUTPUT
 Integer // left
@@ -187,8 +194,8 @@ Integer // right
 Integer // bottom
 Integer // font size
 ```
-Input boxes
--------
+
+## Input boxes
 
 Valid input box types are "Number", "String", "String (reporter)", "String (command)", "Color" with values being of the types Double, String, String, String, Integer respectively
 ```text
