@@ -1,3 +1,5 @@
+A blank line separates widgets from each other.
+
 Each widget consists of fields separated by newlines (with the exception of pens, as below).  Each line can be one of the following types:
 * Integer - Any positive or negative, though usually positive is needed
 * Double - Any positive or negative double floating point
