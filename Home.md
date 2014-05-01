@@ -68,12 +68,15 @@ as of July 2013
   * [[Tortoise]]
    * [[Tortoise year 3]] (in progress)
   * [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos)
-  * [InquirySpace](http://concord.org/projects/inquiryspace)
+ * Alternative 3D visualization (Corey)
+
+### Near completion
+
  * [[Model runs]] (Corey) (was: Nicolas, Seth)
+ * [InquirySpace](http://concord.org/projects/inquiryspace)
  * ModelSim aka [[ABMPLUS Priorities]] (Jason, Corey)
   * including [[SimServer, WebStart, and NetLogo in Classrooms]]
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.) (was: Nicolas)
- * Alternative 3D visualization (Corey)
 
 ### On hold
 
@@ -81,13 +84,10 @@ as of July 2013
  * [[NetLogo 5.1]] (all) (version number and feature set TBD)
  * [New GoGo extension](https://github.com/NetLogo/GoGo-Lite-Extension) (Jason, Corey)
  * [[Video extension]] (Jason) (was: Sam)
- * [[Data Games export]] (Seth)
- * [[Potential speedups]] (Seth)
- * [[Plugins API]] (was: Seth)
- * [[Internationalization]] (was: Josh, Dhrumil)
 
 ### Completed
 
+ * [[Internationalization]] (was: Josh, Dhrumil)
  * [NetLogo extension plugin](https://github.com/NetLogo/NetLogo-Extension-Plugin) (Jason)
  * [[Tortoise year 1]] (Seth, Jason, Bryan, Josh, et al)
  * [[WISE integration]] / [SimServer](https://github.com/NetLogo/SimServer) (Jason)
@@ -98,6 +98,9 @@ as of July 2013
 
 ### Moribund
 
+ * [[Data Games export]] (Seth)
+ * [[Potential speedups]] (Seth)
+ * [[Plugins API]] (was: Seth)
  * [[abmplus branch]] (Josh, Sergey)
  * [[HubNet teacher client]] (Josh, Sergey)
  * [[Josh's old projects]] (Josh)
