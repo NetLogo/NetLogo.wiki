@@ -60,11 +60,11 @@ For live chat about NetLogo modeling, development, and API's, join the `#netlogo
 
 ## Projects
 
-as of July 2013
+as of May 2014
 
 ### Active
 
- * Tortoise and friends (Seth, Jason, Bryan):
+ * Tortoise and friends (Jason, Frank, Bryan, Seth):
   * [[Tortoise]]
    * [[Tortoise year 3]] (in progress)
   * [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos)
