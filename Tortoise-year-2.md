@@ -48,6 +48,7 @@ for older history, see [[Tortoise year 1]]
     * √ Frank Duncan hire (all)
     * √ get CI builds going on Travis (Seth)
     * √ move to sbt 0.13 (Seth)
+    * √ Evaluate ScalaJS (Jason)
  * July 2013
     * √ merge latest headless branch code onto tortoise branch (Seth)
     * √ make T/TT web app work with latest code on headless branch (Jason, Seth)
