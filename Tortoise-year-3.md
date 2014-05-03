@@ -19,7 +19,7 @@ Hopefully eventually:
 * Model runs (recording, rewinding, replaying, sharing)
 * In-browser authoring
 
-done:
+Done:
 
  * April 2014:
    * √ Refactor nlogo file parsing code (Frank)
