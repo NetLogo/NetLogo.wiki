@@ -21,7 +21,7 @@ unfeatures:
   * `__inspect-with-radius`
   * `__magic-open`, `__reload` and `__change-language` are now special-cased in Command Center rather than being primitives
  * headless HubNet tests mostly commented out (because of recurring intermittent failures)
- * HubNet plot mirroring in limbo, perhaps dropped
+ * HubNet plot mirroring in limbo, almost certainly dropped
  * Mathematica link in limbo, perhaps unbundled
  * possible performance regressions (not benchmarked yet)
  * possible miscellaneous regressions everywhere in the app
