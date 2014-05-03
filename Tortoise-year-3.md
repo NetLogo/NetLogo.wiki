@@ -1,51 +1,35 @@
-(“beak” refers to the web-based UI shared by [[Tortoise]] and Teletortoise)
+Primary goals:
 
-in progress (main features):
+ * Applet replacement
 
- * get more models running
-  * general primitives and language features
-  * links, link breeds, drawing layer, ...
- * improve the browser UI
-  * buttons, sliders, plots, ...
- * improve engine performance
- * begin replacing Java applets on CCL site with Tortoise
+In progress:
 
-in progress (infrastructure):
+ * Engine overhaul (Jason)
+ * Making it easy for Dave's Blockly stuff to hook into Tortoise (Frank)
+ * Plotting (Frank)
+ * Refactoring compiler front end, cutting dependencies on JVM engine (Seth) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
 
- * throw out 1st-iteration engine, replace with 2nd-iteration engine (Jason)
- * RequireJS support, no more globals (Bryan)
- * further testing infrastructure improvements (Seth, all)
- * refactoring compiler front end, cutting dependencies on JVM engine (Seth) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
- * refactor nlogo file parsing code (Frank)
- * web hosting? (Jason)
+Other ongoing:
 
-other ongoing stuff:
+* Drawing layer (using drawing actions from Model Runs) (Bryan)
+* Evaluate other JS alternative languages (Jason)
+* Web hosting?
 
-* drawing layer
- * use drawing actions (from model runs work)
-* sliders, switches, plots, monitors?
- * use plotting actions (from model runs work) for plots
-* improve or replace existing CoffeeScript engine code (Frank, Jason)
-* evaluate TypeScript and/or Dart (Bryan, all)
-* further “beak” improvements (Bryan)
-* further embeddability (Bryan)
-* ongoing testing of Scala 2.11 (Seth) (sporadic, ongoing)
-
-hopefully eventually:
-* model runs (recording, rewinding, replaying, sharing)
-* in-browser authoring
-
-on hold:
-
-* evaluate Scala-JS (Jason) (since August 2013)
+Hopefully eventually:
+* Model runs (recording, rewinding, replaying, sharing)
+* In-browser authoring
 
 done:
 
- * March 2014:
-   * √ move to Nashorn and Java 8 (Seth)
-   * √ command tasks, reporter tasks (Seth)
+ * April 2014:
+   * √ Refactor nlogo file parsing code (Frank)
+   * √ Benchmarking and engine infrastructure (Jason)
 
-for even earlier history, see [[Tortoise year 2]] and [[Tortoise year 1]]
+ * March 2014:
+   * √ Move to Nashorn and Java 8 (Seth)
+   * √ Command tasks, reporter tasks (Seth)
+
+For even earlier history, see [[Tortoise year 2]] and [[Tortoise year 1]]
 
 ## Applet replacement plan
 
