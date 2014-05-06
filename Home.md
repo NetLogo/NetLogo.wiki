@@ -31,6 +31,8 @@ For live chat about NetLogo modeling, development, and API's, join the `#netlogo
 
 ## For contributors
 
+How does open-source development work and how you can help? [Here's a fine article on this.](http://blog.newrelic.com/2014/05/05/open-source_gettingstarted/)
+
  * [[Google Summer of Code Ideas List]]
   * (these are open source contributions that could be made by anyone, not just GSoC interns!)
  * [[Contributing]]
