@@ -26,6 +26,7 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 | **Landscapes**    | For creating continuous function optimization problem landscapes | Nicolas Payette | [Info](https://github.com/NetLogo/Landscapes-Extension#readme) | [Download](https://github.com/NetLogo/Landscapes-Extension/releases) |
 | **NW**         | Provides network analysis primitives. (Supersedes the **network** extension currently bundled with NetLogo.) | Nicolas Payette | [Info](https://github.com/NetLogo/NW-Extension#readme) | [Download](https://github.com/NetLogo/NW-Extension/releases) |
 | **Props**      | Allows you to read and write Java system properties from within NetLogo. | Jason Bertsche | [Info](https://github.com/NetLogo/Props-Extension#readme) | [Download](http://ccl.northwestern.edu/devel/props-075a6d15.zip) |
+| **Random Number Generators** | Provides multiple random number streams and expanded distribution selection. | Adam MacKenzie | [Info](https://github.com/AFMac/rngs#readme) | [Download](https://github.com/AFMac/rngs) |
 | **RayTracing** | Interfaces with POV-Ray ray tracing rendering engine. | Rumou Duan, Forrest Stonedahl | [Info](https://github.com/fstonedahl/RayTracing-Extension#readme) | (see [info](https://github.com/fstonedahl/RayTracing-Extension#readme)) |
 | **Rnd**        | Adds primitives for doing weighted random selection. | Nicolas Payette | [Info](https://github.com/NetLogo/Rnd-Extension#readme) | [Download](https://github.com/NetLogo/Rnd-Extension/releases) |
 | **Runs**       | Interacts with the (yet unreleased) [Model Runs](https://github.com/NetLogo/NetLogo/wiki/Model-runs) feature | Nicolas Payette | [Info](https://github.com/NetLogo/Runs-Extension#readme) | [Download](https://github.com/NetLogo/Runs-Extension/releases) |
@@ -113,6 +114,14 @@ An extension for working with directories in NetLogo.
 Pathdir provides tools for finding the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories. Pathdir also allows one to find the size and modification date of files.
 
  * [info/downloads](https://github.com/cstaelin/Pathdir-Extension/releases) (for NetLogo 5.0)
+
+### Random Number Generators
+
+_by Adam MacKenzie_
+
+An extension that allows for designation of multiple independent random number streams, and broadens the type of random distributions available for use.
+
+ * [info/downloads](https://github.com/AFMac/rngs)  (for NetLogo 5.0)
 
 ### String
 
