@@ -39,7 +39,7 @@ resolvers += Resolver.url(
 addSbtPlugin("me.lessis" % "bintray-sbt" % "0.1.1")
 ```
 
-Then, add your dependency line in Repo B like you usually would (e.g. `"org.nlogo" % "netlogoheadless" % "5.1.0-abcdef1"`), add a resolver line (e.g. `resolvers += bintray.Opts.resolver.repo("netlogo", "NetLogoHeadless")`), and add the BinTray settings through either
+Then, add your dependency line in Repo B like you usually would (e.g. `"org.nlogo" % "netlogoheadless" % "5.2.0-abcdef1"`), add a resolver line (e.g. `resolvers += bintray.Opts.resolver.repo("netlogo", "NetLogoHeadless")`), and add the BinTray settings through either
 
 ```
 bintrayResolverSettings
