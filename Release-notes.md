@@ -3,6 +3,17 @@ For less detail, see the [condensed version history](http://ccl.northwestern.edu
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.0/docs/transition.html).
 
 ## NetLogo 5.0.5
+TBD, 2014 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=17&state=closed)
+ * Add variable watchers ([#590](https://github.com/NetLogo/NetLogo/issues/590))
+ * bug: in-cone is broken in 3D when turtle's pitch isn't 0 ([#9](https://github.com/NetLogo/NetLogo/issues/9))
+ * bug: Only the direction indicator is duplicated when duplicating link shape in link shape editor ([#517](https://github.com/NetLogo/NetLogo/issues/517))
+ * bug: Issue 517 (Only the direction indicator is duplicated when duplicating link shape in link shape editor) ([#522](https://github.com/NetLogo/NetLogo/issues/522))
+ * doc: regression: Scaladoc contains broken source links ([#569](https://github.com/NetLogo/NetLogo/issues/569))
+ * enhancement: Add recent files submenu ([#532](https://github.com/NetLogo/NetLogo/issues/532))
+ * enhancement: deprecate applet on 5.0.x ([#552](https://github.com/NetLogo/NetLogo/issues/552))
+
+
+## NetLogo 5.0.5
 
 December 20, 2013 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=16&state=closed)
 
