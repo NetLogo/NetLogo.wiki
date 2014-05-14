@@ -4,7 +4,8 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.0.6
 TBD, 2014 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=18&state=closed)
- * Add variable watchers ([#590](https://github.com/NetLogo/NetLogo/issues/590))
+ * enhancement: Add variable watchers ([#590](https://github.com/NetLogo/NetLogo/issues/590))
+ * enhancement: Bundle new Network Extension ([#606](https://github.com/NetLogo/NetLogo/issues/606))
  * bug: in-cone is broken in 3D when turtle's pitch isn't 0 ([#9](https://github.com/NetLogo/NetLogo/issues/9))
  * bug: Only the direction indicator is duplicated when duplicating link shape in link shape editor ([#517](https://github.com/NetLogo/NetLogo/issues/517))
  * bug: Issue 517 (Only the direction indicator is duplicated when duplicating link shape in link shape editor) ([#522](https://github.com/NetLogo/NetLogo/issues/522))
