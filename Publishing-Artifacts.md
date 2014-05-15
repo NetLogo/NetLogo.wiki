@@ -39,7 +39,7 @@ resolvers += Resolver.url(
 addSbtPlugin("me.lessis" % "bintray-sbt" % "0.1.1")
 ```
 
-Then, add your dependency line in Repo B like you usually would (e.g. `"org.nlogo" % "netlogoheadless" % "5.2.0-abcdef1"`), add a resolver line (e.g. `resolvers += bintray.Opts.resolver.repo("netlogo", "NetLogoHeadless")`), and add the BinTray settings through either
+Then, add your dependency line in Repo B like you usually would (e.g. `"org.nlogo" % "netlogoheadless" % "5.2.0-abcdef1"`) and add the BinTray settings to the build through either
 
 ```
 bintrayResolverSettings
@@ -52,6 +52,8 @@ bintraySettings
 ```
 
 That should be all.
+
+(On certain occasions, you may need to add a resolver line like `resolvers += bintray.Opts.resolver.repo("netlogo", "NetLogoHeadless")` in order to depend upon an artifact, but for the 'headless' branch and the Tortoise repo, the artifacts are mirrored to BinTray's JCenter, so you don't have to worry about adding an extra resolver for them.)
 
 ### Publishing Anew
 
