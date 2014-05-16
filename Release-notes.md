@@ -12,7 +12,7 @@ TBD, 2014 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=18&s
  * doc: regression: Scaladoc contains broken source links ([#569](https://github.com/NetLogo/NetLogo/issues/569))
  * enhancement: Add recent files submenu ([#532](https://github.com/NetLogo/NetLogo/issues/532))
  * enhancement: deprecate applet on 5.0.x ([#552](https://github.com/NetLogo/NetLogo/issues/552))
- * enhancement: Make globals inspector more visible ([#613](https://github.com/NetLogo/NetLogo/issues/613))
+ * enhancement: Make globals inspector more visible ([#610](https://github.com/NetLogo/NetLogo/issues/610))
 
 
 ## NetLogo 5.0.5
