@@ -78,7 +78,7 @@ as of May 2014
 
  * [[Model runs]] (Corey) (was: Nicolas, Seth)
  * Teletortoise-based new-HubNet (Jason)
- * [[NetLogo 5.1]] (all) (version number and feature set TBD)
+ * [[NetLogo 6.0]] (all) (version number and feature set TBD)
  * [New GoGo extension](https://github.com/NetLogo/GoGo-Lite-Extension) (Jason, Corey)
  * [[Video extension]] (Jason) (was: Sam)
 
