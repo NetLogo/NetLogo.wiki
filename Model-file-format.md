@@ -1,6 +1,6 @@
 This is an informal specification of the `.nlogo` format.
 
-The file format has changed and grown over the years. The version described here is the one used by NetLogo 5.0.5 and by Tortoise. (NetLogo 5.0.x is forgiving about some deviations from this format, but the Tortoise model reader is not.)
+The file format has changed and grown over the years. The version described here is the one used by NetLogo 5.0.5 and by Tortoise. (NetLogo 5.x is forgiving about some deviations from this format, but the Tortoise model reader is not.)
 
 A conforming model file contains exactly 12 sections, separated by `@#$#@#$#@` dividers.
 

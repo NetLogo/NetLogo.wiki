@@ -265,7 +265,7 @@ If you want to filter tests by name instead,
 
  * In the `headless` branch of NetLogo and in the Tortoise repo, ScalaTest now supports this to run only tests with "foo" in the name:
   * `test-only *MySuite -- -z foo`
- * In the `5.0.x` branch of NetLogo, we're stuck on an older ScalaTest version so life is harder. You either fall back on the tagging method, or use this ugly workaround: you can bypass the sbt/ScalaTest integration and just run the ScalaTest runner directly, like this: `test:run-main org.scalatest.tools.Runner -o -s my.package.MySuite -z foo`
+ * In the `master` branch of NetLogo, we're stuck on an older ScalaTest version so life is harder. You either fall back on the tagging method, or use this ugly workaround: you can bypass the sbt/ScalaTest integration and just run the ScalaTest runner directly, like this: `test:run-main org.scalatest.tools.Runner -o -s my.package.MySuite -z foo`
 
 ## Primitives
 
