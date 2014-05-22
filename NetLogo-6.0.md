@@ -29,6 +29,7 @@ unfeatures:
 build/infrastructure:
 
  * upgraded to Scala 2.10
+  * (moving further, to 2.11, would not be hard)
  * headless subproject split off from main project
  * extensions build off JAR from CCL server, not JAR in parent directory
  * no more ProGuard (because no more applets)
