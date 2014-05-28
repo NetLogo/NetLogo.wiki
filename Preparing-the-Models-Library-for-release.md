@@ -148,7 +148,7 @@ Note that the script will catch some false positives that are due to the fact th
 
 ## Make sure each model has a suitable preview image
 
-You can find information about preview images in the **Preview images** section of [[Unofficial features]].
+Some models have automatically generated previews, others are manually generated. The automatically generated ones are listed in .gitignore; the manual ones are checked into version control.
 
 To generate a preview image for a model, you will need to use **sbt**. In addition to building NetLogo, **sbt** is used to run various tasks related to that process. Generating preview images is one of those tasks.
 
