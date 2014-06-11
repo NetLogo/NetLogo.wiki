@@ -4,15 +4,13 @@ Primary goals:
 
 In progress:
 
- * Engine overhaul (Jason)
- * Making it easy for Dave's Blockly stuff to hook into Tortoise (Frank)
+ * Engine overhaul (Jason, ongoing since March 2014)
  * Plotting (Frank)
  * Refactoring compiler front end, cutting dependencies on JVM engine (Seth) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
 
 Other ongoing:
 
 * Drawing layer (using drawing actions from Model Runs) (Bryan)
-* Evaluate other JS alternative languages (Jason)
 * Web hosting?
 
 Hopefully eventually:
@@ -20,6 +18,9 @@ Hopefully eventually:
 * In-browser authoring
 
 Done:
+
+ * May 2014:
+   * Making it easy for Dave's Blockly stuff to hook into Tortoise (Frank)
 
  * April 2014:
    * √ Refactor nlogo file parsing code (Frank)
