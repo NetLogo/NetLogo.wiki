@@ -127,7 +127,6 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 ## tortoise-old
 ## tortoise-scalajs
 ## tortoise-scalajs-opt
-## unbundle-previews
 ## wip-clearall-notifies-listeners
 ## wip-mirror-all-the-things
 ## wip-mitosis-mark-two
