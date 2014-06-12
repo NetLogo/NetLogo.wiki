@@ -1,12 +1,12 @@
 # Major branches
 
-The three main branches of NetLogo development are master, modelruns, and headless.
+The two main branches of NetLogo development are 5.x and modelruns.
 
-The default branch is __master__. Further releases in this series are likely. Major changes are unlikely; likely changes include more models, more extensions, and bugfixes.
+The default branch is __5.x__. Further releases in this series are likely. Major changes are unlikely; likely changes include more models, more extensions, and bugfixes.
 
-The __modelruns__ branch contains speculative work that may eventually become a NetLogo 5.1 or 6.0 release. The main feature differentiating it from master is [[Model runs]].
+The __modelruns__ branch contains speculative work that may eventually become a NetLogo 5.1 or 6.0 release. The main feature differentiating it from 5.x is [[Model runs]].
 
-The __headless__ branch is the basis for work on Tortoise and Teletortoise. It contains no Swing or any other GUI code.
+The __headless__ branch has been moved!  It now resides in its own repository at NetLogo/NetLogo-Headless. It contains no Swing or any other GUI code.
 
 ## All branches
 
@@ -19,9 +19,9 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 * **Trimmed:** If the branch has a purposely-reduced feature set, it is "trimmed".  Trimmed branches **cannot** safely be merged into an upstream branch, because doing so would trim that upstream branch's feature set.
 * **Purpose:** The purpose behind creating and maintaining a separate branch for the code therein
 
-## master
+## 5.x
 * **Active:** Yes
-* **Primary Maintainers:** Jason, Nicolas
+* **Primary Maintainers:** Frank
 * **Trimmed:** No
 * **Purpose:** NetLogo bugfixes for 5.x releases (where `x` > 0)
 

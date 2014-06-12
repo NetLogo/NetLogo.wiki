@@ -143,7 +143,7 @@ The manifest must contain three tags:
 -   `Class-Manager`, the fully-qualified name of a class implementing `org.nlogo.api.ClassManager`.
 -   `NetLogo-Extension-API-Version`, the version of NetLogo Extension API for which this JAR is intended. If a user opens the extension with NetLogo that has a different Extension API version, a warning message is issued. To tell which version of the Extension API your NetLogo supports, choose the "About NetLogo" item in the "Help" menu. Or, you can launch the `NetLogo.jar` with the `--extension-api-version` argument.
 
-Note that the API version is rarely the same as the NetLogo version. For example, all of the releases in the NetLogo master series have the same API version, namely `5.0`.
+Note that the API version is rarely the same as the NetLogo version. For example, all of the releases in the NetLogo 5.x series have the same API version, namely `5.0`.
 
 Here's a manifest for our example extension, `manifest.txt`:
 

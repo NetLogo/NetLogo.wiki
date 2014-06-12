@@ -7,13 +7,13 @@ We are going to start from scratch, only assuming that you have a Unix terminal 
 First, let's get a copy of NetLogo from GitHub. Move to the directory under which you want to clone NetLogo and run:
 
 ```text
-$ git clone -b master https://github.com/NetLogo/NetLogo.git nl
+$ git clone -b 5.x https://github.com/NetLogo/NetLogo.git nl
 $ cd nl
 ```
 
 This will put the NetLogo code in the `nl` directory. In the steps that follow, you will have to run some commands from the `nl` directory and other commands from the `models` directory under it. To make clear which location you have to run them from, we will try to prefix commands with either a `nl$` or a `nl/models$` prompt.
 
-Don't forget the `-b master` part of the `git clone` command. This will tell git to get the `master` branch
+Don't forget the `-b 5.x` part of the `git clone` command. This will tell git to get the `5.x` branch
 
 At this point, your `models` directory will be created, but empty. To download the content from the models repo, do:
 
@@ -57,18 +57,18 @@ nl/models$ git branch
 
 ```text
 * (no branch)
-  master
+  5.x
 ```
 
-We're not on a branch! The reason for this is related to the way git submodules work. A submodule doesn't point to a branch: it points to a particular commit. So your git head is currently at whichever commit the NetLogo `master` branch points the `models` submodule to. This is fine if you plan to leave the model library alone, but that is not our case. We need to be on the models' `master` branch:
+We're not on a branch! The reason for this is related to the way git submodules work. A submodule doesn't point to a branch: it points to a particular commit. So your git head is currently at whichever commit the NetLogo `5.x` branch points the `models` submodule to. This is fine if you plan to leave the model library alone, but that is not our case. We need to be on the models' `5.x` branch:
 
 ```text
-nl/models$ git checkout master
+nl/models$ git checkout 5.x
 ```
 
-Again, make sure you are in the `models` folder. You do **not** want to check out the `master` branch of the main NetLogo repo. (Note that both the `master` branch of NetLogo use the `master` branch of the models library.)
+Again, make sure you are in the `models` folder. You do **not** want to check out the `5.x` branch of the main NetLogo repo. (Note that both the `5.x` branch of NetLogo use the `5.x` branch of the models library.)
 
-You should also generally be careful that the branch checked out in models submodule is not changed without you realizing it. Running `nightly.sh` on the main repo, for example, runs `git submodule update --init`, which checks out whichever commit the submodule points to. So if you run `nightly.sh` at any point, `master` won't be checkout anymore in `models` (and you'll need to check it out again). Running the `extensions` task in `sbt` (or anything that depends on it, including `all`) also has the side effect of running `git submodule update --init`.
+You should also generally be careful that the branch checked out in models submodule is not changed without you realizing it. Running `nightly.sh` on the main repo, for example, runs `git submodule update --init`, which checks out whichever commit the submodule points to. So if you run `nightly.sh` at any point, `5.x` won't be checkout anymore in `models` (and you'll need to check it out again). Running the `extensions` task in `sbt` (or anything that depends on it, including `all`) also has the side effect of running `git submodule update --init`.
 
 If you have made it this far without being too confused, we are actually ready to start _doing_ stuff!
 
@@ -261,7 +261,7 @@ There are three things that need to be done in the main repo:
 
 ### Updating the `models` submodule
 
-As we mentionned earlier, the `models` repo acts as a git submodule in the main `master` repo. This means that the main repo points to a particular commit in the `models` repo. We need to update it up to point to the latest commit.
+As we mentionned earlier, the `models` repo acts as a git submodule in the main `5.x` repo. This means that the main repo points to a particular commit in the `models` repo. We need to update it up to point to the latest commit.
 
 **git** should already be aware that some changes have been made in the submodule. If you go to the main repo and do `git status` you should see:
 

@@ -11,7 +11,7 @@ TBD, 2014 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=18&s
  * bug: Issue 517 (Only the direction indicator is duplicated when duplicating link shape in link shape editor) ([#522](https://github.com/NetLogo/NetLogo/issues/522))
  * doc: regression: Scaladoc contains broken source links ([#569](https://github.com/NetLogo/NetLogo/issues/569))
  * enhancement: Add recent files submenu ([#532](https://github.com/NetLogo/NetLogo/issues/532))
- * enhancement: deprecate applet on master ([#552](https://github.com/NetLogo/NetLogo/issues/552))
+ * enhancement: deprecate applet on 5.x ([#552](https://github.com/NetLogo/NetLogo/issues/552))
  * enhancement: Make globals inspector more visible ([#610](https://github.com/NetLogo/NetLogo/issues/610))
 
 

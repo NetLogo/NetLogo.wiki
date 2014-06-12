@@ -24,7 +24,7 @@ To run the GUI (on branches where there is one):
 
 ### Which branch?
 
-Most people will want to work on the `master` branch, which is the default.
+Most people will want to work on the `5.x` branch, which is the default.
 
 Other branches include `modelruns` and `headless`. `modelruns` may eventually become NetLogo 5.1 or 6.0, and `headless` is the version used by Tortoise and Teletortoise.
 
@@ -66,7 +66,7 @@ You don't need to install Scala or SBT.  The build will pull them down for you a
 
 ## Java version
 
-On `master` we support Java 5 and up for our users, and on `modelruns`, Java 6 and up.  On both branches developers must run SBT on Java 6, not Java 7.
+On `5.x` we support Java 5 and up for our users, and on `modelruns`, Java 6 and up.  On both branches developers must run SBT on Java 6, not Java 7.
 
 On `headless`, everything is Java 8.
 
@@ -74,7 +74,7 @@ On `headless`, everything is Java 8.
 
 As of April 2014:
 
-* the `master` branch uses Scala 2.9.2 (and will likely always remain on 2.9.x)
+* the `5.x` branch uses Scala 2.9.2 (and will likely always remain on 2.9.x)
 * the `modelruns` branch uses Scala 2.10.4 (but might move to 2.11 eventually)
 * the `headless` branch uses Scala 2.10.4 right now, but will very likely move to 2.11 soon after it's released
 
@@ -84,13 +84,13 @@ There is an experimental `scala-2.11` branch, branched off `headless`.
 
 ## About the build
 
-Our main build tool is SBT (Simple Build Tool) version 0.12 (`master` branch) or 0.13 (other branches).  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).  Note that some extensions still have Makefiles instead of SBT builds.
+Our main build tool is SBT (Simple Build Tool) version 0.12 (`5.x` branch) or 0.13 (other branches).  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).  Note that some extensions still have Makefiles instead of SBT builds.
 
 You should run `./sbt all` once to get started.  Running `./nightly.sh` (or `./nightly.sh --noclean`) runs `sbt all` and also runs our automated tests.
 
 After having run `./sbt all` once, often you can just work in SBT. `./sbt` to start it up, then `test`, `test-fast`, `package` (builds JARs), `run`, etc.
 
-`modelruns` has a main project and a `headless` subproject.  (`master` predates this split. `headless` is headless-only, so such a split wouldn't even apply.)
+`modelruns` has a main project and a `headless` subproject.  (`5.x` predates this split. `headless` is headless-only, so such a split wouldn't even apply.)
 
 `sbt run` runs the GUI, and (after running `sbt package`) `bin/shell.sh` runs the NetLogo shell (`org.nlogo.headless.Shell`), which is like a terminal-based Command Center.
 
@@ -140,7 +140,7 @@ JVisualVM is also really useful. It comes with the Mac OS X Developer Tools; typ
 
 ## Building release bundles
 
-### master and modelruns branches
+### 5.x and modelruns branches
 
 `bin/release.sh` handles this.  To build Windows installers you'll need to buy a license for Install4J, which is a commercial product.  The release script will ask you if you want to skip this step and just build a Mac disk image and Linux tarball.
 

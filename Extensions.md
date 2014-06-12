@@ -227,7 +227,7 @@ _by Corey Brady_
 
 Provides a no-frills communication link between a NetLogo model and a USB-connected Arduino board.
 
-* source and binaries on GitHub: https://github.com/cbradyatinquire/arduino-extension (for NetLogo master)
+* source and binaries on GitHub: https://github.com/cbradyatinquire/arduino-extension (for NetLogo 5.x)
 
 ### File
 

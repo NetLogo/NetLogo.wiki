@@ -236,7 +236,7 @@ Does BehaviorSpace work?
 
 On Windows, after installing, does double clicking a model file open the new version?
 
-If you're building on the master branch, does it work on Java 5, such as on Mac OS X 10.5?  (It'd be nice if we had an easy way to test this.)
+If you're building on the 5.x branch, does it work on Java 5, such as on Mac OS X 10.5?  (It'd be nice if we had an easy way to test this.)
 
 ## Releasing
 

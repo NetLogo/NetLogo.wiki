@@ -72,7 +72,7 @@ You can use the GitHub plugin, or the plain Git plugin. With the Git plugin the 
  
 If all is set up properly you will now be able to browse the NetLogo repo.
 
-Choose what you want to check out (the master branch, another branch, or a tag), click it and click the Checkout button.  This will take a few minutes to complete.
+Choose what you want to check out (the 5.x branch, another branch, or a tag), click it and click the Checkout button.  This will take a few minutes to complete.
 
 #### Option 2: Use existing checkout
 
