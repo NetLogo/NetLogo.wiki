@@ -25,6 +25,30 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 * **Trimmed:** No
 * **Purpose:** NetLogo bugfixes for 5.x releases (where `x` > 0)
 
+## core, minimal
+* **Active:** Yes
+* **Primary Maintainers:** Seth
+* **Trimmed:** ___Yes___
+* **Purpose:** Stripping NetLogo down to its core components to make avant-garde development easier
+
+core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) but keeps most of the GUI. headless removes all GUI code. minimal strips things down even further (no extensions) and is a suitable place for experimental engine and compiler hacking. see [[core branch]]
+
+## java5
+* **Active:** Yes
+* **Primary Maintainers:** Jason
+* **Trimmed:** ___Yes___
+* **Purpose:** To be able to generate NetLogo 5.0.x builds that support Java 5. see [[Releasing]]
+
+## modelruns
+* **Active:** Yes
+* **Primary Maintainers:** Corey, Nicolas
+* **Trimmed:** No
+* **Purpose:** Forward-looking NetLogo development (modelruns, 5.1+)
+
+---------------------
+
+# Tag and delete
+
 ## 5.0.x-appletland
 * **Active:** Maybe
 * **Primary Maintainers:** Jason
@@ -37,31 +61,11 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 * **Trimmed:** No
 * **Purpose:** A sandbox for Corey to play in for creating an ABMPLUS-/ModelSim-oriented version of NetLogo
 
-## abmplus
-* **Active:** No
-* **Primary Maintainers:** Seth, Josh
-* **Trimmed:** No
-* **Purpose:** ???
-
-## core, minimal
-* **Active:** Yes
-* **Primary Maintainers:** Seth
-* **Trimmed:** ___Yes___
-* **Purpose:** Stripping NetLogo down to its core components to make avant-garde development easier
-
-core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) but keeps most of the GUI. headless removes all GUI code. minimal strips things down even further (no extensions) and is a suitable place for experimental engine and compiler hacking. see [[core branch]]
-
 ## datagames
 * **Active:** No
 * **Primary Maintainers:** Seth
 * **Trimmed:** No
 * **Purpose:** Integrating NetLogo with DataGames
-
-## deltatick
-* **Active:** Yes
-* **Primary Maintainers:** Aditi, Zifan
-* **Trimmed:** ???
-* **Purpose:** Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
 
 ## hubnet-conversions
 * **Active:** No
@@ -81,29 +85,27 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Trimmed:** No
 * **Purpose:** Making a HubNet web client
 
-## java5
-* **Active:** Yes
-* **Primary Maintainers:** Jason
-* **Trimmed:** ___Yes___
-* **Purpose:** To be able to generate NetLogo 5.0.x builds that support Java 5. see [[Releasing]]
-
-## modelruns
-* **Active:** Yes
-* **Primary Maintainers:** Corey, Nicolas
-* **Trimmed:** No
-* **Purpose:** Forward-looking NetLogo development (modelruns, 5.1+)
-
-## modelruns-2.10
-* **Active:** Yes
-* **Primary Maintainers:** Nicolas
-* **Trimmed:** No
-* **Purpose:** Adding recordable model runs to NetLogo (utilizing Scala 2.10)
-
 ## signedjars
 * **Active:** Yes
 * **Primary Maintainers:** Jason
 * **Trimmed:** ___Yes___
 * **Purpose:** Creating a version of NetLogo that is distributable through Java WebStart
+
+## tortoise-scalajs-opt
+* **Active:** No
+* **Primary Maintainers:** Jason
+* **Trimmed:** No
+* **Purpose:** Branch off headless with a scala implementation of the engine
+
+---------------------
+
+# Delete
+
+## abmplus
+* **Active:** No
+* **Primary Maintainers:** Seth, Josh
+* **Trimmed:** No
+* **Purpose:** ???
 
 ## signed-5.1
 * **Active:** Yes
@@ -111,23 +113,78 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Trimmed:** ___Yes___
 * **Purpose:** Creating a version of NetLogo 5.1 that is distributable through Java WebStart and includes model runs
 
+## no-resize-on-zoom
+* **Active:** No
+* **Primary Maintainers:** Bryan?
+* **Trimmed:** No
+* **Purpose:** Feature stream related to bug #485 that has been fixed
+
+## signed-arthur
+* **Active:** ???
+* **Primary Maintainers:** Jason
+* **Trimmed:** No
+* **Purpose:** Some version of the signedjars above?  Only two commits different
+
+# Undetermined
+
+---------------------
+
+## deltatick
+* **Active:** Yes
+* **Primary Maintainers:** Aditi, Zifan
+* **Trimmed:** ???
+* **Purpose:** Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
+
+## modelruns-2.10
+* **Active:** Yes
+* **Primary Maintainers:** Nicolas
+* **Trimmed:** No
+* **Purpose:** Adding recordable model runs to NetLogo (utilizing Scala 2.10)
+
 ## unbundle-previews
 * **Active:** No
 * **Primary Maintainers:** Seth
 * **Trimmed:** No
 * **Purpose:** Tinkering with the idea of lazily generating model preview images
 
-## no-resize-on-zoom
 ## scala-2.11
+* **Active:** ???
+* **Primary Maintainers:** Seth
+* **Trimmed:** No
+* **Purpose:** Looks like something merged off headless.  Should be moved over to NetLogo-Headless?
+
 ## scala-2.11-magarcia-o3
+* **Active:** ???
+* **Primary Maintainers:** Seth
+* **Trimmed:** No
+* **Purpose:** Looks like something merged off headless.  Should be moved over to NetLogo-Headless?
+
 ## show-reviewtab-at-start
-## signed-arthur
-## signedjars
-## tortoise-in-radius
-## tortoise-old
-## tortoise-scalajs
-## tortoise-scalajs-opt
+* **Active:** ???
+* **Primary Maintainers:** Nicolas
+* **Trimmed:** No
+* **Purpose:** 
+
 ## wip-clearall-notifies-listeners
+* **Active:** ??? Last commit Oct 8th
+* **Primary Maintainers:** Seth
+* **Trimmed:** No
+* **Purpose:** ???
+
 ## wip-mirror-all-the-things
+* **Active:** ??? Last commit Oct 4th
+* **Primary Maintainers:** Seth
+* **Trimmed:** No
+* **Purpose:** ???
+
 ## wip-mitosis-mark-two
+* **Active:** ??? Last commit Oct 4th
+* **Primary Maintainers:** Seth
+* **Trimmed:** No
+* **Purpose:** Seems to be based off headless, move over to NetLogo-Headless?
+
 ## wip-seth-minus-and-reference-stuff
+* **Active:** ??? Last commit April 4th!!
+* **Primary Maintainers:** Seth
+* **Trimmed:** No
+* **Purpose:** ???
