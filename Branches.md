@@ -27,7 +27,7 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 
 ## core, minimal
 * **Active:** Yes
-* **Primary Maintainers:** Seth
+* **Primary Maintainers:** Seth, Frank?
 * **Trimmed:** ___Yes___
 * **Purpose:** Stripping NetLogo down to its core components to make avant-garde development easier
 
