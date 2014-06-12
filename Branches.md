@@ -131,15 +131,27 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Trimmed:** ???
 * **Purpose:** Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
 
+## modelruns-2.10
+* **Active:** No
+* **Primary Maintainers:** Nicolas
+* **Trimmed:** No
+* **Purpose:** A first version of modelruns using Scala 2.10. Long superseded by the main modelruns branch.
+
+## show-reviewtab-at-start
+* **Active:** No
+* **Primary Maintainers:** Nicolas
+* **Trimmed:** No
+* **Purpose:** Small feature branch for modelruns. Already merged in the modelruns branch. Should be deleted.
+
+## wip-mirror-all-the-things
+* **Active:** No
+* **Primary Maintainers:** Nicolas
+* **Trimmed:** No
+* **Purpose:** That branch was created with the purpose of adding mirrorables for non-visible model state (e.g., agent variables). Work on that did not get very far, and the branch should be deleted. If this project is ever revived, it should be branched off the main modelruns branch.
+
 # Undetermined
 
 ---------------------
-
-## modelruns-2.10
-* **Active:** Yes
-* **Primary Maintainers:** Nicolas
-* **Trimmed:** No
-* **Purpose:** Adding recordable model runs to NetLogo (utilizing Scala 2.10)
 
 ## unbundle-previews
 * **Active:** No
@@ -159,23 +171,11 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Trimmed:** No
 * **Purpose:** Looks like something merged off headless.  Should be moved over to NetLogo-Headless?
 
-## show-reviewtab-at-start
-* **Active:** ???
-* **Primary Maintainers:** Nicolas
-* **Trimmed:** No
-* **Purpose:** 
-
 ## wip-clearall-notifies-listeners
-* **Active:** ??? Last commit Oct 8th
-* **Primary Maintainers:** Seth
+* **Active:** No. Last commit Oct 8th
+* **Primary Maintainers:** Seth, Nicolas
 * **Trimmed:** No
-* **Purpose:** ???
-
-## wip-mirror-all-the-things
-* **Active:** ??? Last commit Oct 4th
-* **Primary Maintainers:** Seth
-* **Trimmed:** No
-* **Purpose:** ???
+* **Purpose:** Incomplete attempt to fix #438. Could be useful if attempted again. See the issue for details.
 
 ## wip-mitosis-mark-two
 * **Active:** ??? Last commit Oct 4th
