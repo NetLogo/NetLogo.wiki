@@ -35,13 +35,13 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 
 ## java5
 * **Active:** Yes
-* **Primary Maintainers:** Jason
+* **Primary Maintainers:** Frank
 * **Trimmed:** ___Yes___
 * **Purpose:** To be able to generate NetLogo 5.0.x builds that support Java 5. see [[Releasing]]
 
 ## modelruns
 * **Active:** Yes
-* **Primary Maintainers:** Corey, Nicolas
+* **Primary Maintainers:** Corey, Frank
 * **Trimmed:** No
 * **Purpose:** Forward-looking NetLogo development (modelruns, 5.1+)
 
