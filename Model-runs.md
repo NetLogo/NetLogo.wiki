@@ -1,4 +1,4 @@
-The NetLogo devel team at Northwestern is making model runs be artifacts that can be recorded, replayed, saved to disk, emailed, etc. This is for possible inclusion in NetLogo 5.1 or some other future release.
+The NetLogo devel team at Northwestern is making model runs be artifacts that can be recorded, replayed, saved to disk, emailed, etc. This is for possible inclusion in NetLogo 6.0 or some other future release.
 
 This support exists both headless and in the NetLogo GUI.
 
@@ -14,11 +14,6 @@ The following pages give more information about the state of the project:
 * [[Model Runs: To Do]]
 
 ## How to run it
-
-### Snapshot
-
-Installers built June 5th, 2013 are available from:  
-http://ccl.northwestern.edu/netlogo/5.1.0-M2/
 
 ### Compile from source
 

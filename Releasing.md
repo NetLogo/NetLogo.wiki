@@ -53,7 +53,7 @@ Also add the release notes to `docs/versions.html`, but only include the most si
 
 ### Bundling a newer Java
 
-Decide if you need to upgrade the bundled Java for Windows users—you probably do, unless you know that the latest version of Java will not help, or will make things worse.  Consult http://java.sun.com/javase/6/webnotes/ReleaseNotes.html for details on Java 6 updates. (At some point in the not too distant future we should start bundling Java 7 instead—probably not until NetLogo 5.1.)
+Decide if you need to upgrade the bundled Java for Windows users—you probably do, unless you know that the latest version of Java will not help, or will make things worse.  Consult http://java.sun.com/javase/6/webnotes/ReleaseNotes.html for details on Java 6 updates. (At some point in the not too distant future we should start bundling Java 7 instead—probably not until NetLogo 6.0.)
 
 If it's upgrade time, make a new bundle using Install4j __on a Windows machine__ (Project -> Create JRE Bundles).  (The option won't be there in the Mac version of Install4J.) In order to make a VM pack with Install4J, you must first install onto your machine the JDK that you want to bundle. Make sure that it's the `x86` JDK, for maximum compatibility (for as long as we continue to support 32-bit Windows, at least). Remember to install the JDK—not just the JRE—so can you get the server VM.  When Install4J prompts you for a "Custom bundle id", enter "server".
 

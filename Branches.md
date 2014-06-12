@@ -111,7 +111,7 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Active:** Yes
 * **Primary Maintainers:** Jason
 * **Trimmed:** ___Yes___
-* **Purpose:** Creating a version of NetLogo 5.1 that is distributable through Java WebStart and includes model runs
+* **Purpose:** Creating a version of NetLogo modelruns that is distributable through Java WebStart and includes model runs.  Maybe change to signed-6.0?
 
 ## no-resize-on-zoom
 * **Active:** No

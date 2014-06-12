@@ -4,7 +4,7 @@ This page is now obsolete. See [[Model runs]] instead, and [[ABMPLUS Priorities]
 
 ## Summary
 
-The abmplus branch in Git contains features and refactorings that we anticipate will become part of NetLogo 5.1. Mostly these are features associated with our ABMPLUS grant.
+The abmplus branch in Git contains features and refactorings that we anticipate will become part of NetLogo modelruns. Mostly these are features associated with our ABMPLUS grant.
 
 Among the features are:
 
