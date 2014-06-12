@@ -175,7 +175,7 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Active:** No. Last commit Oct 8th
 * **Primary Maintainers:** Seth, Nicolas
 * **Trimmed:** No
-* **Purpose:** Incomplete attempt to fix #438. Could be useful if attempted again. See the issue for details.
+* **Purpose:** Incomplete attempt to fix [#438](https://github.com/NetLogo/NetLogo/issues/438). Could be useful if attempted again. See the issue for details.
 
 ## wip-mitosis-mark-two
 * **Active:** ??? Last commit Oct 4th
