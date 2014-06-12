@@ -85,6 +85,12 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Trimmed:** No
 * **Purpose:** Making a HubNet web client
 
+## signed-arthur
+* **Active:** ???
+* **Primary Maintainers:** Jason
+* **Trimmed:** No
+* **Purpose:** Some version of the signedjars above?  Only two commits different
+
 ## signedjars
 * **Active:** Yes
 * **Primary Maintainers:** Jason
@@ -119,21 +125,15 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Trimmed:** No
 * **Purpose:** Feature stream related to bug #485 that has been fixed
 
-## signed-arthur
-* **Active:** ???
-* **Primary Maintainers:** Jason
-* **Trimmed:** No
-* **Purpose:** Some version of the signedjars above?  Only two commits different
-
-# Undetermined
-
----------------------
-
 ## deltatick
 * **Active:** Yes
 * **Primary Maintainers:** Aditi, Zifan
 * **Trimmed:** ???
 * **Purpose:** Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
+
+# Undetermined
+
+---------------------
 
 ## modelruns-2.10
 * **Active:** Yes
