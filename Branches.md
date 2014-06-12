@@ -43,7 +43,7 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 * **Trimmed:** No
 * **Purpose:** ???
 
-## core, headless, minimal
+## core, minimal
 * **Active:** Yes
 * **Primary Maintainers:** Seth
 * **Trimmed:** ___Yes___
@@ -116,3 +116,19 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Primary Maintainers:** Seth
 * **Trimmed:** No
 * **Purpose:** Tinkering with the idea of lazily generating model preview images
+
+## no-resize-on-zoom
+## scala-2.11
+## scala-2.11-magarcia-o3
+## show-reviewtab-at-start
+## signed-arthur
+## signedjars
+## tortoise-in-radius
+## tortoise-old
+## tortoise-scalajs
+## tortoise-scalajs-opt
+## unbundle-previews
+## wip-clearall-notifies-listeners
+## wip-mirror-all-the-things
+## wip-mitosis-mark-two
+## wip-seth-minus-and-reference-stuff
