@@ -180,13 +180,13 @@ Seth says: “core could probably be changed to a tag in case anyone ever wants 
 * **Purpose:** This is the branch where I'm doing my big compiler refactoring.
 
 ## wip-seth-minus-and-reference-stuff
-* **Active:** Yes
+* **Active:** Maybe
 * **Primary Maintainers:** Seth
 * **Trimmed:** No
 * **Purpose:** Convert to tag, please. I might revive this.
 
 ## scala-2.11-magarcia-o3
-* **Active:** No
+* **Active:** Probably not
 * **Primary Maintainers:** Seth
 * **Trimmed:** No
 * **Purpose:** Was used to test an experimental version of the Scala compiler. Unlikely it will be revived, but conceivable. Convert to tag, please.
