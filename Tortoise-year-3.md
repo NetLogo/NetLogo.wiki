@@ -5,7 +5,6 @@ Primary goals:
 In progress:
 
  * Engine overhaul (Jason, ongoing since March 2014)
- * Plotting (Frank)
  * Refactoring compiler front end, cutting dependencies on JVM engine (Seth) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
 
 Other ongoing:
