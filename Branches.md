@@ -6,11 +6,9 @@ The default branch is __5.x__. Further releases in this series are likely. Major
 
 The __modelruns__ branch contains speculative work that may eventually become a NetLogo 6.0 release. The main feature differentiating it from 5.x is [[Model runs]].
 
-The __headless__ branch has been moved!  It now resides in its own repository at NetLogo/NetLogo-Headless. It contains no Swing or any other GUI code.
+The __headless__ branch has been moved!  It now resides in its own repository at http://github.com/NetLogo/NetLogo-Headless. It contains no Swing or any other GUI code.
 
 ## All branches
-
-(note, as of March 2014, the following has fallen far out of date)
 
 Below is an overview of the multitudinous branches in this repository.  The branches will be described by the following set of properties:
 
