@@ -2,18 +2,20 @@ For less detail, see the [condensed version history](http://ccl.northwestern.edu
 
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.0/docs/transition.html).
 
-## NetLogo 5.0.6
+## NetLogo 5.1
 TBD, 2014 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=18&state=closed)
- * enhancement: Add variable watchers ([#590](https://github.com/NetLogo/NetLogo/issues/590))
- * enhancement: Bundle new Network Extension ([#606](https://github.com/NetLogo/NetLogo/issues/606))
+ * Add variable watchers ([#590](https://github.com/NetLogo/NetLogo/issues/590))
  * bug: in-cone is broken in 3D when turtle's pitch isn't 0 ([#9](https://github.com/NetLogo/NetLogo/issues/9))
+ * bug: NetLogo 3D on Mac OS X 10.6/7: menu items grayed out, unusable with mouse ([#47](https://github.com/NetLogo/NetLogo/issues/47))
  * bug: Only the direction indicator is duplicated when duplicating link shape in link shape editor ([#517](https://github.com/NetLogo/NetLogo/issues/517))
  * bug: Issue 517 (Only the direction indicator is duplicated when duplicating link shape in link shape editor) ([#522](https://github.com/NetLogo/NetLogo/issues/522))
  * doc: regression: Scaladoc contains broken source links ([#569](https://github.com/NetLogo/NetLogo/issues/569))
+ * enhancement: modify Mac app bundle to support retina display on new MacBook Pro ([#175](https://github.com/NetLogo/NetLogo/issues/175))
  * enhancement: Add recent files submenu ([#532](https://github.com/NetLogo/NetLogo/issues/532))
- * enhancement: deprecate applet on 5.x ([#552](https://github.com/NetLogo/NetLogo/issues/552))
- * enhancement: Make globals inspector more visible ([#610](https://github.com/NetLogo/NetLogo/issues/610))
-
+ * enhancement: Include new version of Matrix extension ([#547](https://github.com/NetLogo/NetLogo/issues/547))
+ * enhancement: deprecate applet on 5.0.x ([#552](https://github.com/NetLogo/NetLogo/issues/552))
+ * enhancement: Bundle new Network Extension ([#606](https://github.com/NetLogo/NetLogo/issues/606))
+ * enhancement: Make globals inspector more visible ([#613](https://github.com/NetLogo/NetLogo/issues/613))
 
 ## NetLogo 5.0.5
 
