@@ -41,7 +41,7 @@ core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) 
 * **Active:** Yes
 * **Primary Maintainers:** Corey, Frank
 * **Trimmed:** No
-* **Purpose:** Forward-looking NetLogo development (modelruns, 5.1+)
+* **Purpose:** Forward-looking NetLogo development (modelruns, 6.0+)
 
 ---------------------
 
