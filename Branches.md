@@ -49,18 +49,6 @@ Seth says: “core could probably be changed to a tag in case anyone ever wants 
 * **Trimmed:** No
 * **Purpose:** Forward-looking NetLogo development (modelruns, 6.0+)
 
-## deltatick
-* **Active:** Yes
-* **Primary Maintainers:** Aditi, Zifan
-* **Trimmed:** ???
-* **Purpose:** Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
-
-## signed-5.1
-* **Active:** Yes
-* **Primary Maintainers:** Jason
-* **Trimmed:** ___Yes___
-* **Purpose:** Creating a version of NetLogo modelruns that is distributable through Java WebStart and includes model runs.  Maybe change to signed-6.0?
-
 ---------------------
 
 # Tag and delete
@@ -141,6 +129,12 @@ Seth says: “core could probably be changed to a tag in case anyone ever wants 
 
 # Delete
 
+## deltatick
+* **Active:** Yes
+* **Primary Maintainers:** Aditi, Zifan
+* **Trimmed:** ???
+* **Purpose:** Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
+
 ## no-resize-on-zoom
 * **Active:** No
 * **Primary Maintainers:** Bryan?
@@ -158,6 +152,12 @@ Seth says: “core could probably be changed to a tag in case anyone ever wants 
 * **Primary Maintainers:** Nicolas
 * **Trimmed:** No
 * **Purpose:** Small feature branch for modelruns. Already merged in the modelruns branch. Should be deleted.
+
+## signed-5.1
+* **Active:** Yes
+* **Primary Maintainers:** Jason
+* **Trimmed:** ___Yes___
+* **Purpose:** Creating a version of NetLogo modelruns that is distributable through Java WebStart and includes model runs.
 
 ## wip-mirror-all-the-things
 * **Active:** No
