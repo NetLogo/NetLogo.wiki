@@ -17,6 +17,10 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 * **Trimmed:** If the branch has a purposely-reduced feature set, it is "trimmed".  Trimmed branches **cannot** safely be merged into an upstream branch, because doing so would trim that upstream branch's feature set.
 * **Purpose:** The purpose behind creating and maintaining a separate branch for the code therein
 
+---------------------
+
+# Active
+
 ## 5.x
 * **Active:** Yes
 * **Primary Maintainers:** Frank
@@ -32,10 +36,6 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) but keeps most of the GUI. headless removes all GUI code. minimal strips things down even further (no extensions) and is a suitable place for experimental engine and compiler hacking. see [[core branch]]
 
 Seth says: “core could probably be changed to a tag in case anyone ever wants to revive it (though if they do, just starting over might be easier). I'm certain I will never revive it myself.”
-
----------------------
-
-# Active
 
 ## java5
 * **Active:** Yes
