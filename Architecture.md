@@ -65,6 +65,11 @@ If there are multiple handlers for a single event, the handlers run in
 no particular order.  (Come to think of it, I don't even know if it's
 the same from run to run...  Probably it is...)
 
+Event handlers cannot find out who raised an event.  This helps
+enforce that events have clean semantics.
+
+As a matter of style, events should only contain immutable data.
+
 Events normally find their handlers through the AWT containment
 hierarchy.  In order to raise an event, ordinarily you must be a
 component in the same Window, or in a Window with an ancestor in the
@@ -77,10 +82,9 @@ parent" through which the events are transmitted.  Conversely,
 EventLinkContainer lets events "pass through" an object that
 implements to it to its "link children".
 
-Event handlers cannot find out who raised an event.  This helps
-enforce that events have clean semantics.
+Q: _Why_ is the AWT containment hierarchy used?
 
-As a matter of style, events should only contain immutable data.
+A: (Seth answers) This design dates back to Tufts days (predating me). At one time, it was common for the propagation of an event to be restricted to just a subtree of the component hierarchy, and there were additional mechanisms, since removed, to support this. So for example originally, events were used internally for communication between the various subparts of a PlotWidget. Since there may be multiple PlotWidgets, the Tufts developers didn't want crosstalk between their events, so the various plotting events would propagate up to the enclosing PlotWidget, but then stop there. Nowadays, I think all or nearly all of the events are global. But there might still be a few places where it's relied on that there are multiple "roots" and events don't cross over. I couldn't say for sure. An example of a place where I'm afraid that _might_ be true is the System Dynamics Modeler window, another is the HubNet Client Editor. That's not necessarily an exhaustive list, but those are the two that come to mind. But aside from the global vs. local issue, there's another reason to use the Swing component tree. How else would the event system know what receivers exist? That's the big thing that would break if you just put in a global event bus. You'd have to require event receivers to register. Currently you only need to explicitly register if you aren't already in the component hierarchy. I'm not saying that would be a bad change, but it would require work to change over.
 
 ## Threads
 
