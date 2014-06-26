@@ -51,6 +51,7 @@ How does open-source development work and how you can help? [Here's a fine artic
   * [[Engine architecture]]
   * [[Compiler architecture]]
   * [[HubNet]]
+  * [[How to Optimize a Primitive]]
  * [[Scala notes]]
  * [[Code formatting]]
  * [[Continuous integration]] (Travis, Jenkins)
