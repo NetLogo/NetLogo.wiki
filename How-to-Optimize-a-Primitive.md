@@ -14,6 +14,6 @@ Next up, add some tests for your optimized code in `OptimizerTests`.  If you don
 
 After that, make sure that your checksums are up-to-date.  It's very possible that introducing some optimization will case a checksum test to pass, so you can generate the latest checksums by running `./sbt allChecksums`.
 
-Afterwards, only one thing should still stand in your way: the benchdump tests.  These tests make sure that models are being converted to the correct byte code.  However, the definition of "correct" likely changed in several places when you added your optimized primitive.  On account of that, run the benchdump tests and correct the stored benchdumps (found in `test/benchdumps/`) as necessary.  Unlike with the checksums, I'm not aware of a quick way to do this, so you might fight this part a bit tedious.
+Afterwards, only one thing should still stand in your way: the benchdump tests.  These tests make sure that models are being converted to the correct byte code.  However, the definition of "correct" likely changed in several places when you added your optimized primitive.  On account of that, run the benchdump tests and correct the stored benchdumps (found in `test/benchdumps/`) as necessary.  Unlike with the checksums, I'm not aware of a quick way to do this, so you might find this part a bit tedious.
 
 At long last, you should (hopefully) have a working, optimized primitive that's well-tested and passes integration testing.  Godspeed!
