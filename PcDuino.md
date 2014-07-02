@@ -11,6 +11,7 @@ The PcDuino project is part of a grant to bring NetLogo to single board computer
 * 6.x running smoothly on pcduino v3
   * different rendering pipeline (potentially using opengl for 2d work)
   * boot into netlogo instead of gnome
+  * zooming causes huge slowdown (either direction of zoom)
 * 6.x running smoothly on pcduino v2 (may be different because less powerful)
   * only included because there may be issues with the less powerful computer
 * 6.x benchmarked on raspberry pi
