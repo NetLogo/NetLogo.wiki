@@ -17,6 +17,7 @@ The PcDuino project is part of a grant to bring NetLogo to single board computer
 * 6.x backporting features lost in modelruns development (a la [[NetLogo-6.0]])
   * except webstart/applets
   * hubnet client testing! (included as its own item because may be substantial)
+  * current extensions to be source compatible (not necessarily binary compatible) with 6.x
   * lots of testing
 * Test model runs and custom logging extension on pcduino!
 * Release 6.0-RC1! (non grant needed)
