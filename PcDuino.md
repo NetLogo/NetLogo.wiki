@@ -24,6 +24,7 @@ The PcDuino project is part of a grant to bring NetLogo to single board computer
 * Release 6.0-RC1! (non grant needed)
 
 ## Milestone 2 - Models and course development
+* Models library models for pcduino kit
 
 ## Milestone 3 - Development of neat new features based on course development (Targeting May 15th, 2015)
 * Bug fixes found in 6.0 Release Candidates
