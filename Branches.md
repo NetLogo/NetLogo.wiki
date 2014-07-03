@@ -59,54 +59,14 @@ The following are tags of old branches of development that may be of interest so
 * **abmcorey** (Corey) - A sandbox for Corey to play in for creating an ABMPLUS-/ModelSim-oriented version of NetLogo
 * **datagames** (Seth) - Integrating NetLogo with DataGames
 * **hubnet-conversions** (Seth) - Abandoned attempt to convert org.nlogo.hubnet.mirroring to Scala and clean it up as a basis for doing model runs. Instead we ended up writing fresh code as a basis for model runs. This branch could be revived if the HubNet mirroring code turns out to have any future at all, but it probably doesn't.
-
-## hubnet-protocols
-* **Active:** No
-* **Primary Maintainers:** Josh
-* **Trimmed:** No
-* **Purpose:** Supporting HubNet clients in any language
-
-## hubnet-webapp
-* **Active:** No
-* **Primary Maintainers:** Sergey
-* **Trimmed:** No
-* **Purpose:** Making a HubNet web client
-
-## signed-arthur
-* **Active:** ???
-* **Primary Maintainers:** Jason
-* **Trimmed:** No
-* **Purpose:** Some version of the signedjars above?  Only two commits different
-
-## signedjars
-* **Active:** Yes
-* **Primary Maintainers:** Jason
-* **Trimmed:** ___Yes___
-* **Purpose:** Creating a version of NetLogo that is distributable through Java WebStart
-
-## tortoise-scalajs-opt
-* **Active:** No
-* **Primary Maintainers:** Jason
-* **Trimmed:** No
-* **Purpose:** Branch off headless with a scala implementation of the engine
-
-## abmplus
-* **Active:** No
-* **Primary Maintainers:** Seth, Josh
-* **Trimmed:** No
-* **Purpose:** ???
-
-## unbundle-previews
-* **Active:** No
-* **Primary Maintainers:** Seth
-* **Trimmed:** No
-* **Purpose:** Tinkering with the idea of lazily generating model preview images. Could be revived. The idea is to grab model preview images on the fly from the net, instead of chewing up tons of disk space bundling them.
-
-## wip-clearall-notifies-listeners
-* **Active:** No. Last commit Oct 8th
-* **Primary Maintainers:** Seth, Nicolas
-* **Trimmed:** No
-* **Purpose:** Incomplete attempt to fix [#438](https://github.com/NetLogo/NetLogo/issues/438). Could be useful if attempted again. See the issue for details.
+* **hubnet-protocols** (Josh) - Supporting HubNet clients in any language
+* **hubnet-webapp** (Sergey) - Making a HubNet web client
+* **signed-arthur** (Jason) - Some version of the signedjars above?  Only two commits different
+* **signedjars** (Jason) - Creating a version of NetLogo that is distributable through Java WebStart
+* **tortoise-scalajs-opt** (Jason) - Branch off headless with a scala implementation of the engine
+* **abmplus** (Seth, Josh) - ???
+* **unbundle-previews** (Seth) - Tinkering with the idea of lazily generating model preview images. Could be revived. The idea is to grab model preview images on the fly from the net, instead of chewing up tons of disk space bundling them.
+* **wip-clearall-notifies-listeners** (Seth, Nicolas) - Incomplete attempt to fix [#438](https://github.com/NetLogo/NetLogo/issues/438). Could be useful if attempted again. See the issue for details.
 
 ---------------------
 
