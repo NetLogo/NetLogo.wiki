@@ -51,31 +51,14 @@ Seth says: “core could probably be changed to a tag in case anyone ever wants 
 
 ---------------------
 
-# Tag and delete
+# Tags of interest
 
-## 5.0.x-appletland
-* **Active:** Maybe
-* **Primary Maintainers:** Jason
-* **Trimmed:** No
-* **Purpose:** 5.0.x with hodge-podge applet enhancements 
+The following are tags of old branches of development that may be of interest sometime in the future
 
-## abmcorey
-* **Active:** No
-* **Primary Maintainers:** Corey
-* **Trimmed:** No
-* **Purpose:** A sandbox for Corey to play in for creating an ABMPLUS-/ModelSim-oriented version of NetLogo
-
-## datagames
-* **Active:** No
-* **Primary Maintainers:** Seth
-* **Trimmed:** No
-* **Purpose:** Integrating NetLogo with DataGames
-
-## hubnet-conversions
-* **Active:** No
-* **Primary Maintainers:** Seth
-* **Trimmed:** No
-* **Purpose:** Abandoned attempt to convert org.nlogo.hubnet.mirroring to Scala and clean it up as a basis for doing model runs. Instead we ended up writing fresh code as a basis for model runs. This branch could be revived if the HubNet mirroring code turns out to have any future at all, but it probably doesn't.
+* **5.0.x-appletland** (Jason) - with hodge-podge applet enhancements 
+* **abmcorey** (Corey) - A sandbox for Corey to play in for creating an ABMPLUS-/ModelSim-oriented version of NetLogo
+* **datagames** (Seth) - Integrating NetLogo with DataGames
+* **hubnet-conversions** (Seth) - Abandoned attempt to convert org.nlogo.hubnet.mirroring to Scala and clean it up as a basis for doing model runs. Instead we ended up writing fresh code as a basis for model runs. This branch could be revived if the HubNet mirroring code turns out to have any future at all, but it probably doesn't.
 
 ## hubnet-protocols
 * **Active:** No
