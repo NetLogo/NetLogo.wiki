@@ -61,7 +61,7 @@ How does open-source development work and how you can help? [Here's a fine artic
 
 ## Projects
 
-as of May 2014
+as of July 2014
 
 ### Active
 
@@ -73,6 +73,7 @@ as of May 2014
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.) (was: Nicolas)
  * ModelSim aka [[ABMPLUS Priorities]] (Jason, Corey)
   * including [[SimServer, WebStart, and NetLogo in Classrooms]]
+ * [[PcDuino]] (Corey, Frank)
 
 ### On hold
 
