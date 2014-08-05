@@ -5,6 +5,8 @@ Primary goals:
 In progress:
 
  * Engine overhaul (Jason, ongoing since March 2014)
+ * Compiler interface improvements (Bryan)
+ * ClojureScript persistent engine (Jordan)
  * Refactoring compiler front end, cutting dependencies on JVM engine (Seth) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
 
 Other ongoing:
@@ -17,6 +19,9 @@ Hopefully eventually:
 * In-browser authoring
 
 Done:
+
+ * July 2014:
+   * Automatic widget generation (Frank, Bryan)
 
  * May 2014:
    * Making it easy for Dave's Blockly stuff to hook into Tortoise (Frank)
