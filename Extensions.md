@@ -79,7 +79,7 @@ _by Jan C. Thiele and Volker Grimm_
 
 Allows the interchange of data with R and the call of R functions from NetLogo.
 
- * [info/downloads](http://netlogo-r-ext.berlios.de/) (for NetLogo 5.0, 4.1, and 4.0)
+ * [info/downloads](http://r-ext.sourceforge.net/) (for NetLogo 5.0, 4.1, and 4.0)
 
 ### BMPSprites
 
