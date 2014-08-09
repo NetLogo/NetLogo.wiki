@@ -3,7 +3,7 @@ For less detail, see the [condensed version history](http://ccl.northwestern.edu
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.0/docs/transition.html).
 
 ## NetLogo 5.1
-TBD, 2014 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=18&state=closed)
+July 25, 2014 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=18&state=closed)
  * Add variable watchers ([#590](https://github.com/NetLogo/NetLogo/issues/590))
  * bug: in-cone is broken in 3D when turtle's pitch isn't 0 ([#9](https://github.com/NetLogo/NetLogo/issues/9))
  * bug: NetLogo 3D on Mac OS X 10.6/7: menu items grayed out, unusable with mouse ([#47](https://github.com/NetLogo/NetLogo/issues/47))
