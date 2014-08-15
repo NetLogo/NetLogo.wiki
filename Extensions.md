@@ -238,6 +238,15 @@ Provides new file interactions. So far implemented are filtering file extension 
  * [info](https://github.com/RoboMod/NetLogo-File-Extension)
  * [downloads](https://github.com/RoboMod/NetLogo-File-Extension/releases)
 
+### Graph6
+
+_by Erika Suárez, Andrés Ricardo_
+
+Export a network to a graph6 format file.
+
+ * [info](https://github.com/erikasv/NetLogo-graph6)
+ * [download](https://github.com/erikasv/NetLogo-graph6/releases)
+
 ## for NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.0.
