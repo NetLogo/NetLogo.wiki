@@ -20,17 +20,21 @@ The primary goal is to facilitate Tortoise development, but the cleaner architec
 
 ![new arch](http://cl.ly/image/2U0A3D0b2b2q/Screen%20Shot%202014-08-19%20at%205.56.03%20PM.png)
 
-These diagrams are a bit out of date because they don't include the `core` package, which sits below the `api` package. See `dist/depend.graffle` in the NetLogo-headless repo for an up to date diagram.
+Note that we aren't only aiming to avoid compile-time dependencies. We don't want to depend on engine stuff at runtime, either. (Probably this new structure should be cemented by putting the code Tortoise uses in a separate JAR, and have Tortoise only depend on that JAR. Then the unwanted classes won't even be there at runtime so it will impossible for an accidental runtime dependency on them to slip by.)
 
-(My memory is a little hazy on this, but if I recall correctly, my idea in creating the core package was that Tortoise eventually shouldn't need `api` at all, just `core`; the `api` package would only be used in full headless NetLogo. — ST 8/19/14)
+These diagrams are a bit out of date because they don't include the `core` package, which sits below the `api` package. See `dist/depend.graffle` in the NetLogo-headless repo for an up to date diagram. The eventual goal is that Tortoise will depend only on `core`, not `api`.
 
 ## Code changes
 
-Here are the specific problems with the old code and how we plan to fix them.
+Here are the specific problems with the old code and how we plan to address them.
 
- * _Problem:_ `api.Token` 
+ * _Problem:_ Classes representing primitives mingle compiler concerns with engine concerns.
+ * _Solution:_ Split each primitive into two separate classes. The one in the new `core/prim` package contains only the information the front end needs. The remaining information says in `prim`.
+
+ * _Problem:_ `api.Token` mingles compiler concerns with engine concerns, because it has a `value` slot (of type `AnyRef`) which holds an instance of `nvm.Instruction`. (By using `AnyRef` a compile time dependency is avoided, but we need to avoid runtime dependencies too.)
 
  * _Problem:_ AST classes are mutable. (Not a dependency problem per se, but very ugly.)
+ * _Solution:_ Have two separate sets of AST classes. The old ones stay 
 
 New packages: `core/prim`, `core/prim/etc`.
 
