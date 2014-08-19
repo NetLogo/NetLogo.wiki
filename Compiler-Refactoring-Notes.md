@@ -32,7 +32,7 @@ Here are the specific problems with the old code and how we plan to address them
  * _Solution:_ Split each primitive into two separate classes. Each class in the new `core/prim` package is immutable and contains only the information the front end needs. The remaining information (and mutable gunk) stays in `prim`. The "core" prim classes extend `core.Instruction` (either `core.Commmand` or `core.Reporter`), which have been split off from the classes of the same name in the `nvm` package. A class called `Backifier` translates from core prims to full prims.
 
  * _Problem:_ `api.Token` mingles compiler concerns with engine concerns, because it has a `value` slot (of type `AnyRef`) which holds an instance of `nvm.Instruction`. (By using `AnyRef` a compile time dependency is avoided, but we need to avoid runtime dependencies too.)
- * _Solution:_ 
+ * _Solution:_ During lexing, instantiate `core.Instruction` objects, not `nvm.Instruction` objects. Later, make all new tokens in Backifier, swapping `nvm.Instruction` objects into the value slot.
 
  * _Problem:_ ...
  * _Solution:_ Replacement of `LetStuffer` and `LetScoper` with more-structured `LetVisitor`
