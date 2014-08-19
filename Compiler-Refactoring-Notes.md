@@ -44,6 +44,7 @@ Major changes remaining are:
   * move Backifier out of compile.front. (currently Backifier is instantiated in `front.FrontEnd` and then used inside `front.ExpressionParser`. yuck!) in order to do this we may need to split the AST classes like ReporterApp to make immutable "core" classes for use in the front end, same as the prim classes were split
   * is the whole LetVisitor thing resolved? I can't remember
   * resolve this grungy `syntax` vs `syntax2` stuff
+  * actually do something about the `AnyRef` slot in the Token, or maybe just decide to punt on it. currently we make new tokens in Backifier, so the major problem (that the front end was instantiating `nvm.Instruction` objects during lexing) is already solved. so the `AnyRef` slot is ugly, but it's not a blocker on completing the divorce.
 
 ### Failing tests
 
