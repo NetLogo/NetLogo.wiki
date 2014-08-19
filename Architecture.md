@@ -70,6 +70,14 @@ enforce that events have clean semantics.
 
 As a matter of style, events should only contain immutable data.
 
+There are two general kinds of events. Some events are requests
+that something _should_ happen. Other events are notifications
+that something _has_ just happened. We attempt to distinguish
+these types in their names, according to whether the name is
+in the past tense or not.  So for example `CompileAllEvent` is
+a request to recompile the whole model, but `CompiledEvent` is
+a notification that the compilation of something just completed.
+
 Events normally find their handlers through the AWT containment
 hierarchy.  In order to raise an event, ordinarily you must be a
 component in the same Window, or in a Window with an ancestor in the
