@@ -20,6 +20,20 @@ The primary goal is to facilitate Tortoise development, but the cleaner architec
 
 ![new arch](http://cl.ly/image/2U0A3D0b2b2q/Screen%20Shot%202014-08-19%20at%205.56.03%20PM.png)
 
+These diagrams are a bit out of date because they don't include the `core` package, which sits below the `api` package. See `dist/depend.graffle` in the NetLogo-headless repo for an up to date diagram.
+
+## Code changes
+
+Here are the specific problems with the old code and how we plan to fix them.
+
+ * _Problem:_ `api.Token` 
+
+ * _Problem:_ AST classes are mutable. (Not a dependency problem per se, but very ugly.)
+
+New packages: `core/prim`, `core/prim/etc`.
+
+...
+
 ## Status
 
 The refactoring branch is substantially divergent from `master`.  Major changes in the branch include:
