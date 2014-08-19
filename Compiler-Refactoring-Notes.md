@@ -29,30 +29,25 @@ Note that we aren't only aiming to avoid compile-time dependencies. We don't wan
 Here are the specific problems with the old code and how we plan to address them.
 
  * _Problem:_ Classes representing primitives mingle compiler concerns with engine concerns.
- * _Solution:_ Split each primitive into two separate classes. The one in the new `core/prim` package contains only the information the front end needs. The remaining information says in `prim`.
+ * _Solution:_ Split each primitive into two separate classes. Each class in the new `core/prim` package is immutable and contains only the information the front end needs. The remaining information (and mutable gunk) stays in `prim`. The "core" prim classes extend `core.Instruction` (either `core.Commmand` or `core.Reporter`), which have been split off from the classes of the same name in the `nvm` package. A class called `Backifier` translates from core prims to full prims.
 
  * _Problem:_ `api.Token` mingles compiler concerns with engine concerns, because it has a `value` slot (of type `AnyRef`) which holds an instance of `nvm.Instruction`. (By using `AnyRef` a compile time dependency is avoided, but we need to avoid runtime dependencies too.)
+ * _Solution:_ 
 
- * _Problem:_ AST classes are mutable. (Not a dependency problem per se, but very ugly.)
- * _Solution:_ Have two separate sets of AST classes. The old ones stay 
-
-New packages: `core/prim`, `core/prim/etc`.
-
-...
+ * _Problem:_ ...
+ * _Solution:_ Replacement of `LetStuffer` and `LetScoper` with more-structured `LetVisitor`
 
 ## Status
 
-The refactoring branch is substantially divergent from `master`.  Major changes in the branch include:
-
-  * Addition of `org.nlogo.core.prim`
-  * Addition of `org.nlogo.compile.front.Backifier` for converting `core.prim` objects to `nvm` equivalents
-  * Replacement of `LetStuffer` and `LetScoper` with more-structured `LetVisitor`
-
 Major changes remaining are:
 
-  * ???
+  * move Backifier out of compile.front. (currently Backifier is instantiated in `front.FrontEnd` and then used inside `front.ExpressionParser`. yuck!) in order to do this we may need to split the AST classes like ReporterApp to make immutable "core" classes for use in the front end, same as the prim classes were split
+  * is the whole LetVisitor thing resolved? I can't remember
+  * resolve this grungy `syntax` vs `syntax2` stuff
 
-Also, the following tests are failing, as of 8/19/14:
+### Failing tests
+
+as of 8/19/14:
 
 >*** 10 TESTS FAILED ***
 >
