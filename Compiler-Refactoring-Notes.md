@@ -22,6 +22,8 @@ The primary goal is to facilitate Tortoise development, but the cleaner architec
 
 These diagrams are a bit out of date because they don't include the `core` package, which sits below the `api` package. See `dist/depend.graffle` in the NetLogo-headless repo for an up to date diagram.
 
+(My memory is a little hazy on this, but if I recall correctly, my idea in creating the core package was that Tortoise eventually shouldn't need `api` at all, just `core`; the `api` package would only be used in full headless NetLogo. — ST 8/19/14)
+
 ## Code changes
 
 Here are the specific problems with the old code and how we plan to fix them.
