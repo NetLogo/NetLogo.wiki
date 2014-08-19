@@ -16,6 +16,10 @@ Let's fix it.
 
 The primary goal is to facilitate Tortoise development, but the cleaner architecture will also benefit any further development that is done on headless NetLogo.
 
+![old arch](http://cl.ly/image/2B0B3d0O2339/Screen%20Shot%202014-08-19%20at%205.56.13%20PM.png)
+
+![new arch](http://cl.ly/image/2U0A3D0b2b2q/Screen%20Shot%202014-08-19%20at%205.56.03%20PM.png)
+
 ## Status
 
 The refactoring branch is substantially divergent from `master`.  Major changes in the branch include:
