@@ -1,6 +1,20 @@
-### Purpose
+Here lie Jason and Seth's notes about Seth's substantial compiler factoring of 2013-2014, which lives on the branch `wip-mitosis-mark-two` in the NetLogo-headless repository.
 
-Here lie Jason and Seth's notes about Seth's substantial compiler factoring of 2013-2014, which lives on the branch `wip-mitosis-mark-two`.  We are documenting the state of things to build an understanding of the improved compiler and to hopefully bring the refactoring to completion.
+We are documenting the state of things to build an understanding of the improved compiler and to hopefully bring the refactoring to completion.
+
+## Goals
+
+The main goal is to reduce the amount of the NetLogo codebase that the Tortoise compiler depends on.
+
+Tortoise should only depend on a subset of NetLogo which is clean, self-contained, and maintainable.
+
+In particular, the only packages Tortoise ought to need are `compile.front`, `lex`, `parse`, and `api`.
+
+Currently, in practice those packages depend on a ton of other stuff including engine packages like `agent` and `nvm`.
+
+Let's fix it.
+
+The primary goal is to facilitate Tortoise development, but the cleaner architecture will also benefit any further development that is done on headless NetLogo.
 
 ## Status
 
