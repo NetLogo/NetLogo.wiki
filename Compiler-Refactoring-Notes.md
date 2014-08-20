@@ -34,8 +34,8 @@ Here are the specific problems with the old code and how we plan to address them
  * _Problem:_ `api.Token` mingles compiler concerns with engine concerns, because it has a `value` slot (of type `AnyRef`) which holds an instance of `nvm.Instruction`. (By using `AnyRef` a compile time dependency is avoided, but we need to avoid runtime dependencies too.)
  * _Solution:_ During lexing, instantiate `core.Instruction` objects, not `nvm.Instruction` objects. Later, make all new tokens in Backifier, swapping `nvm.Instruction` objects into the value slot.
 
- * _Problem:_ ??? hard to to remember all the stuff with `let`, I struggled with it a lot
- * _Solution:_ Replacement of `LetStuffer` and `LetScoper` with more-structured `LetVisitor`
+ * _Problem:_ `let` was handled in a very strange way. `LetScoper` determined the scope of let variables before the code had even been parsed; it didn't have an AST to work with so it had to count brackets itself and remember the extent of a variable by token numbers (e.g. "this let is in scope from token 7 through 25").
+ * _Solution:_ Replacement of `LetScoper` and `LetStuffer` with `LetVisitor`, which runs after ExpressionParser so it works on ASTs so the whole thing is much simpler.
 
 ## Next steps
 
