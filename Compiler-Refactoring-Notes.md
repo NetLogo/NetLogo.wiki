@@ -39,18 +39,26 @@ Here are the specific problems with the old code and how we plan to address them
 
 ## Next steps
 
-1. Buckle down, fix the failing tests. (Or perhaps consciously choose to comment out some tests and fix them in a later stage of work.)
+### Fix or postpone tests
 
-2. Resolve status of `let` handling. I'm having trouble remembering where I left this in April. It may actually be basically done. But I think some of the failing tests have to do with `let`. Some notes I still have on it:
+Buckle down, fix the failing tests. (Or perhaps consciously choose to comment out some tests and fix them in a later stage of work.)
+
+### Figure out `let`
+
+Resolve status of `let` handling. I'm having trouble remembering where I left this in April. It may actually be basically done. But I think some of the failing tests have to do with `let`. Some notes I still have on it:
  * need to add back in something that looks at the next token after a `_let` token and checks it against usedNames. (where to put it though? and exactly why did this stop working, actually?)
  * tc Let (6 failing), tc Links (2 failing), Links::LinkNotAllowed only started failing after ReferenceVisitor/AgentTypeChecker move (bafca5b), tc TypeChecking
  * make sure this is tested for somewhere (formerly LetScoperTests): https://github.com/NetLogo/NetLogo/issues/348 `test("let of task variable") ...`
 
-3. Fix this horrible thing where the core prims have `def syntax = ...`, and then the back-end prims have `def syntax2 = ...` with the same information repeated. This is a piece of the core/nvm split that I simply never got around to finishing. Maybe a first step would just be for Backifier to copy the syntax objects from the core prims to the back prims? that would at least fix the duplication in the code.
+### Eliminate duplicate syntax definitions
+
+Fix this horrible thing where the core prims have `def syntax = ...`, and then the back-end prims have `def syntax2 = ...` with the same information repeated. This is a piece of the core/nvm split that I simply never got around to finishing. Maybe a first step would just be for Backifier to copy the syntax objects from the core prims to the back prims? that would at least fix the duplication in the code.
 
  * Who calls `syntax2`, anyway? I gave it that funny name so it could easily be grepped for. only the bytecode generator looks like it might be a real problem to fix up. currently in runs after Assembler. perhaps it could be moved to happen before Assembler, so that it would be operating on AST classes? or maybe I could look at what parts of the syntax Generator actually uses, and just store that? it's probably just argument types and return types? maybe just the argument types and return types are all that we ought to even store in AstNode, actually!!! because ExpressionParser is the last time we use that stuff. but it's hard because ExpressionParser passes AstNodes around internally in order to guide parsing. do I need to refactor ExpressionParser so that AstNodes only get constructed on the way back out, not on the way in? man.
 
-4. Definitely fix any remaining failing tests before proceeding to the next step, which will be hairy. Including re-enabling `depend` in `nightly.sh` and fixing anything it finds:
+### More fixups
+
+Definitely fix any remaining failing tests before proceeding to the next step, which will be hairy. Including re-enabling `depend` in `nightly.sh` and fixing anything it finds:
 
  * maybe fix: ugh: "case class _let(var let: Let)"
  * fix `core/prim` dependency on `api.Let`. in core/prim/misc.scala. write up a full description of how _let and _letvariable are currently handled, before I try to redo it? parse.LetScoper creates Let objects with start and end slots
@@ -58,21 +66,27 @@ Here are the specific problems with the old code and how we plan to address them
  * re-enable Travis
  * maybe try making Tortoise use `core/prim` before proceeding, just as a sanity check that the front end is still usable by tortoise before we tear more stuff up
 
-5. cut the dependence of `compile.front` on `nvm.prim`. we need to move Backifier out of compile.front. (currently Backifier is instantiated in `front.FrontEnd` and then used inside `front.ExpressionParser`. yuck!) in order to do this we may need to split the AST classes like ReporterApp to make immutable "core" classes for use in the front end, same as the prim classes were split. (DETAILS IN OMNIFOCUS)
+### Cut dependence on `nvm.prim`
 
-6. cut the dependence of `compile.front` on `nvm` altogether
+cut the dependence of `compile.front` on `nvm.prim`. we need to move Backifier out of compile.front. (currently Backifier is instantiated in `front.FrontEnd` and then used inside `front.ExpressionParser`. yuck!) in order to do this we may need to split the AST classes like ReporterApp to make immutable "core" classes for use in the front end, same as the prim classes were split. (DETAILS IN OMNIFOCUS)
+
+### Cut dependence on `nvm`
+
+cut the dependence of `compile.front` on `nvm` altogether
 
  * some trouble spots:
   * AgentTypeChecker (hmm I reverted the change that moved AgentTypeChecker into the front end, because various transformations that occur in the middle end don't bother preserving agentClassString (when they swap new nvm.Instructions in for old), so the work done by AgentTypeChecker is getting lost:)
   * nvm.Procedure (use ProcedureDefinition instead?)
  * there may be additional trouble spots that `depend` will uncover
 
-7. finishing touches:
+### Finishing touches
 
  * updated the graffle
  * ugh what about extensions?
 
-8. (optional?) actually do something about the `AnyRef` slot in the Token, or maybe just decide to punt on it. currently we make new tokens in Backifier, so the major problem (that the front end was instantiating `nvm.Instruction` objects during lexing) is already solved. so the `AnyRef` slot is ugly, but it's not a blocker on completing the divorce.
+### Token.value
+
+(optional?) actually do something about the `AnyRef` slot in the Token, or maybe just decide to punt on it. currently we make new tokens in Backifier, so the major problem (that the front end was instantiating `nvm.Instruction` objects during lexing) is already solved. so the `AnyRef` slot is ugly, but it's not a blocker on completing the divorce.
 
 ## Failing tests
 
