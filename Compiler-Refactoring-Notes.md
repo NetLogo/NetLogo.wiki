@@ -39,6 +39,8 @@ Here are the specific problems with the old code and how we plan to address them
 
 ## Next steps
 
+These are very much in order.
+
 ### Fix or postpone tests
 
 Buckle down, fix the failing tests. (Or perhaps consciously choose to comment out some tests and fix them in a later stage of work.)
