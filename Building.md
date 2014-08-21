@@ -17,6 +17,8 @@ To run our automated test suites (takes about 20 minutes):
 ./nightly.sh
 ```
 
+If it fails with a bunch of errors about missing extensions and/or models, you probably forgot to do `git submodule update --init`.
+
 To run the GUI (on branches where there is one):
 ```text
 ./sbt run
