@@ -28,7 +28,11 @@ To run the GUI (on branches where there is one):
 
 Most people will want to work on the `5.x` branch, which is the default.
 
-Other branches include `modelruns` and `headless`. `modelruns` may eventually become NetLogo 6.0, and `headless` is the version used by Tortoise and Teletortoise (headless has been moved to it's own repository at NetLogo-Headless!).
+The other major branch is `modelruns`. `modelruns` may eventually become NetLogo 6.0.
+
+There used to be a `headless` branch, for the version of NetLogo used by Tortoise and Teletortoise, but that's now in its own repository over at https://github.com/NetLogo/NetLogo-headless.
+
+For more details on all our development branches, see [[Branches]].
 
 ## Prerequisites
 
