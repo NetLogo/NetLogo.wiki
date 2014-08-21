@@ -86,7 +86,7 @@ There is an experimental `scala-2.11` branch, branched off `headless`.
 
 Our main build tool is SBT (Simple Build Tool) version 0.12 (`5.x` branch) or 0.13 (other branches).  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).  Note that some extensions still have Makefiles instead of SBT builds.
 
-You should run `./sbt all` once to get started.  Running `./nightly.sh` (or `./nightly.sh --noclean`) runs `sbt all` and also runs our automated tests.
+You should run `./sbt all` once to get started.  Running `./nightly.sh` (or `./nightly.sh --clean`) runs `sbt all` and also runs our automated tests.
 
 After having run `./sbt all` once, often you can just work in SBT. `./sbt` to start it up, then `test`, `test-fast`, `package` (builds JARs), `run`, etc.
 
@@ -116,7 +116,9 @@ SBT supports incremental building. Run `./sbt` to enter the SBT shell, then issu
 
 All of our automated tests use the ScalaTest test framework.
 
-`./nightly.sh` runs the whole test suite in several different ways (2D and 3D, bytecode generator on and off).  Note that running all of the tests takes a long time (20-30 minutes).  You can save some time by running `./nightly.sh --noclean` instead, which doesn't delete existing build products first.
+`./nightly.sh` runs the whole test suite in several different ways (2D and 3D, bytecode generator on and off).  Note that running all of the tests takes a long time (20-30 minutes).
+
+If you want to be more sure everything is built from scratch, you can do `./nightly.sh --clean` instead.
 
 ## IDEs
 
