@@ -50,7 +50,7 @@ On a Mac, Mac OS X 10.8 or 10.9 is required (probably; at least, no effort is go
 
 On Linux, the build has only been tested at Northwestern using a Sun JDK, not OpenJDK.  Who knows, a recent OpenJDK version might work.
 
-Our build script expects the JDK to be in `/usr/lib/jvm/java-6-sun` (or, on `headless`, something similar for Java 7). This is where the Sun JDK is normally found on Ubuntu. (The easiest way to install the Sun 6 JDK on Ubuntu is to use the script at https://github.com/flexiondotorg/oab-java6. After running the script, run `sudo apt-get install sun-java6-jdk`.)
+Our build script expects the JDK to be in `/usr/lib/jvm/java-6-sun`. This is where the Sun JDK is normally found on Ubuntu. (The easiest way to install the Sun 6 JDK on Ubuntu is to use the script at https://github.com/flexiondotorg/oab-java6. After running the script, run `sudo apt-get install sun-java6-jdk`.)
 
 If don't already have the right JDK in the right location, you can either:
 
@@ -66,7 +66,7 @@ Another issue that you will likely face on Linux is the need for QTJava.jar in o
 
 ### Tools
 
-You'll need a Java 6 JDK (unless you're working on `headless`, where you'll need a Java 7 JDK instead), a Git client, and GNU Make (some extension builds on at least some branches may still use it).
+You'll need a Java 6 JDK, a Git client, and GNU Make (some extension builds on at least some branches may still use it).
 
 You don't need to install Scala or SBT.  The build will pull them down for you and use them, without needing to have them installed systemwide.
 
@@ -74,19 +74,16 @@ You don't need to install Scala or SBT.  The build will pull them down for you a
 
 On `5.x` we support Java 5 and up for our users, and on `modelruns`, Java 6 and up.  On both branches developers must run SBT on Java 6, not Java 7.
 
-On `headless`, everything is Java 8.
-
 ## Scala version
 
 As of April 2014:
 
 * the `5.x` branch uses Scala 2.9.2 (and will likely always remain on 2.9.x)
-* the `modelruns` branch uses Scala 2.10.4 (but might move to 2.11 eventually)
-* the `headless` branch uses Scala 2.10.4 right now, but will very likely move to 2.11 soon after it's released
+* the `modelruns` branch uses Scala 2.10.4
 
 If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
 
-There is an experimental `scala-2.11` branch, branched off `headless`.
+There is an experimental `scala-2.11` branch over in the NetLogo-Headless repository. As of August 2014, no work has been done on a possible upgrade of the GUI codebase to Scala 2.11.
 
 ## About the build
 
@@ -96,7 +93,7 @@ You should run `git submodule update --init` and `./sbt all` once to get started
 
 After having run `./sbt all` once, often you can just work in SBT. `./sbt` to start it up, then `test`, `test-fast`, `package` (builds JARs), `run`, etc.
 
-`modelruns` has a main project and a `headless` subproject.  (`5.x` predates this split. `headless` is headless-only, so such a split wouldn't even apply.)
+`modelruns` has a main project and a `headless` subproject.  (`5.x` predates this split.)
 
 `sbt run` runs the GUI, and (after running `sbt package`) `bin/shell.sh` runs the NetLogo shell (`org.nlogo.headless.Shell`), which is like a terminal-based Command Center.
 
@@ -111,8 +108,6 @@ Some pieces of the full NetLogo package are kept in separate repositories, using
 The Models Library is also in a separate repo. All of the NetLogo branches use the modelruns branch of this repo.
 
 And each bundled extension lives its in own repo, to make it easier for extension developers to build and fork them individually.  (Extensions generally have a branch for each major NetLogo version.)
-
-SBT will automatically pull down read-only copies of all of the external repos.  If you are NetLogo committer, you can run `bin/submodules.sh` to replace the origin URLs with ones you can push to if you have the rights on GitHub.
 
 ### Incremental build
 
@@ -155,10 +150,6 @@ JVisualVM is also really useful. It comes with the Mac OS X Developer Tools; typ
 Before running the release script, you may want to build sample model preview images first using `./sbt previews`, if you want the images to be included in the release bundles.
 
 Copious detail on the whole release process is in [[Releasing]].
-
-### Headless branch
-
-`sbt package` builds `target/NetLogoHeadless.jar`.  We don't (as of August 2013) have a system in place yet for publishing these jars anywhere. For now, as a stopgap, we are manually renaming the jar to include the abbreviated SHA1 of the commit it was built from, then manually `scp`ing the jar to the `/usr/local/www/devel` directory on the CCL web server.
 
 ## Source tree
 
