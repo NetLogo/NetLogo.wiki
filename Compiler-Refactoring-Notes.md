@@ -109,7 +109,17 @@ failure:
 
 >  Expected "[There is already a procedure called A]", but got "[LET expected 2 inputs.]" (ParserTests.scala:14)
 
-Here's what's problem going on here. 
+This must have broken when handling of `let` was moved from before ExpressionParser to after.
+
+The old let code included a check that looked at the next token after a `_let` token and checked it against usedNames in order to issue errors like this one.
+
+Now, the bad code is allowed to pass through, but Namer knows that `a` is a procedure, so I bet the token stream becomes `_let _call _constdouble` which then of course fails to parse.
+
+Not immediately obvious to me what the best fix might be. The two basic possible approaches seem to be:
+
+- Catch it early: give Namer (probably) knowledge of `_let` and do the check there.
+
+- Catch it late: somehow disable the checking of the type of the 0th argument to `_let`, and just let it pass right through ExpressionParser, then catch the error in LetVisitor.
 
 #### more
 
