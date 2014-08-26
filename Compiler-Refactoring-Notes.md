@@ -138,9 +138,30 @@ test("LetNameSameAsEnclosingCommandProcedureName") {
   }
 ```
 
+This is like the last one, but for the recursive case. We should fix these both at once.
 
-#### more
+#### SameLocalVariableTwice
 
+tests:
+
+```
+  test("SameLocalVariableTwice1") {
+    declareBad("to a1 locals [b b] end",
+               "Nothing named LOCALS has been defined")
+  }
+  test("SameLocalVariableTwice4") {
+    declareBad("to a4 locals [b] let b 5 end",
+               "Nothing named LOCALS has been defined")
+  }
+  test("SameLocalVariableTwice5") {
+    declareBad("to a5 [b] locals [b] end",
+               "Nothing named LOCALS has been defined")
+  }
+```
+
+failures:
+
+```
 >- SameLocalVariableTwice1 *** FAILED ***
 >  Expected "[Nothing named LOCALS has been defined]", but got "[Expected command.]" (ParserTests.scala:14)
 >
@@ -149,14 +170,19 @@ test("LetNameSameAsEnclosingCommandProcedureName") {
 >
 >- SameLocalVariableTwice5 *** FAILED ***
 >  Expected "[Nothing named LOCALS has been defined]", but got "[Expected command.]" (ParserTests.scala:14)
->
->FrontEndExtrasTests:
->
+```
+
+Also related to the `let-`handling changes. Now that LetVisitor runs last, when Namer sees an identifier it doesn't know about, it assumes it might be a `_letvariable` and just lets it through. But then of course ExpressionParser chokes on it; `_letvariable` isn't a command.
+
+It seems to me that both the "catch it early" and "catch it late" strategies described above would be equally good fixes here.
+
+### FrontEndExtrasTests
+
 >- isn't a reporter: 'gkhjfghkjfhjkg' *** FAILED ***
 >  org.scalatest.exceptions.TestFailedException was thrown. (FrontEndExtrasTests.scala:46)
->
->TestPlotModels:
->
+
+### TestPlotModels
+
 >- Plot With Bad Update Code Should Throw Exception on Load (headless only) *** FAILED ***
 >  "[Nothing named WEIJEFWEF has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:268)
 >  org.scalatest.exceptions.TestFailedException:
