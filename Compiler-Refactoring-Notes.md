@@ -121,9 +121,13 @@ Now, the bad code is allowed to pass through, but Namer knows that `a` is a proc
 
 Not immediately obvious to me what the best fix might be. The two basic possible approaches seem to be:
 
-- Catch it early: give Namer (probably) knowledge of `_let` and do the check there.
+* Catch it early: give Namer (probably) knowledge of `_let` and do the check there.
+ * pro: in general, catching bad code sooner rather than later is cleaner and nicer. later phases can then rely on the goodness of the code
+ * con: a basic premise of the structure of the Namer code is that tokens are handled one at a time.
 
-- Catch it late: somehow disable the checking of the type of the 0th argument to `_let`, and just let it pass right through ExpressionParser, then catch the error in LetVisitor.
+* Catch it late: somehow disable the checking of the type of the 0th argument to `_let`, and just let it pass right through ExpressionParser, then catch the error in LetVisitor.
+ * pro: centralizes let-related code in LetVisitor
+ * con: used-name information has to be preserved and passed to LetVisitor so it can detect the problem and issue the right error message
 
 #### LetNameSameAsEnclosingCommandProcedureName
 
