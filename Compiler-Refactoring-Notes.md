@@ -117,7 +117,7 @@ This must have broken when handling of `let` was moved from before ExpressionPar
 
 The old let code included a check that looked at the next token after a `_let` token and checked it against usedNames in order to issue errors like this one.
 
-Now, the bad code is allowed to pass through, but Namer knows that `a` is a procedure, so I bet the token stream becomes `_let _call _constdouble` which then of course fails to parse.
+Now, the bad code is allowed to pass through, but Namer knows that `a` is a procedure (because StructureParser has already been through the entire program and found all the names of everything [except let variables]), so I bet the token stream becomes `_let _call _constdouble` which then of course fails to parse.
 
 Not immediately obvious to me what the best fix might be. The two basic possible approaches seem to be:
 
