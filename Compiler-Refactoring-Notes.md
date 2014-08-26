@@ -92,15 +92,27 @@ cut the dependence of `compile.front` on `nvm` altogether
 
 ## Failing tests
 
-as of 8/19/14:
+as of 8/19/14: `*** 10 TESTS FAILED ***`
 
->*** 10 TESTS FAILED ***
->
->ParserTests:
->
->- LetSameNameAsCommandProcedure2 *** FAILED ***
+### ParserTests
+
+#### LetSameNameAsCommandProcedure2
+
+test:
+
+>  test("LetSameNameAsCommandProcedure2") {
+>    declareBad("to b let a 5 end  to a end",
+>               "There is already a local variable called A in the B procedure")
+>  }
+
+failure:
+
 >  Expected "[There is already a procedure called A]", but got "[LET expected 2 inputs.]" (ParserTests.scala:14)
->
+
+Here's what's problem going on here. 
+
+#### more
+
 >- LetNameSameAsEnclosingCommandProcedureName *** FAILED ***
 >  Expected "[There is already a procedure called BAZORT]", but got "[LET expected 2 inputs.]" (ParserTests.scala:14)
 >
