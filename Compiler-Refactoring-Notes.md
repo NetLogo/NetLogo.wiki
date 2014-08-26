@@ -100,14 +100,18 @@ as of 8/19/14: `*** 10 TESTS FAILED ***`
 
 test:
 
+```
 >  test("LetSameNameAsCommandProcedure2") {
 >    declareBad("to b let a 5 end  to a end",
 >               "There is already a local variable called A in the B procedure")
 >  }
+```
 
 failure:
 
->  Expected "[There is already a procedure called A]", but got "[LET expected 2 inputs.]" (ParserTests.scala:14)
+```
+Expected "[There is already a procedure called A]", but got "[LET expected 2 inputs.]" (ParserTests.scala:14)
+```
 
 This must have broken when handling of `let` was moved from before ExpressionParser to after.
 
@@ -121,11 +125,22 @@ Not immediately obvious to me what the best fix might be. The two basic possible
 
 - Catch it late: somehow disable the checking of the type of the 0th argument to `_let`, and just let it pass right through ExpressionParser, then catch the error in LetVisitor.
 
+#### LetNameSameAsEnclosingCommandProcedureName
+
+```
+  Expected "[There is already a procedure called BAZORT]", but got "[LET expected 2 inputs.]" (ParserTests.scala:14)
+```
+
+```
+test("LetNameSameAsEnclosingCommandProcedureName") {
+   declareBad("to bazort let bazort 5 end",
+               "There is already a procedure with that name")
+  }
+```
+
+
 #### more
 
->- LetNameSameAsEnclosingCommandProcedureName *** FAILED ***
->  Expected "[There is already a procedure called BAZORT]", but got "[LET expected 2 inputs.]" (ParserTests.scala:14)
->
 >- SameLocalVariableTwice1 *** FAILED ***
 >  Expected "[Nothing named LOCALS has been defined]", but got "[Expected command.]" (ParserTests.scala:14)
 >
