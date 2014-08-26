@@ -162,14 +162,12 @@ tests:
 failures:
 
 ```
->- SameLocalVariableTwice1 *** FAILED ***
->  Expected "[Nothing named LOCALS has been defined]", but got "[Expected command.]" (ParserTests.scala:14)
->
->- SameLocalVariableTwice4 *** FAILED ***
->  Expected "[Nothing named LOCALS has been defined]", but got "[Expected command.]" (ParserTests.scala:14)
->
->- SameLocalVariableTwice5 *** FAILED ***
->  Expected "[Nothing named LOCALS has been defined]", but got "[Expected command.]" (ParserTests.scala:14)
+- SameLocalVariableTwice1 *** FAILED ***
+  Expected "[Nothing named LOCALS has been defined]", but got "[Expected command.]" (ParserTests.scala:14)
+- SameLocalVariableTwice4 *** FAILED ***
+  Expected "[Nothing named LOCALS has been defined]", but got "[Expected command.]" (ParserTests.scala:14)
+- SameLocalVariableTwice5 *** FAILED ***
+  Expected "[Nothing named LOCALS has been defined]", but got "[Expected command.]" (ParserTests.scala:14)
 ```
 
 Also related to the `let-`handling changes. Now that LetVisitor runs last, when Namer sees an identifier it doesn't know about, it assumes it might be a `_letvariable` and just lets it through. But then of course ExpressionParser chokes on it; `_letvariable` isn't a command.
@@ -178,26 +176,25 @@ It seems to me that both the "catch it early" and "catch it late" strategies des
 
 ### FrontEndExtrasTests
 
->- isn't a reporter: 'gkhjfghkjfhjkg' *** FAILED ***
->  org.scalatest.exceptions.TestFailedException was thrown. (FrontEndExtrasTests.scala:46)
+```
+- isn't a reporter: 'gkhjfghkjfhjkg' *** FAILED ***
+  org.scalatest.exceptions.TestFailedException was thrown. (FrontEndExtrasTests.scala:46)
+```
 
 This is probably getting through as a presumed `_letvariable`
 
 ### TestPlotModels
 
 ```
->- Plot With Bad Update Code Should Throw Exception on Load (headless only) *** FAILED ***
->  "[Nothing named WEIJEFWEF has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:268)
->  org.scalatest.exceptions.TestFailedException:
->
->- Plot With Bad Setup Code Should Throw Exception on Load (headless only) *** FAILED ***
->  "[Nothing named WEIJEFWEF has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:273)
->
->- Plot With Bad Pen Setup Code Should Throw Exception on Load (headless only) *** FAILED ***
->  "[Nothing named CREATE-FAILS has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:278)
->
->- Plot With Bad Pen Update Code Should Throw Exception on Load (headless only) *** FAILED ***
->  "[Nothing named CREATE-FAILS has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:283)
+- Plot With Bad Update Code Should Throw Exception on Load (headless only) *** FAILED ***
+  "[Nothing named WEIJEFWEF has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:268)
+  org.scalatest.exceptions.TestFailedException:
+- Plot With Bad Setup Code Should Throw Exception on Load (headless only) *** FAILED ***
+  "[Nothing named WEIJEFWEF has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:273)
+- Plot With Bad Pen Setup Code Should Throw Exception on Load (headless only) *** FAILED ***
+  "[Nothing named CREATE-FAILS has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:278)
+- Plot With Bad Pen Update Code Should Throw Exception on Load (headless only) *** FAILED ***
+  "[Nothing named CREATE-FAILS has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:283)
 ```
 
 same as SameLocalVariableTwice above, I think
