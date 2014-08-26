@@ -181,8 +181,11 @@ It seems to me that both the "catch it early" and "catch it late" strategies des
 >- isn't a reporter: 'gkhjfghkjfhjkg' *** FAILED ***
 >  org.scalatest.exceptions.TestFailedException was thrown. (FrontEndExtrasTests.scala:46)
 
+This is probably getting through as a presumed `_letvariable`
+
 ### TestPlotModels
 
+```
 >- Plot With Bad Update Code Should Throw Exception on Load (headless only) *** FAILED ***
 >  "[Nothing named WEIJEFWEF has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:268)
 >  org.scalatest.exceptions.TestFailedException:
@@ -195,3 +198,6 @@ It seems to me that both the "catch it early" and "catch it late" strategies des
 >
 >- Plot With Bad Pen Update Code Should Throw Exception on Load (headless only) *** FAILED ***
 >  "[Nothing named CREATE-FAILS has been defined]" did not equal "[Expected command.]" (TestPlotModels.scala:283)
+```
+
+same as SameLocalVariableTwice above, I think
