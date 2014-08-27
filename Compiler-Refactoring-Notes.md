@@ -129,6 +129,8 @@ Not immediately obvious to me what the best fix might be. The two basic possible
  * pro: centralizes let-related code in LetVisitor
  * con: used-name information has to be preserved and passed to LetVisitor so it can detect the problem and issue the right error message
 
+August 26, we tried “catch it late” but ended up wading too deep into the complexity of ExpressionParser. It isn't obvious how to prevent a bogus token like `_call` from disrupting parsing. Maybe an elegant solution to that exists, but it seems hard to find, and if we try again next week, we'll have forgotten much of what we learned about ExpressionParser in this week's attempt.
+
 #### LetNameSameAsEnclosingCommandProcedureName
 
 ```
