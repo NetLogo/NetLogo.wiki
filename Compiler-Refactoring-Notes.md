@@ -2,6 +2,10 @@ Here lie Jason and Seth's notes about Seth's substantial compiler factoring of 2
 
 We are documenting the state of things to build an understanding of the improved compiler and to hopefully bring the refactoring to completion.
 
+## For next time
+
+August 26 work session concluded with a tentative plan for fixing all of the current test failures by making some further changes to `_let` handling. Look for “Hey, this seems like a plan!” below.
+
 ## Goals
 
 The main goal is to reduce the amount of the NetLogo codebase that the Tortoise compiler depends on.
@@ -130,6 +134,22 @@ Not immediately obvious to me what the best fix might be. The two basic possible
  * con: used-name information has to be preserved and passed to LetVisitor so it can detect the problem and issue the right error message
 
 August 26, we tried “catch it late” but ended up wading too deep into the complexity of ExpressionParser. It isn't obvious how to prevent a bogus token like `_call` from disrupting parsing. Maybe an elegant solution to that exists, but it seems hard to find, and if we try again next week, we'll have forgotten much of what we learned about ExpressionParser in this week's attempt.
+
+Maybe we need to take the “catch it early” approach instead just on grounds of ease of implementation.
+
+I'm concerned to preserve the purity and simplicity of Namer, so hacking Namer to sometimes gulp two tokens instead of one doesn't appeal to me. Is there another option?
+
+Some incoherent, unfinished notes on this:
+
+>When the input is `Token(_let _ident:FOO ...`, we need to prevent Namer from replacing the `_ident` token with something else. There are two ways we can do that. We can remove that token from the token stream, or we can replace it with something that Namer won't touch. What are the pros and cons? In order to replace it with something that Namer won't touch, we need to introduce some new class or new flag to distinguish these tokens. Just dropping the token avoids the need to add new flags or classes, but dropping a token seems like a weird/irregular thing to do. Also, if we dropped the token, we'd need a place to store the name of the variable, and there's no place for us to put it (at least unless we added a name slot to core.prim._let. 
+
+>And would the new code run before Namer, or after Namer? Do we want to rewrite `_let _ident:FOO ...` to `_let:FOO ...`, dropping the token, and changing the syntax of `_let` to take only a single argument? Or do we leave the token in? We can't just leave it in there unaltered, or Namer will process it. But we could change it to something that Namer will skip over.
+
+>Remember, Namer replaces occurrences of `_ident` with things like `_call`, `_turtlevariable`, and so forth.
+
+But it's 8:40pm in Boston and Seth is sleepy and losing the capacity of rational thought, and we're running out of time.  Seth's gut feeling is that dropping a token is just weird and wrong. Dropping tokens is the kind of thing we would normally not do until parse time, and we're talking about adding code that goes before parsing. So my instinct is, add some code that runs before Namer that goes through the token stream, looks for `_let` tokens, and rewrites the following token to something that Namer will ignore. Maybe we need a new prim like uh `_letname`, or maybe actually we can reuse `_letvariable`?  So `let x ...` would become `_let _letvariable:X ...`, and since Namer only processes `_ident` tokens, Namer will ignore the `_letvariable`. Syntactically, `_letvariable` is a 0-input reporter, which is exactly what we need in order for it to parse.
+
+Hey, this seems like a plan!
 
 #### LetNameSameAsEnclosingCommandProcedureName
 
