@@ -109,11 +109,11 @@ Offers more complete support for MIDI than the bundled sound extension.
 
 _by Charles Staelin_
 
-An extension for working with directories in NetLogo.
+An extension for working with files and directories in NetLogo.
 
-Pathdir provides tools for finding the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories. Pathdir also allows one to find the size and modification date of files.
+Pathdir provides tools for finding the name of the current model, the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories. Pathdir also allows one to find the size and modification date of files.
 
- * [info/downloads](https://github.com/cstaelin/Pathdir-Extension/releases) (for NetLogo 5.0)
+ * [info/downloads](https://github.com/cstaelin/Pathdir-Extension/releases) (for NetLogo 5.0 and 5.1)
 
 ### Random Number Generators
 
