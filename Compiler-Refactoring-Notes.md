@@ -170,6 +170,12 @@ Some additional code changes necessary in order to accomplish this:
 
 Does this make sense? Why did I think LetScoper and LetStuffer needed to be separate before? (Jason: "I'm sure we'll find out.")
 
+**MORE ARGH**
+
+Wed Sep 3, by the end of the evening we finished some poor quality first-draft code and pushed it, but it only just barely compiles and definitely doesn't run.
+
+Too many things wrong with it to enumerate, but the most immediate problem is that `let` won't tokenize anymore because `core.prim._let` doesn't have a no-arg constructor anymore. (And we probably need to update Backifier for the new slot, too?)
+
 #### LetNameSameAsEnclosingCommandProcedureName
 
 ```
