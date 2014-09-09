@@ -51,7 +51,7 @@ These are very much in order.
 
 The new code is poor quality and not commented yet.
 
-The new order of phases is: LetNamer, Namer, LetScoper, ExpressionParser, LetVisitor.
+The new order of phases is: LetNamer, Namer, LetScoper, ExpressionParser.
 
 It would have been nice to delay LetScoper until after ExpressionParser, so we wouldn't need to count opening and closing brackets to determine scopes. But we tried that and failed. In a nutshell the reason was that we simply can't parse correctly (which includes issuing appropriate error messages for incorrect code) until identifiers have been resolved. So the elegance of waiting until after parsing was unachievable. (At least the new code does get rid of the token number stuff the old LetScoper had.)
 
@@ -59,11 +59,9 @@ It's ugly that LetNamer is separate from Namer, but Namer is structured as a thi
 
 When the input is `Token(_let _ident:FOO ...`, we need to prevent Namer from replacing the `_ident` token with something else. We do that by adding a dummy `_letname` prim. (We could try and drop the token, but that seems weird. We should preserve the lexical structure of the source code and only start dropping and abstracting in later phases.)
 
-some leftover things to check:
+one leftover thing to check:
 
- * do we even still need LetVisitor? what does it still do?
  * make sure this is tested for somewhere (formerly LetScoperTests): https://github.com/NetLogo/NetLogo/issues/348 `test("let of task variable") ...`
- * see if there is now redundant code in LetVisitor that detects errors that we now catch sooner, in LetScoper
 
 ### Eliminate duplicate syntax definitions
 
