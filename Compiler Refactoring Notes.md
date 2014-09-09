@@ -1,0 +1,103 @@
+Here lie Jason and Seth's notes about Seth's substantial compiler factoring of 2013-2014, which lives on the branch `wip-mitosis-mark-two` in the NetLogo-headless repository.
+
+We are documenting the state of things to build an understanding of the improved compiler and to hopefully bring the refactoring to completion.
+
+## For next time
+
+September 8 work session concluded by checking in wip code that passes `medium:test`.
+
+The code is sloppy though so we should clean it up before moving on.
+
+## Goals
+
+The main goal is to reduce the amount of the NetLogo codebase that the Tortoise compiler depends on.
+
+Tortoise should only depend on a subset of NetLogo which is clean, self-contained, and maintainable.
+
+In particular, the only packages Tortoise ought to need are `compile.front`, `lex`, `parse`, and `api`.
+
+Currently, in practice those packages depend on a ton of other stuff including engine packages like `agent` and `nvm`.
+
+Let's fix it.
+
+The primary goal is to facilitate Tortoise development, but the cleaner architecture will also benefit any further development that is done on headless NetLogo.
+
+![old arch](http://cl.ly/image/2B0B3d0O2339/Screen%20Shot%202014-08-19%20at%205.56.13%20PM.png)
+
+![new arch](http://cl.ly/image/2U0A3D0b2b2q/Screen%20Shot%202014-08-19%20at%205.56.03%20PM.png)
+
+These diagrams are a bit out of date because they don't include the `core` package, which sits below the `api` package. See `dist/depend.graffle` in the NetLogo-headless repo for an up to date diagram. The eventual goal is that Tortoise will depend only on `core`, not `api`.
+
+Note that we aren't only aiming to avoid compile-time dependencies. We don't want to depend on engine stuff at runtime, either. (Probably this new structure should be cemented by putting the code Tortoise uses in a separate JAR, and have Tortoise only depend on that JAR. Then the unwanted classes won't even be there at runtime so it will impossible for an accidental runtime dependency on them to slip by.)
+
+## Code changes
+
+Here are the specific problems with the old code and how we plan to address them.
+
+ * _Problem:_ Classes representing primitives mingle compiler concerns with engine concerns.
+ * _Solution:_ Split each primitive into two separate classes. Each class in the new `core/prim` package is an immutable plain case class and contains only the information the front end needs. The remaining information (and mutable gunk) stays in `prim`. The "core" prim classes extend `core.Instruction` (either `core.Commmand` or `core.Reporter`), which have been split off from the classes of the same name in the `nvm` package. A class called `Backifier` translates from core prims to full prims.
+
+ * _Problem:_ `api.Token` mingles compiler concerns with engine concerns, because it has a `value` slot (of type `AnyRef`) which holds an instance of `nvm.Instruction`. (By using `AnyRef` a compile time dependency is avoided, but we need to avoid runtime dependencies too.)
+ * _Solution:_ During lexing, instantiate `core.Instruction` objects, not `nvm.Instruction` objects. Later, make all new tokens in Backifier, swapping `nvm.Instruction` objects into the value slot.
+
+ * _Problem:_ `let` was handled in a strange way. `LetScoper` determined the scope of let variables before the code had even been parsed; it didn't have an AST to work with so it had to count brackets itself and remember the extent of a variable by token numbers (e.g. "this let is in scope from token 7 through 25").
+ * _Solution:_ This was tricky to fix. See below.
+
+## Next steps
+
+These are very much in order.
+
+### Clean up new `let` code
+
+The new code is poor quality and not commented yet.
+
+The new order of phases is: LetNamer, Namer, LetScoper, ExpressionParser, LetVisitor.
+
+It would have been nice to delay LetScoper until after ExpressionParser, so we wouldn't need to count opening and closing brackets to determine scopes. But we tried that and failed. In a nutshell the reason was that we simply can't parse correctly (which includes issuing appropriate error messages for incorrect code) until identifiers have been resolved. So the elegance of waiting until after parsing was unachievable. (At least the new code does get rid of the token number stuff the old LetScoper had.)
+
+It's ugly that LetNamer is separate from Namer, but Namer is structured as a thing that only processes tokens one at a time, but LetNamer needs to look at two tokens, `_let` and the token that follows it.
+
+When the input is `Token(_let _ident:FOO ...`, we need to prevent Namer from replacing the `_ident` token with something else. We do that by adding a dummy `_letname` prim. (We could try and drop the token, but that seems weird. We should preserve the lexical structure of the source code and only start dropping and abstracting in later phases.)
+
+some leftover things to check:
+
+ * do we even still need LetVisitor? what does it still do?
+ * make sure this is tested for somewhere (formerly LetScoperTests): https://github.com/NetLogo/NetLogo/issues/348 `test("let of task variable") ...`
+ * see if there is now redundant code in LetVisitor that detects errors that we now catch sooner, in LetScoper
+
+### Eliminate duplicate syntax definitions
+
+Fix this horrible thing where the core prims have `def syntax = ...`, and then the back-end prims have `def syntax2 = ...` with the same information repeated. This is a piece of the core/nvm split that I simply never got around to finishing. Maybe a first step would just be for Backifier to copy the syntax objects from the core prims to the back prims? that would at least fix the duplication in the code.
+
+ * Who calls `syntax2`, anyway? I gave it that funny name so it could easily be grepped for. only the bytecode generator looks like it might be a real problem to fix up. currently in runs after Assembler. perhaps it could be moved to happen before Assembler, so that it would be operating on AST classes? or maybe I could look at what parts of the syntax Generator actually uses, and just store that? it's probably just argument types and return types? maybe just the argument types and return types are all that we ought to even store in AstNode, actually!!! because ExpressionParser is the last time we use that stuff. but it's hard because ExpressionParser passes AstNodes around internally in order to guide parsing. do I need to refactor ExpressionParser so that AstNodes only get constructed on the way back out, not on the way in? man.
+
+### More fixups
+
+Definitely fix any remaining failing tests before proceeding to the next step, which will be hairy. Including re-enabling `depend` in `nightly.sh` and fixing anything it finds:
+
+ * maybe fix: ugh: `class _let { var let: Let ... `
+ * re-enable scalastyle in `nightly.sh` before proceeding?
+ * re-enable Travis
+ * maybe try making Tortoise use `core/prim` before proceeding, just as a sanity check that the front end is still usable by tortoise before we tear more stuff up
+
+### Cut dependence on `nvm.prim`
+
+cut the dependence of `compile.front` on `nvm.prim`. we need to move Backifier out of compile.front. (currently Backifier is instantiated in `front.FrontEnd` and then used inside `front.ExpressionParser`. yuck!) in order to do this we may need to split the AST classes like ReporterApp to make immutable "core" classes for use in the front end, same as the prim classes were split. (DETAILS IN OMNIFOCUS)
+
+### Cut dependence on `nvm`
+
+cut the dependence of `compile.front` on `nvm` altogether
+
+ * some trouble spots:
+  * AgentTypeChecker (hmm I reverted the change that moved AgentTypeChecker into the front end, because various transformations that occur in the middle end don't bother preserving agentClassString (when they swap new nvm.Instructions in for old), so the work done by AgentTypeChecker is getting lost:)
+  * nvm.Procedure (use ProcedureDefinition instead?)
+ * there may be additional trouble spots that `depend` will uncover
+
+### Finishing touches
+
+ * updated the graffle
+ * ugh what about extensions?
+
+### Token.value
+
+(optional?) actually do something about the `AnyRef` slot in the Token, or maybe just decide to punt on it. currently we make new tokens in Backifier, so the major problem (that the front end was instantiating `nvm.Instruction` objects during lexing) is already solved. so the `AnyRef` slot is ugly, but it's not a blocker on completing the divorce.
