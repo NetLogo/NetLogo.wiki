@@ -8,6 +8,12 @@ September 8 work session concluded by checking in wip code that passes `medium:t
 
 The code is sloppy though so we should clean it up before moving on.
 
+Also, Travis is hanging on `testOnly *Checksums* -- -z "Continental"`.  The Continental Divide model seems to get stuck in a never-ending stack of this:
+
+> at scala.collection.Iterator$$anon$12.hasNext(Iterator.scala:350)
+
+`LetScoper` is the likely culprit.
+
 ## Goals
 
 The main goal is to reduce the amount of the NetLogo codebase that the Tortoise compiler depends on.
