@@ -75,7 +75,6 @@ Definitely fix any remaining failing tests before proceeding to the next step, w
 
  * maybe fix: ugh: `class _let { var let: Let ... `
  * re-enable scalastyle in `nightly.sh` before proceeding?
- * re-enable Travis
  * maybe try making Tortoise use `core/prim` before proceeding, just as a sanity check that the front end is still usable by tortoise before we tear more stuff up
 
 ### Cut dependence on `nvm.prim`
