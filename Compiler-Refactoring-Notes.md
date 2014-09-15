@@ -4,6 +4,8 @@ We are documenting the state of things to build an understanding of the improved
 
 ## For next time
 
+Can we move to Scala 2.11 yet?
+
 September 8 work session concluded by checking in wip code that passes `medium:test`.
 
 The code is sloppy though so we should clean it up before moving on.
