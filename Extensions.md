@@ -122,6 +122,12 @@ An extension that allows for designation of multiple independent random number s
 
  * [info/downloads](https://github.com/AFMac/rngs)  (for NetLogo 5.0)
 
+### Mixed Integer Linear Program (MILP) Solver
+
+This is an extension that integrates functionality from the lp_solve MILP library into NetLogo.  Optimizations can be in the form of max or min problems.  Distribution files include an example .nlogo file with explanations of syntax.
+
+ * [info/downloads](https://github.com/AFMac/NetLogoLPSolver)
+
 ### String
 
 _by James Steiner_
@@ -256,10 +262,9 @@ _by Adam MacKenzie_
 
 Calls out to LPsolve55 mixed-integer linear programming solver.
 
-This roughly complete extension assumes the problem has been formulated as a maximization problem, but allows user to declare a subset of variables within the problem as integer, and appears to work as it should.  Source code, compiled extension and sample .nlogo file with documentation is included.  Have also included the lpsolve library that will be required to execute.
+This is an extension that integrates functionality from the lp_solve MILP library into NetLogo.  Optimizations can be in the form of max or min problems.  Distribution files include an example .nlogo file with explanations of syntax.
 
- * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/lpsolver_v50beta2.zip) (for NetLogo 5.0beta2)
- * [download](http://ccl.northwestern.edu/netlogo/4.1/extensions/lpsolver_v4.x.zip) (for NetLogo 4.1)
+ * [info/download](https://github.com/AFMac/NetLogoLPSolver) (for NetLogo 4.1)
 
 ### SynthExtension
 
