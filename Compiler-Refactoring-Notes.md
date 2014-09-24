@@ -8,7 +8,7 @@ September 8 work session concluded by checking in wip code that passes `medium:t
 
 The code is sloppy though so we should clean it up before moving on.
 
-## Hanging test?
+### Hanging test?
 
 Also, Travis is hanging on `testOnly *Checksums* -- -z "Continental"`.  The Continental Divide model seems to get stuck in a never-ending stack of this:
 
