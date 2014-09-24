@@ -8,11 +8,15 @@ September 8 work session concluded by checking in wip code that passes `medium:t
 
 The code is sloppy though so we should clean it up before moving on.
 
+## Hanging test?
+
 Also, Travis is hanging on `testOnly *Checksums* -- -z "Continental"`.  The Continental Divide model seems to get stuck in a never-ending stack of this:
 
 > at scala.collection.Iterator$$anon$12.hasNext(Iterator.scala:350)
 
 `LetScoper` is the likely culprit.
+
+Hmm, September 24, neither Jason nor I can reproduce it locally. We're baffled. Could upgrading to Scala 2.11 have fixed it? We're waiting now to see if it passes on Travis too.
 
 ## Goals
 
