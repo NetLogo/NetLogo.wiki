@@ -8,6 +8,8 @@ September 8 work session concluded by checking in wip code that passes `medium:t
 
 The code is sloppy though so we should clean it up before moving on.
 
+A good set of diffs to review is `git diff 92fc9e8`.
+
 ### Hanging test?
 
 Also, Travis is hanging on `testOnly *Checksums* -- -z "Continental"`.  The Continental Divide model seems to get stuck in a never-ending stack of this:
