@@ -8,7 +8,7 @@ September 8 work session concluded by checking in wip code that passes `medium:t
 
 The code is sloppy though so we should clean it up before moving on.
 
-A good set of diffs to review is `git diff 92fc9e8`.
+A good set of diffs to review is `git diff 92fc9e8 -- src`.
 
 ### Hanging test?
 
