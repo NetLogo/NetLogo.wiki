@@ -10,6 +10,23 @@ The code is sloppy though so we should clean it up before moving on.
 
 A good set of diffs to review is `git diff 92fc9e8 -- src`.
 
+### Proposed cleanups
+
+#### Token/prim dance
+
+in e.g. LetNamer, but also elsewhere, in order to change the prim stored in a token, we have to do a little dance like e.g.
+
+```scala
+        val newPrim = core.prim._letname()
+        // usual ugliness here because prim instances and tokens
+        // have mutual references - ST 9/24/14
+        val result = t.copy(tpe = TokenType.Reporter, value = newPrim)
+        newPrim.token = result
+        result
+```
+
+it would be nice if Token provided a method that encapsulated this. I think there are a bunch of places we need it, not just in our latest changes.
+
 ### Hanging test?
 
 Also, Travis is hanging on `testOnly *Checksums* -- -z "Continental"`.  The Continental Divide model seems to get stuck in a never-ending stack of this:
