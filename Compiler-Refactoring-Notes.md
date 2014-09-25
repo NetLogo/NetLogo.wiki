@@ -10,8 +10,6 @@ The code is sloppy though so we should clean it up before moving on.
 
 A good set of diffs to review is `git diff 92fc9e8 -- src`.
 
-`Depend` is failing.
-
 Finish notes in `LetScoper`.
 
 ### Proposed cleanups
