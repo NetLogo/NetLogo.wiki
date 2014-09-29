@@ -4,9 +4,7 @@ We are documenting the state of things to build an understanding of the improved
 
 ## For next time
 
-We have wip code that passes `medium:test`. It needs cleanup. See notes in LetScoper.
-
-A good set of diffs to review is `git diff 92fc9e8 -- src`.
+proceed with todo list below
 
 ## Goals
 
