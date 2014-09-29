@@ -53,10 +53,8 @@ Fix this horrible thing where the core prims have `def syntax = ...`, and then t
 
 ### More fixups
 
-Definitely fix any remaining failing tests before proceeding to the next step, which will be hairy. Including re-enabling `depend` in `nightly.sh` and fixing anything it finds:
-
- * maybe fix: ugh: `class _let { var let: Let ... `
  * re-enable scalastyle in `nightly.sh` before proceeding?
+ * maybe fix: ugh: `class _let { var let: Let ... `
  * maybe try making Tortoise use `core/prim` before proceeding, just as a sanity check that the front end is still usable by tortoise before we tear more stuff up
 
 ### Cut dependence on `nvm.prim`
