@@ -29,16 +29,6 @@ in e.g. LetNamer, but also elsewhere, in order to change the prim stored in a to
 
 it would be nice if Token provided a method that encapsulated this. I think there are a bunch of places we need it, not just in our latest changes.
 
-### Hanging test?
-
-Also, Travis is hanging on `testOnly *Checksums* -- -z "Continental"`.  The Continental Divide model seems to get stuck in a never-ending stack of this:
-
-> at scala.collection.Iterator$$anon$12.hasNext(Iterator.scala:350)
-
-`LetScoper` is the likely culprit.
-
-Hmm, September 24, neither Jason nor I can reproduce it locally. We're baffled. Could upgrading to Scala 2.11 have fixed it? We're waiting now to see if it passes on Travis too.
-
 ## Goals
 
 The main goal is to reduce the amount of the NetLogo codebase that the Tortoise compiler depends on.
