@@ -45,21 +45,6 @@ Here are the specific problems with the old code and how we plan to address them
 
 These are very much in order.
 
-#### Token/prim dance
-
-in e.g. LetNamer, but also elsewhere, in order to change the prim stored in a token, we have to do a little dance like e.g.
-
-```scala
-        val newPrim = core.prim._letname()
-        // usual ugliness here because prim instances and tokens
-        // have mutual references - ST 9/24/14
-        val result = t.copy(tpe = TokenType.Reporter, value = newPrim)
-        newPrim.token = result
-        result
-```
-
-it would be nice if Token provided a method that encapsulated this. I think there are a bunch of places we need it, not just in our latest changes.
-
 ### Eliminate duplicate syntax definitions
 
 Fix this horrible thing where the core prims have `def syntax = ...`, and then the back-end prims have `def syntax2 = ...` with the same information repeated. This is a piece of the core/nvm split that I simply never got around to finishing. Maybe a first step would just be for Backifier to copy the syntax objects from the core prims to the back prims? that would at least fix the duplication in the code.
