@@ -4,30 +4,9 @@ We are documenting the state of things to build an understanding of the improved
 
 ## For next time
 
-September 8 work session concluded by checking in wip code that passes `medium:test`.
-
-The code is sloppy though so we should clean it up before moving on.
+We have wip code that passes `medium:test`. It needs cleanup. See notes in LetScoper.
 
 A good set of diffs to review is `git diff 92fc9e8 -- src`.
-
-Finish notes in `LetScoper`.
-
-### Proposed cleanups
-
-#### Token/prim dance
-
-in e.g. LetNamer, but also elsewhere, in order to change the prim stored in a token, we have to do a little dance like e.g.
-
-```scala
-        val newPrim = core.prim._letname()
-        // usual ugliness here because prim instances and tokens
-        // have mutual references - ST 9/24/14
-        val result = t.copy(tpe = TokenType.Reporter, value = newPrim)
-        newPrim.token = result
-        result
-```
-
-it would be nice if Token provided a method that encapsulated this. I think there are a bunch of places we need it, not just in our latest changes.
 
 ## Goals
 
@@ -68,21 +47,20 @@ Here are the specific problems with the old code and how we plan to address them
 
 These are very much in order.
 
-### Clean up new `let` code
+#### Token/prim dance
 
-The new code is poor quality and not commented yet.
+in e.g. LetNamer, but also elsewhere, in order to change the prim stored in a token, we have to do a little dance like e.g.
 
-The new order of phases is: LetNamer, Namer, LetScoper, ExpressionParser.
+```scala
+        val newPrim = core.prim._letname()
+        // usual ugliness here because prim instances and tokens
+        // have mutual references - ST 9/24/14
+        val result = t.copy(tpe = TokenType.Reporter, value = newPrim)
+        newPrim.token = result
+        result
+```
 
-It would have been nice to delay LetScoper until after ExpressionParser, so we wouldn't need to count opening and closing brackets to determine scopes. But we tried that and failed. In a nutshell the reason was that we simply can't parse correctly (which includes issuing appropriate error messages for incorrect code) until identifiers have been resolved. So the elegance of waiting until after parsing was unachievable. (At least the new code does get rid of the token number stuff the old LetScoper had.)
-
-It's ugly that LetNamer is separate from Namer, but Namer is structured as a thing that only processes tokens one at a time, but LetNamer needs to look at two tokens, `_let` and the token that follows it.
-
-When the input is `Token(_let _ident:FOO ...`, we need to prevent Namer from replacing the `_ident` token with something else. We do that by adding a dummy `_letname` prim. (We could try and drop the token, but that seems weird. We should preserve the lexical structure of the source code and only start dropping and abstracting in later phases.)
-
-one leftover thing to check:
-
- * make sure this is tested for somewhere (formerly LetScoperTests): https://github.com/NetLogo/NetLogo/issues/348 `test("let of task variable") ...`
+it would be nice if Token provided a method that encapsulated this. I think there are a bunch of places we need it, not just in our latest changes.
 
 ### Eliminate duplicate syntax definitions
 
