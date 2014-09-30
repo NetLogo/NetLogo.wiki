@@ -4,7 +4,11 @@ We are documenting the state of things to build an understanding of the improved
 
 ## For next time
 
-proceed with todo list below
+the AgentTypeChecker stuff below is almost certainly done, so that section can be removed (and some of the text perhaps incorporated into comments and/or commit messages), assuming Travis passes.
+
+recent commits (since e7672b2) can be squashed into a single "remove syntax2 from AgentTypeChecker" commit
+
+and then we can press on with removing the other remaining syntax2 occurrences elsewhere.
 
 ## Goals
 
