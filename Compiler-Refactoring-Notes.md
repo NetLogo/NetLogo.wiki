@@ -4,6 +4,8 @@ We are documenting the state of things to build an understanding of the improved
 
 ## For next time
 
+Travis intermittent hang not fixed after all?
+
 the AgentTypeChecker stuff below is almost certainly done, so that section can be removed (and some of the text perhaps incorporated into comments and/or commit messages), assuming Travis passes.
 
 recent commits (since e7672b2) can be squashed into a single "remove syntax2 from AgentTypeChecker" commit
