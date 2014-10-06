@@ -71,21 +71,19 @@ as of July 2014
   * [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos)
  * Alternative 3D visualization (Corey)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.) (was: Nicolas)
- * ModelSim aka [[ABMPLUS Priorities]] (Jason, Corey)
-  * including [[SimServer, WebStart, and NetLogo in Classrooms]]
  * [[PcDuino]] (Corey, Frank)
+ * [[NetLogo 6.0]] (all) (version number and feature set TBD)
 
 ### On hold
 
-
  * [[Model runs]] (Corey) (was: Nicolas, Seth)
  * Teletortoise-based new-HubNet (Jason)
- * [[NetLogo 6.0]] (all) (version number and feature set TBD)
- * [New GoGo extension](https://github.com/NetLogo/GoGo-Lite-Extension) (Jason, Corey)
- * [[Video extension]] (Jason) (was: Sam)
 
 ### Completed
 
+ * ModelSim aka [[ABMPLUS Priorities]] (Jason, Corey)
+  * including [[SimServer, WebStart, and NetLogo in Classrooms]]
+ * [New GoGo extension](https://github.com/NetLogo/GoGo-Lite-Extension) (Jason, Corey)
  * [InquirySpace](http://concord.org/projects/inquiryspace)
  * [[Internationalization]] (was: Josh, Dhrumil)
  * [NetLogo extension plugin](https://github.com/NetLogo/NetLogo-Extension-Plugin) (Jason)
@@ -98,6 +96,7 @@ as of July 2014
 
 ### Moribund
 
+ * [[Video extension]] (Jason) (was: Sam)
  * [[Data Games export]] (Seth)
  * [[Potential speedups]] (Seth)
  * [[Plugins API]] (was: Seth)
