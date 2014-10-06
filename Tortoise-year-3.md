@@ -4,10 +4,10 @@ Primary goals:
 
 In progress:
 
- * Engine overhaul (Jason, ongoing since March 2014)
- * Compiler interface improvements (Bryan)
- * ClojureScript persistent engine (Jordan)
- * Refactoring compiler front end, cutting dependencies on JVM engine (Seth & Jason) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
+ * Galapagos web API improvements (Bryan)
+ * Plotting (Jason)
+
+ * Refactoring compiler front end, cutting dependencies on JVM engine (Seth, Jason, and Robert) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
 
 Other ongoing:
 
@@ -20,19 +20,30 @@ Hopefully eventually:
 
 Done:
 
+ * September 2014:
+    * ClojureScript engine spike (Jordan)
+    * Link breeds (Jason)
+    * Info tab (Jason)
+
+ * August 2014:
+    * Engine overhaul (Jason)
+    * Tie modes (Jason)
+    * Compiler interface improvements (Bryan)
+
  * July 2014:
    * Automatic widget generation (Frank, Bryan)
+   * Chooser widgets (Bryan)
 
  * May 2014:
    * Making it easy for Dave's Blockly stuff to hook into Tortoise (Frank)
 
  * April 2014:
-   * √ Refactor nlogo file parsing code (Frank)
-   * √ Benchmarking and engine infrastructure (Jason)
+   * Refactor nlogo file parsing code (Frank)
+   * Benchmarking and engine infrastructure (Jason)
 
  * March 2014:
-   * √ Move to Nashorn and Java 8 (Seth)
-   * √ Command tasks, reporter tasks (Seth)
+   * Move to Nashorn and Java 8 (Seth)
+   * Command tasks, reporter tasks (Seth)
 
 For even earlier history, see [[Tortoise year 2]] and [[Tortoise year 1]]
 
