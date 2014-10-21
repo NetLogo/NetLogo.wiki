@@ -47,13 +47,11 @@ Development work is partly under the umbrella of the NSF-funded [InquirySpace](h
 
 ## Architecture
 
-The Tortoise compiler is written in Scala 2.11 and reuses the early phases of the existing NetLogo compiler. The output of the compiler is JavaScript code.
+see [[Tortoise architecture]]
 
-We aim to generate JavaScript code that will run in modern browsers. For testing purposes during development, we're using [Nashorn](http://openjdk.java.net/projects/nashorn/).
+## Inspirations
 
-Since the compiler only runs on the JVM, compilation can't happen in the browser. It must happen ahead of time, or if the on-the-fly compilation is needed, it must happen server-side. (In the long run, it might become possible to compile Scala to JavaScript, in which case compilation could happen in the browser again. And/or, we might also eventually build a desktop app that bundles a JavaScript-based client with a JVM-based “server” that actually runs locally behind the scenes.)
-
-The runtime is written in CoffeeScript. (We are also exploring the possibility of switching to a different “alt-JS” language.) These efforts to replicate NetLogo models in CoffeeScript should be useful:
+These efforts to replicate NetLogo models in CoffeeScript may be useful:
 
  * AgentScript: https://github.com/backspaces/agentscript (Owen Densmore)
  * WebLogo: https://bitbucket.org/qiemem/weblogo (Bryan Head)
