@@ -89,7 +89,7 @@ Travis-CI runs continuous integration for Tortoise at https://travis-ci.org/NetL
 On the `master` branch in the Galapagos repo. (Tortoise and Teletortoise share the same server; they are kept separate by having different URLs. Teletortoise is at `/`, Tortoise is at `/local`.)
 
 How to run:
-  * Install SBT
+  * Install [SBT](http://www.scala-sbt.org/download.html)
   * Execute `sbt run` in the root of the project from your terminal
   * View it at [http://localhost:9000/local](http://localhost:9000/local) in your browser
 
