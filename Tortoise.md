@@ -8,6 +8,14 @@ See also [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos/wiki).
 
 ## Try it
 
+Tortoise development has advanced considerably throughout 2014, but we don't yet lots of fresh links for the current development version.
+
+This link should be fairly up to date: http://li425-91.members.linode.com:9000/create-standalone, where you can create a standalone version of any model (assuming the primitives used are supported).
+
+Some outdated links to previous versions follow.
+
+### Outdated links
+
 On your computer or mobile device, follow one of these links:
 
  * sample models: http://ccl.northwestern.edu/tortoise/2013-10-25/
@@ -26,8 +34,6 @@ or one of these:
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
 In the general UI, the Climate Change model is preloaded; type `setup` and `go` in the command center to run it. You can pick a different model from the menu at the top, but most models don't work yet. You can type arbitrary commands in the command center, too, only a subset of the language is supported.
-
-Also of interest:  from http://li425-91.members.linode.com:9000/create-standalone you can create a standalone version of any model (assuming the primitives used are supported).
 
 ## License
 
