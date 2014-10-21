@@ -8,7 +8,7 @@ See also [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos/wiki).
 
 ## Try it
 
-Tortoise development has advanced considerably throughout 2014, but we don't yet lots of fresh links for the current development version.
+Tortoise development has advanced considerably throughout 2014, but we don't yet have lots of fresh links for the current development version.
 
 This link should be fairly up to date: http://li425-91.members.linode.com:9000/create-standalone, where you can create a standalone version of any model (assuming the primitives used are supported).
 
