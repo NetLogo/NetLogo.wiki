@@ -17,7 +17,7 @@ This two links, though, should be fairly up to date:
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
 
-In the general UI, the Climate Change model is preloaded; type `setup` and `go` in the command center to run it. You can pick a different model from the menu at the top, but most models don't work yet. You can type arbitrary commands in the command center, too, only a subset of the language is supported.
+In the general UI, once you have selected a model, type `setup` and `go` in the command center to run it. (You can type arbitrary commands in the command center.)
 
 Some outdated links to previous versions follow.
 
