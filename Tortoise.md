@@ -47,7 +47,9 @@ Development work is partly under the umbrella of the NSF-funded [InquirySpace](h
 
 ## Architecture
 
-The Tortoise compiler is written in Scala 2.10 and reuses the early phases of the existing NetLogo compiler.
+The Tortoise compiler is written in Scala 2.11 and reuses the early phases of the existing NetLogo compiler. The output of the compiler is JavaScript code.
+
+We aim to generate JavaScript code that will run in modern browsers. For testing purposes during development, we're using [Nashorn](http://openjdk.java.net/projects/nashorn/).
 
 Since the compiler only runs on the JVM, compilation can't happen in the browser. It must happen ahead of time, or if the on-the-fly compilation is needed, it must happen server-side. (In the long run, it might become possible to compile Scala to JavaScript, in which case compilation could happen in the browser again. And/or, we might also eventually build a desktop app that bundles a JavaScript-based client with a JVM-based “server” that actually runs locally behind the scenes.)
 
@@ -61,10 +63,6 @@ Also relevant, this suite of CoffeeScript and/or JavaScript-based "interactives"
  * Lab: http://lab.concord.org/readme.html (Concord Consortium) — see “Examples” section
 
 Tortoise shares a browser-based front end with Teletortoise. Running a Tortoise model generates a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
-
-For now the compiler generates JavaScript directly. (We're also considering generating CoffeeScript instead, then compiling that to JavaScript.)
-
-We aim to generate JavaScript code that will run in modern browsers. For testing purposes during development, we're using [Nashorn](http://openjdk.java.net/projects/nashorn/).
 
 ## Building and running
 
@@ -86,7 +84,7 @@ Travis-CI runs continuous integration for Tortoise at https://travis-ci.org/NetL
 
 On the `master` branch in the Galapagos repo. (Tortoise and Teletortoise share the same server; they are kept separate by having different URLs. Teletortoise is at `/`, Tortoise is at `/local`.)
 
-How to run: install Play 2.2.2, then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
+How to run: install Play 2.3.4 (check `project/plugins.sbt` for exact current version number), then `play run`, then visit [http://localhost:9000/local](http://localhost:9000/local) in your browser.
 
 ## Development status
 
