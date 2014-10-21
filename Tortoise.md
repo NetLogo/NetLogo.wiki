@@ -10,7 +10,14 @@ See also [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos/wiki).
 
 Tortoise development has advanced considerably throughout 2014, but we don't yet have lots of fresh links for the current development version.
 
-This one link, though, should be fairly up to date: http://li425-91.members.linode.com:9000/create-standalone, where you can create a standalone version of any model (assuming the primitives used are supported).
+This two links, though, should be fairly up to date:
+
+* http://li425-91.members.linode.com:9000/create-standalone, where you can create a standalone version of any model (assuming the primitives used are supported).
+* general UI: http://li425-91.members.linode.com:9000/local
+
+(not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
+
+In the general UI, the Climate Change model is preloaded; type `setup` and `go` in the command center to run it. You can pick a different model from the menu at the top, but most models don't work yet. You can type arbitrary commands in the command center, too, only a subset of the language is supported.
 
 Some outdated links to previous versions follow.
 
@@ -20,7 +27,6 @@ On your computer or mobile device, follow one of these links:
 
  * sample models: http://ccl.northwestern.edu/tortoise/2013-10-25/
   * includes Ants, B-Z Reaction, Boiling, Climate Change, Fire, Life, Rope, Sandpile, Slime, Termites, Vants, Voting, Wolf Sheep Predation
- * general UI: http://li425-91.members.linode.com:9000/local
 
 or one of these:
 
@@ -30,10 +36,6 @@ or one of these:
  * Climate Change embedded in Lab framework: http://tortoise.labframework.org/embeddable.html#interactives/tortoise/global-climate-with-graph.json
  * Climate Change alternate UI with plot: http://li425-91.members.linode.com:9000/assets/standalones/CC-EB.html
  * Ramp Game with CODAP (DataGames replacement): http://is.codap.concord.org/?moreGames=%5B%7B%22name%22:%22Ramp%20Game%22,%22dimensions%22:%7B%22width%22:664,%22height%22:534%7D,%22url%22:%22DataGames/Games/ccl-northwestern/devel/RampGame/rampgame.html%22%7D%5D
-
-(not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
-
-In the general UI, the Climate Change model is preloaded; type `setup` and `go` in the command center to run it. You can pick a different model from the menu at the top, but most models don't work yet. You can type arbitrary commands in the command center, too, only a subset of the language is supported.
 
 ## License
 
