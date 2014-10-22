@@ -21,7 +21,7 @@ In the general UI, once you have selected a model, type `setup` and `go` in the 
 
 Some outdated links to previous versions follow.
 
-### Outdated links
+### Older versions
 
 On your computer or mobile device, follow one of these links:
 
