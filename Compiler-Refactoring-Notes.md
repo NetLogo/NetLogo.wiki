@@ -58,9 +58,10 @@ These are very much in order.
 
 ### More fixups
 
- * maybe try making Tortoise use `core/prim` before proceeding, just as a sanity check that the front end is still usable by Tortoise before we tear more stuff up
+ * get rid of the `token2` thing? what's it doing?
  * maybe fix: ugh: `class _let { var let: Let ... `
  * re-enable scalastyle in `nightly.sh` before proceeding?
+ * maybe try making Tortoise use `core/prim` before proceeding, just as a sanity check that the front end is still usable by Tortoise before we tear more stuff up
 
 ### Cut dependence on `nvm.prim`
 
