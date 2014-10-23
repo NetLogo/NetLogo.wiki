@@ -14,7 +14,7 @@ Jason is going to look into it on his own and see if he gets stuck and it really
 
 ### Hang
 
-Travis intermittent hang not fixed after all? Robert can reproduce it every time on his machine, not intermittent at all, and found the specific commit that's the culprit.
+Travis intermittent hang not fixed after all? Robert can reproduce it every time on his machine, not intermittent at all, and used `git bisect` to find the specific commit that's the culprit: https://github.com/NetLogo/NetLogo-Headless/commit/9c340824811c5187b0cf28603e7c712a8c406d4c#diff-574318c86f238dee1edce409d4f7ab94L23
 
 ### other remaining work
 
