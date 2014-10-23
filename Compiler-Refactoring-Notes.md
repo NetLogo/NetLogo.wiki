@@ -1,4 +1,4 @@
-Here lie Jason and Seth's notes about Seth's substantial compiler factoring of 2013-2014, which lives on the branch `wip-mitosis-mark-two` in the NetLogo-headless repository.
+Here lie Jason and Robert and Seth's notes about the substantial compiler factoring Seth began in 2013, which lives on the branch `wip-mitosis-mark-two` in the NetLogo-headless repository.
 
 We are documenting the state of things to build an understanding of the improved compiler and to hopefully bring the refactoring to completion.
 
@@ -12,11 +12,7 @@ Jason is going to look into it on his own and see if he gets stuck and it really
 
 ## For next time (wip-mitosis)
 
-the AgentTypeChecker stuff below is almost certainly done, so that section can be removed (and some of the text perhaps incorporated into comments and/or commit messages), assuming Travis passes.
-
-recent commits (since e7672b2) can be squashed into a single "remove syntax2 from AgentTypeChecker" commit
-
-and then we can press on with removing the other remaining syntax2 occurrences elsewhere.
+recent commits (since e7672b2) can be squashed into one (or a few) "remove syntax2" commit(s)
 
 ## Goals
 
@@ -53,25 +49,12 @@ Here are the specific problems with the old code and how we plan to address them
  * _Problem:_ `let` was handled in a strange way. `LetScoper` determined the scope of let variables before the code had even been parsed; it didn't have an AST to work with so it had to count brackets itself and remember the extent of a variable by token numbers (e.g. "this let is in scope from token 7 through 25").
  * _Solution:_ This was tricky to fix. See below.
 
+ * _Problem_: AgentTypeChecker/Optimizer trouble, in the context of `syntax2` elimination.
+ * _Solution_: Change MiddleEnd so AgentTypeChecker runs before Optimizer and not after. Normally in compilers you check correctness first and then do correctness-preserving optimizations later. So it feels right for that reason. It's true that reordering phases is always a bit dangerous, but the two phases we are reordering are already adjacent. And furthermore, all AgentTypeChecker does is mutate `agentClassString`. So it's not surprising that we had a problem with that field. But it also suggests that if we just fix Optimizer's agentClassString handling, we shouldn't have any other issues, because AgentTypeChecker doesn't side-effect anything else.
+
 ## Next steps
 
 These are very much in order.
-
-### Eliminate duplicate syntax definitions
-
-Fix this horrible thing where the core prims have `def syntax = ...`, and then the back-end prims have `def syntax2 = ...` with the same information repeated. This is a piece of the core/nvm split that I simply never got around to finishing. Maybe a first step would just be for Backifier to copy the syntax objects from the core prims to the back prims? that would at least fix the duplication in the code.
-
- * Who calls `syntax2`, anyway? I gave it that funny name so it could easily be grepped for. only the bytecode generator looks like it might be a real problem to fix up. currently in runs after Assembler. perhaps it could be moved to happen before Assembler, so that it would be operating on AST classes? or maybe I could look at what parts of the syntax Generator actually uses, and just store that? it's probably just argument types and return types? maybe just the argument types and return types are all that we ought to even store in AstNode, actually!!! because ExpressionParser is the last time we use that stuff. but it's hard because ExpressionParser passes AstNodes around internally in order to guide parsing. do I need to refactor ExpressionParser so that AstNodes only get constructed on the way back out, not on the way in? man.
-
-#### AgentTypeChecker/Optimizer trouble
-
-September 29, 2014: We're working on eliminating the uses of `syntax2` in AgentTypeChecker. We tried replacing e.g. `stmt.nvmCommand.syntax2` with `stmt.coreCommand.syntax`, but tests failed because after Optimizer runs, the syntax objects don't necessarily match, e.g. in the case of `_createturtles` (which takes a command block) getting replaced with `_crtfast` (which does not). Our idea for working around this was to change MiddleEnd so that AgentTypeChecker ran before Optimizer and not after. But that made different tests fail. The cause is that AgentTypeChecker sets `agentClassString` on not only Procedure objects but also nvm.Commands and nvm.Reporters, and it's crucial that it does that because individual prims don't do their own agent type checking; they rely on code in the nvm package to do it for them (with `checkAgentClass` or `checkAgentSetClass`). But Optimizer, when it replaces one back-end prim with another, doesn't copy the agentClassString over, so the information recorded by AgentTypeChecker is lost. What to do? It's not clear whether to fix Optimizer to copy agentClassString, or maybe we should back out of this plan of reordering the phases. After all, reordering phases always has a tendency to cause unexpected breakage, as we saw in this case. But if we don't reorder the phases, then what?
-
-After some discussion, we like the phase reordering more and more:
-
- * Normally in compilers you check correctness first and then do correctness-preserving optimizations later. So putting Optimizer after AgentTypeChecker feels right for that reason.
- * It's true that reordering phases is always a bit dangerous, but the two phases we are reordering are already adjacent.
- * And furthermore, all AgentTypeChecker does is mutate `agentClassString`. So it's not surprising that we had a problem with that field. But it also suggests that if we just fix Optimizer's agentClassString handling, we shouldn't have any other issues, because AgentTypeChecker doesn't side-effect anything else.
 
 ### More fixups
 
