@@ -6,9 +6,15 @@ We are documenting the state of things to build an understanding of the improved
 
 see https://github.com/NetLogo/NetLogo-Headless/pull/12
 
+as of Oct 23, one failure (actually multiple tests fail, single apparent cause though) remains
+
 ## For next time (wip-mitosis)
 
-Travis intermittent hang not fixed after all?
+### Hang
+
+Travis intermittent hang not fixed after all? Robert can reproduce it every time on his machine, not intermittent at all, and found the specific commit that's the culprit.
+
+### other remaining work
 
 the AgentTypeChecker stuff below is almost certainly done, so that section can be removed (and some of the text perhaps incorporated into comments and/or commit messages), assuming Travis passes.
 
