@@ -2,7 +2,11 @@ Here lie Jason and Seth's notes about Seth's substantial compiler factoring of 2
 
 We are documenting the state of things to build an understanding of the improved compiler and to hopefully bring the refactoring to completion.
 
-## For next time
+## For next time (wip-asm)
+
+see https://github.com/NetLogo/NetLogo-Headless/pull/12
+
+## For next time (wip-mitosis)
 
 Travis intermittent hang not fixed after all?
 
