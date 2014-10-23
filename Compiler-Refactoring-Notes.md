@@ -2,18 +2,6 @@ Here lie Jason and Robert and Seth's notes about the substantial compiler factor
 
 We are documenting the state of things to build an understanding of the improved compiler and to hopefully bring the refactoring to completion.
 
-## For next time (wip-asm)
-
-see https://github.com/NetLogo/NetLogo-Headless/pull/12
-
-as of Oct 23, one failure (actually multiple tests fail, single apparent cause though) remains
-
-Jason is going to look into it on his own and see if he gets stuck and it really needs all of us.
-
-## For next time (wip-mitosis)
-
-recent commits (since e7672b2) can be squashed into one (or a few) "remove syntax2" commit(s)
-
 ## Goals
 
 The main goal is to reduce the amount of the NetLogo codebase that the Tortoise compiler depends on.
@@ -55,6 +43,20 @@ Here are the specific problems with the old code and how we plan to address them
 ## Next steps
 
 These are very much in order.
+
+### For next time (wip-asm)
+
+(not actually really part of the compiler refactoring, but we're tackling it during the same sessions)
+
+see https://github.com/NetLogo/NetLogo-Headless/pull/12
+
+as of Oct 23, one failure (actually multiple tests fail, single apparent cause though) remains
+
+Jason is going to look into it on his own and see if he gets stuck and it really needs all of us.
+
+### For next time (wip-mitosis)
+
+recent commits (since e7672b2) can be squashed into one (or a few) "remove syntax2" commit(s)
 
 ### More fixups
 
