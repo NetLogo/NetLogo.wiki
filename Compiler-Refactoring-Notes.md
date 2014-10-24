@@ -74,7 +74,6 @@ cut the dependence of `compile.front` on `nvm.prim`. we need to move Backifier o
 cut the dependence of `compile.front` on `nvm` altogether
 
  * some trouble spots:
-  * AgentTypeChecker (hmm I reverted the change that moved AgentTypeChecker into the front end, because various transformations that occur in the middle end don't bother preserving agentClassString (when they swap new nvm.Instructions in for old), so the work done by AgentTypeChecker is getting lost:)
   * nvm.Procedure (use ProcedureDefinition instead?)
  * there may be additional trouble spots that `depend` will uncover
 
