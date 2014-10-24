@@ -58,6 +58,7 @@ Jason is going to look into it on his own and see if he gets stuck and it really
 
 ### More fixups
 
+ * deal with Travis failure caused by `sample-scala-extension`
  * get rid of the `token2` thing? what's it doing?
  * fix the bogus `java.util.NoSuchElementException: next on empty iterator` thing that happens when we run tests
 
