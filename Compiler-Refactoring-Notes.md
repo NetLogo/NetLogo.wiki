@@ -56,14 +56,10 @@ Jason is going to look into it on his own and see if he gets stuck and it really
 
 ### For next time (wip-mitosis)
 
-recent commits (since e7672b2) can be squashed into one (or a few) "remove syntax2" commit(s)
-
 ### More fixups
 
+ * recent commits (since e7672b2) can be squashed into one (or a few) "remove syntax2" commit(s)
  * get rid of the `token2` thing? what's it doing?
- * maybe fix: ugh: `class _let { var let: Let ... `
- * re-enable scalastyle in `nightly.sh` before proceeding?
- * maybe try making Tortoise use `core/prim` before proceeding, just as a sanity check that the front end is still usable by Tortoise before we tear more stuff up
 
 ### Cut dependence on `nvm.prim`
 
@@ -79,7 +75,10 @@ cut the dependence of `compile.front` on `nvm` altogether
 
 ### Finishing touches
 
- * updated the graffle
+ * maybe fix: ugh: `class _let { var let: Let ... `
+ * re-enable scalastyle in `nightly.sh` before proceeding?
+ * try making Tortoise use `core/prim`
+ * update the graffle
  * ugh what about extensions?
 
 ### Token.value
