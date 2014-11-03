@@ -5,7 +5,6 @@ Primary goals:
 In progress:
 
  * Galapagos web API improvements (Bryan)
- * Plotting (Jason)
 
  * Refactoring compiler front end, cutting dependencies on JVM engine (Seth, Jason, and Robert) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
 
@@ -19,6 +18,10 @@ Hopefully eventually:
 * In-browser authoring
 
 Done:
+
+ * October 2014:
+   * Plotting (Jason)
+   * Mouse support (Jason, Bryan)
 
  * September 2014:
     * ClojureScript engine spike (Jordan)
@@ -49,49 +52,49 @@ For even earlier history, see [[Tortoise year 2]] and [[Tortoise year 1]]
 
 ## Applet replacement plan
 
- * agent engine
-   * agentsets
-   * breeds
-   * topologies
-   * links
-   * lists
-   * strings
-   * math, trigonometry, statistics
-   * distances and angles
-   * colors
-   * import-world
-   * export-world
-   * world resizing
-   * file I/O
-   * miscellaneous primitives
- * finish renderer
-  * shapes
-  * labels
-  * links
-  * topologies
-  * perspectives
- * view update subsystem
- * compiler
-   * refactoring so front end stands alone
-   * control structures
-   * recursion
-   * tasks
- * plotting:
-   * engine support
-   * front end
- * interface widgets:
-   * buttons
-   * sliders, switchers, choosers
-   * output area
-   * mouse handling in view
- * other GUI:
-   * speed slider
-   * tick counter
-   * runtime error handling
- * provide “Save as Tortoise” from desktop app?
-  * include info tab
-  * include code
-  * this would probably need to call out to a web-based compilation service since the version of the NetLogo compiler on the headless and tortoise branches has diverged substantially from the one in the Swing version of NetLogo
+ * [ ] agent engine
+   * [x] agentsets
+   * [x] breeds
+   * [x] topologies
+   * [x] links
+   * [x] lists
+   * [x] strings
+   * [ ] math, trigonometry, statistics
+   * [ ] distances and angles
+   * [x] colors
+   * [ ] import-world
+   * [ ] export-world
+   * [ ] world resizing
+   * [ ] file I/O
+   * [ ] miscellaneous primitives
+ * [x] finish renderer
+  * [x] shapes
+  * [x] labels
+  * [x] links
+  * [x] topologies
+  * [ ] perspectives
+ * [x] view update subsystem
+ * [ ] compiler
+   * [ ] refactoring so front end stands alone
+   * [ ] control structures
+   * [x] recursion
+   * [x] tasks
+ * [x] plotting:
+   * [x] engine support
+   * [x] front end
+ * [ ] interface widgets:
+   * [x] buttons
+   * [x] sliders, switchers, choosers
+   * [ ] output area
+   * [x] mouse handling in view
+ * [ ] other GUI:
+   * [x] speed slider
+   * [x] tick counter
+   * [ ] runtime error handling
+ * [x] provide “Save as Tortoise” from desktop app?
+  * [x] include info tab
+  * [x] include code
+  * [x] this would probably need to call out to a web-based compilation service since the version of the NetLogo compiler on the headless and tortoise branches has diverged substantially from the one in the Swing version of NetLogo
 
 ### Out of scope?
 
@@ -104,9 +107,5 @@ For even earlier history, see [[Tortoise year 2]] and [[Tortoise year 1]]
  * 3D worlds
  * 3D view
  * System Dynamics Modeler
- * arrays, tables, matrices
- * GIS
- * GoGo
+ * Extensions: arrays, tables, matrices, GIS, GoGo, network extension, profiler
  * movies
- * network extension
- * profiler
