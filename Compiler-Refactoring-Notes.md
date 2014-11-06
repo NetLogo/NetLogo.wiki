@@ -58,7 +58,6 @@ there is a remaining issue, but Robert's on it (as of Nov 6)
 
  * deal with Travis failure caused by `sample-scala-extension`
  * get rid of the `token2` thing? what's it doing?
- * fix the bogus `java.util.NoSuchElementException: next on empty iterator` thing that happens when we run tests
 
 ### Cut dependence on `nvm.prim`
 
