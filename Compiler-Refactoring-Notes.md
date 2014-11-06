@@ -77,16 +77,18 @@ cut the dependence of `compile.front` on `nvm` altogether
 
 ### Back end prims
 
-a thought: should the back end prims take their args in their constructors?
+since we're holding off until Assembler to instantiate the prim classes,
+we could do this:
 
-since we're holding off until Assembler to instantiate the prim classes, we could do this:
-
+```scala
 package org.nlogo.prim
 
 class _plus(arg0: nvm.Reporter, arg1: nvm.Reporter) {
   def report(context: nvm.Context) =
     arg0.reportDoubleValue + arg1.reportDoubleValue
 }
-which is a lot cleaner than the current grubby args/arg0/arg1/... stuff.
+```
 
-We might want to add def args = Seq(arg0, Arg1) = ... just so we can do things like print out the assembled code. Though I suppose reflection could accomplish the same thing.
+which is a lot cleaner than the current grubby `args`/`arg0`/`arg1`/... stuff.
+
+We might want to add `def args = Seq(arg0, Arg1) = ...` just so we can do things like print out the assembled code. Though I suppose reflection could accomplish the same thing.
