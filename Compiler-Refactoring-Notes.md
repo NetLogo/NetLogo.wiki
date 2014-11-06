@@ -56,7 +56,6 @@ there is a remaining issue, but Robert's on it (as of Nov 6)
 
 ### More fixups
 
- * deal with Travis failure caused by `sample-scala-extension`
  * get rid of the `token2` thing? what's it doing?
 
 ### Cut dependence on `nvm.prim`
