@@ -44,8 +44,6 @@ Here are the specific problems with the old code and how we plan to address them
 
 These are very much in order.
 
-### For next time (wip-mitosis)
-
 ### More fixups
 
  * get rid of the `token2` thing. it's only used in AgentTypeChecker, to produce a particular error message for `set`
