@@ -58,6 +58,7 @@ cut the dependence of `compile.front` on `nvm` altogether
 
 ### Finishing touches
 
+ * get rid of `var token` in `core.Instruction`? as in, must it be a var?
  * maybe fix: ugh: `class _let { var let: Let ... `
  * re-enable scalastyle in `nightly.sh` before proceeding?
  * try making Tortoise use `core/prim`
