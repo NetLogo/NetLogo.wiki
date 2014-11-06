@@ -60,6 +60,11 @@ cut the dependence of `compile.front` on `nvm` altogether
 
  * get rid of `var token` in `core.Instruction`? as in, must it be a var?
  * not sure we should believe Namer's claim about `checkName` needing to be in it
+ * remove back-end only prims from core.prim? (already done?)
+ * make back-end instruction.token a real var, not an old style getter/setter pair?
+ * lost toString methods on diffuse/hill prims?
+ * deal with commented/deleted code?
+ * prohibit `breed [mice]`, require the singular be included too
  * maybe fix: ugh: `class _let { var let: Let ... `
  * re-enable scalastyle in `nightly.sh` before proceeding?
  * try making Tortoise use `core/prim`
@@ -69,3 +74,19 @@ cut the dependence of `compile.front` on `nvm` altogether
 ### Token.value
 
 (optional?) actually do something about the `AnyRef` slot in the Token, or maybe just decide to punt on it. currently we make new tokens in Backifier, so the major problem (that the front end was instantiating `nvm.Instruction` objects during lexing) is already solved. so the `AnyRef` slot is ugly, but it's not a blocker on completing the divorce.
+
+### Back end prims
+
+a thought: should the back end prims take their args in their constructors?
+
+since we're holding off until Assembler to instantiate the prim classes, we could do this:
+
+package org.nlogo.prim
+
+class _plus(arg0: nvm.Reporter, arg1: nvm.Reporter) {
+  def report(context: nvm.Context) =
+    arg0.reportDoubleValue + arg1.reportDoubleValue
+}
+which is a lot cleaner than the current grubby args/arg0/arg1/... stuff.
+
+We might want to add def args = Seq(arg0, Arg1) = ... just so we can do things like print out the assembled code. Though I suppose reflection could accomplish the same thing.
