@@ -44,19 +44,11 @@ Here are the specific problems with the old code and how we plan to address them
 
 These are very much in order.
 
-### For next time (wip-asm)
-
-(not actually really part of the compiler refactoring, but we're tackling it during the same sessions)
-
-see https://github.com/NetLogo/NetLogo-Headless/pull/12
-
-there is a remaining issue, but Robert's on it (as of Nov 6)
-
 ### For next time (wip-mitosis)
 
 ### More fixups
 
- * get rid of the `token2` thing? what's it doing?
+ * get rid of the `token2` thing. it's only used in AgentTypeChecker, to produce a particular error message for `set`
 
 ### Cut dependence on `nvm.prim`
 
