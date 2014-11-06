@@ -44,10 +44,6 @@ Here are the specific problems with the old code and how we plan to address them
 
 These are very much in order.
 
-### More fixups
-
- * get rid of the `token2` thing. it's only used in AgentTypeChecker, to produce a particular error message for `set`
-
 ### Cut dependence on `nvm.prim`
 
 cut the dependence of `compile.front` on `nvm.prim`. we need to move Backifier out of compile.front. (currently Backifier is instantiated in `front.FrontEnd` and then used inside `front.ExpressionParser`. yuck!) in order to do this we may need to split the AST classes like ReporterApp to make immutable "core" classes for use in the front end, same as the prim classes were split. (DETAILS IN OMNIFOCUS)
