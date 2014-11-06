@@ -44,9 +44,23 @@ Here are the specific problems with the old code and how we plan to address them
 
 These are very much in order.
 
+### Split AST classes
+
+into `core.ast` (or `compile.ast` or `compile.front.ast` or something) and `nvm.ast` (or `compile.middle.ast` or something)
+
+the core AST classes will be pure data, with no engine dependencies. just nice clean algebraic data types.
+
+this is analogous to what happened to the prim classes
+
+### Relocate Backifier to `compile.middle`
+
+so that ExpressionParser in particular, and `compile.front` as a whole, will produce only core ASTs
+
+(currently Backifier is instantiated in `front.FrontEnd` and then used inside `front.ExpressionParser`. yuck!)
+
 ### Cut dependence on `nvm.prim`
 
-cut the dependence of `compile.front` on `nvm.prim`. we need to move Backifier out of compile.front. (currently Backifier is instantiated in `front.FrontEnd` and then used inside `front.ExpressionParser`. yuck!) in order to do this we may need to split the AST classes like ReporterApp to make immutable "core" classes for use in the front end, same as the prim classes were split. (DETAILS IN OMNIFOCUS)
+this may be done by the time we've the previous steps? anyway, update `Depend.scala` to check it
 
 ### Cut dependence on `nvm`
 
