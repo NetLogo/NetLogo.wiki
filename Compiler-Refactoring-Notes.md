@@ -50,9 +50,7 @@ These are very much in order.
 
 see https://github.com/NetLogo/NetLogo-Headless/pull/12
 
-as of Oct 23, one failure (actually multiple tests fail, single apparent cause though) remains
-
-Jason is going to look into it on his own and see if he gets stuck and it really needs all of us.
+there is a remaining issue, but Robert's on it (as of Nov 6)
 
 ### For next time (wip-mitosis)
 
