@@ -64,9 +64,12 @@ not clear exactly where this step goes in the ordering. might be OK to leave for
 
 ### Relocate Backifier to `compile.middle`
 
-so that ExpressionParser in particular, and `compile.front` as a whole, will produce only core ASTs
+As of 11/6, we have moved Backifier application out of ExpressionParser and into FrontEnd. 
+The next step is to pull out Backifier (and the new helper class ASTBackifier) and move those into compile.middle
 
-(currently Backifier is instantiated in `front.FrontEnd` and then used inside `front.ExpressionParser`. yuck!)
+This is to allow ExpressionParser in particular, and `compile.front` as a whole, to produce only core ASTs
+
+(currently Backifier is used and instantiated in `front.FrontEnd`)
 
 ### Cut dependence on `nvm.prim`
 
