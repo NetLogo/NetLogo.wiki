@@ -52,6 +52,12 @@ the core AST classes will be pure data, with no engine dependencies. just nice c
 
 this is analogous to what happened to the prim classes
 
+## Make core AST classes immutable
+
+right now they have a highly mutable API
+
+not clear exactly where this step goes in the ordering. might be OK to leave for later if waiting gets us to the divorce point sooner.
+
 ### Relocate Backifier to `compile.middle`
 
 so that ExpressionParser in particular, and `compile.front` as a whole, will produce only core ASTs
