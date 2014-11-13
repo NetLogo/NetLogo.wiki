@@ -65,7 +65,7 @@ as of July 2014
 
 ### Active
 
- * Tortoise and friends (Jason, Frank, Bryan, Seth):
+ * Tortoise and friends (Jason, Robert, Bryan, Seth):
   * [[Tortoise]]
    * [[Tortoise year 3]] (in progress)
   * [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos)
