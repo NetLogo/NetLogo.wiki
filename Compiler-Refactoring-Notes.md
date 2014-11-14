@@ -44,32 +44,19 @@ Here are the specific problems with the old code and how we plan to address them
 
 These are very much in order.
 
-### Split AST classes
+### Relocate Backifier to `compile.middle`
 
-into `core.ast` (or `compile.ast` or `compile.front.ast` or something) and `nvm.ast` (or `compile.middle.ast` or something)
+As of 11/6, we have moved Backifier application out of ExpressionParser and into FrontEnd.  So now ExpressionParser in particular, and `compile.front` as a whole, produces only core ASTs.
 
-the core AST classes will be pure data, with no engine dependencies. just nice clean algebraic data types.
+as of 11/13 we've pulled Backifier out of front end and into the top level of `org.nlogo.compile`. so that's huge because `compile.front` no longer references `nvm`. but the last code we pushed before quitting, hungry and exhausted, doesn't even compile. the main source tree compiles but some of the tests don't. it's fixable, no fundamental difficulties, just a bunch of little issues to straighten out.
 
-this is analogous to what happened to the prim classes
-
-### Make ExpressionParser emit core AST classes
-
-followed by a separate step that backifies core ASTs to back-end ASTs while also backifying the prim instances that appear in the AST nodes
+we're not sure yet whether to actually push Backifier into the middle end like we'd planned, or whether to leave it as something separate that sits between front and middle.
 
 ### Make core AST classes immutable
 
 right now they have a highly mutable API
 
 not clear exactly where this step goes in the ordering. might be OK to leave for later if waiting gets us to the divorce point sooner.
-
-### Relocate Backifier to `compile.middle`
-
-As of 11/6, we have moved Backifier application out of ExpressionParser and into FrontEnd. 
-The next step is to pull out Backifier (and the new helper class ASTBackifier) and move those into compile.middle
-
-This is to allow ExpressionParser in particular, and `compile.front` as a whole, to produce only core ASTs
-
-(currently Backifier is used and instantiated in `front.FrontEnd`)
 
 ### Cut dependence on `nvm.prim`
 
@@ -85,6 +72,9 @@ cut the dependence of `compile.front` on `nvm` altogether
 
 ### Finishing touches
 
+ * get rid of unused stuff in core AST classes?
+ * any cleanup that could happen on FrontEndProcedure?
+     * ProcedureDefinition, ProcedureDeclaration, FrontEndProcedure, Procedure... yuck, can this be improved?
  * get rid of `var token` in `core.Instruction`? as in, must it be a var?
  * not sure we should believe Namer's claim about `checkName` needing to be in it
  * remove back-end only prims from core.prim? (already done?)
