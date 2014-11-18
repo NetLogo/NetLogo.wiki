@@ -63,6 +63,8 @@ it's unclear why `class FrontEndMain extends FrontEndExtras`. the FrontEnd metho
 
 we tried replacing `object FrontEnd` with `class FrontEnd(...)`, but got confused about what the constructor parameters should be. towards the end, we thought we might have seen that the correct signature is `class FrontEnd(literalParserFactory: (api.World, api.ExtensionManager) => api.LiteralParserInterface`, where LiteralParserInterface is a new interface that we should create and make agent.AgentLiteralParser implement. but we ran out of time to actually try it.
 
+see also comment at top of `src/test/parse/TestLiteralParser.scala`
+
 ### Finishing touches
 
  * get rid of unused stuff in core AST classes?
