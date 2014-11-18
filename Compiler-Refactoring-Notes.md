@@ -44,31 +44,24 @@ Here are the specific problems with the old code and how we plan to address them
 
 These are very much in order.
 
-### Relocate Backifier to `compile.middle`
+### Cut final bad dependency
 
-As of 11/6, we have moved Backifier application out of ExpressionParser and into FrontEnd.  So now ExpressionParser in particular, and `compile.front` as a whole, produces only core ASTs.
+in 185717bde988f58957e47dabe111b20c0a2a3ca6 we merged `org.nlogo.compile.front` into the existing `org.nlogo.parse` and solved almost all of the dependency problems
 
-as of 11/13 we've pulled Backifier out of front end and into the top level of `org.nlogo.compile`. so that's huge because `compile.front` no longer references `nvm`. but the last code we pushed before quitting, hungry and exhausted, doesn't even compile. the main source tree compiles but some of the tests don't. it's fixable, no fundamental difficulties, just a bunch of little issues to straighten out.
+only one remains, and it seems like it ought to be small, but resolving it was tricky and we didn't quite get there.
 
-we're not sure yet whether to actually push Backifier into the middle end like we'd planned, or whether to leave it as something separate that sits between front and middle.
+```
+check [parse] dependentOnlyOn [parse+]
+  Unexpected dependencies found:
+  org.nlogo.parse.FrontEnd$
+    -> org.nlogo.agent.LiteralAgentParser
+```
 
-### Make core AST classes immutable
+in trying to fix it we got into deep waters where FrontEnd and FrontEndExtras are tangled with each other in a confusing way.
 
-right now they have a highly mutable API
+it's unclear why `class FrontEndMain extends FrontEndExtras`. the FrontEnd methods that handle compilation of code seem disjoint from the FrontEndExtras methods that do things like `readFromString`. (maybe the FrontEndExtras methods should be on Compiler, rather than on FrontEnd?)
 
-not clear exactly where this step goes in the ordering. might be OK to leave for later if waiting gets us to the divorce point sooner.
-
-### Cut dependence on `nvm.prim`
-
-this may be done by the time we've the previous steps? anyway, update `Depend.scala` to check it
-
-### Cut dependence on `nvm`
-
-cut the dependence of `compile.front` on `nvm` altogether
-
- * some trouble spots:
-  * nvm.Procedure (use ProcedureDefinition instead?)
- * there may be additional trouble spots that `depend` will uncover
+we tried replacing `object FrontEnd` with `class FrontEnd(...)`, but got confused about what the constructor parameters should be. towards the end, we thought we might have seen that the correct signature is `class FrontEnd(literalParserFactory: (api.World, api.ExtensionManager) => api.LiteralParserInterface`, where LiteralParserInterface is a new interface that we should create and make agent.AgentLiteralParser implement. but we ran out of time to actually try it.
 
 ### Finishing touches
 
@@ -87,6 +80,8 @@ cut the dependence of `compile.front` on `nvm` altogether
  * try making Tortoise use `core/prim`
  * update the graffle
  * ugh what about extensions?
+ * make core AST classes immutable?
+     * right now they have a highly mutable API. it's not a dependency problem, but yuck.
 
 ### Token.value
 
