@@ -12,7 +12,7 @@ Tortoise development has advanced considerably throughout 2014, but we don't yet
 
 This two links, though, should be fairly up to date:
 
-* http://li425-91.members.linode.com:9000/create-standalone, where you can create a standalone version of any model (assuming the primitives used are supported).
+* http://li425-91.members.linode.com:9000/create-standalone, where you can create a standalone version of your own model (assuming the primitives used are supported), or run many of the models in NetLogo's Models Library
 * general UI: http://li425-91.members.linode.com:9000/local
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
