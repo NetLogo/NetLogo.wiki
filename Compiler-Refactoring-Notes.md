@@ -8,7 +8,7 @@ The main goal is to reduce the amount of the NetLogo codebase that the Tortoise 
 
 Tortoise should only depend on a subset of NetLogo which is clean, self-contained, and maintainable.
 
-In particular, the only packages Tortoise ought to need are `compile.front`, `lex`, `parse`, and `api`.
+In particular, the only packages Tortoise ought to need are `parse` (formerly known as `compile.front`) and its compile-time and runtime dependencies (`core`, `api`, `lex`, and a few others).
 
 Currently, in practice those packages depend on a ton of other stuff including engine packages like `agent` and `nvm`.
 
@@ -20,7 +20,7 @@ The primary goal is to facilitate Tortoise development, but the cleaner architec
 
 ![new arch](http://cl.ly/image/2U0A3D0b2b2q/Screen%20Shot%202014-08-19%20at%205.56.03%20PM.png)
 
-These diagrams are a bit out of date because they don't include the `core` package, which sits below the `api` package. See `dist/depend.graffle` in the NetLogo-headless repo for an up to date diagram. The eventual goal is that Tortoise will depend only on `core`, not `api`.
+These diagrams are a bit out of date because they don't include the `core` package, which sits below the `api` package. See `dist/depend.graffle` in the NetLogo-Headless repo for an up to date diagram. The eventual goal is that Tortoise will depend only on `core`, not `api`.
 
 Note that we aren't only aiming to avoid compile-time dependencies. We don't want to depend on engine stuff at runtime, either. (Probably this new structure should be cemented by putting the code Tortoise uses in a separate JAR, and have Tortoise only depend on that JAR. Then the unwanted classes won't even be there at runtime so it will impossible for an accidental runtime dependency on them to slip by.)
 
@@ -42,54 +42,30 @@ Here are the specific problems with the old code and how we plan to address them
 
 ## Next steps
 
-These are very much in order.
+We're almost done:
 
-### Cut final bad dependency
+ * update the graffle excerpts at the top of this page
+ * build a new artifact containing everything, and make it work with Tortoise
+ * build a separate artifact containing only the parser, and make it work with Tortoise
+ * re-enable scalastyle in `nightly.sh`
+ * merge it onto master
 
-in 185717bde988f58957e47dabe111b20c0a2a3ca6 we merged `org.nlogo.compile.front` into the existing `org.nlogo.parse` and solved almost all of the dependency problems
-
-only one remains, and it seems like it ought to be small, but resolving it was tricky and we didn't quite get there.
-
-```
-check [parse] dependentOnlyOn [parse+]
-  Unexpected dependencies found:
-  org.nlogo.parse.FrontEnd$
-    -> org.nlogo.agent.LiteralAgentParser
-```
-
-in trying to fix it we got into deep waters where FrontEnd and FrontEndExtras are tangled with each other in a confusing way.
-
-it's unclear why `class FrontEndMain extends FrontEndExtras`. the FrontEnd methods that handle compilation of code seem disjoint from the FrontEndExtras methods that do things like `readFromString`. (maybe the FrontEndExtras methods should be on Compiler, rather than on FrontEnd?)
-
-we tried replacing `object FrontEnd` with `class FrontEnd(...)`, but got confused about what the constructor parameters should be. towards the end, we thought we might have seen that the correct signature is `class FrontEnd(literalParserFactory: (api.World, api.ExtensionManager) => api.LiteralParserInterface`, where LiteralParserInterface is a new interface that we should create and make agent.AgentLiteralParser implement. but we ran out of time to actually try it.
-
-see also comment at top of `src/test/parse/TestLiteralParser.scala`
-
-### Finishing touches
+### Random leftover notes about cleanups
 
  * get rid of unused stuff in core AST classes?
  * any cleanup that could happen on FrontEndProcedure?
      * ProcedureDefinition, ProcedureDeclaration, FrontEndProcedure, Procedure... yuck, can this be improved?
  * get rid of `var token` in `core.Instruction`? as in, must it be a var?
- * not sure we should believe Namer's claim about `checkName` needing to be in it
  * remove back-end only prims from core.prim? (already done?)
  * make back-end instruction.token a real var, not an old style getter/setter pair?
  * lost toString methods on diffuse/hill prims?
- * deal with commented/deleted code?
  * prohibit `breed [mice]`, require the singular be included too
  * maybe fix: ugh: `class _let { var let: Let ... `
- * re-enable scalastyle in `nightly.sh` before proceeding?
- * try making Tortoise use `core/prim`
- * update the graffle
- * ugh what about extensions?
  * make core AST classes immutable?
      * right now they have a highly mutable API. it's not a dependency problem, but yuck.
+ * Token.value: actually do something about the `AnyRef` slot in the Token, or maybe just decide to punt on it. currently we make new tokens in Backifier, so the major problem (that the front end was instantiating `nvm.Instruction` objects during lexing) is already solved. so the `AnyRef` slot is ugly, but it's not a blocker on completing the divorce. maybe we should have `class Token[T](..., val value: T); class api.ParsedToken extends Token[core.Instruction]; class nvm.CompiledToken extends Token[nvm.Instruction]` type of thing.
 
-### Token.value
-
-(optional?) actually do something about the `AnyRef` slot in the Token, or maybe just decide to punt on it. currently we make new tokens in Backifier, so the major problem (that the front end was instantiating `nvm.Instruction` objects during lexing) is already solved. so the `AnyRef` slot is ugly, but it's not a blocker on completing the divorce.
-
-### Back end prims
+#### Back end prim arg refactoring
 
 since we're holding off until Assembler to instantiate the prim classes,
 we could do this:
@@ -106,3 +82,4 @@ class _plus(arg0: nvm.Reporter, arg1: nvm.Reporter) {
 which is a lot cleaner than the current grubby `args`/`arg0`/`arg1`/... stuff.
 
 We might want to add `def args = Seq(arg0, Arg1) = ...` just so we can do things like print out the assembled code. Though I suppose reflection could accomplish the same thing.
+
