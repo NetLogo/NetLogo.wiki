@@ -10,7 +10,7 @@ The primary goal is to facilitate Tortoise development, but the cleaner architec
 
 ![old arch](http://cl.ly/image/2B0B3d0O2339/Screen%20Shot%202014-08-19%20at%205.56.13%20PM.png)
 
-![new arch](http://cl.ly/image/2U0A3D0b2b2q/Screen%20Shot%202014-08-19%20at%205.56.03%20PM.png)
+![new arch](http://cl.ly/image/1e233B0H3L0t/687474703a2f2f636c2e6c792f696d6167652f3255304133443062326232712f53637265656e25323053686f74253230323031342d30382d31392532306174253230352e35362e3033253230504d2e706e67.png)
 
 ## Code changes
 
@@ -68,4 +68,3 @@ class _plus(arg0: nvm.Reporter, arg1: nvm.Reporter) {
 which is a lot cleaner than the current grubby `args`/`arg0`/`arg1`/... stuff.
 
 We might want to add `def args = Seq(arg0, Arg1) = ...` just so we can do things like print out the assembled code. Though I suppose reflection could accomplish the same thing.
-
