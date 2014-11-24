@@ -34,13 +34,11 @@ These were the major problems with the old code and how we addressed them.
 
 We're almost done:
 
- * update the graffle excerpts at the top of this page
  * build a new artifact containing everything, and make it work with Tortoise
  * build a separate artifact containing only the parser, and make it work with Tortoise
- * re-enable scalastyle in `nightly.sh`
  * merge it onto master
 
-### Random leftover notes about cleanups
+## Possible future cleanups
 
  * get rid of unused stuff in core AST classes?
  * any cleanup that could happen on FrontEndProcedure?
