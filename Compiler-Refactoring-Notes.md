@@ -1,18 +1,10 @@
-Here lie Jason and Robert and Seth's notes about the substantial compiler factoring Seth began in 2013, which lives on the branch `wip-mitosis-mark-two` in the NetLogo-headless repository.
-
-We are documenting the state of things to build an understanding of the improved compiler and to hopefully bring the refactoring to completion.
+Here are Jason and Robert and Seth's notes about the substantial compiler factoring Seth began in 2013 and which continues to this day. It lives on the branch `wip-mitosis-mark-two` in the NetLogo-Headless repository.
 
 ## Goals
 
-The main goal is to reduce the amount of the NetLogo codebase that the Tortoise compiler depends on.
+We want Tortoise to depend only on a subset of NetLogo which is clean, self-contained, and maintainable.
 
-Tortoise should only depend on a subset of NetLogo which is clean, self-contained, and maintainable.
-
-In particular, the only packages Tortoise ought to need are `parse` (formerly known as `compile.front`) and its compile-time and runtime dependencies (`core`, `api`, `lex`, and a few others).
-
-Currently, in practice those packages depend on a ton of other stuff including engine packages like `agent` and `nvm`.
-
-Let's fix it.
+That subset should contain only the NetLogo parser and lexer (and some API packages). It should not include any of the JVM NetLogo engine.
 
 The primary goal is to facilitate Tortoise development, but the cleaner architecture will also benefit any further development that is done on headless NetLogo.
 
@@ -20,13 +12,9 @@ The primary goal is to facilitate Tortoise development, but the cleaner architec
 
 ![new arch](http://cl.ly/image/2U0A3D0b2b2q/Screen%20Shot%202014-08-19%20at%205.56.03%20PM.png)
 
-These diagrams are a bit out of date because they don't include the `core` package, which sits below the `api` package. See `dist/depend.graffle` in the NetLogo-Headless repo for an up to date diagram. The eventual goal is that Tortoise will depend only on `core`, not `api`.
-
-Note that we aren't only aiming to avoid compile-time dependencies. We don't want to depend on engine stuff at runtime, either. (Probably this new structure should be cemented by putting the code Tortoise uses in a separate JAR, and have Tortoise only depend on that JAR. Then the unwanted classes won't even be there at runtime so it will impossible for an accidental runtime dependency on them to slip by.)
-
 ## Code changes
 
-Here are the specific problems with the old code and how we plan to address them.
+These were the major problems with the old code and how we addressed them.
 
  * _Problem:_ Classes representing primitives mingle compiler concerns with engine concerns.
  * _Solution:_ Split each primitive into two separate classes. Each class in the new `core/prim` package is an immutable plain case class and contains only the information the front end needs. The remaining information (and mutable gunk) stays in `prim`. The "core" prim classes extend `core.Instruction` (either `core.Commmand` or `core.Reporter`), which have been split off from the classes of the same name in the `nvm` package. A class called `Backifier` translates from core prims to full prims.
@@ -35,10 +23,7 @@ Here are the specific problems with the old code and how we plan to address them
  * _Solution:_ During lexing, instantiate `core.Instruction` objects, not `nvm.Instruction` objects. Later, make all new tokens in Backifier, swapping `nvm.Instruction` objects into the value slot.
 
  * _Problem:_ `let` was handled in a strange way. `LetScoper` determined the scope of let variables before the code had even been parsed; it didn't have an AST to work with so it had to count brackets itself and remember the extent of a variable by token numbers (e.g. "this let is in scope from token 7 through 25").
- * _Solution:_ This was tricky to fix. See below.
-
- * _Problem_: AgentTypeChecker/Optimizer trouble, in the context of `syntax2` elimination.
- * _Solution_: Change MiddleEnd so AgentTypeChecker runs before Optimizer and not after. Normally in compilers you check correctness first and then do correctness-preserving optimizations later. So it feels right for that reason. It's true that reordering phases is always a bit dangerous, but the two phases we are reordering are already adjacent. And furthermore, all AgentTypeChecker does is mutate `agentClassString`. So it's not surprising that we had a problem with that field. But it also suggests that if we just fix Optimizer's agentClassString handling, we shouldn't have any other issues, because AgentTypeChecker doesn't side-effect anything else.
+ * _Solution:_ This was tricky to fix; some reordering of phases is needed.
 
 ## Next steps
 
@@ -61,7 +46,7 @@ We're almost done:
  * lost toString methods on diffuse/hill prims?
  * prohibit `breed [mice]`, require the singular be included too
  * maybe fix: ugh: `class _let { var let: Let ... `
- * could/should Tortoise depend only on `core` not `api`? surely this could be accomplished by moving some stuff down from `api` to `core`. would this be desirable?
+ * Tortoise should actually depend only on `core`, not `api`. code should be pushed down from `api` to `core` as needed to make this happen. (by definition, this is the purpose of the the `core` vs `api` split.)
  * make core AST classes immutable?
      * right now they have a highly mutable API. it's not a dependency problem, but yuck.
  * Token.value: actually do something about the `AnyRef` slot in the Token, or maybe just decide to punt on it. currently we make new tokens in Backifier, so the major problem (that the front end was instantiating `nvm.Instruction` objects during lexing) is already solved. so the `AnyRef` slot is ugly, but it's not a blocker on completing the divorce. maybe we should have `class Token[T](..., val value: T); class api.ParsedToken extends Token[core.Instruction]; class nvm.CompiledToken extends Token[nvm.Instruction]` type of thing.
