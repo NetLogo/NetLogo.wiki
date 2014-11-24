@@ -1,4 +1,4 @@
-Here are Jason and Robert and Seth's notes about the substantial compiler factoring Seth began in 2013 and which continues to this day. It lives on the branch `wip-mitosis-mark-two` in the NetLogo-Headless repository.
+Here are Jason and Robert and Seth's notes about the great compiler factoring Seth began in 2013 and which continues to this day. It lives on the branch `wip-mitosis-mark-two` in the NetLogo-Headless repository.
 
 ## Goals
 
