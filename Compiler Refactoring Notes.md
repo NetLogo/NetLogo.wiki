@@ -36,7 +36,8 @@ We're almost done:
 
  * build a new artifact containing everything, and make it work with Tortoise
  * build a separate artifact containing only the parser, and make it work with Tortoise
- * merge it onto master
+ * rebase the branch into some semblance of cleanliness, historically
+ * merge the branch onto master
 
 ## Possible future cleanups
 
