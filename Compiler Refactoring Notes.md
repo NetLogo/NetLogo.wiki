@@ -30,6 +30,9 @@ These were the major problems with the old code and how we addressed them.
  * _Problem:_ Classes representing abstract syntax trees mingled parsing concerns with engine concerns.
  * _Solution:_ Have separate `core.AstNode` and `compile.AstNode` classes, similar to how we split the prim classes.
 
+ * _Problem:_ Lots of dependencies of `parse` package on `api` package.
+ * _Solution:_ Where appropriate, move stuff from `api` to `core`. In other cases, introduce new interfaces or split existing interfaces in two.
+
 ## Next steps
 
 We're almost done:
