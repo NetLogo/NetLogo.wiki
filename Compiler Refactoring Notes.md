@@ -12,11 +12,9 @@ The primary goal is to facilitate Tortoise development, but the cleaner architec
 
 ![old arch](http://cl.ly/image/2B0B3d0O2339/Screen%20Shot%202014-08-19%20at%205.56.13%20PM.png)
 
-### New architecture
+### New architecture (proposed)
 
 ![new arch](http://cl.ly/image/1m1C2I0E3100/Screen%20Shot%202014-12-04%20at%208.35.27%20PM.png)
-
-(The real new package structure is a little different, but only a little. See `dist/depend.graffle` on the branch.)
 
 ## Code changes
 
