@@ -8,7 +8,11 @@ That subset should contain only the NetLogo parser and lexer (and some API packa
 
 The primary goal is to facilitate Tortoise development, but the cleaner architecture will also benefit any further development that is done on headless NetLogo.
 
+### Old architecture
+
 ![old arch](http://cl.ly/image/2B0B3d0O2339/Screen%20Shot%202014-08-19%20at%205.56.13%20PM.png)
+
+### New architecture
 
 ![new arch](http://cl.ly/image/1m1C2I0E3100/Screen%20Shot%202014-12-04%20at%208.35.27%20PM.png)
 
