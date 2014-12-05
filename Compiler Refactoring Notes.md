@@ -10,7 +10,7 @@ The primary goal is to facilitate Tortoise development, but the cleaner architec
 
 ![old arch](http://cl.ly/image/2B0B3d0O2339/Screen%20Shot%202014-08-19%20at%205.56.13%20PM.png)
 
-![new arch](http://cl.ly/image/1e233B0H3L0t/687474703a2f2f636c2e6c792f696d6167652f3255304133443062326232712f53637265656e25323053686f74253230323031342d30382d31392532306174253230352e35362e3033253230504d2e706e67.png)
+![new arch](http://cl.ly/image/1m1C2I0E3100/Screen%20Shot%202014-12-04%20at%208.35.27%20PM.png)
 
 (The real new package structure is a little different, but only a little. See `dist/depend.graffle` on the branch.)
 
