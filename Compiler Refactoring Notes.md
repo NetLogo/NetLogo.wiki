@@ -37,6 +37,7 @@ These were the major problems with the old code and how we addressed them.
 
 We're almost done:
 
+ * merge Robert's branch onto `wip-mitosis-mark-two`
  * build a new artifact containing everything, and make it work with Tortoise
  * build a separate artifact containing only the parser, and make it work with Tortoise
  * rebase the branch into some semblance of cleanliness, historically
@@ -75,12 +76,3 @@ class _plus(arg0: nvm.Reporter, arg1: nvm.Reporter) {
 which is a lot cleaner than the current grubby `args`/`arg0`/`arg1`/... stuff.
 
 We might want to add `def args = Seq(arg0, Arg1) = ...` just so we can do things like print out the assembled code. Though I suppose reflection could accomplish the same thing.
-
-
-## Problems moving things from API to Core
-Moving classes from `api` to `core` got complicated real fast (especially with `LogoList` and `CompilerException`) because a number of extensions expect those classes to be part of the `api` package. Moving these classes wholesale means breaking source code compatibility for extensions between JVM NetLogo and NetLogo-Headless. (Work in progress is on [this branch](https://github.com/NetLogo/NetLogo-Headless/tree/wip-mitosis-remove-parse-api-deps)
-
-Options:
-* Do it anyway
-* See if we can cleverly extract minimal interfaces to `core` while leaving the classes themselves within `api`
-* Move it and backport the changes to JVM NetLogo (6.x, presumably)
