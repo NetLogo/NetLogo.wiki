@@ -54,7 +54,6 @@ We're almost done:
  * lost toString methods on diffuse/hill prims?
  * prohibit `breed [mice]`, require the singular be included too
  * maybe fix: ugh: `class _let { var let: Let ... `
- * Tortoise should actually depend only on `core`, not `api`. code should be pushed down from `api` to `core` as needed to make this happen. (by definition, this is the purpose of the the `core` vs `api` split.)
  * make core AST classes immutable?
      * right now they have a highly mutable API. it's not a dependency problem, but yuck.
  * Token.value: actually do something about the `AnyRef` slot in the Token, or maybe just decide to punt on it. currently we make new tokens in Backifier, so the major problem (that the front end was instantiating `nvm.Instruction` objects during lexing) is already solved. so the `AnyRef` slot is ugly, but it's not a blocker on completing the divorce. maybe we should have `class Token[T](..., val value: T); class api.ParsedToken extends Token[core.Instruction]; class nvm.CompiledToken extends Token[nvm.Instruction]` type of thing.
