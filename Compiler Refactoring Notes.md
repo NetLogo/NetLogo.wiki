@@ -25,7 +25,7 @@ These were the major problems with the old code and how we addressed them.
  * _Solution:_ During lexing, instantiate `core.Instruction` objects, not `nvm.Instruction` objects. Later, make all new tokens in Backifier, swapping `nvm.Instruction` objects into the value slot.
 
  * _Problem:_ `let` was handled in a strange way. `LetScoper` determined the scope of let variables before the code had even been parsed; it didn't have an AST to work with so it had to count brackets itself and remember the extent of a variable by token numbers (e.g. "this let is in scope from token 7 through 25").
- * _Solution:_ This was tricky to fix; some reordering of phases is needed.
+ * _Solution:_ This was tricky to fix; some reordering of phases was needed.
 
  * _Problem:_ Classes representing abstract syntax trees mingled parsing concerns with engine concerns.
  * _Solution:_ Have separate `core.AstNode` and `compile.AstNode` classes, similar to how we split the prim classes.
