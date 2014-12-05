@@ -14,7 +14,7 @@ The primary goal is to facilitate Tortoise development, but the cleaner architec
 
 ### New architecture (proposed)
 
-![new arch](http://cl.ly/image/1m1C2I0E3100/Screen%20Shot%202014-12-04%20at%208.35.27%20PM.png)
+![new arch](http://cl.ly/image/2M1L0W0L2d40/Screen%20Shot%202014-12-04%20at%208.49.14%20PM.png)
 
 ## Code changes
 
