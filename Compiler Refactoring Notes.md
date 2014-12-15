@@ -59,6 +59,7 @@ We're almost done:
  * make core AST classes immutable?
      * right now they have a highly mutable API. it's not a dependency problem, but yuck.
  * Token.value: actually do something about the `AnyRef` slot in the Token, or maybe just decide to punt on it. currently we make new tokens in Backifier, so the major problem (that the front end was instantiating `nvm.Instruction` objects during lexing) is already solved. so the `AnyRef` slot is ugly, but it's not a blocker on completing the divorce. maybe we should have `class Token[T](..., val value: T); class api.ParsedToken extends Token[core.Instruction]; class nvm.CompiledToken extends Token[nvm.Instruction]` type of thing.
+  * See if `_task` can be removed in favor of `_reportertask` and `_commandtask`
 
 #### Back end prim arg refactoring
 
