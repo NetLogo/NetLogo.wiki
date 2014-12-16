@@ -23,6 +23,17 @@ external-module:setup
 ```
 
 Note that this just used verbose module names for clarity. Really code will likely use terse abbreviations, so don't let the long names scare you.
+
+Proposed Semantics
+---
+Using the `module` keyword introduces a newly named " identifier scope". All code contained inside the module definition should be written as though it were an ".nls" file included in some nlogo model. Correspondingly, ".nls" files may be used as modules without any need for code changes.
+
+The rules for module naming are as follows:
+* No module name may conflict with the name of an extension, breed, procedure, primitive, or any other module.
+* Module names follow the same rules as other NetLogo identifiers, but must not contain `:`.
+
+All identifiers defined within a module (breeds, procedures, extensions, and submodules) will be available at Top-Level prefixed by the module name. If top-level references a value not provided in the module, this will be treated as we typically treat undefined values: a compiler error will be issued saying that "Nothing named <name> has been defined".
+
 Interaction with LevelSpace
 ---
 
