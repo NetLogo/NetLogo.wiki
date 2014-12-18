@@ -32,9 +32,13 @@ The rules for module naming are as follows:
 * No module name may conflict with the name of an extension, breed, procedure, primitive, or any other module.
 * Module names follow the same rules as other NetLogo identifiers, but must not contain `:`.
 
-All identifiers defined within a module (breeds, procedures, extensions, and submodules) will be available at Top-Level prefixed by the module name. If top-level references a value not provided in the module, this will be treated as we typically treat undefined values: a compiler error will be issued saying that "Nothing named `<name>` has been defined".
+All identifiers defined within a module (globals, breeds, procedures, extensions, and submodules) will be available at Top-Level prefixed by the module name. If top-level references a value not provided in the module, this will be treated as we typically treat undefined values: a compiler error will be issued saying that "Nothing named `<name>` has been defined".
 
-Within the module, top-level values (procedures, breeds, extensions, modules) will not be available. Attempting to use the name of any of these values within the module will result in an error within the module "Nothing named `<name>` has been defined". Values from top-level may be passed as arguments to procedures within the module and returned by procedures from the module.
+Within the module, top-level values (globals, procedures, breeds, extensions, modules) will not be available. Attempting to use the name of any of these values within the module will result in an error within the module "Nothing named `<name>` has been defined". Values from top-level may be passed as arguments to procedures within the module and returned by procedures from the module.
+
+If the top-level uses links, the module must use the same type of links. If the top-level does not use links, the first module in order of inclusion makes the decision about whether links are created as directed or undirected. Any other modules using the incorrect type of links will raise the same errors at runtime that would have been raised had that link type been declared/used at top-level.
+
+`startup` procedures (if present) will be run sequentially in order of inclusion and followed by the top-level `startup` procedure (if present). 
 
 Interaction with LevelSpace
 ---
