@@ -40,7 +40,7 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 ## Community extensions
 
-### OSC
+### NetLogo-FEBio
 
 _by Matt Biggs
 
