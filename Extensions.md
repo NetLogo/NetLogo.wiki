@@ -42,6 +42,16 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 ### OSC
 
+_by Matt Biggs
+
+An example code-base for integrating NetLogo with FEBio (a software package for finite element analysis).
+
+ * [info](https://github.com/mbi2gs/netlogo-febio/wiki)
+ * [download](https://github.com/mbi2gs/netlogo-febio/archive/master.zip)
+
+
+### OSC
+
 _by Rodrigo F. Cadiz & Marco Colasso, Byron Christodoulou_
 
 Provides primitives to send data from NetLogo models via OSC (Open Sound Control) to third party applications.
