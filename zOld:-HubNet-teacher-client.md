@@ -1,3 +1,5 @@
+Consider this page incredibly obsolete.  Its foundation is atop the supposed "needs" for a grant from 2012.  Hardly work—if any at all—was ever done on this, and it's not at all apparent why any work should continue on this project.  Instead, this has since been swept aside for a more general proposal to entirely redesign HubNet to be restrictive in the ideas it allows users to put in place.  Perhaps some of the motivations behind this "teacher client" should be taken into consideration when the HubNet redesign occurs.
+
 This page describes the design of the HubNet Teacher Client (or HubNet Server View) and the tasks required. 
 
 ## Development status
