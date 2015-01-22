@@ -1,3 +1,5 @@
+Neither this page nor the related branch has really been touched since 2013.  As a result, consider this page to be generally obsolete.
+
 The `core` branch in Git contains a reduced version of NetLogo from which many features have been removed.
 
 The `headless` and `minimal` branches have even more stuff removed.
