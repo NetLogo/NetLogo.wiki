@@ -1,3 +1,5 @@
+If ever there was a page that was old and obsolete and could hardly been seen as relevant in the modern day, this is it.
+
 == 4.2-pluggable-widgets ==
 
 This branch is really just a quick and dirty hack. I hacked extensions to allow for adding widgets, tabs, and extra menu items. Those changes are reflected in this file: https://trac.assembla.com/nlogo/browser/branches/4.2-pluggable-widgets/src/org/nlogo/api/ExtensionManager.java
