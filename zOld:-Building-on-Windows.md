@@ -1,3 +1,9 @@
+## A Note from Jason
+
+Since there was approximately 0 discussion about building on Windows in 2014, and very little discussion about it overall since I started here in 2012, I'm declaring this page obsolete.  No one maintains the Windows build or this page, and hardly anyone **ever** inquires.
+
+I tried doing NetLogo work on Windows for about a year, and it was just too much of a hassle (for many reasons that I won't get into here), so I abandoned it.  If you feel that you would like to do NetLogo development work on Windows, I encourage you to abandon that idea, as well, and simply try it on a Unix-based system (e.g. Linux, Mac OS).  Even a Linux virtual machine would serve you better (in my opinion) than would battling with Windows development tools.
+
 (this is a supplement to the [[Building]] page)
 
 ### _Since no one on the core NetLogo development team uses Windows for their development work, we make no guarantees that the functionality actually works at any given time._  It did work for at least some portion of 2012, but, as of February 18th, 2014, it does not.  Issues are usually easily fixed (mild scripting changes, `cygpath` usages), and pull requests that keep it operational are certainly welcome.
