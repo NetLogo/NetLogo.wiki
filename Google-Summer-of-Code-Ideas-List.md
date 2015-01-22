@@ -84,24 +84,6 @@ More information on Tortoise (development status, architecture, source code, bui
 
 For all projects, the main mentor will be [Jason](https://github.com/TheBizzle), with support by [Frank](https://github.com/frankduncan/) and [Bryan](https://github.com/qiemem/).
 
-## Tortoise: plotting
-
-**Brief explanation**:
-
-Bringing the NetLogo modeling environment to the browser means supporting NetLogo's variety of different types of graphs/plots in the browser.  Where one might think that it's as simple as dropping in an existing plotting library, NetLogo updates its plots in realtime and gives models a high degree of control over how plots are changed.  Doing this efficiently and effectively is currently a challenge—if not impossible—with most popular plotting libraries, so we need to find ones that work, integrate them, and maybe fork and enhance them along the way.
-
-**Expected results**:
-
-A collection of one or more pluggable, browser-based plotting solutions for Tortoise.
-
-**Knowledge prerequisite**:
-
-  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
-
-**Skill level**:
-
-Medium 
-
 ## Tortoise: drawing layer
 
 **Brief explanation**:
@@ -146,25 +128,6 @@ A faster Tortoise engine.
 
 Medium-High
 
-## Tortoise: implementing the NetLogo language primitives
-
-**Brief explanation**:
-
-The NetLogo language has [a boatload of built-in language primitives](http://ccl.northwestern.edu/netlogo/docs/dictionary.html).  We want to get (nearly) all of them implemented in Tortoise within the coming months.
-
-**Expected results**:
-
-Increased support for NetLogo functionality in the JavaScript engine; simple changes to the Scala-based NetLogo-to-JavaScript compiler, morphing NetLogo code to calls into the JavaScript engine.
-
-**Knowledge prerequisite**:
-
-  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
-  * Java or Scala
-
-**Skill level**:
-
-Easy-Medium
-
 ## NetLogo: better IDE
 
 **Brief explanation**:
@@ -193,7 +156,7 @@ Currently, Tortoise doesn't have much support for people to **create** models.  
 
 **Expected results**:
 
-Some browser-based authoring tools for Tortoise (e.g. WYSIWYG interface editor, "Code" tab (with text editor and syntax highlighting), IDE tools).
+Some browser-based authoring tools for Tortoise (e.g. WYSIWYG interface editor, IDE tools).
 
 **Knowledge prerequisite**:
 
@@ -224,27 +187,6 @@ An overhauled, fresh, new, browser-based user interface for Tortoise.
 **Skill level**:
 
 Medium-High
-
-## Tortoise: ScalaJS compiler
-
-**Brief explanation**:
-
-Currently, the Tortoise compiler runs remotely on a server and compiles clients' code for them upon request.  This is hard to scale and pretty undesirable.  Leveraging [ScalaJS](http://lampwww.epfl.ch/~doeraene/presentations/scala-js-scaladays2013/#/), we would like to convert our Scala-based compiler to a ScalaJS-based compiler so that it can run in the client's browser.
-
-One of the team members has already spent a fair amount of time on working with ScalaJS, so you won't be entirely stumbling around in the dark and trying to figure out how to make the thing work.
-
-**Expected results**:
-
-A NetLogo-to-JavaScript compiler, written in ScalaJS, that runs entirely in the browser.
-
-**Knowledge prerequisite**:
-
-  * Scala
-  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
-
-**Skill level**:
-
-Hard
 
 # Questions?
 
