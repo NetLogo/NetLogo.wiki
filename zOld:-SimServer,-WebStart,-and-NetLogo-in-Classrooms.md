@@ -1,3 +1,5 @@
+(Generally, consider this page obsolete, as it is a reference to work that I (Jason) did years ago on a system that is really no longer maintained and just kind of keeps running on its own.  Should I ever die and something needs to happen with it, you will need all the king's horses and all the king's men to put that broken garbage together again.  Godspeed.)
+
 The original draft of this page can be found [here](https://groups.google.com/forum/#!topic/netlogo-devel/SjOiprWIz3c).
 
 For [ModelSim](http://ccl.northwestern.edu/modelsim/), many technical problems were faced by researchers, so we, the Devel folks, had to come up with some solutions for them.  This page surveys those problems and how they were solved.
