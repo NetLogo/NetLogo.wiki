@@ -1,3 +1,17 @@
+## A Note from Jason
+
+I find this page crazy and can't be bothered to read the entire ginormous thing.  Let me just give you a two-minute explanation of how to build with IntelliJ, since I use it pretty much everyday, and it's really not that complicated.
+
+First, [download IntelliJ](https://www.jetbrains.com/idea/download/).  Community Edition is free and plentifully-featured.  However, if you're a member of the NetLogo development team, you can contact me (Jason) for a license for Ultimate Edition.  JetBrains provides us with free licenses for Ultimate Edition, because _we're_ an open source project and _they're_ totally awesome.
+
+Once you have it downloaded, you need to set it up.  This involves pointing IntelliJ at your Scala version and your local JDK, but that's not too tough, and I won't cover that with you here; you can find tutorials on this stuff all over the place if you search for it.
+
+After that, any recent version of IntelliJ really ought to work fine for you with Scala.  I don't know what all the troubleshooting garbage below is, but I don't recall ever seeing any of that stuff with IntelliJ.  IntelliJ works pretty well for me.  It's not unusual for it to complain and syntax highlight working code in NetLogo as being broken, but I can get over that.  Some people can't.  Whatever.
+
+If you have IntelliJ 14+, you should just be able to open SBT projects (e.g. NetLogo, Headless, Tortoise, Galapagos) in IntelliJ.  In older versions of IntelliJ, I suggest checking out the [sbt-idea plugin](https://github.com/mpeltonen/sbt-idea).  It's pretty handy!  You just add a line to your `plugins.sbt`, and then type `gen-idea` in SBT to generate an IntelliJ configuration.  It has saved me a ton of time, and I love it!
+
+## Actual Content
+
 If the following instructions are unclear, incomplete, or incorrect, please help by improving them!  This is a wiki page that anyone can edit.
 
 ## What is IntelliJ IDEA?
