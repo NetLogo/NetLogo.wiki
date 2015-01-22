@@ -1,3 +1,9 @@
+## A note from Jason
+
+This page is totally obsolete.  The pursuit of this predates me, but very, very little was ever done with this idea, and anyone's steps forward on bitmap shapes should be critically thought out.  NetLogo's vector-based shapes allow the shapes to look just as good on any device, regards of screen size or resolution.  Bitmap shapes would not have that luxury, and could consequently cause usability problems.  If ever someone decides that they really want bitmap shapes, I would advise first asking if it wouldn't be better to just make it easier for users to create/import vector shapes instead.
+
+## Actual Content
+
 I'm working on making bitmaps shapes possible for turtles.
 
 Final Goals:
