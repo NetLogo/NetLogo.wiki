@@ -1,6 +1,8 @@
+(Remarkably obsolete.  Text was posted in 2012 by Seth, and credited to Sergey Krilov circa 2010.  I (Jason) have severe doubts that this page has ever been used for anything since Sergey wrote it.)
+
 Notes and TO DO list for NetLogo 3D transparency project.
 
-(written by Sergey Krilov circa 2010)
+(written by )
 
 == Issues ==
 
