@@ -1,6 +1,6 @@
 ## Status
 
-This page is now obsolete. See [[Model runs]] instead, and [[ABMPLUS Priorities]].
+This page was an early planning document for a grant that has come and gone.  It is now obsolete and unlikely to be of use to anyone but a NetLogo historian.
 
 ## Summary
 
