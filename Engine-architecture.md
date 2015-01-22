@@ -1,4 +1,4 @@
-This is rather brief, but it's a start. I can add coverage of particular topics on request. — Seth
+I can add coverage of particular topics on request. — Seth
 
 See also [[Compiler architecture]], since the design of the compiler and the design of the engine are of course intertwined.
 
