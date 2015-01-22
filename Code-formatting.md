@@ -14,11 +14,7 @@ It's up to you whether a closing curly brace gets a line all to itself or not.
 
 ## Width
 
-Up to 100 characters is OK.
-
-Some old files are wrapped around 80.
-
-More than about 120 is to be shunned.
+Some old files are wrapped around 80.  As the world has moved forward, though, monitors have gone all widescreen, and there's plenty more room for expression on a single line.  Try to keep lines under 120 characters in length.
 
 ## Editor config
 
