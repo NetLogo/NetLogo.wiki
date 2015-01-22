@@ -1,4 +1,4 @@
-An unorganized mass of notes, thoughts, to do items, etc.
+An unorganized mass of notes, thoughts, to do items, etc.  This page hasn't been touched since late 2011, so consider to be an outdated graveyard implementation details and notes.
 
 ## ideas for tests
 
