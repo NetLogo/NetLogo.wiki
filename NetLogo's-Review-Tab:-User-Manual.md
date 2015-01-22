@@ -1,3 +1,5 @@
+(Please note: The information on this page describes functionality that does not yet exist in any official release of NetLogo; the stuff that it says you can "now" do refers to functionality that lives on the `modelruns` branch, which is intended to become NetLogo 6.0.)
+
 # Recording your runs
 
 NetLogo now allows you to record, replay, annotate, and save specific runs of a model.
