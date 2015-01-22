@@ -27,27 +27,18 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 * **Trimmed:** No
 * **Purpose:** NetLogo bugfixes for 5.x releases (where `x` > 0)
 
-## core, minimal
+
+## modelruns
 * **Active:** Yes
-* **Primary Maintainers:** Frank?
-* **Trimmed:** ___Yes___
-* **Purpose:** Stripping NetLogo down to its core components to make avant-garde development easier
-
-core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) but keeps most of the GUI. headless removes all GUI code. minimal strips things down even further (no extensions) and is a suitable place for experimental engine and compiler hacking. see [[core branch]]
-
-Seth says: “core could probably be changed to a tag in case anyone ever wants to revive it (though if they do, just starting over might be easier). I'm certain I will never revive it myself.”
+* **Primary Maintainers:** Frank
+* **Trimmed:** No
+* **Purpose:** Forward-looking NetLogo development (modelruns, 6.0+)
 
 ## java5
 * **Active:** Yes
 * **Primary Maintainers:** Frank
 * **Trimmed:** ___Yes___
 * **Purpose:** To be able to generate NetLogo 5.0.x builds that support Java 5. see [[Releasing]]
-
-## modelruns
-* **Active:** Yes
-* **Primary Maintainers:** Corey, Frank
-* **Trimmed:** No
-* **Purpose:** Forward-looking NetLogo development (modelruns, 6.0+)
 
 ---------------------
 
@@ -72,8 +63,20 @@ The following are tags of old branches of development that may be of interest so
 
 # Delete
 
+## core, minimal
+* **Active:** No
+* **Primary Maintainers:** Frank, if anyone
+* **Trimmed:** ___Yes___
+* **Purpose:** Stripping NetLogo down to its core components to make avant-garde development easier
+
+core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) but keeps most of the GUI. headless removes all GUI code. minimal strips things down even further (no extensions) and is a suitable place for experimental engine and compiler hacking. see [[core branch]]
+
+Seth says: “core could probably be changed to a tag in case anyone ever wants to revive it (though if they do, just starting over might be easier). I'm certain I will never revive it myself.”
+
+These branches were primarily used by Seth, but haven't been touched in about 2 years.
+
 ## deltatick
-* **Active:** Yes
+* **Active:** No
 * **Primary Maintainers:** Aditi, Zifan
-* **Trimmed:** ???
+* **Trimmed:** Not quite, but very much behind 5.x
 * **Purpose:** Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
