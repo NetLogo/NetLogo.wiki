@@ -1,3 +1,5 @@
+(This page is incredibly obsolete.  It refers to some seedling thoughts of ours from early 2012—thoughts that quickly became outdated.  WISE integration was important for us, but, rather than tightly binding ourselves to WISE, we just produced a very general [Web Extension](https://github.com/NetLogo/Web-Extension).  Either way, the relevant project for this (ABMPLUS/ModelSim) has come and gone, so stress for specific integration with WISE has, as well.  However, we still regularly talk with the fine folks on the WISE team and work with them in helping our two projects to thrive together.)
+
 At Northwestern, in the context of our [ABMPLUS](http://ccl.northwestern.edu/abmplus/) grant (aka ModelSim), we are building support for NetLogo to be used in the context of the [WISE4 environment](https://github.com/WISE-Community/WISE/wiki).
 
 The NetLogo applet has previously been integrated into the WISE4 environment, but we have decided that our activities will not use applets at all, but will use Java Web Start instead.
