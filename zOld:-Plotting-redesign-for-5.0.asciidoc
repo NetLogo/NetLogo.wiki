@@ -1,4 +1,4 @@
-(Notes mainly by Josh Cough, some by Seth Tisue. This never got updated after 5.0 final came out, so it may include some stuff that's actually already done.)
+(This page dates back to mid-2012 and should be considered wildly obsolete.  We may provide copies of this document for display in museums upon request.  These notes are mainly by Josh Cough, some by Seth Tisue. This never got updated after 5.0 final came out, so it may include some stuff that's actually already done.)
 
 == things that MUST be done ==
  * Go back over the Plotting example models. Some of them will need to be commented.
