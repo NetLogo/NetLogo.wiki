@@ -1,3 +1,5 @@
+(This page dates back to mid-2012 and pertains to an extension that never really saw a proper release, eventually becoming abandoned.  RIP, GST-Video Extension.  RIP, this wiki page.)
+
 This extension is designed to get video from a camera or local media files (e.g. **wmv**, **mp4**, etc.), perform processing on it, and finally deliver it to NetLogo to be used in models.  This extension makes use of the Open Source framework [GStreamer](http://gstreamer.freedesktop.org).
 
 ## Current Features
