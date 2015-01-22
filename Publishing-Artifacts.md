@@ -36,7 +36,7 @@ resolvers += Resolver.url(
     url("http://dl.bintray.com/content/sbt/sbt-plugin-releases"))(
         Resolver.ivyStylePatterns)
 
-addSbtPlugin("me.lessis" % "bintray-sbt" % "0.1.1")
+addSbtPlugin("me.lessis" % "bintray-sbt" % "0.1.2")
 ```
 
 Then, add your dependency line in Repo B like you usually would (e.g. `"org.nlogo" % "netlogoheadless" % "5.2.0-abcdef1"`) and add the BinTray settings to the build through either
@@ -65,7 +65,7 @@ resolvers += Resolver.url(
     url("http://dl.bintray.com/content/sbt/sbt-plugin-releases"))(
         Resolver.ivyStylePatterns)
 
-addSbtPlugin("me.lessis" % "bintray-sbt" % "0.1.1")
+addSbtPlugin("me.lessis" % "bintray-sbt" % "0.1.2")
 ```
 
 I also recommend using the publish-versioned plugin, which you can add with 
@@ -76,7 +76,7 @@ resolvers += Resolver.url(
     url("http://dl.bintray.com/content/netlogo/publish-versioned"))(
         Resolver.ivyStylePatterns)
 
-addSbtPlugin("org.nlogo" % "publish-versioned-plugin" % "1.0")
+addSbtPlugin("org.nlogo" % "publish-versioned-plugin" % "1.1")
 ```
 
 Then, ensure that the following settings are in your SBT build:
