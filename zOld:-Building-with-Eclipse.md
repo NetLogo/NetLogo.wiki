@@ -1,3 +1,5 @@
+Basically, no one on the NetLogo development team uses Eclipse, so these instructions haven't been updated since 2013.  As such, they are expected to be outdated and currently considered obsolete.  Updates to the instructions are definitely welcome, though.
+
 If you have questions regarding the use of NetLogo with Eclipse, please direct them to the [netlogo-devel](https://groups.google.com/forum/#!forum/netlogo-devel) group and, hopefully, discussions that happen there will serve as a basis for updating this page. Or if you have anything that you would like to add directly to this this page, then by all means, please do!
 
 # Getting Eclipse and the Scala IDE
