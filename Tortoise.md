@@ -25,13 +25,11 @@ As for funding, the project is developed partially under the umbrella of the NSF
 
 ## Inspirations
 
-These efforts to replicate NetLogo models in CoffeeScript may be useful:
+We would also like to acknowledge the like-minded efforts of the following projects that also serve as simulation environments in the browser:
 
  * [AgentScript](https://github.com/backspaces/agentscript)
  * [WebLogo](https://bitbucket.org/qiemem/weblogo)
  * [Lab](http://lab.concord.org/interactives.html#interactives/samples/2-simple-gas.json)
-
-Tortoise shares a browser-based front end with Teletortoise. Running a Tortoise model generates a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
 
 ## Development status
 
