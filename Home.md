@@ -34,7 +34,6 @@ How does open-source development work and how you can help? [Here's a fine artic
  * [[Syntax highlighting]]
  * [[Branches]]
  * [[Building]]
- * [[Publishing Artifacts]]
  * [[Architecture]]
   * [[Package guide]]
   * [[Primitives]]
@@ -44,8 +43,9 @@ How does open-source development work and how you can help? [Here's a fine artic
   * [[HubNet]]
   * [[How to Optimize a Primitive]]
  * [[Code formatting]]
- * [[Continuous integration]] (Travis, Jenkins)
+ * [[Continuous integration]] (Travis)
  * [[Benchmarking]]
+ * [[Publishing Artifacts]]
  * [[Preparing the Models Library for release]]
  * [[Releasing]]
 
