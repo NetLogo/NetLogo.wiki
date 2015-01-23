@@ -7,8 +7,7 @@ This wiki supplements the NetLogo User Manual.
 * [[Applets]]
 * [[Multiple views via HubNet]]
 * [[Unofficial features]]
-
-For other topics, please visit [our main site for users](http://ccl.northwestern.edu/netlogo/).
+* [Official NetLogo Site](http://ccl.northwestern.edu/netlogo/)
 
 ## For developers
 
