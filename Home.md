@@ -35,12 +35,8 @@ How does open-source development work and how you can help? [Here's a fine artic
  * [[Syntax highlighting]]
  * [[Branches]]
  * [[Building]]
-  * [[Building on Windows]]
-  * [[Building with IntelliJ]]
-  * [[Building with Eclipse]]
  * [[Publishing Artifacts]]
  * [[Architecture]]
-  * [[core branch]]
   * [[Package guide]]
   * [[Primitives]]
   * [[Language tests]]
@@ -48,7 +44,6 @@ How does open-source development work and how you can help? [Here's a fine artic
   * [[Compiler architecture]]
   * [[HubNet]]
   * [[How to Optimize a Primitive]]
- * [[Scala notes]]
  * [[Code formatting]]
  * [[Continuous integration]] (Travis, Jenkins)
  * [[Benchmarking]]
@@ -57,7 +52,7 @@ How does open-source development work and how you can help? [Here's a fine artic
 
 ## Projects
 
-as of July 2014
+as of January 2015
 
 ### Active
 
@@ -65,39 +60,7 @@ as of July 2014
   * [[Tortoise]]
    * [[Tortoise year 3]] (in progress)
   * [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos)
- * Alternative 3D visualization (Corey)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.) (was: Nicolas)
- * [[PcDuino]] (Corey, Frank)
- * [[NetLogo 6.0]] (all) (version number and feature set TBD)
-
-### On hold
-
- * [[Model runs]] (Corey) (was: Nicolas, Seth)
- * Teletortoise-based new-HubNet (Jason)
-
-### Completed
-
- * ModelSim aka [[ABMPLUS Priorities]] (Jason, Corey)
-  * including [[SimServer, WebStart, and NetLogo in Classrooms]]
- * [New GoGo extension](https://github.com/NetLogo/GoGo-Lite-Extension) (Jason, Corey)
- * [InquirySpace](http://concord.org/projects/inquiryspace)
- * [[Internationalization]] (was: Josh, Dhrumil)
- * [NetLogo extension plugin](https://github.com/NetLogo/NetLogo-Extension-Plugin) (Jason)
- * [[Tortoise year 1]] (Seth, Jason, Bryan, Josh, et al)
- * [[WISE integration]] / [SimServer](https://github.com/NetLogo/SimServer) (Jason)
- * [[Implementation notes: Tasks]] (Seth, Josh)
- * [[Plotting redesign for 5.0]] (Josh)
- * [[Transparency in 3D]] (Sergey)
- * [[Web Interface]] prototype (Philip, Jason)
-
-### Moribund
-
- * [[Video extension]] (Jason) (was: Sam)
- * [[Data Games export]] (Seth)
- * [[Potential speedups]] (Seth)
- * [[Plugins API]] (was: Seth)
- * [[abmplus branch]] (Josh, Sergey)
- * [[HubNet teacher client]] (Josh, Sergey)
- * [[Josh's old projects]] (Josh)
+ * [[NetLogo 6.0]] (Frank) (version number and feature set TBD)
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
