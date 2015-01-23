@@ -29,7 +29,7 @@ These efforts to replicate NetLogo models in CoffeeScript may be useful:
 
  * [AgentScript](https://github.com/backspaces/agentscript)
  * [WebLogo](https://bitbucket.org/qiemem/weblogo)
- * [Lab](http://lab.concord.org/readme.html) (see “Examples” section)
+ * [Lab](http://lab.concord.org/interactives.html#interactives/samples/2-simple-gas.json)
 
 Tortoise shares a browser-based front end with Teletortoise. Running a Tortoise model generates a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
 
