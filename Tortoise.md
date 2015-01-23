@@ -13,7 +13,7 @@ The thing that most people are interested in is the "create standalone" tool, wh
 For more information about the various parts of the project, please see their respective GitHub repositories (and wiki pages in particular):
 
   * [NetLogo-Headless](https://github.com/NetLogo/NetLogo-Headless/)
-    * A trimmed, GUI-free, internally overhauled version of standard NetLogo.  Partially leveraged by Tortoise for compiling NetLogo code to intermediate ASTs.
+    * A trimmed, GUI-free, internally overhauled version of standard NetLogo.  Leveraged by Tortoise for compiling NetLogo code to intermediate ASTs.
   * [Tortoise](https://github.com/NetLogo/Tortoise/)
     * Where the magic happens.  Converts NetLogo ASTs to JavaScript code and provides the JavaScript-/CoffeeScript-based simulation engine.
   * [Galapagos](https://github.com/NetLogo/Galapagos/)
