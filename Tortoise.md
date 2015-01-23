@@ -29,7 +29,7 @@ We would also like to acknowledge the like-minded efforts of the following proje
 
  * [AgentScript](https://github.com/backspaces/agentscript)
  * [WebLogo](https://bitbucket.org/qiemem/weblogo)
- * [Lab](http://lab.concord.org/interactives.html#interactives/samples/2-simple-gas.json)
+ * [Lab Framework](http://lab.concord.org/interactives.html#interactives/samples/2-simple-gas.json)
 
 ## Development status
 
