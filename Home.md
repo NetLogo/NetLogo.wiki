@@ -1,6 +1,6 @@
 This wiki supplements the NetLogo User Manual.
 
-## For users
+## For Users
 
 * [Official NetLogo Site](http://ccl.northwestern.edu/netlogo/)
 * [[Release notes]]
@@ -9,7 +9,7 @@ This wiki supplements the NetLogo User Manual.
 * [[Multiple views via HubNet]]
 * [[Unofficial features]]
 
-## For developers
+## For Developers
 
 To discuss development work on NetLogo itself, including building NetLogo extensions and other uses of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
 
@@ -19,7 +19,7 @@ For live chat about NetLogo modeling, development, and API's, join the [`#netlog
 
 For API docs, see the pages on the [[Extensions API]] and the [[Controlling API]].
 
-## For contributors
+## For Contributors
 
 New to open source?  [This article](http://blog.newrelic.com/2014/05/05/open-source_gettingstarted/) might help you to better understand how a rogue developer can help to improve an open source project.
 
