@@ -28,6 +28,7 @@ As for funding, the project is developed partially under the umbrella of the NSF
 We would also like to acknowledge the like-minded efforts of the following projects that also serve as simulation environments in the browser:
 
  * [AgentScript](https://github.com/backspaces/agentscript)
+ * [AgentBase](http://agentbase.org)
  * [WebLogo](https://bitbucket.org/qiemem/weblogo)
  * [Lab Framework](http://lab.concord.org/interactives.html#interactives/samples/2-simple-gas.json)
 
