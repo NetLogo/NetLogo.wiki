@@ -2,17 +2,13 @@ This wiki supplements the NetLogo User Manual.
 
 ## For users
 
- * general interest:
-  * [[Release notes]]
-  * [[Extensions]]
-  * [[Applets]]
- * specific topics:
-  * [[Unofficial features]]
-  * [[Model file format]]
-  * [[Multiple views via HubNet]]
-  * [[SimServer, WebStart, and NetLogo in Classrooms]]
+* [[Release notes]]
+* [[Extensions]]
+* [[Applets]]
+* [[Multiple views via HubNet]]
+* [[Unofficial features]]
 
-The main site for users is [http://ccl.northwestern.edu/netlogo/](http://ccl.northwestern.edu/netlogo/).
+For other information, the main site for users is [http://ccl.northwestern.edu/netlogo/](http://ccl.northwestern.edu/netlogo/).
 
 ## For developers
 
