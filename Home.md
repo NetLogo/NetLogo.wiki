@@ -13,9 +13,9 @@ This wiki supplements the NetLogo User Manual.
 
 To discuss development work on NetLogo itself, including building NetLogo extensions and other uses of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
 
-For live chat about NetLogo modeling, development, and API's, join the `#netlogo` channel on IRC (on the Freenode network). There are often members of the NetLogo development team there, especially during business hours in the US Central time zone.
+For live chat about NetLogo modeling, development, and API's, join the [`#netlogo`](http://webchat.freenode.net/?channels=netlogo) channel on IRC (on the Freenode network). There are often members of the NetLogo development team there, especially during business hours in the US Central time zone.
 
-[We're hiring!](https://groups.yahoo.com/neo/groups/netlogo-users/conversations/messages/17684)
+[We're always looking for more talented people to add to our team!](https://groups.yahoo.com/neo/groups/netlogo-users/conversations/messages/17684)
 
 ### API docs
 
