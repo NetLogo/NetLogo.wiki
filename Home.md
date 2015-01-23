@@ -17,10 +17,7 @@ For live chat about NetLogo modeling, development, and API's, join the [`#netlog
 
 [We're always looking for more talented people to add to our team!](https://groups.yahoo.com/neo/groups/netlogo-users/conversations/messages/17684)
 
-### API docs
-
- * [[Extensions API]]
- * [[Controlling API]]
+For API docs, please see the pages on the [[Extensions API]] and the [[Controlling API]].
 
 ## For contributors
 
