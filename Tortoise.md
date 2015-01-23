@@ -15,18 +15,9 @@ Relevant repositories:
 
 ## Try it
 
-Tortoise development has advanced considerably throughout 2014, but we don't yet have lots of fresh links for the current development version.
-
-This two links, though, should be fairly up to date:
-
-* http://li425-91.members.linode.com:9000/create-standalone, where you can create a standalone version of your own model (assuming the primitives used are supported), or run many of the models in NetLogo's Models Library
-* general UI: http://li425-91.members.linode.com:9000/local
+Check out the ["create standalone" tool](http://li425-91.members.linode.com:9000/create-standalone) for converting standard NetLogo models into their Tortoise equivalents.
 
 (not working? complain to [bugs@ccl.northwestern.edu](mailto:bugs@ccl.northwestern.edu))
-
-In the general UI, once you have selected a model, type `setup` and `go` in the command center to run it. (You can type arbitrary commands in the command center.)
-
-Some outdated links to previous versions follow.
 
 ### Older versions
 
