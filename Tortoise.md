@@ -4,7 +4,14 @@ Tortoise seeks to replace the NetLogo applet, since applets don't work on mobile
 
 Work on Tortoise is still in its early stages. This will take a while.
 
-See also [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos/wiki).
+Relevant repositories:
+
+  * [NetLogo-Headless](https://github.com/NetLogo/NetLogo-Headless/)
+    * A trimmed, GUI-free, extremely modified version of standard NetLogo.  Partially reused by Tortoise for compiling NetLogo code.
+  * [Tortoise](https://github.com/NetLogo/Tortoise/)
+    * Where the magic happens.  Converts NetLogo ASTs to JavaScript code and provides the JavaScript-/CoffeeScript-based simulation engine.
+  * [Galapagos](https://github.com/NetLogo/Galapagos/)
+    * Provides the web server that hosts Teletortoise (remotely-running desktop NetLogo), Tortoise (reimplementation of NetLogo that runs in the browser), and Beak (the HTML-based NetLogo UI)
 
 ## Try it
 
@@ -34,10 +41,6 @@ or one of these:
  * Climate Change embedded in Lab framework: http://tortoise.labframework.org/embeddable.html#interactives/tortoise/global-climate-with-graph.json
  * Climate Change alternate UI with plot: http://li425-91.members.linode.com:9000/assets/standalones/CC-EB.html
  * Ramp Game with CODAP (DataGames replacement): http://is.codap.concord.org/?moreGames=%5B%7B%22name%22:%22Ramp%20Game%22,%22dimensions%22:%7B%22width%22:664,%22height%22:534%7D,%22url%22:%22DataGames/Games/ccl-northwestern/devel/RampGame/rampgame.html%22%7D%5D
-
-## License
-
-Tortoise is open-source software under a GPL license, just like the rest of NetLogo. ([license details](https://github.com/NetLogo/Tortoise/blob/master/LICENSE))
 
 Community participation is welcome.
 
