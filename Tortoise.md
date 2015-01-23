@@ -1,40 +1,35 @@
-Tortoise is the code name for the NetLogo-to-JavaScript compiler and runtime. (It will probably be called something else eventually.)
+Tortoise is the temporary codename for our reimplementation of NetLogo in the browser (utilizing JavaScript and HTML).
 
-Tortoise seeks to replace the NetLogo applet, since applets don't work on mobile devices and [are dead technology](https://github.com/NetLogo/NetLogo/wiki/Applets) even on the desktop.
+Tortoise seeks to replace the NetLogo's old browser-based applet, since applets don't work on mobile devices and are a dead technology (see [here](https://github.com/NetLogo/NetLogo/wiki/Applets) for more info).
 
-Work on Tortoise is still in its fairly early stages. This will take a while.
+Tortoise is still very much a work in progress.  It will be a while before it's on par with desktop NetLogo in terms of features, performance, and robustness.
 
-## Try it
+## Try It Out!
 
-Check out the ["create standalone" tool](http://li425-91.members.linode.com:9000/create-standalone) for converting standard NetLogo models into their Tortoise equivalents.
-
-If you experience problems with Tortoise, feel free to [complain to us about it](mailto:bugs@ccl.northwestern.edu).
+The thing that most people are interested in is the ["create standalone" tool](http://li425-91.members.linode.com:9000/create-standalone), which converts standard NetLogo models into their Tortoise equivalents.  Take it for a spin!  If you experience problems with Tortoise, feel free to [complain to us about it](mailto:bugs@ccl.northwestern.edu).
 
 ## Development
 
-For more information about the various parts of the project please see their GitHub repositories (and wiki pages in particular):
+For more information about the various parts of the project, please see their GitHub repositories (and wiki pages in particular):
 
   * [NetLogo-Headless](https://github.com/NetLogo/NetLogo-Headless/)
-    * A trimmed, GUI-free, extremely modified version of standard NetLogo.  Partially reused by Tortoise for compiling NetLogo code.
+    * A trimmed, GUI-free, internally overhauled version of standard NetLogo.  Partially leveraged by Tortoise for compiling NetLogo code to intermediate ASTs.
   * [Tortoise](https://github.com/NetLogo/Tortoise/)
     * Where the magic happens.  Converts NetLogo ASTs to JavaScript code and provides the JavaScript-/CoffeeScript-based simulation engine.
   * [Galapagos](https://github.com/NetLogo/Galapagos/)
-    * Provides the web server that hosts Teletortoise (remotely-running desktop NetLogo), Tortoise (reimplementation of NetLogo that runs in the browser), and Beak (the HTML-based NetLogo UI)
+    * Provides the web server that hosts Teletortoise (remotely-running desktop NetLogo), Tortoise (reimplementation of NetLogo that runs in the browser), and Beak (the HTML-based NetLogo UI).
 
-Discussion of Tortoise is happening on the [netlogo-devel group](http://groups.google.com/group/netlogo-devel), and in the comment threads of issues and pull requests in the NetLogo, Tortoise, and Galapagos repositories.
+Discussion of Tortoise happens on [netlogo-devel](http://groups.google.com/group/netlogo-devel), and in the comment threads of issues and pull requests in the repositories linked above.
 
-Development work is partially under the umbrella of the NSF-funded [InquirySpace](http://concord.org/projects/inquiryspace) project with our partners Concord Consortium and KCP Technologies.
+As for funding, the project is done partially under the umbrella of the NSF-funded [InquirySpace grant](http://concord.org/projects/inquiryspace) with our partners Concord Consortium.
 
 ## Inspirations
 
 These efforts to replicate NetLogo models in CoffeeScript may be useful:
 
- * AgentScript: https://github.com/backspaces/agentscript (Owen Densmore)
- * WebLogo: https://bitbucket.org/qiemem/weblogo (Bryan Head)
-
-Also relevant, this suite of CoffeeScript and/or JavaScript-based "interactives":
-
- * Lab: http://lab.concord.org/readme.html (Concord Consortium) — see “Examples” section
+ * [AgentScript](https://github.com/backspaces/agentscript)
+ * [WebLogo](https://bitbucket.org/qiemem/weblogo)
+ * [Lab](http://lab.concord.org/readme.html) (see “Examples” section)
 
 Tortoise shares a browser-based front end with Teletortoise. Running a Tortoise model generates a stream of updates in JSON format, the same format used by the [[Model runs]] code and by Teletortoise.
 
