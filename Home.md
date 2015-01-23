@@ -2,12 +2,12 @@ This wiki supplements the NetLogo User Manual.
 
 ## For users
 
+* [Official NetLogo Site](http://ccl.northwestern.edu/netlogo/)
 * [[Release notes]]
 * [[Extensions]]
 * [[Applets]]
 * [[Multiple views via HubNet]]
 * [[Unofficial features]]
-* [Official NetLogo Site](http://ccl.northwestern.edu/netlogo/)
 
 ## For developers
 
