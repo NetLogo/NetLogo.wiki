@@ -17,7 +17,7 @@ Relevant repositories:
 
 Check out the ["create standalone" tool](http://li425-91.members.linode.com:9000/create-standalone) for converting standard NetLogo models into their Tortoise equivalents.
 
-If you experience problems with Tortoise, feel free to [complain to us about it](mailto:bugs@ccl.northwestern.edu)).
+If you experience problems with Tortoise, feel free to [complain to us about it](mailto:bugs@ccl.northwestern.edu).
 
 ### Older versions
 
