@@ -55,6 +55,7 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
    * [[Tortoise year 3]] (in progress)
   * [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.) (was: Nicolas)
+ * LevelSpace (Arthur, Bryan)
  * [[NetLogo 6.0]] (Frank) (version number and feature set TBD)
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
