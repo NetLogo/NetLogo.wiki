@@ -6,7 +6,7 @@ Tortoise is still very much a work in progress.  It will be a while before it's 
 
 ## Try It Out!
 
-The thing that most people are interested in is the ["create standalone" tool](http://li425-91.members.linode.com:9000/create-standalone), which converts standard NetLogo models into their Tortoise equivalents.  Take it for a spin!  If you experience problems with Tortoise, feel free to [complain to us about it](mailto:bugs@ccl.northwestern.edu).
+The thing that most people are interested in is the "create standalone" tool, which converts standard NetLogo models into their Tortoise equivalents.  [Try it out!](http://li425-91.members.linode.com:9000/create-standalone)  If you experience problems with Tortoise, feel free to [complain to us about it](mailto:bugs@ccl.northwestern.edu).
 
 ## Development
 
