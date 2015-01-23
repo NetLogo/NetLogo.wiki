@@ -1,6 +1,6 @@
 Tortoise is the transient codename for our reimplementation of NetLogo in the browser (utilizing JavaScript and HTML).
 
-Tortoise seeks to replace the NetLogo's old browser-based applet, since applets don't work on mobile devices and are a dead technology (see [here](https://github.com/NetLogo/NetLogo/wiki/Applets) for more info).
+Tortoise seeks to replace the NetLogo's old browser-based applet, since applets don't work on mobile devices and are a dead technology (see [here](https://github.com/NetLogo/NetLogo/wiki/Applets) for more about applets).
 
 Tortoise is still very much a work in progress.  It will be a while before it's on par with desktop NetLogo in terms of features, performance, and robustness.
 
