@@ -21,7 +21,7 @@ For API docs, see the pages on the [[Extensions API]] and the [[Controlling API]
 
 ## For contributors
 
-New to open source?  [This article](http://blog.newrelic.com/2014/05/05/open-source_gettingstarted/) might help you to better understand how people from outside a core development team can help to improve software.
+New to open source?  [This article](http://blog.newrelic.com/2014/05/05/open-source_gettingstarted/) might help you to better understand how a rogue developer can help to improve an open source project.
 
 Ready to start contributing to NetLogo but unsure about something?  Maybe check out one of these pages:
 
