@@ -21,7 +21,7 @@ For more information about the various parts of the project, please see their Gi
 
 Discussion of Tortoise happens on [netlogo-devel](http://groups.google.com/group/netlogo-devel), and in the comment threads of issues and pull requests in the repositories linked above.
 
-As for funding, the project is done partially under the umbrella of the NSF-funded [InquirySpace grant](http://concord.org/projects/inquiryspace) with our partners Concord Consortium.
+As for funding, the project is developed partially under the umbrella of the NSF-funded [InquirySpace grant](http://concord.org/projects/inquiryspace) with our partners Concord Consortium.
 
 ## Inspirations
 
