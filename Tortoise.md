@@ -25,7 +25,7 @@ As for funding, the project is developed partially under the umbrella of the NSF
 
 ## Inspirations
 
-We would also like to acknowledge the like-minded efforts of the following projects that also serve as simulation environments in the browser:
+We would also like to acknowledge the like-minded efforts of the following in-browser simulation environments:
 
  * [AgentScript](https://github.com/backspaces/agentscript)
  * [AgentBase](http://agentbase.org)
