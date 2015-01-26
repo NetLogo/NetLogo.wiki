@@ -4,9 +4,9 @@ Primary goals:
 
 In progress:
 
- * Galapagos web API improvements (Bryan)
-
- * Refactoring compiler front end, cutting dependencies on JVM engine (Seth, Jason, and Robert) (ongoing since late 2012) (see architecture diagrams in [these slides](https://docs.google.com/presentation/d/1PGFkagXssb9Pyj7MLRgDnF5lyFrFhWqYrKn_FnLWeno/edit?usp=sharing))
+ * Bringing the compiler into the browser with ScalaJS (Robert)
+ * Getting all existing models that compile in Tortoise running without bugs (Jason)
+ * In-browser authoring (Bryan)
 
 Other ongoing:
 
@@ -15,13 +15,23 @@ Other ongoing:
 
 Hopefully eventually:
 * Model runs (recording, rewinding, replaying, sharing)
-* In-browser authoring
 
 Done:
+
+ * January 2015:
+   * Finally finished compiler refactoring/disentangling front-end of compiler from the rest (Robert, Seth, Jason)
+
+ * December 2014:
+   * Improved link support and performance (Jason)
+
+ * November 2014:
+   * Galapagos model status API (Robert)
+   * Galapagos serialization, compiler API, and widget databinding (Bryan)
 
  * October 2014:
    * Plotting (Jason)
    * Mouse support (Jason, Bryan)
+   * Infrastructure for running tests in the browser (Robert)
 
  * September 2014:
     * ClojureScript engine spike (Jordan)
