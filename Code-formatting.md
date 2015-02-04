@@ -292,22 +292,25 @@ Method return types should be explicitly written unless you feel certain that th
 
 Obvious:
 
-  * `def x = 3`
-  * `def x = myFavoriteInt`
-  * ```
-    def myString = {
-      val y = shibbity
-      val x = shobbity
-      x wibbity x
-    }
-    ```
-  * ```
-    def myJabberwocky = {
-      val v = vorpal
-      val f = fluon
-      123
-    }
-    ```
+`def x = 3`
+
+`def x = myFavoriteInt`
+
+```
+def myString = {
+  val y = shibbity
+  val x = shobbity
+  x wibbity x
+}
+```
+
+```
+def myJabberwocky = {
+  val v = vorpal
+  val f = fluon
+  123
+}
+```
 
 Non-obvious:
 
