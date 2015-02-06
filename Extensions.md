@@ -57,7 +57,7 @@ _by Rodrigo F. Cadiz & Marco Colasso, Byron Christodoulou_
 Provides primitives to send data from NetLogo models via OSC (Open Sound Control) to third party applications.
 
  * [info](https://github.com/byronhiggs/OSC-extension#readme)
- * [download](http://21912fe.co.uk/files/osc-netlogo.zip)
+ * [download](http://88.198.115.120/files/osc-netlogo.zip)
 
 ### SQL
 
