@@ -49,7 +49,7 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
 
 ## Active Projects (Last Updated: 01/2015)
 
- * Tortoise and friends (Jason, Robert, Bryan, Seth):
+ * Tortoise and friends (Jason, Robert, Bryan):
   * [[Tortoise]]
    * [[Tortoise year 3]] (in progress)
   * [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos)
