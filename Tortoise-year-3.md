@@ -1,22 +1,27 @@
 Primary goals:
 
  * Applet replacement
+ * Release of 1.0 concurrent with end of InquirySpace grant
 
 In progress:
 
  * Bringing the compiler into the browser with ScalaJS (Robert)
  * Getting all existing models that compile in Tortoise running without bugs (Jason)
- * In-browser authoring (Bryan)
+ * GUI stuff (Bryan, Jordan, Jason)
 
 Other ongoing:
 
-* Drawing layer (using drawing actions from Model Runs) (Bryan)
-* Web hosting?
+ * Primitives: New support, better support, better error messages (Jason)
+ * Drawing layer (using drawing actions from Model Runs) (Jason, Jordan)
+ * Web hosting (Robert)
 
 Hopefully eventually:
-* Model runs (recording, rewinding, replaying, sharing)
+  * Model runs (recording, rewinding, replaying, sharing)
 
 Done:
+
+ * February 2015:
+   * Tortoise Command Center (Bryan)
 
  * January 2015:
    * Finally finished compiler refactoring/disentangling front-end of compiler from the rest (Robert, Seth, Jason)
