@@ -17,7 +17,9 @@ For more information about the various parts of the project, please see their re
   * [Tortoise](https://github.com/NetLogo/Tortoise/)
     * Where the magic happens.  Converts NetLogo ASTs to JavaScript code and provides the JavaScript-/CoffeeScript-based simulation engine.
   * [Galapagos](https://github.com/NetLogo/Galapagos/)
-    * Provides the web server that hosts Teletortoise (remotely-running desktop NetLogo), Tortoise (reimplementation of NetLogo that runs in the browser), and Beak (the HTML-based NetLogo UI).
+    * Provides the web server that hosts Tortoise (reimplementation of NetLogo that runs in the browser) and Beak (the HTML-based NetLogo UI).
+  * [Teletortoise](https://github.com/NetLogo/Teletortoise/)
+    * A web server that runs a remote-controlled version of desktop NetLogo.
 
 Discussion of Tortoise happens on [netlogo-devel](http://groups.google.com/group/netlogo-devel), and in the comment threads of issues and pull requests in the repositories linked above.
 
