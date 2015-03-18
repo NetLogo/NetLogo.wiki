@@ -106,7 +106,7 @@ For even earlier history, see [[Tortoise year 2]] and [[Tortoise year 1]]
    * [x] speed slider
    * [x] tick counter
    * [ ] runtime error handling
- * [x] provide “Save as Tortoise” from desktop app?
+ * [x] provide ability to convert `.nlogo` files to Tortoise
   * [x] include info tab
   * [x] include code
   * [x] this would probably need to call out to a web-based compilation service since the version of the NetLogo compiler on the headless and tortoise branches has diverged substantially from the one in the Swing version of NetLogo
