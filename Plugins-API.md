@@ -1,4 +1,4 @@
-(The information contained in this page dates back to early 2012.  Consider it to be pretty dated.  NetLogo plugins have generally been shunned as unnecessarily-powerful super-extensions, and you are encouraged to just use extensions whenever possible.  However, some good uses of the Plugins API include [Model Runs](https://github.com/NetLogo/NetLogo/tree/modelruns) and [CRESS'/Surrey's eXtraWidgets plugin](https://github.com/CRESS-Surrey/eXtraWidgets).)
+(The information contained in this page dates back to early 2012.  Consider it to be pretty dated.  NetLogo plugins have generally been shunned as unnecessarily-powerful super-extensions, and you are encouraged to just use extensions whenever possible.  However, some good uses of the Plugins API include [6.x](https://github.com/NetLogo/NetLogo/tree/6.x) and [CRESS'/Surrey's eXtraWidgets plugin](https://github.com/CRESS-Surrey/eXtraWidgets).)
 
 The plugins API is new and totally unofficial and experimental, etc. We intend to maintain and improve it, but we're not promising anything yet.
 
@@ -50,7 +50,7 @@ The .jar file must have the same name as the Tab, and it must be in a directory 
 
 ## Source code
 
-https://github.com/NetLogo/NetLogo/blob/modelruns/src/main/org/nlogo/app/Plugins.scala
+https://github.com/NetLogo/NetLogo/blob/6.x/src/main/org/nlogo/app/Plugins.scala
 
 This is invoked from `app.App.finishStartup()`, which does:
 

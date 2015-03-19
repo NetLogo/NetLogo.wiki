@@ -1,10 +1,10 @@
 # Major branches
 
-The two main branches of NetLogo development are 5.x and modelruns.
+The two main branches of NetLogo development are 5.x and 6.x.
 
 The default branch is __5.x__. Further releases in this series are likely. Major changes are unlikely; likely changes include more models, more extensions, and bugfixes.
 
-The __modelruns__ branch contains speculative work that may eventually become a NetLogo 6.0 release. The main feature differentiating it from 5.x is [[Model runs]].
+The __6.x__ branch contains speculative work that may eventually become a NetLogo 6.0 release. The main feature differentiating it from 5.x is [[Model runs]].
 
 The __headless__ branch has been moved!  It now resides in its own repository at http://github.com/NetLogo/NetLogo-Headless. It contains no Swing or any other GUI code.
 
@@ -28,11 +28,11 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 * **Purpose:** NetLogo bugfixes for 5.x releases (where `x` > 0)
 
 
-## modelruns
+## 6.x
 * **Active:** Yes
 * **Primary Maintainers:** Frank
 * **Trimmed:** No
-* **Purpose:** Forward-looking NetLogo development (modelruns, 6.0+)
+* **Purpose:** Forward-looking NetLogo development (6.0+)
 
 ## java5
 * **Active:** Yes

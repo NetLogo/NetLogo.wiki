@@ -18,7 +18,7 @@ We hope it will be useful to NetLogo developers:
 
 ## Alternatives
 
-Note that on `modelruns` (but not on `5.x`) there is a headless subproject in the sbt build. If you just want to work while ignoring GUI stuff, not even worrying about whether the GUI code even still compiles, just work in that subproject. (Type `project headless` after sbt starts, or just prefix particular commands with `headless/`, so for example `headless/test`.)
+Note that on `6.x` (but not on `5.x`) there is a headless subproject in the sbt build. If you just want to work while ignoring GUI stuff, not even worrying about whether the GUI code even still compiles, just work in that subproject. (Type `project headless` after sbt starts, or just prefix particular commands with `headless/`, so for example `headless/test`.)
 
 ## Features present and missing
 

@@ -208,7 +208,7 @@ The above text describes the compiler on 5.x branch.
 
 Since then a lot has changed. But the 5.x information remains relevant since it will probably be maintained indefinitely and people are still building extensions and so forth for it.
 
-Some of the changes on the headless branch are on modelruns too. For a while compiler refactoring was happening on master (before 5.x became the base branch), but then it moved to headless, so what was left on master is neither fish nor fowl. My memory of where master got left is hazy since I have barely looked at it in the last year or two. So I'm going to write about the headless branch (which is now in NetLogo/NetLogo-headless); some of it may apply to 5.x as well.
+Some of the changes on the headless branch are on 6.x too. For a while compiler refactoring was happening on master (before 5.x became the base branch), but then it moved to headless, so what was left on master is neither fish nor fowl. My memory of where master got left is hazy since I have barely looked at it in the last year or two. So I'm going to write about the headless branch (which is now in NetLogo/NetLogo-headless); some of it may apply to 5.x as well.
 
 Major changes on the headless branch include:
 

@@ -17,13 +17,13 @@ The following pages give more information about the state of the project:
 
 ### Compile from source
 
-Development work is happening on the [modelruns](https://github.com/NetLogo/NetLogo/commits/modelruns) branch.
+Development work is happening on the [6.x](https://github.com/NetLogo/NetLogo/commits/6.x) branch.
 
 Here's how to build and run the branch:
 
 ```text
-% git clone -b modelruns https://github.com/NetLogo/NetLogo.git nl.modelruns
-% cd nl.modelruns
+% git clone -b 6.x https://github.com/NetLogo/NetLogo.git nl.6.x
+% cd nl.6.x
 % git submodule update --init
 % ./sbt all
 % ./sbt run

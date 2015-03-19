@@ -19,17 +19,17 @@ The code is in two new packages:
 
 ### Mirroring
 
-The data structures underlying model runs are defined in [Mirroring.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/headless/src/main/org/nlogo/mirror/Mirroring.scala). See especially the case classes at the top of the file. The representation of recordable (“mirrorable”) objects, as defined by the `Mirrorable` trait, is simple and uniform. A mirrorable is just a collection of integer-indexed variables holding `AnyRef`s (`AnyRef` is Scala-ese for `java.lang.Object`).
+The data structures underlying model runs are defined in [Mirroring.scala](https://github.com/NetLogo/NetLogo/blob/6.x/headless/src/main/org/nlogo/mirror/Mirroring.scala). See especially the case classes at the top of the file. The representation of recordable (“mirrorable”) objects, as defined by the `Mirrorable` trait, is simple and uniform. A mirrorable is just a collection of integer-indexed variables holding `AnyRef`s (`AnyRef` is Scala-ese for `java.lang.Object`).
 
 Note that this code makes no reference to NetLogo specifics (turtles, patches, etc) and has no dependencies (besides the Scala standard library).
 
 ### Mirrorables
 
-The generic mirroring code is connected to actual NetLogo agents in [Mirrorables.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/headless/src/main/org/nlogo/mirror/Mirrorables.scala). This is where it is specified which agent variables are actually mirrored — currently, only those variables which directly affect the appearance in the agent in the view.
+The generic mirroring code is connected to actual NetLogo agents in [Mirrorables.scala](https://github.com/NetLogo/NetLogo/blob/6.x/headless/src/main/org/nlogo/mirror/Mirrorables.scala). This is where it is specified which agent variables are actually mirrored — currently, only those variables which directly affect the appearance in the agent in the view.
 
 ### Testing
 
-Test code that exercises both Mirroring and Mirrorables is in [TestMirroring.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/headless/src/test/org/nlogo/headless/TestMirroring.scala). Reading these test cases is a good starting point for seeing how the mirroring code is actually used.
+Test code that exercises both Mirroring and Mirrorables is in [TestMirroring.scala](https://github.com/NetLogo/NetLogo/blob/6.x/headless/src/test/org/nlogo/headless/TestMirroring.scala). Reading these test cases is a good starting point for seeing how the mirroring code is actually used.
 
 ### Serialization
 
@@ -37,15 +37,15 @@ Model runs are serialized to bytes both for writing to disk, and for storage in 
 
 ### Rendering
 
-To replay model runs on the screen for the user, we need to render the constructed agent state using NetLogo's Java2D-based 2D renderer. The render knows how to render instances of `api.World`. In ordinary NetLogo it's rendering an actual `agent.World` (which implements the `api.World` interface), but in model runs we give it a “fake” World that's backed by the data from a model run. See [FakeWorld.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/headless/src/main/org/nlogo/mirror/FakeWorld.scala) for all the (rather gory) details.
+To replay model runs on the screen for the user, we need to render the constructed agent state using NetLogo's Java2D-based 2D renderer. The render knows how to render instances of `api.World`. In ordinary NetLogo it's rendering an actual `agent.World` (which implements the `api.World` interface), but in model runs we give it a “fake” World that's backed by the data from a model run. See [FakeWorld.scala](https://github.com/NetLogo/NetLogo/blob/6.x/headless/src/main/org/nlogo/mirror/FakeWorld.scala) for all the (rather gory) details.
 
 ### Model-based tests
 
-We have leveraged the existing NetLogo regression testing infrastructure to test the model runs code as well. [TestMirroringModels.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/headless/src/test/org/nlogo/headless/TestMirroringModels.scala) runs all of the several hundred models in our regression test suite (the same models used by TestChecksums), records the model runs, renders them using FakeWorld, and then checks that the resulting bitmap is pixel-for-pixel identical with the bitmap rendered from the real World.
+We have leveraged the existing NetLogo regression testing infrastructure to test the model runs code as well. [TestMirroringModels.scala](https://github.com/NetLogo/NetLogo/blob/6.x/headless/src/test/org/nlogo/headless/TestMirroringModels.scala) runs all of the several hundred models in our regression test suite (the same models used by TestChecksums), records the model runs, renders them using FakeWorld, and then checks that the resulting bitmap is pixel-for-pixel identical with the bitmap rendered from the real World.
 
 ### GUI
 
-The model runs GUI code is in the `org.nlogo.review` package; the main file is [ReviewTab.scala](https://github.com/NetLogo/NetLogo/blob/modelruns/src/main/org/nlogo/review/ReviewTab.scala). `ReviewTab` has the GUI layouts; much of the interesting logic is in the `ReviewTabState` class which serves as an intermediary between the GUI code and the underlying mirroring code.
+The model runs GUI code is in the `org.nlogo.review` package; the main file is [ReviewTab.scala](https://github.com/NetLogo/NetLogo/blob/6.x/src/main/org/nlogo/review/ReviewTab.scala). `ReviewTab` has the GUI layouts; much of the interesting logic is in the `ReviewTabState` class which serves as an intermediary between the GUI code and the underlying mirroring code.
 
 ### Access from APIs
 

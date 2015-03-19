@@ -54,6 +54,6 @@ Preliminary work is happening:
   * make testbed using local web server (either Mac OS X built-in, or use sbt's jetty support)
   * test `nativelib` tag using JOGL for the 3D view
   * test `nativelib` tag with GoGo extension
-  * add the Review Tab (and decide what branch to use going forward, `modelruns` or `abmplus`)
+  * add the Review Tab (and decide what branch to use going forward, `6.x` or `abmplus`)
  * Corey:
   * experiment with HTTP POST for file upload

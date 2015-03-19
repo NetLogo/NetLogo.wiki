@@ -59,7 +59,7 @@ We only have the Scala code at:
 * https://github.com/NetLogo/NetLogo/blob/5.x/src/main/org/nlogo/compiler/ExpressionParser.scala
 
 StructureParser processes declarations and splits the program body up
-into procedures. The 5.x StructureParser is a bunch of ad hoc code. The StructureParser on `modelruns` and `headless` uses parser combinators and cleanly separates the specification of program structure from implementation specifics, so the grammar it parses can easily be seen in the code.
+into procedures. The 5.x StructureParser is a bunch of ad hoc code. The StructureParser on `6.x` and `headless` uses parser combinators and cleanly separates the specification of program structure from implementation specifics, so the grammar it parses can easily be seen in the code.
 
 Procedure bodies are parsed by ExpressionParser.  Unit tests for ExpressionParser are here:
 
