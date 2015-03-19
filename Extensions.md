@@ -11,20 +11,21 @@ We strongly encourage authors to share their extensions with the community.  Eve
 
 ## Bundled extensions
 
-For descriptions of the extensions bundled with NetLogo, see the Extensions section of the NetLogo User Manual. Source code (Scala or Java) for the bundled extensions is hosted here on GitHub: [array](https://github.com/NetLogo/Array-Extension), [table](https://github.com/NetLogo/Table-Extension), [matrix](https://github.com/NetLogo/Matrix-Extension), [gogo](https://github.com/NetLogo/GoGo-Extension), [profiler](https://github.com/NetLogo/Profiler-Extension), [sound](https://github.com/NetLogo/Sound-Extension), [gis](https://github.com/NetLogo/GIS-Extension), [bitmap](https://github.com/NetLogo/Bitmap-Extension), [qtj](https://github.com/NetLogo/QTJ-Extension) and the old [network](https://github.com/NetLogo/Network-Extension) extension.
+For descriptions of the extensions bundled with NetLogo, see the Extensions section of the NetLogo User Manual. Source code (Scala or Java) for the bundled extensions is hosted here on GitHub: [array](https://github.com/NetLogo/Array-Extension), [table](https://github.com/NetLogo/Table-Extension), [matrix](https://github.com/NetLogo/Matrix-Extension), [gogo](https://github.com/NetLogo/GoGo-HID-Extension), [gogo-serial](https://github.com/NetLogo/GoGo-Serial-Extension), [palette](https://github.com/NetLogo/Palette-Extension), [profiler](https://github.com/NetLogo/Profiler-Extension), [sound](https://github.com/NetLogo/Sound-Extension), [gis](https://github.com/NetLogo/GIS-Extension), [bitmap](https://github.com/NetLogo/Bitmap-Extension), [qtj](https://github.com/NetLogo/QTJ-Extension), [nw](https://github.com/NetLogo/NW-Extension) and the old [network](https://github.com/NetLogo/Network-Extension) extension.
 
 ## Other CCL extensions
 
 | Name           | Description | Author(s) | Info | Download  |
 |:---------------|:------------|:----------|:-----|:----------|
 | **Applet**     | Opens up access to applet-specific functionality. (But applets are deprecated; see [[Applets]].) | Jason Bertsche | [Info](https://github.com/NetLogo/Applet-Extension/#readme) | [Download](http://ccl.northwestern.edu/devel/applet-7f0291d.zip) |
+| **Arduino**    | Provides a no-frills communication link between a NetLogo model and a USB-connected Arduino board. | Corey Brady | [Info](https://github.com/NetLogo/Arduino-Extension/#readme) | [Download](https://github.com/NetLogo/Arduino-Extension/releases) |
 | **Custom-Logging** | Allows for programmatic logging | Jason Bertsche | [Info](https://github.com/NetLogo/Custom-Logging-Extension/#readme) | [Download](https://github.com/NetLogo/Custom-Logging-Extension/releases) |
 | **Goo**        | Manipulates the GUI widgets in NetLogo's Interface tab from NetLogo code. | Seth Tisue, Eric Russell | [Info](https://github.com/NetLogo/Goo-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Goo-Extension/goo-20120119.zip) |
 | **Gradient**   | Introduces the `scale` primitive into NetLogo, for allowing the creation of color gradients. | Daniel Kornhauser | [Info](https://github.com/NetLogo/Gradient-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Gradient-Extension/gradient-20120131.zip) |
 | **Gst-Video**  | A video extension for NetLogo based on the open source media framework GStreamer. | Sam Cedarbaum, Jason Bertsche | [Info](https://github.com/NetLogo/Gst-Video-Extension#readme) | [Windows](http://ccl.northwestern.edu/devel/gst-video-windows-0c63f02.zip)<br>[Mac OS](http://ccl.northwestern.edu/devel/gst-video-mac-0c63f02.zip) |
 | **K-Means**    | Allows basic k-means clustering | Nicolas Payette | [Info](https://github.com/NetLogo/K-Means-Extension#readme) | [Download](https://github.com/NetLogo/K-Means-Extension/releases) |
 | **Landscapes**    | For creating continuous function optimization problem landscapes | Nicolas Payette | [Info](https://github.com/NetLogo/Landscapes-Extension#readme) | [Download](https://github.com/NetLogo/Landscapes-Extension/releases) |
-| **NW**         | Provides network analysis primitives. (Supersedes the **network** extension currently bundled with NetLogo.) | Bryan Head, Nicolas Payette | [Info](https://github.com/NetLogo/NW-Extension#readme) | [Download](https://github.com/NetLogo/NW-Extension/releases) |
+| **Palette**   | Introduces the `scale` primitive into NetLogo, for allowing the creation of color gradients. | Daniel Kornhauser | [Info](https://github.com/NetLogo/Gradient-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Gradient-Extension/gradient-20120131.zip) |
 | **Props**      | Allows you to read and write Java system properties from within NetLogo. | Jason Bertsche | [Info](https://github.com/NetLogo/Props-Extension#readme) | [Download](http://ccl.northwestern.edu/devel/props-075a6d15.zip) |
 | **RayTracing** | Interfaces with POV-Ray ray tracing rendering engine. | Rumou Duan, Forrest Stonedahl | [Info](https://github.com/fstonedahl/RayTracing-Extension#readme) | (see [info](https://github.com/fstonedahl/RayTracing-Extension#readme)) |
 | **Rnd**        | Adds primitives for doing weighted random selection. | Nicolas Payette | [Info](https://github.com/NetLogo/Rnd-Extension#readme) | [Download](https://github.com/NetLogo/Rnd-Extension/releases) |
@@ -236,13 +237,6 @@ The soundx extension enables playing audio files concurrently. It also enables c
 
 * [info/downloads](https://github.com/eyalof/soundx-files) (for NetLogo 5.0)
 
-### Arduino
-
-_by Corey Brady_
-
-Provides a no-frills communication link between a NetLogo model and a USB-connected Arduino board.
-
-* source and binaries on GitHub: https://github.com/cbradyatinquire/arduino-extension (for NetLogo 5.x)
 
 ### File
 
