@@ -2,7 +2,7 @@ Users often ask if they can have more than one view in their model and show diff
 
 Hopefully in the future we'll provide this capability directly.  But it is already possible now using HubNet with local clients. It's a bit awkward, but it works.
 
-You'll need to be using NetLogo 5.0 or 5.1, not some older version.
+You'll need to be using NetLogo 5.x, not some older version.
 
 ## How to do it
 

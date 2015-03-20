@@ -2,7 +2,25 @@ For less detail, see the [condensed version history](http://ccl.northwestern.edu
 
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.0/docs/transition.html).
 
+## NetLogo 5.2
+
+March 27, 2014 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=19&state=closed)
+ * bug: If `file-read-characters` reads past the end of a file, it fills in with null characters rather than just stopping ([#676](https://github.com/NetLogo/NetLogo/issues/676))
+ * bug: `user-one-of` with empty list of choices raises `IndexOutOfBoundsException` ([#731](https://github.com/NetLogo/NetLogo/issues/731))
+ * bug, doc: extract-hsb document should be updated ([#708](https://github.com/NetLogo/NetLogo/issues/708))
+ * duplicate: Add primitive for closing inspection windows  ([#716](https://github.com/NetLogo/NetLogo/issues/716))
+ * enhancement: Allow programmatic closing of agent monitors ([#354](https://github.com/NetLogo/NetLogo/issues/354))
+ * enhancement: `extract-hsb` should work on RGB lists ([#643](https://github.com/NetLogo/NetLogo/issues/643))
+ * enhancement: Add support for a behaviorspace-experiment-name primitive ([#657](https://github.com/NetLogo/NetLogo/issues/657))
+ * enhancement: `hsb` primitive strangely expects each argument to be between 0 and 255 ([#678](https://github.com/NetLogo/NetLogo/issues/678))
+ * enhancement: Add way to dispose of GUIWorkspace ([#684](https://github.com/NetLogo/NetLogo/issues/684))
+ * enhancement: Add hooks for a hypothetical extension with some sort of custom logging ([#699](https://github.com/NetLogo/NetLogo/issues/699))
+ * enhancement: \_\_includes with empty argument should enable Includes button ([#717](https://github.com/NetLogo/NetLogo/issues/717))
+ * enhancement: Add `netlogo-web?` primitive ([#721](https://github.com/NetLogo/NetLogo/issues/721))
+ * models: Replace 'their' with 'there' in ethnocentrism model info tab ([#689](https://github.com/NetLogo/NetLogo/issues/689))
+
 ## NetLogo 5.1
+
 July 25, 2014 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=18&state=closed)
  * Add variable watchers ([#590](https://github.com/NetLogo/NetLogo/issues/590))
  * bug: in-cone is broken in 3D when turtle's pitch isn't 0 ([#9](https://github.com/NetLogo/NetLogo/issues/9))
