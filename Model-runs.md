@@ -11,7 +11,7 @@ To learn how to record and review model runs from NetLogo's GUI, see:
 The following pages give more information about the state of the project:
 
 * [[Model Runs: About the code]]
-* [[Model Runs: To Do]]
+* [[zOld: Model-Runs: To-Do]]
 
 ## How to run it
 
