@@ -59,3 +59,17 @@ code improvement:
  * Compiler split into `frontEnd` and `backEnd`
  * lexical syntax cleaned up (by removal of `___` syntax, now handled by CommandLine instead)
  * renamed `tyype` to `tpe` everywhere
+
+Features discussed 4/2/2015
+* Extensions management & automatic downloading
+  * Move some primitives to their own extensions
+  * Standardized CCL-Extension build-publish procedure
+  * Extension Manager interface
+* Models library automatic downloading
+* 2D View uses OpenGL
+* Remove static instances to support multiple models open at once
+* Use ASM 5 for bytecode generation (if speedup)
+* Structured file format
+* Figure out a way to integrate community models/extensions more closely with NetLogo
+
+  
