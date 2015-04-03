@@ -1,5 +1,3 @@
-While there's some gray area here, this page is currently being considered obsolete, as the Model Runs functionality really hasn't been worked on in earnest since early 2014.
-
 This page lists what's left to do on [[Model Runs]], what could possibly maybe be done in the future and part of what has been done in the past. Model Runs users should feel free to modify this page if needed, but we will be progressively transitioning to regular GitHub issues, so if you find a bug, please [fill out a ticket](https://github.com/NetLogo/NetLogo/issues/new).
 
 You can also take a look at the already [[zOld: done stuff on Model Runs]].
