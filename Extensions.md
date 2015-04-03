@@ -66,7 +66,7 @@ _by Jan Blom, Rene Quakkelaar and Mark Rotteveel_
 
 JDBC based extension for accessing databases using SQL queries. Supports MySQL and PostgreSQL out of the box, with generic support for other JDBC-compatible databases.
 
- * [info/downloads](http://code.google.com/p/netlogo-sql/) (for NetLogo 5.0 and 4.1)
+ * [info/downloads](http://code.google.com/p/netlogo-sql/) (for NetLogo 5.x and 4.1)
 
 ### IODA
 
@@ -81,7 +81,7 @@ The package consists of:
 * several programming examples
 * a detailed documentation with a step-by-step tutorial
 
-* [infos/download](http://www.lifl.fr/SMAC/projects/ioda/ioda_for_netlogo/) (for NetLogo 5.0 and 4.1)
+* [infos/download](http://www.lifl.fr/SMAC/projects/ioda/ioda_for_netlogo/) (for NetLogo 5.x and 4.1)
 
 ### R
 
@@ -89,7 +89,7 @@ _by Jan C. Thiele and Volker Grimm_
 
 Allows the interchange of data with R and the call of R functions from NetLogo.
 
- * [info/downloads](http://r-ext.sourceforge.net/) (for NetLogo 5.0, 4.1, and 4.0)
+ * [info/downloads](http://r-ext.sourceforge.net/) (for NetLogo 5.x, 4.1, and 4.0)
 
 ### BMPSprites
 
@@ -97,7 +97,7 @@ _by Thomas Dickerson_
 
 Exposes tools for loading and working with rasterized sprite sheets. Supports scaling, "chromakey"-style tinting to make select regions match turtle colors, and flipping of sprites.
 
-* [info/downloads](https://github.com/elfprince13/NLBitmapSprites) (for NetLogo 5.0)
+* [info/downloads](https://github.com/elfprince13/NLBitmapSprites) (for NetLogo 5.x)
 
 ### Graphics
 
@@ -105,7 +105,7 @@ _by J. McKenzie Alexander_
 
 Exposes a number of Java Graphics2D commands for drawing on the drawing layer.
 
- * [info/downloads](http://evolve.lse.ac.uk/NetLogo/extensions/Simulations-NetLogo%20Extensions.php) (for NetLogo 5.0)
+ * [info/downloads](http://evolve.lse.ac.uk/NetLogo/extensions/Simulations-NetLogo%20Extensions.php) (for NetLogo 5.x)
 
 ### MIDI
 
@@ -113,7 +113,7 @@ _by Martin Dobiasch_
 
 Offers more complete support for MIDI than the bundled sound extension.
 
- * [info/downloads](http://mado89.github.com/midi-for-netlogo/) (for NetLogo 5.0 and 4.1)
+ * [info/downloads](http://mado89.github.com/midi-for-netlogo/) (for NetLogo 5.x and 4.1)
 
 ### Pathdir
 
@@ -123,7 +123,7 @@ An extension for working with files and directories in NetLogo.
 
 Pathdir provides tools for finding the name of the current model, the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories. Pathdir also allows one to find the size and modification date of files.
 
- * [info/downloads](https://github.com/cstaelin/Pathdir-Extension/releases) (for NetLogo 5.0 and 5.1)
+ * [info/downloads](https://github.com/cstaelin/Pathdir-Extension/releases) (for NetLogo 5.x)
 
 ### Random Number Generators
 
@@ -131,7 +131,7 @@ _by Adam MacKenzie_
 
 An extension that allows for designation of multiple independent random number streams, and broadens the type of random distributions available for use.
 
- * [info/downloads](https://github.com/AFMac/rngs)  (for NetLogo 5.0)
+ * [info/downloads](https://github.com/AFMac/rngs)  (for NetLogo 5.x)
 
 ### Mixed Integer Linear Program (MILP) Solver
 
@@ -145,7 +145,7 @@ _by James Steiner_
 
 Extends NetLogo to include several useful string-manipulation primitives (a la the Java standard library).
 
- * [info/downloads](https://github.com/NetLogo/String-Extension/) (for NetLogo 5.0)
+ * [info/downloads](https://github.com/NetLogo/String-Extension/) (for NetLogo 5.x)
 
 ### Arduino
 
@@ -163,7 +163,7 @@ This extension provides a number of primitives for finding the roots and minima 
 
 This extension assumes that functions can be passed to it in the form of NetLogo tasks (reporters), and therefore works only with NetLogo version 5.  Several of the primitives are written to use matrix algebra and so also require the Jama Matrix class of java methods for performing linear algebra.  The Jama-1.0.2.jar file, distributed with this package, must be placed in the same directory as the numanal.jar file.  
 
-* [info/downloads](http://sophia.smith.edu/~cstaelin/NetLogo.html) (for NetLogo 5.0)
+* [info/downloads](http://sophia.smith.edu/~cstaelin/NetLogo.html) (for NetLogo 5.x)
 
 ### NetProLogo (NetLogo + Prolog)
 
@@ -175,7 +175,7 @@ On September 2012 we have published the version 0.2 fixing some reported bugs (t
 
 The next version will take sometime, because we are moving to a different Prolog implementation, and the extension must be rebuilt from the beginning. The reason is that the current Prolog implementation only supports basic Prolog functionality and most of the Prolog libraries are not supported. Also the next version will be implemented in Scala instead of Java.
 
-* [info/downloads](http://www.cs.us.es/~fsancho/NetProLogo/) (for NetLogo 5.0 and 4.1)
+* [info/downloads](http://www.cs.us.es/~fsancho/NetProLogo/) (for NetLogo 5.x and 4.1)
 
 ### stats (some statistical procedures)
 
@@ -185,7 +185,7 @@ The “**stats**” extension provides basic statistical functions for data gene
 
 Although **stats** can be used to analyze the overall results of a run of a model, it is intended mostly for the use of “smart” agents who gather and analyze data in order to make decisions.  Agents can maintain their private data tables, or use tables shared as globals, or both.
 
-* [info/downloads](https://github.com/cstaelin/Stats-Extension/releases) (for NetLogo 5.0)
+* [info/downloads](https://github.com/cstaelin/Stats-Extension/releases) (for NetLogo 5.x)
 
 ### uneof
 
@@ -195,7 +195,7 @@ When NetLogo is reading a file and encounters the end of the file, it assumes th
 
 Requires
 
-* [info/downloads](https://github.com/mars0i/uneof) (for NetLogo 5.0.2 beta starting from mid-May 2012)
+* [info/downloads](https://github.com/mars0i/uneof) (for NetLogo 5.x)
 
 ### time
 
@@ -203,7 +203,7 @@ _by Colin Sheppard and Steve Railsback_
 
 The extension provides tools for common date and time operations, discrete event scheduling, and using time-series input data.  This extension replaces (and dramatically improves upon) the previously published "dynamic-scheduler" extension which is now deprecated.
 
-* [info/downloads](https://github.com/colinsheppard/time/) (for NetLogo 5.0)
+* [info/downloads](https://github.com/colinsheppard/time/) (for NetLogo 5.x)
 
 ### gs (GraphStream)
 
@@ -211,7 +211,7 @@ _by Stefan Balev_
 
 This extension connects NetLogo to other applications supporting the [NetStream](https://github.com/graphstream/gs-netstream) protocol, such as [GraphStream](http://graphstream-project.org/)-based applications. NetLogo agents can use its primitives to send graph events. By receiving and processing these events, the external application can maintain and analyze a dynamic graph view of a NetLogo simulation. The nodes of this graph correspond to the turtles and its edges are the links between them. The agents can also receive graph events from external applications and use them to take their decisions.
 
-* [info/downloads](https://github.com/graphstream/gs-netlogo/wiki) (for NetLogo 5.0)
+* [info/downloads](https://github.com/graphstream/gs-netlogo/wiki) (for NetLogo 5.x)
 
 ### NetCDF
 
@@ -235,7 +235,7 @@ _by Eyal Ofeck, Sharona T. Levy , Orly Lahav_
 
 The soundx extension enables playing audio files concurrently. It also enables control of gain and pan. This ability can enrich a model with very nice sound effects, having full control of the stereo 'location'(left <-> right) of the sound and its volume which could give the user the feeling of depth or distance within the NetLogo spatial.
 
-* [info/downloads](https://github.com/eyalof/soundx-files) (for NetLogo 5.0)
+* [info/downloads](https://github.com/eyalof/soundx-files) (for NetLogo 5.x)
 
 
 ### File
@@ -258,7 +258,7 @@ Export a network to a graph6 format file.
 
 ## for NetLogo 4.1 only
 
-The following extensions are not yet available for NetLogo 5.0.
+The following extensions are not yet available for NetLogo 5.x.
 
 ### Linear Programming Solver
 
