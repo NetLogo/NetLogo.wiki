@@ -4,7 +4,7 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.2
 
-April 1, 2015 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=19&state=closed)
+April 3, 2015 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=19&state=closed)
  * bug: `user-one-of` with empty list of choices raises `IndexOutOfBoundsException` ([#731](https://github.com/NetLogo/NetLogo/issues/731))
  * bug: No scroll bar for left pane when first opening Model Library dialog ([#750](https://github.com/NetLogo/NetLogo/issues/750))
  * bug: Hyperlinks are not clickable in the left pane of Model Library dialog ([#751](https://github.com/NetLogo/NetLogo/issues/751))
