@@ -1,6 +1,6 @@
-For less detail, see the [condensed version history](http://ccl.northwestern.edu/netlogo/5.2/docs/versions.html) in the NetLogo User Manual.
+For less detail, see the [condensed version history](http://ccl.northwestern.edu/netlogo/docs/versions.html) in the NetLogo User Manual.
 
-For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/5.2/docs/transition.html).
+For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/docs/transition.html).
 
 ## NetLogo 5.2
 
