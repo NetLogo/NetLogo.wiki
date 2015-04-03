@@ -5,7 +5,7 @@ See also https://github.com/NetLogo/NetLogo/issues?milestone=13&state=open
 Last full update to bullets below: April 2, 2015
 
 Major Features:
- * Model Runs
+ * Improved community models interface (Maybe Model Runs?)
  * Extensions Management
    * Standardized CCL-Extension build-publish procedure
    * Extension Manager interface
