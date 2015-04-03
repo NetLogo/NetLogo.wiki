@@ -4,19 +4,22 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 ## NetLogo 5.2
 
-March 27, 2014 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=19&state=closed)
+April 1, 2015 - [milestone](https://github.com/NetLogo/NetLogo/issues?milestone=19&state=closed)
  * bug: `user-one-of` with empty list of choices raises `IndexOutOfBoundsException` ([#731](https://github.com/NetLogo/NetLogo/issues/731))
+ * bug: No scroll bar for left pane when first opening Model Library dialog ([#750](https://github.com/NetLogo/NetLogo/issues/750))
+ * bug: Hyperlinks are not clickable in the left pane of Model Library dialog ([#751](https://github.com/NetLogo/NetLogo/issues/751))
  * bug, doc: extract-hsb document should be updated ([#708](https://github.com/NetLogo/NetLogo/issues/708))
- * duplicate: Add primitive for closing inspection windows  ([#716](https://github.com/NetLogo/NetLogo/issues/716))
  * enhancement: Allow programmatic closing of agent monitors ([#354](https://github.com/NetLogo/NetLogo/issues/354))
  * enhancement: `extract-hsb` should work on RGB lists ([#643](https://github.com/NetLogo/NetLogo/issues/643))
  * enhancement: Add support for a behaviorspace-experiment-name primitive ([#657](https://github.com/NetLogo/NetLogo/issues/657))
  * enhancement: `hsb` primitive strangely expects each argument to be between 0 and 255 ([#678](https://github.com/NetLogo/NetLogo/issues/678))
  * enhancement: Add way to dispose of GUIWorkspace ([#684](https://github.com/NetLogo/NetLogo/issues/684))
  * enhancement: Add hooks for a hypothetical extension with some sort of custom logging ([#699](https://github.com/NetLogo/NetLogo/issues/699))
- * enhancement: \_\_includes with empty argument should enable Includes button ([#717](https://github.com/NetLogo/NetLogo/issues/717))
+ * enhancement: `__includes` with empty argument should enable Includes button ([#717](https://github.com/NetLogo/NetLogo/issues/717))
  * enhancement: Add `netlogo-web?` primitive ([#721](https://github.com/NetLogo/NetLogo/issues/721))
- * models: Replace 'their' with 'there' in ethnocentrism model info tab ([#689](https://github.com/NetLogo/NetLogo/issues/689))
+ * enhancement: Bundled ([CSV Extension](https://github.com/NetLogo/CSV-Extension))
+ * enhancement: bundled ([New GoGo HID Extension](https://github.com/NetLogo/GoGo-HID-Extension))
+ * enhancement: Unbundled ([Old GoGo Extension](https://github.com/NetLogo/GoGo-RXTX-Extension))
 
 ## NetLogo 5.1
 
