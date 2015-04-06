@@ -15,6 +15,6 @@ sounds like great fun to straighten out, eh?
 no super hurry, and I figure everyone is wiped out right now from 5.2 release stuff
 but anyway, I'd like to help with this at some point.
 
-# 6.x extensions place
+# 6.x extensions plans
 
 (placeholder for Frank)
