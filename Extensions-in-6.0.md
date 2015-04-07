@@ -22,3 +22,5 @@ but anyway, I'd like to help with this at some point.
 # 6.x extensions plans
 
 (placeholder for Frank)
+
+a relevant ticket is [“ many NetLogo primitives should be moved to extensions”](https://github.com/NetLogo/NetLogo/issues/574)
