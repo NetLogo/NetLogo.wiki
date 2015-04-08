@@ -20,6 +20,10 @@ Hopefully eventually:
 
 Done:
 
+ * March 2015:
+   * Editable Info tab (Jordan, Jason)
+   * Improved IE support (Bryan)
+
  * February 2015:
    * Tortoise Command Center (Bryan)
 
