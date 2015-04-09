@@ -1,0 +1,52 @@
+# Multiple Models open in 6.0
+
+In short, the goal is to change [this answer in the faq](https://ccl.northwestern.edu/netlogo/docs/faq.html#multimodels)
+
+## Phase 1 - Break apart NetLogo
+
+Finish NetLogo being broken apart into 7 distinct parts that have no static members.  The enforcement of the dependency tree will be through Depend, and that piece of NetLogo's puzzle becomes very important.  Changes to Depend will likely require an act of congress.
+
+* api/core - only case classes and traits
+  * api.compiler would house traits that conforming compilers would implement
+  * prims also go in here
+  * also the event framework interfaces, divorced from the component hierarchy
+  * nlogo file case classes also go in here (pulled from headless)
+* compiler - the compiler, implements api.compiler.*
+  * only depends on api/core, if at all!
+  * nlogo file reading goes in here
+* nvm - the engine, implements api.nvm
+  * only depends on api/core
+  * for tasks that need a compiler, a conforming compiler must be passed
+* gui - the graphic user interface sans authoring
+  * shouldn't need an api.gui, but it may if one of the other pieces has to consume it in some way
+  * only depends on api/core
+* authoring - the gui parts that relate to authoring
+  * split apart from the gui so that things like levelspace and hubnet can open in "non authoring" ways
+  * probably don't need an api.gui
+* app - the top level that ties it all together
+  * implements api.event
+  * remove pico container
+  * remove static references, and manually inject the different parts together
+  * should be immensely tiny
+  * three different apps
+    * app.headless - uses only compiler, nvm
+    * app.nonauthoring (need a better name) - uses compiler, nvm, gui
+      * hubnet client should be a configuration of this
+    * app.full (uses everything)
+
+## Phase 2 - Make 3D an extension
+
+The goal of Phase 2 is to make it so that the compiler doesn't need to know what 3D even is.  All netlogo files can be 3D netlogo files by included the 3D extension.
+
+The following work will have to be done:
+
+* Enhance extensions to have the ability to supercede netlogo primitives, enforcing exact syntax
+* Cordon off 3D nvm and 3D view into the extension
+  * this nvm and view are wholly contained within the extension
+  * if any classic netlogo primitives are missed, will cause bugs.  For instance setting a turtle's turtle variable will have to be overridden to go to the extension code.
+* Loading 3D will now no longer remove the 2D view object.  Having the app respond to that is optional
+  * Also may want to provide gui hooks into extensions so that they can do things like that.
+
+## Phase 3 - "New" opens a new model
+
+This should actually be straightforward if Phase 1 and 2 go as planned, but will require a lot of menu testing to make sure that it behaves like multiple windows on different operating systems in the same way that people have come to expect from things like Firefox.  Unless we should go with a tabbed interface....

@@ -6,11 +6,9 @@ Last full update to bullets below: April 2, 2015
 
 Major Features:
  * Improved community models interface (Maybe Model Runs?)
+ * [Multiple Models open at once](Multimodel-in-6.0)
  * [Extensions](Extensions-in-6.0) Management
-   * Standardized CCL-Extension build-publish procedure
-   * Extension Manager interface
  * Inline integration with modelling community
- * Multiple Models open at once
  * Tortoise Integration
 
 Minor Features:
