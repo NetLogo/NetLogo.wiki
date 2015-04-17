@@ -1,0 +1,1 @@
+Notes on the transition from 3D with its tendrils all over NetLogo to a separate extension.
