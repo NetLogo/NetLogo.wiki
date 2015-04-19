@@ -1,4 +1,6 @@
-Here are Jason and Robert and Seth's notes about the great compiler factoring Seth began in 2013 and which continues to this day. It lives on the branch `wip-mitosis-mark-two` in the NetLogo-Headless repository.
+Here are Jason and Robert and Seth's notes about the great compiler factoring Seth began in 2013 and which more or less concluded in early 2015.
+
+The main associated pull request is https://github.com/NetLogo/NetLogo-Headless/pull/22 (which merged the long-lived `wip-mitosis-mark-two` branch), but see also https://github.com/NetLogo/NetLogo-Headless/pull/25 and https://github.com/NetLogo/NetLogo-Headless/pull/27. The successful completion of this work enabled the follow-on Scala.js-based work in https://github.com/NetLogo/NetLogo-Headless/pull/34.
 
 ## Goals
 
