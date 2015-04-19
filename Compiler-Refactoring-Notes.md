@@ -37,9 +37,9 @@ These were the major problems with the old code and how we addressed them.
  * _Problem:_ Lots of dependencies of `parse` package on `api` package.
  * _Solution:_ Where appropriate, move stuff from `api` to `core`. In other cases, introduce new interfaces or split existing interfaces in two.
 
-## Next steps
+## Final steps
 
-We're almost done:
+The last pieces of work needed were:
 
  * merge Robert's branch onto `wip-mitosis-mark-two`
  * build a new artifact containing everything, and make it work with Tortoise
