@@ -40,7 +40,7 @@ For more details on all our development branches, see [[Branches]].
 
 #### Windows
 
-Please see [[Building on Windows]].
+This is not currently supported.
 
 #### Mac
 
