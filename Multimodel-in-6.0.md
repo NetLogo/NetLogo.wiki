@@ -40,12 +40,13 @@ The goal of Phase 2 is to make it so that the compiler doesn't need to know what
 
 The following work will have to be done:
 
-* Enhance extensions to have the ability to supercede netlogo primitives, enforcing exact syntax
-* Cordon off 3D nvm and 3D view into the extension
-  * this nvm and view are wholly contained within the extension
-  * if any classic netlogo primitives are missed, will cause bugs.  For instance setting a turtle's turtle variable will have to be overridden to go to the extension code.
-* Loading 3D will now no longer remove the 2D view object.  Having the app respond to that is optional
-  * Also may want to provide gui hooks into extensions so that they can do things like that.
+* Enhance extensions to have the ability to provide an alternate implementation of api.Workspace
+* Enhance api.Workspace to have the necessary methods to do all nvm related things
+* Enable extensions the ability to add turtle builtins
+* Enable extensions to have access to certain view properties (to turn off the main view, for instance)
+* Cordon off 3D view into the extension
+  * the view uses the alternate implementation of the workspace that is held by the extensions memory
+  * classic 2d primitives will just assume a zcor of 0
 
 ## Phase 3 - "New" opens a new model
 
