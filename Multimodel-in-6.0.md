@@ -42,6 +42,7 @@ The following work will have to be done:
 
 * Enhance extensions to have the ability to provide an alternate implementation of api.Workspace
 * Enhance api.Workspace to have the necessary methods to do all nvm related things
+* Enhance extensions to be able to write parameters to the nlogo file
 * Enable extensions the ability to add turtle builtins
 * Enable extensions to have access to certain view properties (to turn off the main view, for instance)
 * Cordon off 3D view into the extension
