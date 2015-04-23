@@ -47,7 +47,9 @@ The following work will have to be done:
 * Enable extensions to have access to certain view properties (to turn off the main view, for instance)
 * Cordon off 3D view into the extension
   * the view uses the alternate implementation of the workspace that is held by the extensions memory
-  * classic 2d primitives will just assume a zcor of 0
+  * create xyz versions of the overridden primitives
+    * classic 2d primitives will just assume a zcor of 0
+  * fix reading of nlogo3d files (with a specialized converter)
 
 ## Phase 3 - "New" opens a new model
 
