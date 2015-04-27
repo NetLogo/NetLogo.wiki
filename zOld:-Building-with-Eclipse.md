@@ -86,7 +86,15 @@ The generated `.classpath` file looks something like:
   <classpathentry path="bin" kind="output"></classpathentry>
 </classpath>
 ```
-What you need to do is simply to replace every occurrence of `..` with `/nl.6.x` (or whatever you named your main project). Note that Eclipse interprets `/` as being the root of its workspace, not the root of your file system. In any case, you should end up with something like:
+What you need to do is simply to replace every occurrence of `..` with `/nl.6.x` (or whatever you named your main project), either manually or by using a command like:
+
+```
+sed -i 's:\.\.:/nl\.6\.x:' headless/.classpath
+```
+
+Note that Eclipse interprets `/` as being the root of its workspace, not the root of your file system.
+
+In any case, you should end up with something like:
 
 ```
 <classpath>
