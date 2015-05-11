@@ -136,7 +136,7 @@ NetLogo (the JVM-based desktop application) has often been criticized for its ru
 
 **Expected results**:
 
-Better IDE-like capabilities (e.g. "jump to definition", "find usages", "refactor to function", a Vim editor mode, etc.)
+Better IDE-like capabilities (e.g. "find usages", "refactor to function", a Vim editor mode, etc.)
 
 **Knowledge prerequisite**:
 
