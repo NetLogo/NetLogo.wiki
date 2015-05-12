@@ -200,7 +200,7 @@ Translates some commands and reporters directly into JVM byte code.  Replaces Co
 
 Optional phase, can be disabled. Doesn't run in applet, since applets can't use custom classloaders.
 
-## Modelruns vs. 5.x
+## 6.x vs. 5.x
 
 (hi, this is Seth, writing in the first person. feel free to rewrite in the third person)
 
