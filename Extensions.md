@@ -43,7 +43,7 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 ### NetLogo-FEBio
 
-_by Matt Biggs
+_by Matt Biggs_
 
 An example code-base for integrating NetLogo with FEBio (a software package for finite element analysis).
 
