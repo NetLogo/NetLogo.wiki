@@ -1,5 +1,7 @@
 Here are the steps that should be followed to prepare the Models Library for a new NetLogo release.
 
+(Lots of changes are currently ongoing following https://github.com/NetLogo/models/pull/54. While this will make the whole process easier, it also means that the current page needs to be updated: https://github.com/NetLogo/models/issues/59.)
+
 ## Setting up your local git repository
 
 We are going to start from scratch, only assuming that you have a Unix terminal and **git** working (and a basic knowledge of how to use both).
