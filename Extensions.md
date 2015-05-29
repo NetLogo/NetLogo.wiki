@@ -171,8 +171,8 @@ _by Juan Galán Páez_
 
 NetProLogo (NetLogo + Prolog) is a NetLogo extension that allows to run Prolog inside NetLogo in order to add the good Prolog features about reasoning to NetLogo agents (turtles, links and patches... or the observer). On May 2015 we have published a new version based on SWI-Prolog engine.
 
-* New version, only for NetLogo 5.x, can be found [here](https://github.com/jgalanp/NetProLogo/releases).
-* Previous version (must work on NetLogo 4.x) can be found [here](http://www.cs.us.es/~fsancho/NetProLogo/).
+* [info/downloads](https://github.com/jgalanp/NetProLogo/releases) (NetLogo 5.x + SWI-Prolog 6.x).
+* [info/downloads](http://www.cs.us.es/~fsancho/NetProLogo/) (NetLogo 4.x/NetLogo 5.x + GNU Prolog for Java).
 
 ### stats (some statistical procedures)
 
