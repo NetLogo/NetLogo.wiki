@@ -9,3 +9,4 @@ Proposed Features for NetLogo 5.3 (Late 2015):
 * Add code completion (version 1)
 * Get Travis working, tests, passing, etc
 * Take another look at Windows/OSX/Linux distributables
+* Automatic version checking on bundled extensions, with prompt to download
