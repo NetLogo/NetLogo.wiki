@@ -1,7 +1,5 @@
 Here are the steps that should be followed to prepare the Models Library for a new NetLogo release.
 
-(Lots of changes are currently ongoing following https://github.com/NetLogo/models/pull/54. While this will make the whole process easier, it also means that the current page needs to be updated: https://github.com/NetLogo/models/issues/59.)
-
 ## Setting up your local git repository
 
 We are going to start from scratch, only assuming that you have a Unix terminal and **git** working (and a basic knowledge of how to use both).
@@ -68,9 +66,9 @@ We're not on a branch! The reason for this is related to the way git submodules 
 nl/models$ git checkout 5.x
 ```
 
-Again, make sure you are in the `models` folder. You do **not** want to check out the `5.x` branch of the main NetLogo repo. (Note that both the `5.x` branch of NetLogo use the `5.x` branch of the models library.)
+Again, make sure you are in the `models` folder. You do **not** want to check out the `5.x` branch of the main NetLogo repo. (Note that both the all branches of NetLogo currently use the `master` branch of the models library.)
 
-You should also generally be careful that the branch checked out in models submodule is not changed without you realizing it. Running `nightly.sh` on the main repo, for example, runs `git submodule update --init`, which checks out whichever commit the submodule points to. So if you run `nightly.sh` at any point, `5.x` won't be checkout anymore in `models` (and you'll need to check it out again). Running the `extensions` task in `sbt` (or anything that depends on it, including `all`) also has the side effect of running `git submodule update --init`.
+You should also generally be careful that the branch checked out in models submodule is not changed without you realizing it. Running `nightly.sh` on the main repo, for example, runs `git submodule update --init`, which checks out whichever commit the submodule points to. So if you run `nightly.sh` at any point, `master` won't be checkout anymore in `models` (and you'll need to check it out again). Running the `extensions` task in `sbt` (or anything that depends on it, including `all`) also has the side effect of running `git submodule update --init`.
 
 If you have made it this far without being too confused, we are actually ready to start _doing_ stuff!
 
@@ -84,73 +82,31 @@ To verify the content of a change before committing it, it is often useful to ru
 nl/models$ git diff
 ```
 
-Pay special attention to the occasional presence of the "Copyright" notice at the end of the code tab section and the "HOW TO CITE" and "COPYRIGHT AND LICENSE" sections at the end of the info tab section. These should **not** appear in models committed to the library. They are added by the `notarize` script that is run during the release process and this script will fail if these sections are already present in a model. When they end up in a modified model, it is often because the person that made the changes took the model from a released version of the library instead of downloading the model from https://github.com/NetLogo/models like they should have. In any case, these sections should be removed before committing a model to the library.
-
 You should do a separate git commit for every change that you make, and every commit should be linked to [a GitHub issue in the models repo](https://github.com/NetLogo/models/issues). To link a commit to an issue, just include the issue number (e.g., `#42`) in the commit message. These issues don't have to be too detailed, but they should be associated with a NetLogo release milestone, as they are what the dev team will use to build the release notes for a new NetLogo version.
 
-You don't have to push everything to GitHub just yet. You can do that just before updating the submodule pointer in the main repo.
+## Push to GitHub
 
-## Run the various checking scripts in the `models/bin` directory
+The next check is to push your changes to GitHub and to let automated tests tell you if there is anything wrong with them.
 
-Those scripts are meant to find potential problems with models.
+We used to have a bunch of scripts that needed to be run manually, but this is now taken care of by the Travis continuous integration server. To see the results of the most recent tests on the models repo, go to:
 
-To run these scripts, you must be in the main repo and type:
+https://travis-ci.org/NetLogo/models
 
-```text
-nl$ ./models/bin/script_name.scala
-```
+Travis will also send you an email if you push changes that fail the tests.
 
-In good Unix fashion, these scripts will terminate without outputing anything if no problems are found.
+Error messages from the tests should be fairly explicit, but if anything is unclear, your best bet is probably to look at the test code:
 
-Note that, as of [this commit](https://www.assembla.com/code/models/git/commit/38240cbe3f945b703aa4cbd22f3e28c320b58c19), Scala scripts use `/usr/bin/env` to run your default Scala installation. If you're on Ubuntu (13.04, as of 2013-08-06) this is Scala 2.9.2, and for some reason, scripts using `/usr/bin/env` just hangs or complain about no bangshe (`!#`) if you try to explicitly run `scala /path/to/script.scala`. The one way I found around this is to explicitly run Scala 2.10, e.g.:
+https://github.com/NetLogo/models/tree/master/src/test/scala/org/nlogo/models
 
-```text
-~/bin/scala-2.10.2/bin/scala models/bin/script-name.scala
-```
+Feel free to add comments to the code to clarify things if needed.
 
-Here is the list of the scripts and what they check for:
+### The case of URLs
 
-(Feel free to add more detail as to what each script does and, more importantly, what should be done if problems are found.)
-
-### `./models/bin/findbadpatchsizes.scala`
-
-Checks if any models have non-integer patch sizes.
-
-### `./models/bin/findbadwhatisit.scala`
-
-Checks if any models have too-long first paragraphs of info tabs.
-
-### `./models/bin/findtabsinmodels.scala`
-
-Checks if any models have tabs characters in them.
-
-### `./models/bin/findbadinterfaces.scala`
-
-Checks if any models have malformed interface tab sections.
-
-### `./models/bin/findbadgraphicswindows.scala`
-
-Checks for wrongly sized graphics windows.
-
-It finds models with the following problems:
-
-- Patch size is not an integer.  (This is allowed, but usually it wasn't actually intended by the model author, and models tend to look nicer if the patch size is an integer.)
-
-- View is narrower than the minimum necessary for the controls to be visible in the control strip. Sometimes this is the result of an effort to de-emphasize an unused view by making it small. If this is desired, it's better to decrease world-height to 0 and leave world-width alone (or decrease it to a moderate value instead of a very small one).
-
-- If the computed size and actual size differ by less than one pixel, it's usually the former problem.  If the computed width is much smaller than the actual width, it's usually the latter problem.
-
-### `spellcheckmodels.scala`
-
-Finds spelling mistakes in models. You can make false positives go away by adding words to `dist/modelwords.txt`.
-
-Note that the script will catch some false positives that are due to the fact that a `\n` immediately precedes a well spelled word. In this case, the script will report `nword` as a mistake. It would be nice if this was fixed eventually, but so far, we've dealt with cases like this by adding `nword` to `dist/modelwords.txt`.
-
-**If you have made any changes to the models after running the scripts, be sure to commit those.**
+[One of our tests](https://github.com/NetLogo/models/blob/master/src/test/scala/org/nlogo/models/InfoTabUrlTests.scala) checks that URLs in the info tab are valid. While this is a _very_ useful test to have, it sometimes fails because a web page is only temporary unavailable or a server takes too long to respond. If you suspect that this is the case, try [restarting the build](https://i.stack.imgur.com/e4M0e.png) later to see if it still fails before changing the URL.
 
 ## Make sure each model has a suitable preview image
 
-Some models have automatically generated previews, others are manually generated. The automatically generated ones are listed in .gitignore; the manual ones are checked into version control.
+Some models have automatically generated previews, others are manually generated. The automatically generated ones are listed in .gitignore; the manual ones are checked into version control. We have an automated test to make sure that this is the case.
 
 To generate a preview image for a model, you will need to use **sbt**. In addition to building NetLogo, **sbt** is used to run various tasks related to that process. Generating preview images is one of those tasks.
 
@@ -245,18 +201,6 @@ These have to be done separately (there is, in fact, a `checksums3d.txt` file). 
 nl$ ./sbt -Dorg.nlogo.is3d=true
 ```
 
-## Updating `legal.txt` to reflect the new or changed models
-
-At some point later in the process, you are going to run the `notarize` script that adds copyright notices the models. This script uses the information in `legal.txt` (located in the root `models` directory) to do it's job.
-
-An entry needs to be added to `legal.txt` for each new model, and some modified models might need to be updated. If you have moved a model from one folder to another, you should also make sure that this is reflected here.
-
-You should also make sure that none of the new or updated models contain a copyright notice at the end of the code tab or the info tab. It is the job of the notarize script to add those. The `.nlogo` files in the models repository should not have them.
-
-Further instructions are included in the `legal.txt` file itself.
-
-Don't forget to commit your changes to `legal.txt`.
-
 ## Updating the main repo
 
 There are three things that need to be done in the main repo:
@@ -312,7 +256,7 @@ At this point you should make sure that you don't have any un-committed changes 
 
 When you think everything is done for release, run `bin/release.sh` (fom the main repo) yourself and make sure that it doesn't fail because of models issues. (This is the same script someone on the devel team will run; you might as well catch any problems ahead of time.)
 
-(Note: **Don't** commit models once you've run `release.sh`, as it runs `notarize.scala`. See next section.)
+(Note: **Don't** commit models once you've run `release.sh`. If the script made any changes to models, use `git reset --hard` to undo them.)
 
 The script is made to be run on MacOS. It will perform at least _some_ steps correctly on Linux, but you should **not** rely on that.
 
@@ -334,14 +278,6 @@ Mathematica-Link/JLink.jar missing. copy it from a Mathematica installation (or 
 ```
 
 Further instructions for CCLers are [here](https://capture.sesp.northwestern.edu/wiki/pages/c3u4B1d7/NetLogo_in_Subversion.html) (but you can also just ask someone from the dev team).
-
-## Notarizing models
-
-One of the things `bin/release.sh` does is run `models/bin/notarize.scala`. You can also run `notarize.scala` on its own, for faster testing (`release.sh` is slow) or because you're on a platform where `release.sh` is not working.
-
-This scripts adds copyright information to all models in the library (using what is in `legal.txt` as input). The reason for testing is that the script is fairly brittle. For it to work, each model *must* have a `## CREDITS AND REFERENCES` section title at the *end* of it's info tab with *no whitespace after*. If any of these conditions are not met, the script will fail. If it fails, `release.sh` fails as well and the build cannot be produced by the dev team.
-
-The purpose of running it at this point is just testing, however: it is very important that you *don't commit* any changes to the models once that information has been added, because we **don't** want it to be there in the repo. This means, among other things, that if you have pending changes that you _do_ want to commit, you should do that _before_ notarizing the models. Assuming everything was duly committed before you ran `notarize`, the easiest way to discard the changes it made is to run `git reset --hard` on the model repository.
 
 ## Tagging the model library for release
 
