@@ -41,6 +41,15 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 ## Community extensions
 
+### Fuzzy Logic
+
+_by Luis R. Izquierdo & Marcos Almendres_
+
+Extension that facilitates the use of fuzzy sets and fuzzy logic within NetLogo.
+
+ * [info](https://github.com/luis-r-izquierdo/netlogo-fuzzy-logic-extension#readme)
+ * [download](https://github.com/luis-r-izquierdo/netlogo-fuzzy-logic-extension/releases)
+
 ### NetLogo-FEBio
 
 _by Matt Biggs_
