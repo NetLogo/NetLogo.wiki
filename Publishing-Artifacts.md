@@ -76,7 +76,7 @@ resolvers += Resolver.url(
     url("http://dl.bintray.com/content/netlogo/publish-versioned"))(
         Resolver.ivyStylePatterns)
 
-addSbtPlugin("org.nlogo" % "publish-versioned-plugin" % "1.1")
+addSbtPlugin("org.nlogo" % "publish-versioned-plugin" % "2.0")
 ```
 
 Then, ensure that the following settings are in your SBT build:
