@@ -18,8 +18,8 @@ We also hope users will continue to build and contribute extensions. Access to t
 Places to get ideas include:
 
  * [[Google Summer of Code Ideas List]]
- * https://github.com/NetLogo/NetLogo/issues?state=open
- * https://github.com/NetLogo/Tortoise/issues?state=open
- * https://github.com/NetLogo/Galapagos/issues?state=open
+ * [NetLogo issues](https://github.com/NetLogo/NetLogo/issues?state=open)
+ * [NetLogo Web issues](https://github.com/NetLogo/Tortoise/issues?state=open)
+ * [Galapagos issues](https://github.com/NetLogo/Galapagos/issues?state=open)
 
 It's recommended to discuss possible contributions with the NetLogo team first on https://groups.google.com/d/forum/netlogo-devel‎
