@@ -1,9 +1,5 @@
 These features are **not officially supported**. They are (mostly) not in the User Manual and **they may not continue to exist** or work in future versions of NetLogo. If any of these are important to your work, stay in touch with the devel team about their status.
 
-## Network extension
-
-https://github.com/NetLogo/Network-Extension is bundled with NetLogo, but not mentioned in the User Manual.
-
 ## Primitives
 
  * You can quickly open any model in the Models Library by typing a name, or a part of its name, into the Command Center, preceded by three underscores.  For example, to open Flocking, you might type `___flock`
