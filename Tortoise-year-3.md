@@ -82,8 +82,8 @@ For even earlier history, see [[Tortoise year 2]] and [[Tortoise year 1]]
    * [x] links
    * [x] lists
    * [x] strings
-   * [ ] math, trigonometry, statistics
-   * [ ] distances and angles
+   * [x] math, trigonometry, statistics
+   * [x] distances and angles
    * [x] colors
    * [ ] import-world
    * [ ] export-world
@@ -95,20 +95,20 @@ For even earlier history, see [[Tortoise year 2]] and [[Tortoise year 1]]
   * [x] labels
   * [x] links
   * [x] topologies
-  * [ ] perspectives
+  * [x] perspectives
  * [x] view update subsystem
  * [ ] compiler
-   * [ ] refactoring so front end stands alone
+   * [x] refactoring so front end stands alone
    * [ ] control structures
    * [x] recursion
    * [x] tasks
  * [x] plotting:
    * [x] engine support
    * [x] front end
- * [ ] interface widgets:
+ * [x] interface widgets:
    * [x] buttons
    * [x] sliders, switchers, choosers
-   * [ ] output area
+   * [x] output area
    * [x] mouse handling in view
  * [ ] other GUI:
    * [x] speed slider
@@ -118,11 +118,8 @@ For even earlier history, see [[Tortoise year 2]] and [[Tortoise year 1]]
   * [x] include info tab
   * [x] include code
   * [x] this would probably need to call out to a web-based compilation service since the version of the NetLogo compiler on the headless and tortoise branches has diverged substantially from the one in the Swing version of NetLogo
-
-### Out of scope?
-
- * command center
- * Code tab
+ * [x] Command Center
+ * [x] Code tab
 
 ### Farther out of scope
 
