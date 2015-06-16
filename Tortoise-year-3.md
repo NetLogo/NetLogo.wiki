@@ -5,22 +5,26 @@ Primary goals:
 
 In progress:
 
- * Bringing the compiler into the browser with ScalaJS (Robert)
- * Getting all existing models that compile in Tortoise running without bugs (Jason)
- * GUI stuff (Bryan, Jordan, Jason)
-
-Other ongoing:
-
+ * Stamping out deficiencies (Robert, Jason)
  * Primitives: New support, better support, better error messages (Jason)
- * Drawing layer (using drawing actions from Model Runs) (Jason, Jordan)
- * Web hosting (Robert)
+ * Drawing layer (using drawing actions from Model Runs) (Jason)
 
 Hopefully eventually:
   * Model runs (recording, rewinding, replaying, sharing)
 
 Done:
 
+ * May 2015:
+  * `follow`/`ride`/perspectives support in GUI (Bryan)
+  * Drawing link shapes (Jordan, Jason)
+
+ * April 2015:
+   * Link serialization (Jason)
+   * Drawing event serialization (Robert, Jason)
+
  * March 2015:
+   * ScalaJS compiler (Robert)
+   * Web hosting survey (Robert)
    * Editable Info tab (Jordan, Jason)
    * Improved IE support (Bryan)
 
