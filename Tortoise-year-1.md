@@ -90,7 +90,7 @@ This event-sourced architecture was originally developed for [[model runs]] reco
 
 ## Tortoise compiler
 
-The Tortoise compiler is written in Scala 2.10 and reuses the early phases of the existing NetLogo compiler. This year we substantially reworked several major components of the compiler in order to make them usable by Tortoise, most significantly, a full rewrite of the first phase of the NetLogo parser. The various phases of compilation were refactored and divided into a “front end” and “back end”, with the front end consisting of only the phases used by Tortoise.
+The Tortoise compiler is written in Scala 2.11 and reuses the early phases of the existing NetLogo compiler. This year we substantially reworked several major components of the compiler in order to make them usable by Tortoise, most significantly, a full rewrite of the first phase of the NetLogo parser. The various phases of compilation were refactored and divided into a “front end” and “back end”, with the front end consisting of only the phases used by Tortoise.
 
 For now the compiler generates JavaScript directly. Later, we may change to generating CoffeeScript instead, then compiling that to JavaScript. For now, generating JavaScript directly simplifies our development process.
 
@@ -142,10 +142,8 @@ This first version of Tortoise works on both desktop browsers and iOS-based mobi
 
 ## Run them yourself online
 
- * Tortoise: https://github.com/NetLogo/NetLogo/wiki/Tortoise
- * Teletortoise: https://github.com/NetLogo/Galapagos/wiki
-
-Just look for a big green "Go" buttons on each page.
+ * [NetLogo Web (née Tortoise)](https://github.com/NetLogo/NetLogo/wiki/NetLogo%20Web)
+ * [Galapagos (née Teletortoise)](https://github.com/NetLogo/Galapagos/wiki)
 
 ## Screen shots
 
