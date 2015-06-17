@@ -52,7 +52,7 @@ You can also take a look at the already [[zOld: done stuff on Model Runs]].
 * improve performance by making more use of parallel processing? parallel collections, doing stuff on background threads, etc.
  * note also that if the main view was rendered using the view diffs, then the engine wouldn't have to stop while rendering took place
 
-# Engine Improvements (affecting both NetLogo and Teletortoise)
+# Engine Improvements (affecting both NetLogo and NetLogo Web)
 
 * Changing a plot pen's color in the middle of a run doesn't seem to get recorded and/or replayed properly.
 * Drawing layer: add ability to serialize an image inside ImportDrawing action. See discussion at: https://github.com/NetLogo/NetLogo/commit/5f71f122ad54bef540fc30b7f084c41287277750
