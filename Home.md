@@ -50,7 +50,7 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
 ## Active Projects (Last Updated: 01/2015)
 
  * Tortoise and friends (Jason, Robert, Bryan):
-  * [[Tortoise]]
+  * [[NetLogo Web]]
    * [[Tortoise year 3]] (in progress)
   * [Galapagos/Teletortoise](https://github.com/NetLogo/Galapagos)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.) (was: Nicolas)
