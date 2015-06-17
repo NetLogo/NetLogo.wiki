@@ -30,7 +30,7 @@ Most people will want to work on the `5.x` branch, which is the default.
 
 The other major branch is `6.x`.  This will become NetLogo 6.0.
 
-There used to be a `headless` branch, for the version of NetLogo used by Tortoise and Teletortoise, but that's now in its own repository over at https://github.com/NetLogo/NetLogo-Headless.
+There used to be a `headless` branch, for the version of NetLogo used by Tortoise, but that's now in its own repository over at https://github.com/NetLogo/NetLogo-Headless.
 
 For more details on all our development branches, see [[Branches]].
 
