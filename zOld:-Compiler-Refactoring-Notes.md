@@ -4,7 +4,7 @@ The main associated pull request is https://github.com/NetLogo/NetLogo-Headless/
 
 ## Goals
 
-We want [[Tortoise]] (aka NetLogo Web, the port of NetLogo from the JVM to JavaScript/HTML5) to depend only on a subset of NetLogo which is clean, self-contained, and maintainable.
+We want [[NetLogo Web]] (the port of NetLogo from the JVM to JavaScript/HTML5) to depend only on a subset of NetLogo which is clean, self-contained, and maintainable.
 
 That subset should contain only the NetLogo parser and lexer (and some API packages). It should not include any of the JVM NetLogo engine.
 
