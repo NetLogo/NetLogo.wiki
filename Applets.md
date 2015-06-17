@@ -46,7 +46,7 @@ We're working on it as hard as we can. We want this as much as you do! But we ca
 
 We are seeking additional funding to speed up development. Please contact [Uri Wilensky](mailto:uri@northwestern.edu) if you can help.
 
-We are also seeking participation from interested open-source developers. You can talk to us about it on the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group. The [Tortoise repo](https://github.com/NetLogo/NetLogo/wiki/Tortoise) has code, issues, and development status.
+We are also seeking participation from interested open-source developers. You can talk to us about it on the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group. The [[NetLogo Web]] repos have code, issues, and development status.
 
 ### I'm not worried about security. Can I run NetLogo applets if I really want to?
 
