@@ -116,6 +116,10 @@ GUI code that isn't NetLogo-specific, but uses Swing.  There's also an awt direc
 
 Grab bag of misc non-GUI utility code -- nothing in here is supposed to be NetLogo-specific (nothing about models, agents, Logo, etc.). Don't put code here unless it's used from multiple packages.
 
+### `widget`
+
+This package represents an attempt to move the implementations of individual GUI widgets in the Interface tab to a separate package, outside of `window`, so that code that depends on `window` isn't depending on every individual widget implementation, either. At present, only a few widgets have so far been moved here.
+
 ### `window`
 
 the parts of NetLogo's GUI that are used in both the applet and the full-blown application -- basically, the contents of the Interface tab
