@@ -9,9 +9,9 @@ The compiler is rather different in all three branches. (Many other aspects of N
 Major changes on the headless branch (some of which may also be present in 6.x) include:
 
  * `dist/depend.graffle` updated for package structure changes. prospective compiler hackers will want to study this.
- * `compile` package split into `parse`, `compile.front`, `compile.middle`, and `compile.back` packages (formalizing the informal division that already existed). Some common stuff, including the AST classes for representing procedure bodies, remains in the root `compile` package.
- * new `parse` package. contains pieces used by `compile.front`. depends only on `api` package, unlike `compile` and `compile.front` which still have grungy ties to `agent` and `nvm`.
- * `StructureParser` rewritten from scratch, using Scala's parser combinators library. top-level `StructureParser` class is in `compile.front`; the combinators live in `parse.StructureCombinators`. `StructureConverter` takes the nice clean top-level AST classes in `parse.StructureDeclarations` and turns them into grungy `api.Program` and `nvm.Procedure` objects 
+ * `compile` package split into `parse` (aka "the front end"), `compile.middle`, and `compile.back` packages (formalizing the informal division that already existed). Some common stuff, including the AST classes for representing procedure bodies, remains in the root `compile` package.
+ * new `parse` package. depends only on `api` package, unlike `compile` which still has grungy ties to `agent` and `nvm`.
+ * `StructureParser` rewritten from scratch, using Scala's parser combinators library. top-level `StructureParser` class is in `parse`; the combinators live in `parse.StructureCombinators`. `StructureConverter` takes the nice clean top-level AST classes in `parse.StructureDeclarations` and turns them into grungy `api.Program` and `nvm.Procedure` objects 
  * `IdentifierParser` is now called `Namer` and was rewritten by decomposing it into a bunch of independent `NameHandlers`
 
 The code for the middle and back ends hasn't changed much. The action has all been on the front end because the goal of these changes is to better support Tortoise, and Tortoise only uses the front end. In some instances code that was inappropriate for Tortoise was relocated from the front end to the middle end.
