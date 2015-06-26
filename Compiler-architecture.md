@@ -1,6 +1,26 @@
-The compiler is in the `org.nlogo.compiler`, `org.nlogo.generator`, and `org.nlogo.lex` packages.
-
 See also [[Engine architecture]], since the design of the compiler and the design of the engine are of course intertwined.
+
+## Development branches
+
+As described at [[Branches]], NetLogo development work has diverged into three separate branches: the 5.x and 6.x branches in this repo, and headless in the NetLogo-Headless repo.
+
+The compiler is rather different in all three branches. (Many other aspects of NetLogo are pretty much the same in all three branches, but the compiler isn't one of them.) A lot of refactoring work on the compiler was done for 6.x, most notably changes to the package structure and a complete rewrite of StructureParser. Then in NetLogo-Headless we took the 6.x compiler code as the starting point for even more ambitious refactorings, described at [[zOld: Compiler Refactoring Notes]].
+
+Major changes on the headless branch (some of which may also be present in 6.x) include:
+
+ * `dist/depend.graffle` updated for package structure changes. prospective compiler hackers will want to study this.
+ * `compile` package split into `parse`, `compile.front`, `compile.middle`, and `compile.back` packages (formalizing the informal division that already existed). Some common stuff, including the AST classes for representing procedure bodies, remains in the root `compile` package.
+ * new `parse` package. contains pieces used by `compile.front`. depends only on `api` package, unlike `compile` and `compile.front` which still have grungy ties to `agent` and `nvm`.
+ * `StructureParser` rewritten from scratch, using Scala's parser combinators library. top-level `StructureParser` class is in `compile.front`; the combinators live in `parse.StructureCombinators`. `StructureConverter` takes the nice clean top-level AST classes in `parse.StructureDeclarations` and turns them into grungy `api.Program` and `nvm.Procedure` objects 
+ * `IdentifierParser` is now called `Namer` and was rewritten by decomposing it into a bunch of independent `NameHandlers`
+
+The code for the middle and back ends hasn't changed much. The action has all been on the front end because the goal of these changes is to better support Tortoise, and Tortoise only uses the front end. In some instances code that was inappropriate for Tortoise was relocated from the front end to the middle end.
+
+The rest of this page describes the 5.x compiler. The 5.x information remains relevant since it will probably be maintained indefinitely and people are still building extensions and so forth for it. (Perhaps we should make separate wiki pages for the 6.x and headless compilers?)
+
+## Packages
+
+The compiler is in the `org.nlogo.compiler`, `org.nlogo.generator`, and `org.nlogo.lex` packages.
 
 ## Main entry points
 
@@ -199,23 +219,3 @@ Most commands are assembled generically, but some commands are “custom assembl
 Translates some commands and reporters directly into JVM byte code.  Replaces Command and Reporter instances with instances of built-on-the-fly custom subclasses of GeneratedCommand and GeneratedReporter.
 
 Optional phase, can be disabled. Doesn't run in applet, since applets can't use custom classloaders.
-
-## 6.x vs. 5.x
-
-(hi, this is Seth, writing in the first person. feel free to rewrite in the third person)
-
-The above text describes the compiler on 5.x branch.
-
-Since then a lot has changed. But the 5.x information remains relevant since it will probably be maintained indefinitely and people are still building extensions and so forth for it.
-
-Some of the changes on the headless branch are on 6.x too. For a while compiler refactoring was happening on master (before 5.x became the base branch), but then it moved to headless, so what was left on master is neither fish nor fowl. My memory of where master got left is hazy since I have barely looked at it in the last year or two. So I'm going to write about the headless branch (which is now in NetLogo/NetLogo-headless); some of it may apply to 5.x as well.
-
-Major changes on the headless branch include:
-
- * `dist/depend.graffle` updated for package structure changes. prospective compiler hackers will want to study this.
- * `compile` package split into `parse`, `compile.front`, `compile.middle`, and `compile.back` packages (formalizing the informal division that already existed). Some common stuff, including the AST classes for representing procedure bodies, remains in the root `compile` package.
- * new `parse` package. contains pieces used by `compile.front`. depends only on `api` package, unlike `compile` and `compile.front` which still have grungy ties to `agent` and `nvm`.
- * `StructureParser` rewritten from scratch, using Scala's parser combinators library. top-level `StructureParser` class is in `compile.front`; the combinators live in `parse.StructureCombinators`. `StructureConverter` takes the nice clean top-level AST classes in `parse.StructureDeclarations` and turns them into grungy `api.Program` and `nvm.Procedure` objects 
- * `IdentifierParser` is now called `Namer` and was rewritten by decomposing it into a bunch of independent `NameHandlers`
-
-The code for the middle and back ends hasn't changed much. The action has all been on the front end because the goal of these changes is to better support Tortoise, and Tortoise only uses the front end. In some instances code that was inappropriate for Tortoise was relocated from the front end to the middle end.
