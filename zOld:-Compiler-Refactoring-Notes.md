@@ -10,11 +10,11 @@ That subset should contain only the NetLogo parser and lexer (and some API packa
 
 The primary goal is to facilitate Tortoise development, including making Tortoise allow NetLogo to be compiled in-browser.
 
-But the cleaner architecture will also benefit any further development that is done on headless NetLogo (if it turns out to have any other future besides as a reference implementation for Tortoise, e.g. as a possible new basis for HubNet).
+### Why else is the new architecture better?
 
-### Why is the new architecture better?
+The cleaner architecture will also benefit any further development that is done on headless NetLogo (if it turns out to have any other future besides as a reference implementation for Tortoise, e.g. as a possible new basis for HubNet).
 
-It's about modularity, and performance, and about getting performance without compromising modularity.
+Why cleaner? It's about modularity, and performance, and about getting performance without compromising modularity.
 
 It keeps data structures used during parsing separate from data structures used by the engine. This does wonders for separation of concerns and modularity.
 
