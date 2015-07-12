@@ -8,7 +8,19 @@ We want [[NetLogo Web]] (the port of NetLogo from the JVM to JavaScript/HTML5) t
 
 That subset should contain only the NetLogo parser and lexer (and some API packages). It should not include any of the JVM NetLogo engine.
 
-The primary goal is to facilitate Tortoise development, including making Tortoise allow NetLogo to be compiled in-browser. But the cleaner architecture will also benefit any further development that is done on headless NetLogo (if it turns out to have any other future besides as a reference implementation for Tortoise, e.g. as a possible new basis for HubNet).
+The primary goal is to facilitate Tortoise development, including making Tortoise allow NetLogo to be compiled in-browser.
+
+But the cleaner architecture will also benefit any further development that is done on headless NetLogo (if it turns out to have any other future besides as a reference implementation for Tortoise, e.g. as a possible new basis for HubNet).
+
+### Why is the new architecture better?
+
+It's about modularity, and performance, and about getting performance without compromising modularity.
+
+It keeps data structures used during parsing separate from data structures used by the engine. This does wonders for separation of concerns and modularity.
+
+Having the data structures for parsing be separate allows them to be elegant, parsimonious, and immutable.
+
+Meanwhile, the data structures used in the engine can be as grungy as they need to be. They have two major reasons for being grungy: 1) because unlike the compiler, the engine must be fast, and is highly tuned for performance; and 2) because we can't clean up everything all at once and this round of work is about cleaning up the compiler. It would be nice to clean up the engine too but it would be a separate project.
 
 ### Old architecture
 
