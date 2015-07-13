@@ -45,7 +45,7 @@ Running that code produces this:
 
 ![DLA Simple](http://cl.ly/image/3M3A3b341v2E/DLA%20Simple%20view.png)
 
-Here are some other models from our Models Library of hundreds of examples:
+Here are some other models from our [Models Library](http://ccl.northwestern.edu/netlogo/models) of hundreds of examples:
 
 ![models](http://ccl.northwestern.edu/netlogo/docs/images/thumbnails.png)
 
