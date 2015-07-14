@@ -102,7 +102,7 @@ code for rendering turtles & patches in 2D
 
 ### `sdm`, `sdm.gui`
 
-NetLogo's system dynamics (aka "aggregate" modeling tool. The top level classes are HeadlessAggregateManager and GUIAggregateManager.
+NetLogo's system dynamics (aka "aggregate" modeling tool). The top level classes are HeadlessAggregateManager and GUIAggregateManager.
 
 ### `shape`, `shape.editor`
 
