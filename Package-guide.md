@@ -2,11 +2,11 @@ This is most illuminating if used as a key to the graffle, rather than read in o
 
 ### `agent`
 
-agents (observer, turtles, and patches) and agentsets, as well as the World object which is a class that collects a lot of agent-related functionality in one place
+Agents (observer, turtles, and patches) and agentsets, as well as the `World` object which is a class that collects a lot of agent-related functionality in one place.
 
 ### `api`
 
-the extensions API that lets users write their own commands and reporters in Java. also includes lots of "API"s that are only used internally — typically interfaces that are declared here but implemented in other packages
+The extensions API that lets users write their own commands and reporters in Java. also includes lots of "API"s that are only used internally — typically interfaces that are declared here but implemented in other packages.
 
 ### `app`
 
@@ -14,7 +14,7 @@ The parts of the NetLogo GUI that are used only in the full application, not the
 
 ### `awt`
 
-GUI code that isn't NetLogo-specific, depending only on `java.awt`.  There's also a `swing` directory for similar code that uses `javax.swing`.
+GUI code that isn't NetLogo-specific, depending only on AWT.  There's also a `swing` directory for similar code that uses Swing.
 
 ### `compiler`
 
@@ -34,7 +34,7 @@ Code for the 3D view. `gl.render` depends only on JOGL; `gl.view` uses Swing too
 
 ### `headless`
 
-top-level classes of headless (command line, no GUI) support
+Top-level classes of headless (command line, no GUI) support.
 
 ### `hubnet`
 
@@ -42,7 +42,7 @@ HubNet. The GUI portions are divided into `hubnet.client` and `hubnet.server`, b
 
 ### `job`
 
-classes for scheduling and executing "jobs" (of running NetLogo code)
+Classes for scheduling and executing "jobs" (of running NetLogo code).
 
 ### `lab` and `lab.gui`
 
@@ -54,11 +54,11 @@ The part of the compiler that only lexes (that is, tokenizes) NetLogo code. This
 
 ### `lite`
 
-classes used only in applets or the embedded interface tab
+Classes used only in applets or the embedded interface tab.
 
 ### `log`
 
-support for logging of end-user actions in the application (or embedded component) for research purposes
+Support for logging of end-user actions in the application (or embedded component) for research purposes.
 
 ### `mc`
 
@@ -74,15 +74,15 @@ Plotting subsystem. Includes drawing code (which works under the headless AWT).
 
 ### `prim`
 
-primitives which don't fall into any other categories, and which other classes have compile-time dependencies on. if a prim is here instead of `prim.etc`, it's because the compiler knows about it specifically and handles it specially somehow.
+Primitives which don't fall into any other categories, and which other classes have compile-time dependencies on. if a prim is here instead of `prim.etc`, it's because the compiler knows about it specifically and handles it specially somehow.
 
 ### `prim.dead`
 
-primitives not in the language anymore, but still exist in stub form in order to support opening and converting models from old releases
+Primitives not in the language anymore, but still exist in stub form in order to support opening and converting models from old releases.
 
 ### `prim.etc`
 
-"normal" primitives that nothing has any compile-time dependencies on
+"Normal" primitives that nothing has any compile-time dependencies on.
 
 ### `prim.gui`
 
@@ -90,15 +90,15 @@ Primitives that depend on GUI classes.
 
 ### `prim.hubnet`, `prim.plot`, `prim.threed`
 
-more primitives
+More primitives.
 
 ### `properties`
 
-code for editing items in the Interface tab (buttons and sliders and so forth)
+Code for editing items in the Interface tab (buttons and sliders and so forth).
 
 ### `render`
 
-code for rendering turtles & patches in 2D
+Code for rendering turtles & patches in 2D.
 
 ### `sdm`, `sdm.gui`
 
@@ -122,8 +122,8 @@ This package represents an attempt to move the implementations of individual GUI
 
 ### `window`
 
-the parts of NetLogo's GUI that are used in both the applet and the full-blown application -- basically, the contents of the Interface tab
+The parts of NetLogo's GUI that are used in both the applet and the full-blown application -- basically, the contents of the Interface tab.
 
 ### `workspace`
 
-holds the `AbstractWorkspace` class and related classes -- `AbstractWorkspace` implements the `Workspace` interface from the `nvm` package -- `Workspace` is supposed to represent a model that is open -- currently we can only have one open at a time so there's only one `Workspace` object, but eventually we plan to support multiple open models. `GUIWorkspace` (in the `window` package) and `HeadlessWorkspace` (in the `headless` package) both subclass `AbstractWorkspace`. `Workspace` has methods for retrieving many of the objects associated with a model, so it's kind of a central point for getting references to objects.
+Holds the `AbstractWorkspace` class and related classes -- `AbstractWorkspace` implements the `Workspace` interface from the `nvm` package -- `Workspace` is supposed to represent a model that is open -- currently we can only have one open at a time so there's only one `Workspace` object, but eventually we plan to support multiple open models. `GUIWorkspace` (in the `window` package) and `HeadlessWorkspace` (in the `headless` package) both subclass `AbstractWorkspace`. `Workspace` has methods for retrieving many of the objects associated with a model, so it's kind of a central point for getting references to objects.
