@@ -2,7 +2,7 @@ NetLogo has three levels of functionality: headless, applet, and application.
 
 ## Package structure
 
-NetLogo's package structure is shown in `dist/depend.graffle`, an OmniGraffle document. (OmniGraffle, a diagramming application for Mac OS X, has a free viewing mode. Editing costs money.) We call this diagram "the graffle" for short. It's our bible. Here's a [PDF version](http://f.cl.ly/items/1D0e0h3i2i2v2R2k3A32/depend.graffle.pdf) (dated February 2011, but still current as of January 2012).
+NetLogo's package structure is shown in `dist/depend.graffle`, an OmniGraffle document. (OmniGraffle, a diagramming application for Mac OS X, has a free viewing mode. Editing costs money.) We call this diagram "the graffle" for short. It's our bible. There is a pdf version of this file(not automatically created) in `dist/depend.pdf`
 
 The package structure also exists in textual form in `project/Depend.scala`, so that `sbt depend` can detect and report illegal dependencies using Classycle.
 
