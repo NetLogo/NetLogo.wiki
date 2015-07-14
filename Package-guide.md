@@ -74,7 +74,7 @@ Plotting subsystem. Includes drawing code (which works under the headless AWT).
 
 ### `prim`
 
-primitives which don't fall into any other categories, and which other classes have compile-time dependencies on. if a prim is here instead of prim.etc, it's because the compiler knows about it specifically and handles it specially somehow.
+primitives which don't fall into any other categories, and which other classes have compile-time dependencies on. if a prim is here instead of `prim.etc`, it's because the compiler knows about it specifically and handles it specially somehow.
 
 ### `prim.dead`
 
