@@ -368,7 +368,7 @@ March 18, 2011
    * two new types: command tasks and reporter tasks
    * new primitives: `task`, `is-command-task?`, `is-reporter-task?`
    * these existing primitives now accept tasks: `run`, `runresult`, `foreach`, `map`, `reduce`, `filter`, `n-values`, `sort-by`
-  * improved overall list performance. `lput`, `last`, `butlast`, `item`, `replace-item` now take near-constant time instead of linear time. internally lists are now hash tries instead of singly linked lists
+  * improved overall list performance. `lput`, `last`, `butlast`, `item`, `replace-item` now take near-constant time instead of linear time. internally lists are now hash trees instead of singly linked lists
   * new primitive `sort-on` lets you say e.g. `sort-on [size] turtles`
   * new primitive `error` lets you cause a runtime error
   * `random-normal` now rejects negative standard deviations
