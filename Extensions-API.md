@@ -164,7 +164,7 @@ To create an extension's JAR file, first compile your classes as usual, either f
 
 **Important:** You must add `NetLogo.jar` (from the NetLogo distribution) to your classpath when compiling, and the lib directory must be accessible in the same location as `NetLogo.jar`.
 
-**Important:** If you're not careful, your extension won't work on Java 5 and/or Java 6, which means it won't work for most NetLogo users.  See the “Supporting old Java versions” section below.
+**Important:** If you're not careful, your extension won't work on Java 6, which means it won't work for most NetLogo users.  See the “Supporting old Java versions” section below.
 
 Each of our sample extensions on GitHub includes a command-line build, invoked with the `sbt package` or `make` command.
 
@@ -313,20 +313,16 @@ Don't forget to include NetLogo.jar in your class path when compiling. This is t
 
 #### Supporting old Java versions
 
-NetLogo works with Java 5 and later. If you want your extension to be usable by all NetLogo users, your extension should support Java 5.
+NetLogo works with Java 6 and later. If you want your extension to be usable by all (or even most) NetLogo users, your extension should support Java 6.
 
-The easiest way is to accomplish this is do all your development with the Java 5 JDK.
+The easiest way is to accomplish this is do all your development with the Java 6 JDK.
 
-It's also possible to develop for Java 5 using the Java 6 or later compiler, but you need to do two things:
+It's also possible to develop for Java 6 using the Java 7 or later compiler, but you need to do two things:
 
--   Use the `-source 1.5 -target 1.5` options to javac (or equivalent in your IDE) to tell the newer compiler to emit class files that are compatible with the older Java versions. This ensures that your code doesn't use any Java 6-or-later-only Java language features.
--   Use the `-bootclasspath` option to javac (or IDE equivalent) to compile against the Java 5 class libraries. (Note that this requires installing Java 5 anyway. Or, if you're on Mac OS X 10.6, you can't actually install Java 5, so you'll have to get a copy of the Java 5 libraries from an older Mac OS X version, or from a Java installation bundle for Linux.) This ensures that your code doesn't make any Java-6-or-later-only Java API calls.
+-   Use the `-source 1.6 -target 1.6` options to javac (or equivalent in your IDE) to tell the newer compiler to emit class files that are compatible with the older Java versions. This ensures that your code doesn't use any Java 7-or-later-only Java language features.
+-   Use the `-bootclasspath` option to javac (or IDE equivalent) to compile against the Java 6 class libraries. (Note that this requires installing Java 6 anyway.) This ensures that your code doesn't make any Java-7-or-later-only Java API calls.
 
-If you don't use `-target 1.5`, the usual result at runtime is a java.lang.UnsupportedClassVersionError with message “Unsupported major.minor version”.
-
-If for whatever reason you prefer to target Java 6 as your minimum Java version, your extension _will_ work for _most_ NetLogo users.
-
-But if your extension requires Java 7 or Java 8, it _won't_ work for _most_ NetLogo users. Most of our users run NetLogo on Java 6.
+If you don't use `-target 1.6`, the usual result at runtime is a java.lang.UnsupportedClassVersionError with message “Unsupported major.minor version”.
 
 #### Debugging extensions
 
