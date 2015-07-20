@@ -309,7 +309,7 @@ class HubNetHeadlessServerExample {
 
 When your program controls NetLogo using the `App` class, the entire NetLogo application is present, including tabs, menubar, and so forth. This arrangement is suitable for controlling or "scripting" NetLogo, but not ideal for embedding a NetLogo model in a larger application.
 
-We also have a distinct but similar API which allows embedding only the interface tab, not the whole window, in another application. To access this functionality use the `org.nlogo.lite.InterfaceComponent` class, which extends `javax.swing.JPanel`. You can use the embedded component much the same way that you use App's static methods. Here is the App example converted to use InterfaceComponent:
+We also have a distinct but similar API which allows embedding only the interface tab, not the whole window, in another application. To access this functionality use the `org.nlogo.lite.InterfaceComponent` class, which extends `javax.swing.JPanel`. You can use the embedded component much the same way that you use App's static methods. Here is the App example from above converted to use InterfaceComponent:
 
 ```java
 import org.nlogo.lite.InterfaceComponent;
