@@ -201,6 +201,8 @@ These have to be done separately (there is, in fact, a `checksums3d.txt` file). 
 nl$ ./sbt -Dorg.nlogo.is3d=true
 ```
 
+Note that the graphics checksums stored in `checksums3d.txt` are actually 2D checksums, because NetLogo cannot, [at the moment](https://github.com/NetLogo/NetLogo/pull/833), headlessly generate 3D previews. While this may seem a bit strange, it is still potentially useful for catching regressions.
+
 ## Updating the main repo
 
 There are three things that need to be done in the main repo:
