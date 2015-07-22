@@ -21,6 +21,7 @@ Current ideas (vast majority of them by Seth):
 
 ## For Users
 
+- [Translate](https://github.com/NetLogo/NetLogo/wiki/Localization) NetLogo to your language
 - Answer questions on [Stack Overflow](http://stackoverflow.com/questions/tagged/netlogo)
 - Answer questions on the [NetLogo users group](https://groups.yahoo.com/group/netlogo-users/)
 - [Report bugs](https://github.com/NetLogo/NetLogo/issues/new)
