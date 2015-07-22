@@ -26,6 +26,7 @@ Current ideas (vast majority of them by Seth):
 - Answer questions on the [NetLogo users group](https://groups.yahoo.com/group/netlogo-users/)
 - [Report bugs](https://github.com/NetLogo/NetLogo/issues/new) (make sure they are not reported already by searching [here](https://github.com/NetLogo/NetLogo/issues))
 - Help clarifying [bugs](https://github.com/NetLogo/NetLogo/issues?q=label:bug)
+- [Discuss us](https://github.com/NetLogo/NetLogo) capabilities you wish NetLogo had
 - Create models and [add](http://ccl.northwestern.edu/netlogo/upload.shtml) them to our library (if you think your model should be included in the library [send it to us](mailto:feedback@ccl.northwestern.edu))
 - [Send us](mailto:feedback@ccl.northwestern.edu) more stuff for the [Resources page](http://ccl.northwestern.edu/netlogo/resources.shtml)
 - [Send us](mailto:feedback@ccl.northwestern.edu) more stuff for the [References page](http://ccl.northwestern.edu/netlogo/references.shtml)
@@ -35,5 +36,6 @@ Current ideas (vast majority of them by Seth):
 
 - Solve [bugs](https://github.com/NetLogo/NetLogo/issues?q=label:bug)
 - [Make NetLogo better](https://github.com/NetLogo/NetLogo/issues?q=label:enhancement)
+- [Consult us](https://gitter.im/NetLogo/NetLogo) about new features you want to add
 - [Write extensions](https://github.com/NetLogo/NetLogo/wiki/Extensions-API) and add them to the [list of extensions](https://github.com/NetLogo/NetLogo/wiki/Extensions)
 - Keep the [wiki](https://github.com/NetLogo/NetLogo/wiki) up-to-date
