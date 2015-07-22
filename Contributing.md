@@ -8,6 +8,7 @@ Here are a few ways that your contribution would be most welcome:
  * [[Localization]] of NetLogo into more languages
 
 We are accepting GitHub pull requests now for review for inclusion in the main NetLogo distribution.
+Please be aware of those [[Code Formatting]] rules.
 
 ## Extensions
 
