@@ -24,8 +24,8 @@ Current ideas (vast majority of them by Seth):
 - [Translate](https://github.com/NetLogo/NetLogo/wiki/Localization) NetLogo to your language
 - Answer questions on [Stack Overflow](http://stackoverflow.com/questions/tagged/netlogo)
 - Answer questions on the [NetLogo users group](https://groups.yahoo.com/group/netlogo-users/)
-- [Report bugs](https://github.com/NetLogo/NetLogo/issues/new)
-- Help clarifying [bugs](https://github.com/NetLogo/NetLogo/issues)
+- [Report bugs](https://github.com/NetLogo/NetLogo/issues/new)(Make sure they are not reported already by searching [here](https://github.com/NetLogo/NetLogo/issues))
+- Help clarifying [bugs](https://github.com/NetLogo/NetLogo/issues?q=label:bug)
 - Create models and [add](http://ccl.northwestern.edu/netlogo/upload.shtml) them to our library (if you think your model should be included in the library [send it to us](mailto:feedback@ccl.northwestern.edu))
 - [Send us](mailto:feedback@ccl.northwestern.edu) more stuff for the [Resources page](http://ccl.northwestern.edu/netlogo/resources.shtml)
 - [Send us](mailto:feedback@ccl.northwestern.edu) more stuff for the [References page](http://ccl.northwestern.edu/netlogo/references.shtml)
