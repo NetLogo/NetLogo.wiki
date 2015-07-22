@@ -1,6 +1,6 @@
 Note: this is a draft for a page on the NetLogo site to help people help us.
 
-I(Idloj) guess we can leave NLW out, at least until the first version is out there.
+I (Idloj) guess we can leave NLW out, at least until the first version is out there.
 
 Current ideas (vast majority of them by Seth):
 
