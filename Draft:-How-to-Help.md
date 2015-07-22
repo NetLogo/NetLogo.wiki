@@ -1,0 +1,37 @@
+Note: this is a draft for a page on the NetLogo site to help people help us.
+
+Current ideas (vast majority of them by Seth):
+
+- http://ccl.northwestern.edu/netlogo/giving.shtml
+- ~~answering questions on Stack Overflow~~
+- ~~answering questions on netlogo-users~~
+- ~~sending us updates to http://ccl.northwestern.edu/netlogo/resources.shtml~~
+- ~~writing extensions and adding them to https://github.com/NetLogo/NetLogo/wiki/Extensions~~
+- ~~submitting additions to http://ccl.northwestern.edu/netlogo/references.shtml~~
+- ~~reporting bugs on GitHub~~
+- helping evaluate and triage bugs reported on GitHub, making sure the reports are correct and clear, helping the reporter describe and reproduce the problem precisely, etc
+- helping improve the Models Library, helping improve NetLogo, helping improve NetLogo Web. those are all big  headings
+- suggesting news items for http://twitter.com/NetLogo to tweet (the tweets are also displayed on the NetLogo  home page)
+- suggesting additions to http://ccl.northwestern.edu/courses.shtml
+- helping keep the devel wiki up to date and expanding it
+- writing additional tutorials and blog posts
+- suggesting enhancements for NetLogo?
+
+# How to Help
+
+## For Users
+
+- Answer questions on [Stack Overflow](http://stackoverflow.com/questions/tagged/netlogo)
+- Answer questions on the [NetLogo users group](https://groups.yahoo.com/group/netlogo-users/)
+- [Report bugs](https://github.com/NetLogo/NetLogo/issues/new)
+- Help clarifying [bugs](https://github.com/NetLogo/NetLogo/issues)
+- Create models and [add](http://ccl.northwestern.edu/netlogo/upload.shtml) them to our library (if you think your model should be included in the library [send it to us](mailto:feedback@ccl.northwestern.edu))
+- [Send us](mailto:feedback@ccl.northwestern.edu) more stuff to the [Resources page](http://ccl.northwestern.edu/netlogo/resources.shtml)
+- [Send us](mailto:feedback@ccl.northwestern.edu) more stuff to the [References page](http://ccl.northwestern.edu/netlogo/references.shtml)
+
+## For Developers
+
+- Solve [bugs](https://github.com/NetLogo/NetLogo/issues?q=label:bug)
+- [Make NetLogo better](https://github.com/NetLogo/NetLogo/issues?q=label:enhancement)
+- [Write extensions](https://github.com/NetLogo/NetLogo/wiki/Extensions-API) and add them to the [list of extensions](https://github.com/NetLogo/NetLogo/wiki/Extensions)
+- Keep the [wiki](https://github.com/NetLogo/NetLogo/wiki) up-to-date
