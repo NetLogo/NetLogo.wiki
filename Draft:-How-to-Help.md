@@ -30,7 +30,7 @@ Current ideas (vast majority of them by Seth):
 - Create models and [add](http://ccl.northwestern.edu/netlogo/upload.shtml) them to our library (if you think your model should be included in the library [send it to us](mailto:feedback@ccl.northwestern.edu))
 - [Send us](mailto:feedback@ccl.northwestern.edu) more stuff for the [Resources page](http://ccl.northwestern.edu/netlogo/resources.shtml)
 - [Send us](mailto:feedback@ccl.northwestern.edu) more stuff for the [References page](http://ccl.northwestern.edu/netlogo/references.shtml)
-- [Give us some money](http://ccl.northwestern.edu/netlogo/giving.shtml) so we can keep improving NetLogo
+- [Make a donation to the CCL](http://ccl.northwestern.edu/netlogo/giving.shtml) so we can keep improving NetLogo
 
 ## For Developers
 
