@@ -60,9 +60,7 @@ Currently, to test the localization, you must:
 
 See the attached script for the commands needed to do steps 1-3.
 
-If everything went well so far, you should be able to restart NetLogo as normal. Once it is restarted, type `__change-language` into the command center. A dialog will open showing a list of the available languages. Your new language should appear in the list. Select it, and restart NetLogo again. NetLogo should open in your new language. 
-
-(Normally NetLogo would default to opening in whatever language your OS is set to. There is a bug in NetLogo 5.0RC3 preventing this from happening, forcing you to use `__change-language` instead. We will fix this bug in the next build.)
+If everything went well so far, you should be able to restart NetLogo as normal. If your OS is already set to the language you added, NetLogo should now use it. If the language you added isn't your OS's default language, then to test your changes, type `__change-language` into the command center. A dialog will open showing a list of the available languages. Your new language should appear in the list. Select it, and restart NetLogo again. NetLogo should open in your new language. 
 
 ### 6. Automated support
 
