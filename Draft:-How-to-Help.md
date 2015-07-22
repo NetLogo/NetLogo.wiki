@@ -1,5 +1,7 @@
 Note: this is a draft for a page on the NetLogo site to help people help us.
 
+I(Idloj) guess we can leave NLW out, at least until the first version is out there.
+
 Current ideas (vast majority of them by Seth):
 
 - ~~http://ccl.northwestern.edu/netlogo/giving.shtml~~
@@ -15,7 +17,7 @@ Current ideas (vast majority of them by Seth):
 - suggesting additions to http://ccl.northwestern.edu/courses.shtml
 - ~~helping keep the devel wiki up to date and expanding it~~
 - writing additional tutorials and blog posts
-- suggesting enhancements for NetLogo?
+- ~~suggesting enhancements for NetLogo?~~
 
 # How to Help
 
