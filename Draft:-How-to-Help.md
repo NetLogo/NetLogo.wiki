@@ -27,7 +27,7 @@ Current ideas (vast majority of them by Seth):
 - Answer questions on [Stack Overflow](http://stackoverflow.com/questions/tagged/netlogo)
 - Answer questions on the [NetLogo users group](https://groups.yahoo.com/group/netlogo-users/)
 - [Report bugs](https://github.com/NetLogo/NetLogo/issues/new) (you can check what was reported already [here](https://github.com/NetLogo/NetLogo/issues))
-- Help clarifying [bugs](https://github.com/NetLogo/NetLogo/issues?q=label:bug)
+- Help review and clarify [existing bug reports](https://github.com/NetLogo/NetLogo/issues?q=label:bug)
 - [Discuss us](https://gitter.im/NetLogo/NetLogo) capabilities you wish NetLogo had
 - Create models and [add](http://ccl.northwestern.edu/netlogo/upload.shtml) them to our library (if you think your model should be included in the library [send it to us](mailto:feedback@ccl.northwestern.edu))
 - [Send us](mailto:feedback@ccl.northwestern.edu) more stuff for the [Resources page](http://ccl.northwestern.edu/netlogo/resources.shtml)
