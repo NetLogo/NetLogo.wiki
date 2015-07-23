@@ -2,6 +2,10 @@
 
 This document describes the process of localizing NetLogo. Localization is the process of translating strings in NetLogo to another language. This document assumes that you are using NetLogo 5.0. 
 
+## User Manual
+
+all or part of the User Manual has been translated into Czech, Chinese, and Japanese. these translations are available from http://ccl.northwestern.edu/netlogo/ . all of them are now somewhat out of date. updates by volunteers would be very welcome. new translations are also very welcome.
+
 ## GUI localization
 
 ### 1. Copy the files
