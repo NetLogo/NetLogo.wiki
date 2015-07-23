@@ -28,10 +28,11 @@ Current ideas (vast majority of them by Seth):
 - Answer questions on the [NetLogo users group](https://groups.yahoo.com/group/netlogo-users/)
 - [Report bugs](https://github.com/NetLogo/NetLogo/issues/new) (you can check what was reported already [here](https://github.com/NetLogo/NetLogo/issues))
 - Help review and clarify [existing bug reports](https://github.com/NetLogo/NetLogo/issues?q=label:bug)
-- [Discuss us](https://gitter.im/NetLogo/NetLogo) capabilities you wish NetLogo had
-- Create models and [add](http://ccl.northwestern.edu/netlogo/upload.shtml) them to our library (if you think your model should be included in the library [send it to us](mailto:feedback@ccl.northwestern.edu))
-- [Send us](mailto:feedback@ccl.northwestern.edu) more stuff for the [Resources page](http://ccl.northwestern.edu/netlogo/resources.shtml)
-- [Send us](mailto:feedback@ccl.northwestern.edu) more stuff for the [References page](http://ccl.northwestern.edu/netlogo/references.shtml)
+- [Discuss with us](https://gitter.im/NetLogo/NetLogo) capabilities you wish NetLogo had
+- Create models and upload them to our [Community Models page](http://ccl.northwestern.edu/netlogo/models/community/) or the [Modeling Commons](http://www.modelingcommons.org/account/login)
+    - if you think your model is a good candidate for the NetLogo Models Library, [send it to us](mailto:feedback@ccl.northwestern.edu)
+- [Send us](mailto:feedback@ccl.northwestern.edu) updates to the [Resources page](http://ccl.northwestern.edu/netlogo/resources.shtml)
+- [Send us](mailto:feedback@ccl.northwestern.edu) updates to the [References page](http://ccl.northwestern.edu/netlogo/references.shtml)
 - [Make a donation](http://ccl.northwestern.edu/netlogo/giving.shtml) so we can keep improving NetLogo
 
 ## For Developers
