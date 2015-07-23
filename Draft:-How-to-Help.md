@@ -1,12 +1,6 @@
-Note: this is a draft for a page on the NetLogo site to help people help us.
+Note: this is a draft. Once it's finished, we should link to it from the NetLogo site and the NetLogo User Manual.
 
-I (Idloj) guess we can leave NLW out, at least until the first version is out there.
-
-Current ideas (vast majority of them by Seth):
-
-- suggesting news items for http://twitter.com/NetLogo to tweet (the tweets are also displayed on the NetLogo  home page)
-- suggesting additions to http://ccl.northwestern.edu/courses.shtml
-- writing additional tutorials and blog posts
+After NetLogo Web 1.0 is out, we might want to add some NLW items here.
 
 # How to Help
 
@@ -20,8 +14,11 @@ Current ideas (vast majority of them by Seth):
 - [Discuss with us](https://gitter.im/NetLogo/NetLogo) capabilities you wish NetLogo had
 - Create models and upload them to our [Community Models page](http://ccl.northwestern.edu/netlogo/models/community/) or the [Modeling Commons](http://www.modelingcommons.org/account/login)
     - if you think your model is a good candidate for the NetLogo Models Library, [send it to us](mailto:feedback@ccl.northwestern.edu)
+- Write new tutorials and blog posts about NetLogo
 - [Send us](mailto:feedback@ccl.northwestern.edu) updates to the [Resources page](http://ccl.northwestern.edu/netlogo/resources.shtml)
 - [Send us](mailto:feedback@ccl.northwestern.edu) updates to the [References page](http://ccl.northwestern.edu/netlogo/references.shtml)
+- [Send us](mailto:feedback@ccl.northwestern.edu) updates to the [Courses page](http://ccl.northwestern.edu/courses.shtml)
+- Suggest (via [email](mailto:feedback@ccl.northwestern.edu) or Twitter) news items for [@NetLogo](http://twitter.com/NetLogo) to tweet. (Tweets are also displayed on the NetLogo home page.)
 - [Make a donation](http://ccl.northwestern.edu/netlogo/giving.shtml) so we can keep improving NetLogo
 
 ## For Developers
