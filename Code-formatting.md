@@ -324,7 +324,7 @@ Non-obvious:
       (x |@| y |@| z) { z + y + x }
     }
     ```
-    * The type that I have in mind is `ValidationNEL[String, Int]
+    * The type that I have in mind is `ValidationNEL[String, Int]`
 
 
 ### Exceptions
@@ -544,4 +544,4 @@ Semicolons may be used for combining multiple short statements onto the same lin
 
 ### Reason
 
-Scala infers semicolons at newlines, so explicitly placing them is needless.  For the sake of consistency with the rich collection of already-existent code code that doesn't use them, you should also avoid them.
+Scala infers semicolons at newlines, so explicitly placing them is needless.  For the sake of consistency with the rich collection of already-existent code that doesn't use them, you should also avoid them.
