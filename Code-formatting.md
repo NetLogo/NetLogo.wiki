@@ -314,8 +314,11 @@ def myJabberwocky = {
 
 Non-obvious:
 
-`def derp = getAwesomeValue`
+```
+def derp = getAwesomeValue
+```
 The type that I have in mind is `Int`.
+
 ```
 def runRubeGoldberg() = {
   val x = lightFire()
