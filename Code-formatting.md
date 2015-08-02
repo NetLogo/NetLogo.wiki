@@ -314,17 +314,17 @@ def myJabberwocky = {
 
 Non-obvious:
 
-  * `def derp = getAwesomeValue`
-    * The type that I have in mind is `Int`
-  * ```
-    def runRubeGoldberg() = {
-      val x = lightFire()
-      val y = boilWater()
-      val z = spinTurbine()
-      (x |@| y |@| z) { z + y + x }
-    }
-    ```
-    * The type that I have in mind is `ValidationNEL[String, Int]`
+`def derp = getAwesomeValue`
+The type that I have in mind is `Int`.
+```
+def runRubeGoldberg() = {
+  val x = lightFire()
+  val y = boilWater()
+  val z = spinTurbine()
+  (x |@| y |@| z) { z + y + x }
+}
+```
+The type that I have in mind is `ValidationNEL[String, Int]`.
 
 
 ### Exceptions
