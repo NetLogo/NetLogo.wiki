@@ -10,11 +10,11 @@ Major changes on NetLogo-Headless (some of which may also be present in 6.x) inc
 
  * `dist/depend.graffle` updated for package structure changes. prospective compiler hackers will want to study this.
  * `compile` package split into `parse` (aka "the front end"), `compile.middle`, and `compile.back` packages (formalizing the informal division that already existed).
-* Most common stuff, including the AST classes for representing procedure bodies, has been moved to the `core` package.
+ * Most common stuff, including the AST classes for representing procedure bodies, has been moved to the `core` package.
  * new `parse` package. depends only on `core` package, unlike `compile` which still has grungy ties to `agent` and `nvm`.
  * `StructureParser` rewritten from scratch, using Scala's parser combinators library. top-level `StructureParser` class is in `parse`; the combinators live in `parse.StructureCombinators`. `StructureConverter` takes the nice clean top-level AST classes in `parse.StructureDeclarations` and turns them into grungy `api.Program` and `nvm.Procedure` objects 
  * `IdentifierParser` is now called `Namer` and was rewritten by decomposing it into a bunch of independent `NameHandlers`
-* Some things that were formerly considered optimizations, like `let`-verification, agent type checking, and task variable verification, now live in the parser so that they can be used by Tortoise. 
+ * Some things that were formerly considered optimizations, like `let`-verification, agent type checking, and task variable verification, now live in the parser so that they can be used by Tortoise. 
 
 The code for the middle and back ends hasn't changed much. The action has all been on the front end because the goal of these changes is to better support Tortoise, and Tortoise only uses the front end. In some instances code that was inappropriate for Tortoise was relocated from the front end to the middle end.
 
