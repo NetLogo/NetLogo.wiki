@@ -25,7 +25,7 @@ For more information about the various parts of the project, please see their re
 
 Currently back-burnered:
   * [Teletortoise](https://github.com/NetLogo/Teletortoise/)
-    * A web server that runs a remote-controlled version of desktop NetLogo.
+    * A web server that runs a remote-controlled version of NetLogo-Headless.
 
 Discussion of NLW happens on [netlogo-devel](http://groups.google.com/group/netlogo-devel), and in the comment threads of issues and pull requests in the repositories linked above.
 
