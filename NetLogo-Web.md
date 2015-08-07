@@ -17,11 +17,13 @@ If you experience problems with NLW, feel free to [complain to us about it](mail
 For more information about the various parts of the project, please see their respective GitHub repositories (and wiki pages in particular):
 
   * [NetLogo-Headless](https://github.com/NetLogo/NetLogo-Headless/)
-    * A trimmed, GUI-free, internally overhauled version of standard NetLogo.  Leveraged by NLW for compiling NetLogo code to intermediate ASTs.
+    * A trimmed, GUI-free, internally overhauled version of standard NetLogo.  Leveraged by NLW for compiling NetLogo code to intermediate ASTs and for validating the correctness of the NLW compiler and engine.
   * [Tortoise](https://github.com/NetLogo/Tortoise/)
-    * Where the magic happens.  Converts NetLogo ASTs to JavaScript code and provides the JavaScript-/CoffeeScript-based simulation engine.
+    * Where the underlying magic happens.  Converts NetLogo ASTs to JavaScript code and provides the JavaScript-/CoffeeScript-based simulation engine.
   * [Galapagos](https://github.com/NetLogo/Galapagos/)
     * Provides the web server that hosts Tortoise (reimplementation of NetLogo that runs in the browser) and Beak (the HTML-based NetLogo UI).
+
+Currently back-burnered:
   * [Teletortoise](https://github.com/NetLogo/Teletortoise/)
     * A web server that runs a remote-controlled version of desktop NetLogo.
 
