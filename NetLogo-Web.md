@@ -4,9 +4,13 @@ NLW seeks to replace the NetLogo's old browser-based applet, since applets don't
 
 NLW is still very much a work in progress.  It will be a while before it's on par with desktop NetLogo in terms of features, performance, and robustness.
 
-## Try It Out!
+## Try it out!
 
-The thing that most people are interested in is the "create standalone" tool, which converts standard NetLogo models into their NLW equivalents.  [Try it out!](http://li425-91.members.linode.com:9000/create-standalone)  If you experience problems with NLW, feel free to [complain to us about it](mailto:bugs@ccl.northwestern.edu).
+Visit: [netlogoweb.org](netlogoweb.org)
+
+At this site, you can run many of the Models Library models online, or upload and run your own model.
+
+If you experience problems with NLW, feel free to [complain to us about it](mailto:bugs@ccl.northwestern.edu).
 
 ## Development
 
