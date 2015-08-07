@@ -10,7 +10,7 @@ Visit: [netlogoweb.org](netlogoweb.org)
 
 At this site, you can run many of the Models Library models online, or upload and run your own model.
 
-If you experience problems with NLW, feel free to [complain to us about it](mailto:bugs@ccl.northwestern.edu).
+If you experience problems with NLW, feel free to [let us know](mailto:bugs@ccl.northwestern.edu).
 
 ## Development
 
