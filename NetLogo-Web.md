@@ -6,7 +6,7 @@ NLW is still very much a work in progress.  It will be a while before it's on pa
 
 ## Try it out!
 
-Visit: [netlogoweb.org](netlogoweb.org)
+Visit: [netlogoweb.org](http://netlogoweb.org/)
 
 At this site, you can run many of the Models Library models online, or upload and run your own model.
 
