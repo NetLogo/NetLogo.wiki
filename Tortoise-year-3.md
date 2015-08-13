@@ -1,18 +1,32 @@
 Primary goals:
 
  * Applet replacement
- * Release of 1.0 concurrent with end of InquirySpace grant
 
 In progress:
 
- * Stamping out deficiencies (Robert, Jason)
  * Primitives: New support, better support, better error messages (Jason)
- * Drawing layer (using drawing actions from Model Runs) (Jason)
 
 Hopefully eventually:
+  * Widget authoring
   * Model runs (recording, rewinding, replaying, sharing)
 
 Done:
+
+ * August 2015:
+   * Opening random model on startup (Bryan)
+   * Improving on- and off-site documentation (Jason, Robert)
+   * Correcting behavior of `stop` (Robert)
+   * New color scheme (Robert, Jason)
+   * Drawing layer (using drawing actions from Model Runs) (Jordan, Jason, Bryan, Robert)
+
+ * July 2015:
+   * Release scramble of adding infrastructure, making many tweaks, putting out small enhancements, and making bug fixes (Robert, Bryan, Jason)
+   * Perpetuating custom shapes across recompiles (Robert)
+   * Dogfooding NLW pages embedded in iframes (Bryan)
+   * "Export as HTML" (as a fully-in-browser reimplementation of "create standalone") (Bryan)
+
+ * June 2015:
+   * Widget display cleanup (Bryan)
 
  * May 2015:
   * `follow`/`ride`/perspectives support in GUI (Bryan)
