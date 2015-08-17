@@ -68,7 +68,7 @@ Reserved
 String        // actionkey
 Reserved
 Reserved
-Integer       // 0 means "always enable"; 1 means "disable until ticks start" (defaults to 1)
+Numeric Boolean // 0 means "always enable"; 1 means "disable until ticks start" (defaults to 1)
 ```
 
 ## Plots
