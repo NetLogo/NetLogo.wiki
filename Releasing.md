@@ -8,7 +8,7 @@ As you work through these instructions, look for things which could be more full
 
 The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.7+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  Jason is currently the sole CCL proprietor of the necessary provisioning profile and password.  If Jason and Nicolas abruptly die and you don't know where to get the necessary certificate, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).
 
-Additionally, a patch that makes just the Linux tarball buildable on Linux would be a welcome contribution.
+(Additionally, a patch that makes just the Linux tarball buildable on Linux would be a welcome contribution. That way developers who aren't on Mac could still do at least some testing of the release process and the resulting artifact.)
 
 ### Install4j
 
