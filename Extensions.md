@@ -269,6 +269,7 @@ _by Gary Polhill_
 Export the state and structure of the model as an OWL ontology
 
   * [info](http://jasss.soc.surrey.ac.uk/18/2/15.html)
+  * [see also](http://jasss.soc.surrey.ac.uk/18/2/14.html)
   * [download](https://github.com/garypolhill/netlogo-owl)
 
 ### Bitstrings
