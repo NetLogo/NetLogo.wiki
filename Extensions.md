@@ -262,6 +262,23 @@ Export a network to a graph6 format file.
  * [info](https://github.com/erikasv/NetLogo-graph6)
  * [download](https://github.com/erikasv/NetLogo-graph6/releases)
 
+### OWL
+
+_by Gary Polhill_
+
+Export the state and structure of the model as an OWL ontology
+
+  * [info](http://jasss.soc.surrey.ac.uk/18/2/15.html)
+  * [download](https://github.com/garypolhill/netlogo-owl)
+
+### Bitstrings
+
+_by Gary Polhill_
+
+Create and work with bitstrings (strings of 1s and 0s) in NetLogo models
+
+  * [info/download](https://github.com/garypolhill/netlogo-bitstring)
+
 ## for NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.x.
