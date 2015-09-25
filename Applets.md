@@ -6,9 +6,11 @@ __Applets are dead.__ They should no longer be used.
 
 Model authors should no longer publish NetLogo applets, and model users should no longer run them. All users should disable applet support in their web browsers.
 
-__Use the NetLogo desktop application.__ For now, it is the only recommended way to write and run NetLogo models.
+You have two choices:
 
-Eventually we (the NetLogo team) will replace the NetLogo applet with an alternate JavaScript/HTML5-based solution, but it isn't ready yet.
+* __Use the NetLogo desktop application.__ This is the most fully-featured way to write and run NetLogo models.
+
+* __Try our new web-based solution, NetLogo Web.__ http://netlogoweb.org
 
 ## The long version
 
@@ -39,14 +41,6 @@ The situation is surely unpleasant and difficult for applet authors, but it is o
 Updating to the latest Java is sufficient to accomplish this, because Update 51 disables unsigned applets.
 
 ## FAQ
-
-### When will your replacement for applets be ready?
-
-We're working on it as hard as we can. We want this as much as you do! But we can't promise a particular timetable.
-
-We are seeking additional funding to speed up development. Please contact [Uri Wilensky](mailto:uri@northwestern.edu) if you can help.
-
-We are also seeking participation from interested open-source developers. You can talk to us about it on the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group. The [[NetLogo Web]] repos have code, issues, and development status.
 
 ### I'm not worried about security. Can I run NetLogo applets if I really want to?
 
