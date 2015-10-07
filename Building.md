@@ -163,9 +163,9 @@ Version-controlled resources are in the `resources` directory.  (Some internatio
 
 The following directories are accessed when you run the application:
 
- * `docs` -- User Manual in HTML. See [[#616]]
+ * `docs` -- User Manual in HTML. See (#616)
  * `models` -- Models Library
- * `extensions` -- [submodules](#Submodules) of the bundled extensions
+ * `extensions` -- submodules (see above) of the bundled extensions
  * `lib` -- native libraries for those libraries that use JNI
 
 These files and directories are not accessed by the application:
