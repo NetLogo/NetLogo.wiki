@@ -89,7 +89,7 @@ There is an experimental `scala-2.11` branch over in the NetLogo-Headless reposi
 
 Our main build tool is SBT (Simple Build Tool) version 0.12 (`5.x` branch) or 0.13 (other branches).  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).  Note that some extensions still have Makefiles instead of SBT builds.
 
-You should run `git submodule update --init` and `./sbt all` once to get started.  Running `./nightly.sh` (or `./nightly.sh --clean`) runs `sbt all` and also runs our automated tests.
+You should run `git submodule update --init` and `./sbt all` once to get started.  Running `./nightly.sh` (or `./nightly.sh --clean`) runs `./sbt all` and also runs our automated tests.
 
 After having run `./sbt all` once, often you can just work in SBT. `./sbt` to start it up, then `test`, `test-fast`, `package` (builds JARs), `run`, etc.
 
