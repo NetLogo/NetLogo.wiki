@@ -163,7 +163,7 @@ Version-controlled resources are in the `resources` directory.  (Some internatio
 
 The following directories are accessed when you run the application:
 
- * `docs` -- User Manual in HTML. See [#616](#616)
+ * `docs` -- User Manual in HTML. See [#616](https://github.com/NetLogo/NetLogo/issues/616)
  * `models` -- Models Library
  * `extensions` -- submodules (see above) of the bundled extensions
  * `lib` -- native libraries for those libraries that use JNI
