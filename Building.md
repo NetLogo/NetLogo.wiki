@@ -28,7 +28,7 @@ To run the GUI (on branches where there is one):
 
 Most people will want to work on the `5.x` branch, which is the default.
 
-The other major branch is `6.x`.  This will become NetLogo 6.0.
+The other major branch is `hexy`.  This will be the next major release of NetLogo.
 
 There used to be a `headless` branch, for the version of NetLogo used by Tortoise, but that's now in its own repository over at https://github.com/NetLogo/NetLogo-Headless.
 
