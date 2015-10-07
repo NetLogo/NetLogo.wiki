@@ -95,7 +95,7 @@ After having run `./sbt all` once, often you can just work in SBT. `./sbt` to st
 
 `6.x` has a main project and a `headless` subproject.  (`5.x` predates this split.)
 
-`sbt run` runs the GUI, and (after running `sbt package`) `bin/shell.sh` runs the NetLogo shell (`org.nlogo.headless.Shell`), which is like a terminal-based Command Center.
+`./sbt run` runs the GUI, and (after running `./sbt package`) `bin/shell.sh` runs the NetLogo shell (`org.nlogo.headless.Shell`), which is like a terminal-based Command Center.
 
 ### Headless subproject (6.x branch only)
 
@@ -123,11 +123,11 @@ If you want to be more sure everything is built from scratch, you can do `./nigh
 
 ## IDEs
 
-Files for building with IntelliJ IDEA are included.  See [[Building with IntelliJ]].  This supplements the command-line build rather than replacing it; you still need to run SBT in order to do the initial build. The same can be said for [[Building with Eclipse]].
+Even if you setup an IDE with your progect, you still need to run SBT in order to do the initial build.
 
 ## Version control
 
-Pro Git (Apress, [available online](http://progit.org/book/)) is a good intro book. The O'Reilly book is more in-depth, but works less well as a practical tutorial.
+Pro Git (Apress, [available online](http://git-scm.com/book/)) is a good intro book. The O'Reilly book is more in-depth, but works less well as a practical tutorial.
 
 ## Debugging
 
@@ -145,7 +145,7 @@ JVisualVM is also really useful. It comes with the Mac OS X Developer Tools; typ
 
 ### 5.x and 6.x branches
 
-`bin/release.sh` handles this.  To build Windows installers you'll need to buy a license for Install4J, which is a commercial product.  The release script will ask you if you want to skip this step and just build a Mac disk image and Linux tarball.
+`bin/release.sh` handles part of this.  To build Windows installers you'll need to buy a license for Install4J, which is a commercial product.  The release script will ask you if you want to skip this step and just build a Mac disk image and Linux tarball.
 
 Before running the release script, you may want to build sample model preview images first using `./sbt previews`, if you want the images to be included in the release bundles.
 
@@ -163,8 +163,9 @@ Version-controlled resources are in the `resources` directory.  (Some internatio
 
 The following directories are accessed when you run the application:
 
- * `docs` -- User Manual in HTML
+ * `docs` -- User Manual in HTML. See [[#616]]
  * `models` -- Models Library
+ * `extensions` -- [submodules](#Submodules) of the bundled extensions
  * `lib` -- native libraries for those libraries that use JNI
 
 These files and directories are not accessed by the application:
@@ -184,6 +185,7 @@ Plus there are some extra files and directories at the root:
  * `tr`: runs org.nlogo.headless.TestReporters (to run one file do e.g. `tr Lists`)
  * `te`: runs org.nlogo.headless.TestExtensions (to run just one file do e.g. `te array`)
  * `tm`: runs org.nlogo.headless.TestModels (to run just one file do e.g. `tm Fire`)
+ * `testOnly`: runs a specific case given by a full-qualified class name (e.g. `testOnly org.nlogo.generator.TestHelperMethodSafe`)
  * `depend`: looks for dependencies between packages that aren't supposed to depend on each other; see Architecture for a list of what dependencies are and aren't allowed. included in `nightly.sh`
  * `pmd`: run PMD to check Java source files for flawed/suspicious code
  * `bench`: runs the engine benchmarks
@@ -196,7 +198,7 @@ this list isn't necessarily complete or up-to-date
 There are also some scripts in the `bin` directory that do useful things. 
 
  * `bin/shell.sh`: does `run-main org.nlogo.headless.Shell` inside `rlwrap`, so you get a headless "command center" with GNU Readline niceness
- * `bin/benches.scala`: repeatedly runs our entire benchmark suite. suitable for overnight runs
+ * `bin/benches.scala`: repeatedly runs our entire benchmark suite. suitable for overnight runs. See [[Benchmarks]]
  * `bin/profile.scala`: runs benchmark models under the HProf profiler, dumping results to `tmp/profiles`, suitable for viewing with PerfAnal
 
 this list isn't necessarily complete or up-to-date
