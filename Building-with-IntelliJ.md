@@ -1,3 +1,9 @@
+## A Note from Seth
+
+It's only worth involving IntelliJ if you plan to actually make nontrivial changes to the NetLogo source code.
+
+If you just want to build, use the command line build. Involving IntelliJ won't make your life easier — it will make it harder, perhaps a lot harder.
+
 ## A Note from Jason
 
 I find this page crazy and can't be bothered to read the entire ginormous thing.  Let me just give you a two-minute explanation of how to build with IntelliJ, since I use it pretty much everyday, and it's really not that complicated.
