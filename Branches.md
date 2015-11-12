@@ -1,12 +1,10 @@
 # Major branches
 
-The two main branches of NetLogo development are 5.x and 6.x.
+The two main branches of NetLogo development are 5.x and hexy.
 
-The default branch is __5.x__. Further releases in this series are likely. Major changes are unlikely; likely changes include more models, more extensions, and bugfixes.
+The default branch is __5.x__. There is one additional release planned on 5.x - 5.2.2. At this point, only documentation and critical bugfix changes will be considered for this branch.
 
-The __6.x__ branch contains speculative work that will become a NetLogo 6.0 release. The main feature differentiating it from 5.x is [[Model runs]].
-
-The __headless__ branch has been moved!  It now resides in its own repository at http://github.com/NetLogo/NetLogo-Headless. It contains no Swing or any other GUI code.
+The __hexy__ branch contains work that will appear in a future, binary-incompatible release of NetLogo. New features and bugfixes are welcome. Please note that the directory structure of hexy will very likely change dramatically sometime in January and be aware that your pull requests may need to be rebased at that point in order to make them merge cleanly.
 
 ## All branches
 
@@ -23,20 +21,25 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 
 ## 5.x
 * **Active:** Yes
-* **Primary Maintainers:** Frank
+* **Primary Maintainers:** Robert
 * **Trimmed:** No
-* **Purpose:** NetLogo bugfixes for 5.x releases (where `x` > 0)
+* **Purpose:** NetLogo bugfixes for 5.x releases (where `x` >= 2)
 
+## hexy
+* **Active:** Yes
+* **Primary Maintainers:** Robert
+* **Trimmed:** No
+* **Purpose:** Continued feature development and enhancement for NetLogo. Will contain both the desktop and headless compiler changes when ready for release. Upgrades to Java 8 and Scala 2.11.
 
 ## 6.x
-* **Active:** Yes
-* **Primary Maintainers:** Frank
+* **Active:** No
+* **Primary Maintainers:** N/A
 * **Trimmed:** No
-* **Purpose:** Forward-looking NetLogo development (6.0+)
+* **Purpose:** Forward-looking NetLogo development (hexy+)
 
 ## java5
-* **Active:** Yes
-* **Primary Maintainers:** Frank
+* **Active:** No
+* **Primary Maintainers:** N/A
 * **Trimmed:** ___Yes___
 * **Purpose:** To be able to generate NetLogo 5.0.x builds that support Java 5. see [[Releasing]]
 
