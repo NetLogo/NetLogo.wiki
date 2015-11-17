@@ -16,7 +16,7 @@ You'll want to have read this:
 
 The lexical syntax of NetLogo is here:
 
-* https://github.com/NetLogo/NetLogo/blob/5.x/project/TokenLexer.flex
+* https://github.com/NetLogo/NetLogo/blob/5.x/project/autogen/TokenLexer.flex
 
 The actual lexer is generated from this specification using JFlex.
 
