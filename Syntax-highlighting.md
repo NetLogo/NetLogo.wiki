@@ -52,7 +52,7 @@ The indenter does an okay job, but it could do a lot better. See indent.txt for 
 If you just want to do syntax-highlighting the same way the NetLogo application does it, you don't need to parse the code. The coloring is based solely on the lexical syntax.
 
 If you do have some reason to want to parse, well... parsing NetLogo is rather complicated.  We don't
-have a formal specification on how it's done, or even an informal one.
+have a formal specification on how it's done, or even an informal one (we do have a description of the various phases involved in parsing. Have a look [[here|Compiler-architecture#front-end-phases]])
 We only have the Scala code at:
 
 * https://github.com/NetLogo/NetLogo/blob/5.x/src/main/org/nlogo/compiler/StructureParser.scala
