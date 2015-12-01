@@ -34,11 +34,11 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
  * [[Building]]
  * [[Architecture]]
   * [[Package guide]]
-  * [[Primitives]]
   * [[Language tests]]
   * [[Engine architecture]]
   * [[Compiler architecture]]
   * [[HubNet]]
+  * [[How to Add a Primitive]]
   * [[How to Optimize a Primitive]]
  * [[Code formatting]]
  * [[Continuous integration]] (Travis)
