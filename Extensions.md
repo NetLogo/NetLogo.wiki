@@ -39,7 +39,6 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 | **Web**        | Allows you to import/export all sorts of NetLogo-specific data over HTTP, and overall allows you to make HTTP requests to your heart's content. | Jason Bertsche | [Info](https://github.com/NetLogo/Web-Extension#readme) | [Download](http://ccl.northwestern.edu/devel/web-e1476d6f.zip) |
 | **Wiimote**    | Interfaces with the Nintendo Wiimote. | Michelle Wilkerson-Jerde, Gregory Dam, Nathan Holbert | [Info](https://github.com/NetLogo/Wiimote-Extension#readme) | (see [info](https://github.com/NetLogo/Wiimote-Extension#readme)) |
 
-
 ## Community extensions
 
 ### Fuzzy Logic
@@ -406,6 +405,14 @@ Converts an agentset to a list of agents with a simple primitive `agentset-to-li
 _Note:_ I just figured out that one could do the same by using `sort agentset` which reports a (sorted) list of agents. I will leave the file up for download in case someone is interested in this code as a start for his own extension.
 
  * [download](http://www.muffel.org/devel/nlogo/agentlist/agentlist.tar.gz) (for NetLogo 4.1)
+
+### ActiveMQ
+
+_by Fernando Ribeiro_
+
+Supports communication with [Apache ActiveMQ](http://activemq.apache.org/).
+
+ * [info/download](https://github.com/fribeiro1/ActiveMQ-Extension) (for NetLogo 5.2.1)
 
 ## for NetLogo 4.0      
 
