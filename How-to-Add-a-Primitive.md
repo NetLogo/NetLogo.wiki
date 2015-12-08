@@ -33,7 +33,7 @@ a template.
 
 You'll want to at least skim [[Engine architecture]].
 
-Even if you write the prim in Scala, make sure the `perform`/`report` functions (with or without a number) use strict-Java style (that is, no `map`, `foreach` and so on). `match`, however, can be used.
+Even if you write the prim in Scala, make sure the `perform`/`report` functions (with a number) use strict-Java style (that is, no `map`, `foreach` and so on). `match`, however, can be used.
 
 NOTE: sorry, this section is out of date [[User:SethTisue|SethTisue]] 15:47, 4 Apr 2008 (CDT)
 
