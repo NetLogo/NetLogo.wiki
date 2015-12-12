@@ -49,7 +49,7 @@ This extension enables exporting models' current view to a vector image file. Th
 
  * [info](https://github.com/aesmaeili/vectorview#netlogo-vectorview-extension)
  * [download](https://github.com/aesmaeili/vectorview/blob/master/releases/vectorview.zip)
- * [source](https://github.com/aesmaeili/vectorview/src)
+ * [source](https://github.com/aesmaeili/vectorview/src/)
 
 
 ### Fuzzy Logic
