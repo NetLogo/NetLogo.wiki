@@ -131,3 +131,7 @@ Like turtle shapes, but for links.
 ## Model settings
 
 Right now, just whether snap-to-grid is on, it looks like.  More info needed here.
+
+## DeltaTick
+
+relates to a now-abandoned experimental project. should be left empty.
