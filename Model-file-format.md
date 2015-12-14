@@ -1,4 +1,4 @@
-This is an informal specification of the `.nlogo` format.
+This is an informal description of the `.nlogo` format.
 
 The file format has changed and grown over the years. The version described here is the one used by NetLogo 5.0.5 and by Tortoise. (NetLogo 5.x is forgiving about some deviations from this format, but the Tortoise model reader is not.)
 
