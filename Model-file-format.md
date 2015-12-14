@@ -7,29 +7,29 @@ A conforming model file contains exactly 12 sections, separated by `@#$#@#$#@` d
 The individual sections vary in format.
 
 ```text
-Code
+Code tab
 @#$#@#$#@
-Interface   
+Interface tab   
 @#$#@#$#@
-Info
+Info tab
 @#$#@#$#@
-Turtle Shapes
+turtle shapes
 @#$#@#$#@
-Version
+NetLogo version
 @#$#@#$#@
-Preview Commands
+preview commands
 @#$#@#$#@
-System Dynamics
+System Dynamics Modeler
 @#$#@#$#@
-Behavior Space
+BehaviorSpace
 @#$#@#$#@
-HubNet Client
+HubNet client
 @#$#@#$#@
-Link Shapes
+link shapes
 @#$#@#$#@
-Model Settings
+model settings
 @#$#@#$#@
-Delta Tick
+DeltaTick
 @#$#@#$#@
 ```
 
