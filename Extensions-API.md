@@ -319,7 +319,7 @@ If you would like to continue building against Java 6 for the time being, you ca
 
 -   Specify the desired version with `-source 1.6 -target 1.6` options to javac (or equivalent in your IDE) to tell the newer compiler to emit class files that are compatible with the older Java versions. This ensures that your code doesn't use any Java 7-or-later-only Java language features.
 -   Use the `-bootclasspath` option to javac (or IDE equivalent) to compile against the Java 6 class libraries. (Note that this requires installing Java 6 anyway.) This ensures that your code doesn't make any Java-7-or-later-only Java API calls.
-
+-   Review the Oracle documentation on incompatibilities between [JVM 6 and 7](http://www.oracle.com/technetwork/java/javase/compatibility-417013.html#incompatibilities) and [JVM 7 and 8](http://www.oracle.com/technetwork/java/javase/8-compatibility-guide-2156366.html#A999198). While these lists of incompatibilities are quite short, they could cause unexpected problems if your code is affected.
 
 #### Debugging extensions
 
