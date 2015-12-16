@@ -313,16 +313,13 @@ Don't forget to include NetLogo.jar in your class path when compiling. This is t
 
 #### Supporting old Java versions
 
-NetLogo works with Java 6 and later. If you want your extension to be usable by all (or even most) NetLogo users, your extension should support Java 6.
+NetLogo is compiled targeting Java 6, but runs in a Oracle Java 8 VM. This means that your extension should be usable as long as it targets Java 6, 7, or 8. Be aware that if you are compiling with Apple Java 6 on a Mac, the Java distribution contains classes and methods which will *not* be available to NetLogo at runtime. Extension authors are encouraged to begin target Java 8 in future releases.
 
-The easiest way is to accomplish this is do all your development with the Java 6 JDK.
+If you would like to continue building against Java 6 for the time being, you can:
 
-It's also possible to develop for Java 6 using the Java 7 or later compiler, but you need to do two things:
-
--   Use the `-source 1.6 -target 1.6` options to javac (or equivalent in your IDE) to tell the newer compiler to emit class files that are compatible with the older Java versions. This ensures that your code doesn't use any Java 7-or-later-only Java language features.
+-   Specify the desired version with `-source 1.6 -target 1.6` options to javac (or equivalent in your IDE) to tell the newer compiler to emit class files that are compatible with the older Java versions. This ensures that your code doesn't use any Java 7-or-later-only Java language features.
 -   Use the `-bootclasspath` option to javac (or IDE equivalent) to compile against the Java 6 class libraries. (Note that this requires installing Java 6 anyway.) This ensures that your code doesn't make any Java-7-or-later-only Java API calls.
 
-If you don't use `-target 1.6`, the usual result at runtime is a java.lang.UnsupportedClassVersionError with message “Unsupported major.minor version”.
 
 #### Debugging extensions
 
