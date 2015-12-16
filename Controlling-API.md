@@ -38,7 +38,13 @@ Not needed on Mac or Windows; may be needed on other OS's such as Linux. Ensures
 
 ### Current working directory
 
-The NetLogo application assumes that the current working directory at startup time is the top level of the NetLogo installation.
+The NetLogo application assumes that the current working directory at startup time is the installation directory in which `NetLogo.jar` resides. On Mac OS X this is `NetLogo.app/Contents/Java/`, on Windows this is `C:\<Path to NetLogo>\app`, and on linux this is `<path to NetLogo>/app`. The `lib` subdirectory (relative to the working directory) includes native libraries for Mac (is not needed on other platforms) and the `natives` subdirectory (relative to the working directory) includes native libraries for all platforms.
+
+NetLogo further assumes that there will be `models`, `docs`, and `extensions` subdirectories of the working directory, but will look for them at a specific path if following java environment variables are set:
+
+* Docs - `netlogo.docs.dir`
+* Extensions - `netlogo.extensions.dir`
+* Models - `netlogo.models.dir`
 
 ## Example (with GUI)
 
