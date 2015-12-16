@@ -42,9 +42,9 @@ The NetLogo application assumes that the current working directory at startup ti
 
 NetLogo further assumes that there will be `models`, `docs`, and `extensions` subdirectories of the working directory, but will look for them at a specific path if following java environment variables are set:
 
-* Docs - `netlogo.docs.dir`
-* Extensions - `netlogo.extensions.dir`
-* Models - `netlogo.models.dir`
+* Docs - `-Dnetlogo.docs.dir=<path-to-docs>`
+* Extensions - `netlogo.extensions.dir=<path-to-extensions>`
+* Models - `netlogo.models.dir=<path-to-models>`
 
 ## Example (with GUI)
 
