@@ -10,7 +10,7 @@ You have two choices:
 
 * __Use the NetLogo desktop application.__ This is the most fully-featured way to write and run NetLogo models.
 
-* __Try our new web-based solution, NetLogo Web.__ NetLogo Web is our replacement for NetLogo applets. [Try it](http://netlogoweb.org), or [read this](http://netlogoweb.org/info) if you have questions.
+* __Try our new web-based solution, NetLogo Web.__ NetLogo Web is our replacement for NetLogo applets. [Try it](http://netlogoweb.org), or [read this](http://netlogoweb.org/info) if you have questions. You can also "Save As NetLogo Web..." from the NetLogo file menu.
 
 ## The long version
 
