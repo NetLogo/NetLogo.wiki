@@ -1,4 +1,6 @@
-# Multiple Models open in 6.0
+# Multiple Models Roadmap
+
+> Note: This page has been deprecated
 
 In short, the goal is to change [this answer in the faq](https://ccl.northwestern.edu/netlogo/docs/faq.html#multimodels)
 
