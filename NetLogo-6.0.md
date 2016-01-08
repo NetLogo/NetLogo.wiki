@@ -13,6 +13,8 @@ Major Features:
 
 Minor Features:
  * Code Completion
+ * New `vid` extension replacing `qtj`
+ * New `2.5d` extension
 
 Major Architectural Improvements
  * Upgrade to Scala 2.11
@@ -54,6 +56,9 @@ Major Dropped Features:
  * Applets dropped
  * Java 5 dropped
  * Old Operating Systems support dropped
+ * Drop support for `qtj` extension
+ * Drop support for `network` extension
+ * Drop support for `gogo-serial` extension
  * Bundled Extensions dropped
 
 Minor Dropped Features:
