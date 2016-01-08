@@ -35,6 +35,10 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
    * [[Branches]]
    * [[Google Summer of Code Ideas List]] (**anyone** can step up and take on one of these tasks!)
    * [[Localization]]
+ * [[Publishing / Releasing]]
+   * [[Publishing Artifacts]]
+   * [[Preparing the Models Library for release]]
+   * [[Releasing]]
  * [[Architecture]]
   * [[Package guide]]
   * [[Language tests]]
@@ -43,9 +47,6 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
   * [[HubNet]]
   * [[How to Add a Primitive]]
   * [[How to Optimize a Primitive]]
- * [[Publishing Artifacts]]
- * [[Preparing the Models Library for release]]
- * [[Releasing]]
 
 ## Active Projects (Last Updated: 01/2016)
 
