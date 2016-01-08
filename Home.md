@@ -27,11 +27,14 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
 
  * [[Google Summer of Code Ideas List]] (**anyone** can step up and take on one of these tasks!)
  * [[Contributing]]
+   * [[Building]]
+   * [[Code formatting]]
+   * [[Continuous integration]] (Travis)
+   * [[Benchmarking]]
+   * [[Branches]]
  * [[Licenses]]
  * [[Localization]]
  * [[Syntax highlighting]]
- * [[Branches]]
- * [[Building]]
  * [[Architecture]]
   * [[Package guide]]
   * [[Language tests]]
@@ -40,9 +43,6 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
   * [[HubNet]]
   * [[How to Add a Primitive]]
   * [[How to Optimize a Primitive]]
- * [[Code formatting]]
- * [[Continuous integration]] (Travis)
- * [[Benchmarking]]
  * [[Publishing Artifacts]]
  * [[Preparing the Models Library for release]]
  * [[Releasing]]
