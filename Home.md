@@ -25,16 +25,16 @@ New to open source?  [This article](http://blog.newrelic.com/2014/05/05/open-sou
 
 Ready to start contributing to NetLogo but unsure about something?  Maybe check out one of these pages:
 
- * [[Google Summer of Code Ideas List]] (**anyone** can step up and take on one of these tasks!)
+ * [[Licenses]]
+ * [[Syntax highlighting]]
  * [[Contributing]]
    * [[Building]]
    * [[Code formatting]]
    * [[Continuous integration]] (Travis)
    * [[Benchmarking]]
    * [[Branches]]
- * [[Licenses]]
- * [[Localization]]
- * [[Syntax highlighting]]
+   * [[Google Summer of Code Ideas List]] (**anyone** can step up and take on one of these tasks!)
+   * [[Localization]]
  * [[Architecture]]
   * [[Package guide]]
   * [[Language tests]]
