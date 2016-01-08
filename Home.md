@@ -27,6 +27,7 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
 
  * [[Licenses]]
  * [[Syntax highlighting]]
+ * [[Roadmap]]
  * [[Contributing]]
    * [[Building]]
    * [[Code formatting]]
@@ -35,7 +36,7 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
    * [[Branches]]
    * [[Google Summer of Code Ideas List]] (**anyone** can step up and take on one of these tasks!)
    * [[Localization]]
- * [[Publishing / Releasing]]
+ * Publishing / Releasing
    * [[Publishing Artifacts]]
    * [[Preparing the Models Library for release]]
    * [[Releasing]]
