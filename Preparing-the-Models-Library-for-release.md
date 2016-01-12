@@ -128,7 +128,7 @@ Running `all-previews` will take a while, but might be worth it if you have a bu
 
 If you find a model (among those you modified or added) that does not have a suitable preview image, there are two ways to go about it:
 
-- Tweak the model's preview commands to get a usable image. (You do that directly in the model file: see [[Unofficial features]].) you have one you don't do anything with it since the devel team member who builds the release will generate the same image themselves on their own machine. Just don't forget to commit your changes.
+- Tweak the model's preview commands to get a usable image. (You can do that in the Preview Commands Editor (as of `hexy`) or directly in the model file: see [[Unofficial features]].) you have one you don't do anything with it since the devel team member who builds the release will generate the same image themselves on their own machine. Just don't forget to commit your changes.
 
 - In the manual case, you can make an image yourself by any method, add it to the repo, and in the model's preview commands (again, directly in the model file) put `need-to-manually-make-preview-for-this-model` (There are many examples of this in the repo.)
 
