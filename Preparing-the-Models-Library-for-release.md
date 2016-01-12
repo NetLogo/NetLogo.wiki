@@ -128,9 +128,11 @@ Running `all-previews` will take a while, but might be worth it if you have a bu
 
 If you find a model (among those you modified or added) that does not have a suitable preview image, there are two ways to go about it:
 
-- Tweak the model's preview commands to get a usable image. (You can do that in the Preview Commands Editor (as of `hexy`) or directly in the model file: see [[Unofficial features]].) you have one you don't do anything with it since the devel team member who builds the release will generate the same image themselves on their own machine. Just don't forget to commit your changes.
+- Tweak the model's preview commands to get a usable image. You can do that in the Preview Commands Editor (as of `hexy`) or directly in the model file: see [[Unofficial features]]. Don't forget to commit your changes.
 
-- In the manual case, you can make an image yourself by any method, add it to the repo, and in the model's preview commands (again, directly in the model file) put `need-to-manually-make-preview-for-this-model` (There are many examples of this in the repo.)
+- Make an image yourself, add it to the repo, and in the model's preview commands (again, directly in the model file) put `need-to-manually-make-preview-for-this-model`. This should used only as a last resort because:
+  - Preview commands are useful for testing;
+  - Manual previews add bulk to the repo and risk getting out of sync with the model.
 
 A final step: if there are new models that will have automatically generated previews (whether you have tweaked the preview commands or not), you need to add the `.png` files to `models/.gitignore`, so that they _don't_ get saved in the repo. If you go to the `models` directory and do `git status`, you'll see those that git would be adding: just copy the paths of those that should not be there to `.gitignore`. If you re-run `git status` after that, they should not appear anymore.
 
