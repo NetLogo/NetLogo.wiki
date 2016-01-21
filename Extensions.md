@@ -51,6 +51,14 @@ This extension enables exporting models' current view to a vector image file. Th
  * [download](https://github.com/aesmaeili/vectorview/blob/master/releases/vectorview.zip)
  * [source](https://github.com/aesmaeili/vectorview/src/)
 
+## FactBase
+
+_by Ruth Meyer_
+
+Extension providing a new data type: a structured set of data called a "fact base". A fact base can be thought of as a table of named columns (fields), where each row comprises an entry (fact).
+
+* [info/download](http://cfpm.org/discussionpapers/154/factbase-a-netlogo-extension)
+* [source](https://github.com/ruthmore/netlogo-factbase)
 
 ### Fuzzy Logic
 
