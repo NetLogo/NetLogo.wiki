@@ -90,9 +90,7 @@ For all projects, the main mentor will be [Jason](https://github.com/TheBizzle),
 
 Standard NetLogo has a concept of a "drawing layer" where certain things:
 
- * trails drawn by a turtle's pen
- * “stamped” turtle and link shapes
- * bitmapped images loaded from disk
+ * bitmapped images loaded from disk or URL
 
 are drawn.  We need to add that to the canvas-based view for NetLogo Web.
 
@@ -108,7 +106,7 @@ Canvas-based support for a separate graphical layer of the NetLogo Web view wher
 
 **Skill level**:
 
-Easy-Medium
+Easy
 
 ## NetLogo Web: performance
 
@@ -132,7 +130,7 @@ Medium-High
 
 **Brief explanation**:
 
-NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse).  However, the NetLogo IDE is quite a ways off from that (though, there is some existing infrastructure for this sort of thing).  This project would involve basically having free reign over the "Code" tab and adding whatever functionality interests you to the IDE capabilities of NetLogo.
+NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse for Java).  However, the NetLogo IDE is quite a ways off from that (though, there is some existing infrastructure for this sort of thing).  This project would involve basically having free reign over the "Code" tab and adding whatever functionality interests you to the IDE capabilities of NetLogo.
 
 **Expected results**:
 
@@ -168,11 +166,11 @@ Some browser-based authoring tools for NetLogo Web (e.g. WYSIWYG interface edito
 
 Medium 
 
-## NetLogo Web: UI reimplementation
+## NetLogo Web: UI redesign
 
 **Brief explanation**:
 
-The old, desktop-based version of NetLogo has a crusty old user interface.  We would like for NetLogo Web to bring NetLogo into the 21st Century with a sleek, pleasant-to-use user interface that picks and chooses from the tasteful and the tasteless of modern GUI design.  We will suggest a (re-)designed GUI, and you will be free to help in refining that design and in spearheading the initiative to implement it.
+The old, desktop-based version of NetLogo has a crusty old user interface.  We would like for NetLogo Web to bring NetLogo into the 21st Century with a sleek, pleasant-to-use user interface that utilizes good aspects of modern GUI design.  We could use help in designing and implementing an improved GUI.
 
 **Expected results**:
 
