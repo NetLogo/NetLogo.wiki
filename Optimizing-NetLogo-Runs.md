@@ -37,8 +37,8 @@ Additionally, if you are running NetLogo using an outside tool (such as R or Mat
 
 Tuning the JVM is a bit more difficult and will require some experimentation to be effective. To start with, use NetLogo 5.3 as it comes bundled with the Java 8 JVM, which is much better at managing memory than the Java 6 JVM with which prior versions were distributed.  You will also want to use the 64-bit version of NetLogo if running on Windows or Linux as 32-bit applications cannot make use of all available RAM if you have more than 4GB installed.
 
-The first step in JVM-tuning is usually to increase the amount of memory available to NetLogo; the process for doing this [is described in the FAQ](http://ccl.northwestern.edu/netlogo/docs/faq.html#howbig). 
+The first step in JVM-tuning is usually to increase the amount of memory available to NetLogo; the process for doing this [is described in the FAQ](http://ccl.northwestern.edu/netlogo/docs/faq.html#howbig). This section also describes the location of the configuration file, as well as where java flags are located within the file.
 
 Using the amount of memory calculated in "NetLogo Memory Usage", you can provide the JVM option `-Xms<amount of memory>` to help speed up your model by telling Java to preallocate as much heap space as you will need. This flag looks like `-Xms2048m` or `-Xms2g` (use the suffix appropriate to the size of memory needed).
 
-If agents in your model appear and die throughout the lifetime of the model, it *may* be beneficial to consider changing the JVM's garbage-collection algorithm using the same procedure as covered in the FAQ. The [Oracle documentation](http://docs.oracle.com/javase/8/docs/technotes/guides/vm/gc-ergonomics.html) provides guidance about GC tuning. 
+If agents in your model appear and die throughout the lifetime of the model, it *may* be beneficial to consider changing the JVM's garbage-collection algorithm using JVM Options. The [Oracle documentation](http://docs.oracle.com/javase/8/docs/technotes/guides/vm/gc-ergonomics.html) provides guidance about GC tuning. 
