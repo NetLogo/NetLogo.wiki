@@ -1,5 +1,3 @@
-(Our 2014 application to be a mentoring organization wasn't accepted. The feedback we received was that we need more detailed description of the ideas. We hope to try again another year. In the meantime, the project ideas below could be tackled by any interested open-source developer.)
-
 # Welcome
 
 Welcome Google of Summer of Code applicants! We invite you to apply to work with us.
