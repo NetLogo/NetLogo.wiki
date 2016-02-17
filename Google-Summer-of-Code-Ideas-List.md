@@ -57,22 +57,11 @@ NetLogo Web is our effort to reimplement NetLogo on a HTML5/JavaScript base. It 
 
 Working on NetLogo Web involves the following languages:
 
- * The NetLogo Web compiler is in Scala. It compiles NetLogo code to JavaScript.
  * The NetLogo Web simulation engine is in CoffeeScript.
+ * The NetLogo Web compiler is in Scala and produces JavaScript code.  We use ScalaJS to produce a JavaScript version of the NetLogo compiler, which then runs in the browser along the CoffeeScript-based simulation engine.
  * The NetLogo Web web app server-side is in Scala, using the Play framework.
- * The NetLogo Web web app client UI uses CoffeeScript, HTML5, and CSS.
-
-We are also considering alternatives to CoffeeScript such as Dart, TypeScript, and Scala.js.
-
-NetLogo Web is a work in progress, but here are examples we already have working:
-
- * [Climate Change simulation](http://www.google.com/url?q=http%3A%2F%2Fccl.northwestern.edu%2Fdevel%2FClimateChange%2Fclimatechange.html&sa=D&sntz=1&usg=AFQjCNHbZ9lWSatFv6p6VOwECRzl9QkOcg)
- * [more simulations](http://ccl.northwestern.edu/tortoise/2013-10-25/)
-  * biology: Ants, Slime, Termites, Wolf Sheep Predation
-  * chemistry and physics: B-Z Reaction, Boiling, Rope, Sandpile
-  * earth science: Climate Change, Fire
-  * social science: Voting
-  * computer science: Life, Vants
+   * This is only part of the truth, and only applies to NetLogo Web development.  The NetLogo Web site is actually just static HTML files scraped from a Play application.
+ * The NetLogo Web browser client uses CoffeeScript, HTML5, and CSS.
 
 More information on NetLogo Web (development status, architecture, source code, build instructions, etc) is here:
 
