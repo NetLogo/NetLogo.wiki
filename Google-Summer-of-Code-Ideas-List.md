@@ -49,11 +49,11 @@ Here are some other models from our [Models Library](http://ccl.northwestern.edu
 
 # What is NetLogo Web?
 
-NetLogo Web is our code name for our new, browser-based implementation of NetLogo.
+[NetLogo Web](http://www.netlogoweb.org/launch) is our new, browser-based implementation of NetLogo.
 
 The original, mature NetLogo implementation is written in Scala and Java and runs on the JVM (Java Virtual Machine), with a Swing-based user interface. Simulations created in the desktop application can be saved as Java applets to run in a browser.
 
-NetLogo Web is our effort to reimplement NetLogo on a HTML5/JavaScript base. It will backwards-compatibly run existing NetLogo models in-browser and replaces applets, which are a dead technology. By contrast, JavaScript and HTML5 are secure, nearly universally available, and (in the latest browsers) fast enough to compete with the JVM.
+NetLogo Web is our effort to reimplement NetLogo on a HTML5/JavaScript base. It will backwards-compatibly run existing NetLogo models in-browser and replaces applets, which are a dead technology. By contrast, JavaScript and HTML5 are secure and nearly universally available.
 
 Working on NetLogo Web involves the following languages:
 
