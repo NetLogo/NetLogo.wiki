@@ -29,7 +29,7 @@ Currently back-burnered:
 
 Discussion of NLW happens on [netlogo-devel](http://groups.google.com/group/netlogo-devel), and in the comment threads of issues and pull requests in the repositories linked above.
 
-As for funding, the project is developed partially under the umbrella of the NSF-funded [InquirySpace grant](http://concord.org/projects/inquiryspace) with our partners Concord Consortium.
+As for funding, the project was developed partially under the umbrella of the NSF-funded [InquirySpace grant](http://concord.org/projects/inquiryspace) with our partners Concord Consortium.
 
 ## Inspirations
 
@@ -42,7 +42,7 @@ We would also like to acknowledge the like-minded efforts of the following in-br
 
 ## Development status
 
- * [[Tortoise year 3]] (in progress)
+ * [[Tortoise year 3]] (through August 2015)
  * [[Tortoise year 2]] (through February 2014)
  * [[Tortoise year 1]] (through April 2013)
    * [slide deck](https://docs.google.com/presentation/d/1uaePkjQbj0SKoP-CIlvsnRCuGl_Oi8UW_IGWMSIxWNE/edit?usp=sharing) (February 2013)
