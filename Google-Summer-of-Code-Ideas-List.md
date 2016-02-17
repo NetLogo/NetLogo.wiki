@@ -73,6 +73,26 @@ More information on NetLogo Web (development status, architecture, source code, 
 
 For all projects, the main mentor will be [Jason](https://github.com/TheBizzle), with support by [Robert](https://github.com/mrerrormessage/) and [Bryan](https://github.com/qiemem/).
 
+## NetLogo: better IDE
+
+**Brief explanation**:
+
+NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse for Java).  However, the NetLogo IDE is quite a ways off from that (though, there is some existing infrastructure for this sort of thing).  This project would involve basically having free reign over the "Code" tab and adding whatever functionality interests you to the IDE capabilities of NetLogo.
+
+**Expected results**:
+
+Better IDE-like capabilities (e.g. "find usages", "refactor to function", a Vim editor mode, etc.)
+
+**Knowledge prerequisite**:
+
+  * Java
+  * Scala
+  * Swing
+
+**Skill level**:
+
+Medium 
+
 ## NetLogo Web: drawing layer
 
 **Brief explanation**:
@@ -114,26 +134,6 @@ A faster NetLogo Web engine.
 **Skill level**:
 
 Medium-High
-
-## NetLogo: better IDE
-
-**Brief explanation**:
-
-NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse for Java).  However, the NetLogo IDE is quite a ways off from that (though, there is some existing infrastructure for this sort of thing).  This project would involve basically having free reign over the "Code" tab and adding whatever functionality interests you to the IDE capabilities of NetLogo.
-
-**Expected results**:
-
-Better IDE-like capabilities (e.g. "find usages", "refactor to function", a Vim editor mode, etc.)
-
-**Knowledge prerequisite**:
-
-  * Java
-  * Scala
-  * Swing
-
-**Skill level**:
-
-Medium 
 
 ## NetLogo Web: authoring
 
