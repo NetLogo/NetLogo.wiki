@@ -71,7 +71,7 @@ More information on NetLogo Web (development status, architecture, source code, 
 
 # Project proposals
 
-For all projects, the main mentor will be [Jason](https://github.com/TheBizzle), with support by [Frank](https://github.com/frankduncan/) and [Bryan](https://github.com/qiemem/).
+For all projects, the main mentor will be [Jason](https://github.com/TheBizzle), with support by [Robert](https://github.com/mrerrormessage/) and [Bryan](https://github.com/qiemem/).
 
 ## NetLogo Web: drawing layer
 
