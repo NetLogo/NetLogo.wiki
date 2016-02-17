@@ -1,6 +1,6 @@
 Note: this is a draft. Once it's finished, we should link to it from the NetLogo site and the NetLogo User Manual.
 
-After NetLogo Web 1.0 is out, we might want to add some NLW items here.
+TODO - Add some NLW items here.
 
 # How to Help
 
@@ -23,8 +23,8 @@ After NetLogo Web 1.0 is out, we might want to add some NLW items here.
 
 ## For Developers
 
-- Solve [bugs](https://github.com/NetLogo/NetLogo/issues?q=label:bug)
-- [Make NetLogo better](https://github.com/NetLogo/NetLogo/issues?q=label:enhancement)
+- Solve [bugs](https://github.com/NetLogo/NetLogo/issues?q=label:bug) (easy ones can be found [here](https://github.com/NetLogo/NetLogo/issues?q=is%3Aopen+label%3Aquickfix+label%3Abug))
+- [Make NetLogo better](https://github.com/NetLogo/NetLogo/issues?q=label:enhancement) (easy enhancements can be found [here](https://github.com/NetLogo/NetLogo/issues?q=is%3Aopen+label%3Aquickfix+label%3Aenhancement))
 - [Consult us](https://gitter.im/NetLogo/NetLogo) about new features and other improvements you want to make
 - [Write extensions](https://github.com/NetLogo/NetLogo/wiki/Extensions-API) and add them to the [list of extensions](https://github.com/NetLogo/NetLogo/wiki/Extensions)
 - Keep the [wiki](https://github.com/NetLogo/NetLogo/wiki) up-to-date
