@@ -1,6 +1,6 @@
 # Welcome
 
-To jump directly to the proposals, **click [here](https://github.com/NetLogo/NetLogo/wiki/Google-Summer-of-Code-Ideas-List#project-proposals).**
+To jump directly to the proposals, **[click here](https://github.com/NetLogo/NetLogo/wiki/Google-Summer-of-Code-Ideas-List#project-proposals)**.
 
 # Why choose us?
 
@@ -167,7 +167,28 @@ Some browser-based authoring tools for NetLogo Web (e.g. WYSIWYG interface edito
 
 **Skill level**:
 
-Medium 
+Medium
+
+## NetLogo Web: Model Sharing
+
+**Brief explanation**:
+
+Currently, NetLogo Web can save files to your computer as `.nlogo` or standalone HTML files.  We would like to expand those capabilities to make it easier to store models in cloud (though privacy is important for people), to open these stored models, and to distribute them to others (e.g. through linking).
+
+**Expected results**:
+
+Cloud-based saving, loading, and sharing of models in NetLogo Web.
+
+**Knowledge prerequisite**:
+
+  * HTML
+  * CSS
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
+  * Server-side language and database
+
+**Skill level**:
+
+Medium-High
 
 ## NetLogo Web: UI Redesign
 
