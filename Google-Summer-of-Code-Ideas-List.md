@@ -1,6 +1,6 @@
 # Welcome
 
-**To jump directly to the proposals, click [here](https://github.com/NetLogo/NetLogo/wiki/Google-Summer-of-Code-Ideas-List#project-proposals).**
+To jump directly to the proposals, **click [here](https://github.com/NetLogo/NetLogo/wiki/Google-Summer-of-Code-Ideas-List#project-proposals).**
 
 # Why choose us?
 
