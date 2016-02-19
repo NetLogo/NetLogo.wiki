@@ -73,7 +73,7 @@ For all projects, the main mentor will be [Jason](https://github.com/TheBizzle),
 
 **Brief explanation**:
 
-Simulation engines need to be fast, and NetLogo Web's engine is no exception in that regard.  The standard, JVM-based version of NetLogo is fast, but NetLogo Web isn't nearly as fast as it could be.  Addressing this issue would involve benchmarking models, see what functions in the engine are taking a long time, and optimizing them.
+Simulation engines need to be fast, and NetLogo Web's engine is no exception in that regard.  The standard, JVM-based version of NetLogo is fast, but NetLogo Web isn't nearly as fast as it could be.  Addressing this issue would involve benchmarking models, seeing what functions in the engine are taking a long time, and optimizing them.
 
 **Expected results**:
 
@@ -117,9 +117,9 @@ It would be very valuable to us to implement those primitives.  On top of this e
 **Expected results**:
 
   1. Essential: The ability to serialize the state of a NetLogo simulation in NetLogo Web
-  2. Nice to have: The ability to read in a serialized model
-  3. Stretch goal: The ability to read in the XML `export-world`s from desktop NetLogo
-  4. Super stretch goal: The ability to produce XML `export-world`s like those from desktop NetLogo
+  2. Nice to Have: The ability to read in a serialized model
+  3. Stretch Goal: The ability to read in the XML `export-world`s from desktop NetLogo
+  4. Super Stretch Goal: The ability to produce XML `export-world`s like those from desktop NetLogo
 
 **Knowledge prerequisite**:
 
@@ -133,9 +133,9 @@ Easy-Medium
 
 **Brief explanation**:
 
-The desktop version of NetLogo has various things that require reading data from the disk in order to affect a simulation.  For example, you might want to load up an image to display as a backdrop for your model.  Or you might want your model to write out a file with some data about the simulation.  You might even want to read in, say, a configuration of a simulated network.  What all of these things have in common is interacting with the file system in order to influence the model.
+The desktop version of NetLogo has various things that require reading data from the disk in order to affect a simulation.  For example, you might want to load up an image to display as a backdrop for your model.  Or you might want your model to write out a file with some data about the simulation.  You might even want to read in, for example, the layout of a Facebook contacts network to serve as the configuration for your model.  What all of these things have in common is interacting with the file system in order to influence the model.
 
-However, in NetLogo Web, where things are happening in the browser, there's a lot less freedom for a program to do those sorts of things.  There are already many models making use of this sort of functionality, so one approach to implementing this in NetLogo Web might be to emulate a file system in the browser, to keep the models working like they did in desktop NetLogo.  Another approach would be to forget about file systems, and implement new primitives that leverage the full power of the modern web and just operate on URLs.  The task could be approached in either way.
+However, in NetLogo Web, where things are happening in the browser, there's a lot less freedom for a program to be talking to the machine's file system (for very pragmatic security reasons).  There are already many NetLogo models making use of this kind of functionality, so one approach to implementing this in NetLogo Web might be to emulate a file system in the browser, to keep the models working like they did in desktop NetLogo.  Another approach would be to forget about file systems, and implement new primitives that leverage the full power of the modern web and just operate on URLs.  The task could be approached in either way.  Regardless, the goal of this project would be to allow interactions with outside files in NetLogo Web.
 
 **Expected results**:
 
@@ -173,7 +173,7 @@ Medium
 
 **Brief explanation**:
 
-Currently, NetLogo Web can save files to your computer as `.nlogo` or standalone HTML files.  We would like to expand those capabilities to make it easier to store models in cloud (though privacy is important for people), to open these stored models, and to distribute them to others (e.g. through linking).
+Currently, NetLogo Web can save files to your computer as `.nlogo` or standalone HTML files.  We would like to expand those capabilities to make it easier to store models in the cloud, to open those stored models, and to distribute them to others.
 
 **Expected results**:
 
@@ -215,7 +215,7 @@ Medium-High
 
 **Brief explanation**:
 
-Since a common theme in NetLogo models is emergent complexity (that is, many single agents behaving in a way that gives rise to a complicated phenomenon), it can be informative to just focus on a single agent while the simulation is running.  This feature already exists in the desktop version of NetLogo, where agents can be "inspected", to watch their movements and how their variables change over time.  The inspection window can even be used to have the agent run code or update its variables on the fly.  We would like to add this "inspection" functionality to NetLogo Web.
+Since a common theme in NetLogo models is emergent complexity (that is, many single agents behaving in a way that gives rise to a complicated aggregate), it can be informative to just focus on a single agent while the simulation is running (instead of focusing on the aggregate).  This feature already exists in the desktop version of NetLogo, where agents can be "inspected", to watch their movements and how their variables change over time.  The inspection window can even be used to have the agent run code or update its variables on the fly.  We would like to add this "inspection" functionality to NetLogo Web.
 
 **Expected results**:
 
@@ -237,11 +237,11 @@ Medium
 
 **Brief explanation**:
 
-The old, desktop-based version of NetLogo has an antiquated user interface.  We would like for NetLogo Web to bring NetLogo into the 21st Century with a sleek, pleasant-to-use user interface that utilizes good aspects of modern GUI design.  We could use help in designing and implementing an improved GUI.
+While the user interface of NetLogo Web is a substantial improvement over that of the desktop version of NetLogo, the NetLogo Web interface is not entirely "modern".  We would like to improve the NetLogo Web UI to be more sleek, consistent, and pleasant-to-use.  We could use help in designing and implementing an improved GUI.
 
 **Expected results**:
 
-An overhauled, fresh, new, browser-based user interface for NetLogo Web.
+An overhauled, fresh, new, improved browser-based user interface for NetLogo Web.
 
 **Knowledge prerequisite**:
 
@@ -277,7 +277,7 @@ Medium
 
 **Brief explanation**:
 
-Desktop NetLogo comes bundled with many "extensions", which are basically packages of Java/Scala code that can be called from within NetLogo.  This is essentially the community's way of building libraries for NetLogo, or extending NetLogo in their own way, and the community has produced many extensions in this way.  However, discovering extensions and installing them can be difficult for users.  It would would greatly improve the user experience for much of the community if we had a proper system within NetLogo that allowed people to find extensions easily and install them with the click of a button.
+Desktop NetLogo comes bundled with many "extensions", which are basically packages of Java/Scala code that can be called from within NetLogo.  This is essentially the community's way of building libraries for NetLogo, or extending NetLogo in their own way, and the community has produced many extensions in this way.  However, discovering extensions and installing them can be difficult for users.  It would greatly improve the user experience for the NEtLogo community if we had a proper system within NetLogo that allowed people to find extensions easily and install them with the click of a button.
 
 **Expected results**:
 
@@ -297,7 +297,7 @@ Hard
 
 **Brief explanation**:
 
-Desktop NetLogo currently uses Java's Swing UI framework, much to the chagrin of many people who try to make GUI modifications to the NetLogo application.  We would like to abandon Swing, in favor of JavaFX, which uses standard web technologies (e.g. HTML and CSS) for building GUIs, which would make GUI construction in NetLogo much more accessible and pleasant for people.
+Desktop NetLogo currently uses Java's Swing UI framework, much to the chagrin of many people who try to make GUI modifications to the NetLogo application.  We would like to abandon Swing in favor of JavaFX, which uses standard web technologies (e.g. HTML and CSS) for building GUIs, which would make GUI construction in NetLogo much more accessible and pleasant for people.
 
 **Expected results**:
 
