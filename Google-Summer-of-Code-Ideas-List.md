@@ -99,7 +99,7 @@ However, in NetLogo Web, where things are happening in the browser, there's a lo
 
 **Expected results**:
 
-Functionality for interacting with data outside of NetLogo Web (e.g. reading files, writing files, reading files or images from URLs, saving files to a service like Dropbox or Google Drive, etc.)
+Working language primitives for interacting with data outside of NetLogo Web (e.g. reading files, writing files, reading files or images from URLs, saving files to a service like Dropbox or Google Drive, etc.)
 
 **Knowledge prerequisite**:
 
