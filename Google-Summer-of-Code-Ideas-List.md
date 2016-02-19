@@ -73,11 +73,11 @@ For all projects, the main mentor will be [Jason](https://github.com/TheBizzle),
 
 **Brief explanation**:
 
-NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse for Java).  However, the NetLogo IDE is quite a ways off from that (though, there is some existing infrastructure for this sort of thing).  This project would involve basically having free reign over the "Code" tab and adding whatever functionality interests you to the IDE capabilities of NetLogo.
+NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse for Java).  However, the NetLogo IDE is a ways off from that.  This project would involve basically adding functionality of your choice to NetLogo's code editor.
 
 **Expected results**:
 
-Better IDE-like capabilities (e.g. "find usages", "refactor to function", a Vim editor mode, etc.)
+Better IDE-like capabilities (e.g. "find usages", "refactor code to function", a Vim editor mode, etc.)
 
 **Knowledge prerequisite**:
 
@@ -89,21 +89,17 @@ Better IDE-like capabilities (e.g. "find usages", "refactor to function", a Vim 
 
 Medium 
 
-## NetLogo Web: drawing layer
+## NetLogo Web: file system emulation/web interactions
 
 **Brief explanation**:
 
-Standard NetLogo has a concept of a "drawing layer" where certain things:
+The desktop version of NetLogo has various things that require reading data from the disk in order to affect a simulation.  For example, you might want to load up an image to display as backdrop for the model.  You might also want your model to write out a file with some data about the simulation.  You might also want to read in, say, a configuration of a simulated network.
 
- * bitmapped images loaded from disk or URL
-
-are drawn.  We need to add that to the canvas-based view for NetLogo Web.
-
-The new code should also be able to listen for drawing layer events coming from JVM NetLogo, too.
+What all of those things had in common was interacting with the file system in order to influence the model.  However, in NetLogo Web, where things are happening in the browser, there's a lot less freedom for a program to do those sorts of things.  There are already many models making use of this sort of functionality, so one approach might be to emulate a file system in the browser, to keep the models working like they did in desktop NetLogo.  Another approach would be to forget about file systems, and implement new primitives that leverage the full power of the modern web and just operate on URLs.  The task could be approached in either way.
 
 **Expected results**:
 
-Canvas-based support for a separate graphical layer of the NetLogo Web view where anything can be drawn.
+Functionality for interacting with data outside of NetLogo Web (e.g. reading files, writing files, reading files or images from URLs, saving files to a service like Dropbox or Google Drive, etc.)
 
 **Knowledge prerequisite**:
 
@@ -111,7 +107,7 @@ Canvas-based support for a separate graphical layer of the NetLogo Web view wher
 
 **Skill level**:
 
-Easy
+Medium
 
 ## NetLogo Web: performance
 
