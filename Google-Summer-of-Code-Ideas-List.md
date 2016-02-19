@@ -69,46 +69,6 @@ More information on NetLogo Web (development status, architecture, source code, 
 
 For all projects, the main mentor will be [Jason](https://github.com/TheBizzle), with support by [Robert](https://github.com/mrerrormessage/) and [Bryan](https://github.com/qiemem/).
 
-## NetLogo: Better IDE
-
-**Brief explanation**:
-
-NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse for Java).  However, the NetLogo IDE is a ways off from that.  This project would involve basically adding functionality of your choice to NetLogo's code editor.
-
-**Expected results**:
-
-Better IDE-like capabilities in desktop NetLogo (e.g. "find usages", "refactor code to function", a Vim editor mode, etc.)
-
-**Knowledge prerequisite**:
-
-  * Java
-  * Scala
-  * Swing
-
-**Skill level**:
-
-Medium
-
-## NetLogo Web: External File Interactions
-
-**Brief explanation**:
-
-The desktop version of NetLogo has various things that require reading data from the disk in order to affect a simulation.  For example, you might want to load up an image to display as a backdrop for your model.  Or you might want your model to write out a file with some data about the simulation.  You might even want to read in, say, a configuration of a simulated network.  What all of these things have in common is interacting with the file system in order to influence the model.
-
-However, in NetLogo Web, where things are happening in the browser, there's a lot less freedom for a program to do those sorts of things.  There are already many models making use of this sort of functionality, so one approach to implementing this in NetLogo Web might be to emulate a file system in the browser, to keep the models working like they did in desktop NetLogo.  Another approach would be to forget about file systems, and implement new primitives that leverage the full power of the modern web and just operate on URLs.  The task could be approached in either way.
-
-**Expected results**:
-
-Working language primitives for interacting with data outside of NetLogo Web (e.g. reading files, writing files, reading files or images from URLs, saving files to a service like Dropbox or Google Drive, etc.)
-
-**Knowledge prerequisite**:
-
-  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
-
-**Skill level**:
-
-Medium
-
 ## NetLogo Web: Engine Performance
 
 **Brief explanation**:
@@ -169,6 +129,26 @@ It would be very valuable to us to implement those primitives.  On top of this e
 
 Easy-Medium
 
+## NetLogo Web: External File Interactions
+
+**Brief explanation**:
+
+The desktop version of NetLogo has various things that require reading data from the disk in order to affect a simulation.  For example, you might want to load up an image to display as a backdrop for your model.  Or you might want your model to write out a file with some data about the simulation.  You might even want to read in, say, a configuration of a simulated network.  What all of these things have in common is interacting with the file system in order to influence the model.
+
+However, in NetLogo Web, where things are happening in the browser, there's a lot less freedom for a program to do those sorts of things.  There are already many models making use of this sort of functionality, so one approach to implementing this in NetLogo Web might be to emulate a file system in the browser, to keep the models working like they did in desktop NetLogo.  Another approach would be to forget about file systems, and implement new primitives that leverage the full power of the modern web and just operate on URLs.  The task could be approached in either way.
+
+**Expected results**:
+
+Working language primitives for interacting with data outside of NetLogo Web (e.g. reading files, writing files, reading files or images from URLs, saving files to a service like Dropbox or Google Drive, etc.)
+
+**Knowledge prerequisite**:
+
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
+
+**Skill level**:
+
+Medium
+
 ## NetLogo Web: Model-Making Tools
 
 **Brief explanation**:
@@ -208,6 +188,26 @@ An overhauled, fresh, new, browser-based user interface for NetLogo Web.
 **Skill level**:
 
 Medium-High
+
+## NetLogo: Better IDE
+
+**Brief explanation**:
+
+NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse for Java).  However, the NetLogo IDE is a ways off from that.  This project would involve basically adding functionality of your choice to NetLogo's code editor.
+
+**Expected results**:
+
+Better IDE-like capabilities in desktop NetLogo (e.g. "find usages", "refactor code to function", a Vim editor mode, etc.)
+
+**Knowledge prerequisite**:
+
+  * Java
+  * Scala
+  * Swing
+
+**Skill level**:
+
+Medium
 
 # Questions?
 
