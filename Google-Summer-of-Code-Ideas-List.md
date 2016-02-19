@@ -190,6 +190,27 @@ Cloud-based saving, loading, and sharing of models in NetLogo Web.
 
 Medium-High
 
+## NetLogo Web: Extensions
+
+**Brief explanation**:
+
+In desktop NetLogo, there exist many "extensions", which are basically packages of Java/Scala code that can be called directly from within NetLogo code.  This is essentially the community's way of building libraries for NetLogo, or extending NetLogo in their own way.  However, NetLogo Web does not currently support extensions in any form.  It would be great to add support for JavaScript-based extensions to NetLogo Web.
+
+**Expected results**:
+
+  1. Essential: An API that extensions can use for getting information to/from NetLogo simulations
+  2. Essential: Functionality for bundling/loading JavaScript-based extensions in a NetLogo Web model
+  3. Essential: An example extension
+  4. Nice to Have: Conversions of one or more [existing NetLogo extensions](https://github.com/NetLogo/NetLogo/wiki/Extensions) to work in NetLogo Web
+
+**Knowledge prerequisite**:
+
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
+
+**Skill level**:
+
+Medium-High
+
 ## NetLogo Web: UI Redesign
 
 **Brief explanation**:
@@ -234,7 +255,7 @@ Medium
 
 **Brief explanation**:
 
-Desktop NetLogo comes bundled with many "extensions", which are basically packages of Java/Scala code that can be called from within NetLogo.  The user community has also produced their fair share of extensions.  However, discovering extensions and installing them can be difficult for users.  It would would greatly improve the user experience for much of the community if we had a proper system within NetLogo that allowed people to find extensions easily and install them with the click of a button.
+Desktop NetLogo comes bundled with many "extensions", which are basically packages of Java/Scala code that can be called from within NetLogo.  This is essentially the community's way of building libraries for NetLogo, or extending NetLogo in their own way, and the community has produced many extensions in this way.  However, discovering extensions and installing them can be difficult for users.  It would would greatly improve the user experience for much of the community if we had a proper system within NetLogo that allowed people to find extensions easily and install them with the click of a button.
 
 **Expected results**:
 
