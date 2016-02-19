@@ -89,26 +89,6 @@ Better IDE-like capabilities in desktop NetLogo (e.g. "find usages", "refactor c
 
 Medium
 
-## NetLogo Web: Better IDE
-
-**Brief explanation**:
-
-All the same criticisms (and then some) that apply to desktop NetLogo's IDE (in the project listed above) also apply to NetLogo Web's IDE.  This project would essentially involve adding functionality of your choice to NetLogo Web's code editor.
-
-**Expected results**:
-
-Better IDE-like capabilities in NetLogo Web (e.g. "find usages", "refactor code to function", a Vim editor mode, etc.)
-
-**Knowledge prerequisite**:
-
-  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
-  * HTML
-  * CSS
-
-**Skill level**:
-
-Medium
-
 ## NetLogo Web: External File Interactions
 
 **Brief explanation**:
@@ -189,11 +169,11 @@ It would be very valuable to us to implement those primitives.  On top of this e
 
 Easy-Medium
 
-## NetLogo Web: authoring
+## NetLogo Web: Model-Making Tools
 
 **Brief explanation**:
 
-Currently, NetLogo Web doesn't have much support for people to **create** models.  Instead, most efforts thus far have gone into allowing users to **view**, **run**, and **use** existing models.  At some point, we will need to support **authoring** models in NetLogo Web—that is, allowing people to build user interfaces in the browser and write NetLogo code in the browser in a powerful IDE-like environment.
+Currently, NetLogo Web doesn't have much support for people to **create** models.  Instead, most efforts thus far have gone into allowing users to **view**, **run**, and **use** existing models.  We want to implement features that make it easy to **author** models in NetLogo Web—that is, allowing people to build user interfaces in the browser and write NetLogo code in the browser in a powerful IDE-like environment.
 
 **Expected results**:
 
@@ -209,11 +189,11 @@ Some browser-based authoring tools for NetLogo Web (e.g. WYSIWYG interface edito
 
 Medium 
 
-## NetLogo Web: UI redesign
+## NetLogo Web: UI Redesign
 
 **Brief explanation**:
 
-The old, desktop-based version of NetLogo has a crusty old user interface.  We would like for NetLogo Web to bring NetLogo into the 21st Century with a sleek, pleasant-to-use user interface that utilizes good aspects of modern GUI design.  We could use help in designing and implementing an improved GUI.
+The old, desktop-based version of NetLogo has an antiquated user interface.  We would like for NetLogo Web to bring NetLogo into the 21st Century with a sleek, pleasant-to-use user interface that utilizes good aspects of modern GUI design.  We could use help in designing and implementing an improved GUI.
 
 **Expected results**:
 
