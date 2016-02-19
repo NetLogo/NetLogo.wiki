@@ -211,6 +211,28 @@ In desktop NetLogo, there exist many "extensions", which are basically packages 
 
 Medium-High
 
+## NetLogo Web: Agent Inspection
+
+**Brief explanation**:
+
+Since a common theme in NetLogo models is emergent complexity (that is, many single agents behaving in a way that gives rise to a complicated phenomenon), it can be informative to just focus on a single agent while the simulation is running.  This feature already exists in the desktop version of NetLogo, where agents can be "inspected", to watch their movements and how their variables change over time.  The inspection window can even be used to have the agent run code or update its variables on the fly.  We would like to add this "inspection" functionality to NetLogo Web.
+
+**Expected results**:
+
+  1. Essential: An interface for displaying the properties and position of an agent, as well as modifying those properties
+  2. Essential: Ability to inspect an agent by having it call the `inspect` command
+  3. Nice to Have: Ability to right-click an agent in the simulation and choose to inspect it
+
+**Knowledge prerequisite**:
+
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
+  * HTML
+  * CSS
+
+**Skill level**:
+
+Medium
+
 ## NetLogo Web: UI Redesign
 
 **Brief explanation**:
