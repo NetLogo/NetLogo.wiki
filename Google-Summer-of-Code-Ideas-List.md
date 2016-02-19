@@ -209,6 +209,48 @@ Better IDE-like capabilities in desktop NetLogo (e.g. "find usages", "refactor c
 
 Medium
 
+## NetLogo: Extension Manager
+
+**Brief explanation**:
+
+Desktop NetLogo comes bundled with many "extensions", which are basically packages of Java/Scala code that can be called from within NetLogo.  The user community has also produced their fair share of extensions.  However, discovering extensions and installing them can be difficult for users.  It would would greatly improve the user experience for much of the community if we had a proper system within NetLogo that allowed people to find extensions easily and install them with the click of a button.
+
+**Expected results**:
+
+A system that makes it easy for users to discovery, download, and install new NetLogo extensions.
+
+**Knowledge prerequisite**:
+
+  * Java
+  * Scala
+  * Swing
+
+**Skill level**:
+
+Hard
+
+## NetLogo: Conversion of UI from Swing to JavaFX
+
+**Brief explanation**:
+
+Desktop NetLogo currently uses Java's Swing UI framework, much to the chagrin of many people who try to make GUI modifications to the NetLogo application.  We would like to abandon Swing, in favor of JavaFX, which uses standard web technologies (e.g. HTML and CSS) for building GUIs, which would make GUI construction in NetLogo much more accessible and pleasant for people.
+
+**Expected results**:
+
+A NetLogo UI that is entirely free of Swing and uses JavaFX instead.
+
+**Knowledge prerequisite**:
+
+  * Java
+  * Scala
+  * Swing
+  * HTML
+  * CSS
+
+**Skill level**:
+
+Medium-Hard
+
 # Questions?
 
 If you have questions, input, or ideas of your own to propose, please send them to the [netlogo-devel](https://groups.google.com/forum/#!forum/netlogo-devel) group.
