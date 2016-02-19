@@ -89,7 +89,7 @@ Better IDE-like capabilities in desktop NetLogo (e.g. "find usages", "refactor c
 
 Medium
 
-## NetLogo: Better IDE
+## NetLogo Web: Better IDE
 
 **Brief explanation**:
 
