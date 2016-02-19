@@ -1,6 +1,6 @@
 # Welcome
 
-To jump directly to the proposals, **[click here](https://github.com/NetLogo/NetLogo/wiki/Google-Summer-of-Code-Ideas-List#project-proposals)**.
+To jump directly to the proposals, **[click here](https://github.com/NetLogo/NetLogo/wiki/Google-Summer-of-Code-Ideas-List#project-ideas)**.
 
 # Why choose us?
 
@@ -65,7 +65,7 @@ More information on NetLogo Web (development status, architecture, source code, 
 
  * https://github.com/NetLogo/NetLogo/wiki/NetLogo%20Web
 
-# Project proposals
+# Project Ideas
 
 For all projects, the main mentor will be [Jason](https://github.com/TheBizzle), with support by [Robert](https://github.com/mrerrormessage/) and [Bryan](https://github.com/qiemem/).
 
