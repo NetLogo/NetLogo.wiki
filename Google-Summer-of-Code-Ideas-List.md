@@ -77,7 +77,7 @@ NetLogo (the JVM-based desktop application) has often been criticized for its ru
 
 **Expected results**:
 
-Better IDE-like capabilities (e.g. "find usages", "refactor code to function", a Vim editor mode, etc.)
+Better IDE-like capabilities in desktop NetLogo (e.g. "find usages", "refactor code to function", a Vim editor mode, etc.)
 
 **Knowledge prerequisite**:
 
@@ -87,7 +87,27 @@ Better IDE-like capabilities (e.g. "find usages", "refactor code to function", a
 
 **Skill level**:
 
-Medium 
+Medium
+
+## NetLogo: Better IDE
+
+**Brief explanation**:
+
+All the same criticisms (and then some) that apply to desktop NetLogo's IDE (in the project listed above) also apply to NetLogo Web's IDE.  This project would essentially involve adding functionality of your choice to NetLogo Web's code editor.
+
+**Expected results**:
+
+Better IDE-like capabilities in NetLogo Web (e.g. "find usages", "refactor code to function", a Vim editor mode, etc.)
+
+**Knowledge prerequisite**:
+
+  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
+  * HTML
+  * CSS
+
+**Skill level**:
+
+Medium
 
 ## NetLogo Web: External File Interactions
 
