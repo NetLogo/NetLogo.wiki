@@ -311,6 +311,27 @@ This is done so that extensions are unloadable, so that when you open a new mode
 
 Don't forget to include NetLogo.jar in your class path when compiling. This is the most common mistake made by new extension authors. (If the compiler can't find NetLogo.jar, you'll get error messages about classes in the org.nlogo.api package not being found. If the lib directory isn't in the same location as NetLogo.jar, you'll get errors about other classes not being found.)
 
+If you use sbt or maven, adding the NetLogo jar can be done through your build tool.
+
+In sbt, add the following to your `build.sbt`
+
+```scala
+libraryDependencies += "org.nlogo" % "NetLogo" % "5.2.0" from "http://ccl.northwestern.edu/netlogo/5.2/NetLogo.jar"
+```
+
+For maven, download the jar from `"http://ccl.northwestern.edu/netlogo/5.2/NetLogo.jar"` and add the following to your `pom.xml`. For the purposes of this example, you will ne
+
+```xml
+<dependencies>
+  <dependency>
+    <groupId>org.nlogo</groupId>
+    <artifactId>NetLogo</artifactId>
+    <version>5.2.0</version>
+    <systemPath>/Path/to/NetLogo.jar</systemPath>
+  </dependency>
+</dependencies>
+```
+
 #### Supporting old Java versions
 
 NetLogo is compiled targeting Java 6, but runs in a Oracle Java 8 VM. This means that your extension should be usable as long as it targets Java 6, 7, or 8. Be aware that if you are compiling with Apple Java 6 on a Mac, the Java distribution contains classes and methods which will *not* be available to NetLogo at runtime. Extension authors are encouraged to begin target Java 8 in future releases.
