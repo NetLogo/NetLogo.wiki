@@ -311,9 +311,7 @@ This is done so that extensions are unloadable, so that when you open a new mode
 
 Don't forget to include NetLogo.jar in your class path when compiling. This is the most common mistake made by new extension authors. (If the compiler can't find NetLogo.jar, you'll get error messages about classes in the org.nlogo.api package not being found. If the lib directory isn't in the same location as NetLogo.jar, you'll get errors about other classes not being found.)
 
-If you use sbt or maven, adding the NetLogo jar can be done through your build tool.
-
-In sbt, add the following to your `build.sbt`
+If you use sbt or maven, adding the NetLogo jar can be done through your build tool. In sbt, add the following to your `build.sbt`
 
 ```scala
 libraryDependencies += "org.nlogo" % "NetLogo" % "5.2.0" from "http://ccl.northwestern.edu/netlogo/5.2/NetLogo.jar"
