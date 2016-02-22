@@ -319,7 +319,7 @@ In sbt, add the following to your `build.sbt`
 libraryDependencies += "org.nlogo" % "NetLogo" % "5.2.0" from "http://ccl.northwestern.edu/netlogo/5.2/NetLogo.jar"
 ```
 
-For maven, download the jar from `"http://ccl.northwestern.edu/netlogo/5.2/NetLogo.jar"` and add the following to your `pom.xml`. For the purposes of this example, you will ne
+For maven, download the jar from `http://ccl.northwestern.edu/netlogo/5.2/NetLogo.jar` and add the following to your `pom.xml`.
 
 ```xml
 <dependencies>
