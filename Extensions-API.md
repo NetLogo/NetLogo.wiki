@@ -327,6 +327,11 @@ For maven, download the jar from `http://ccl.northwestern.edu/netlogo/5.2/NetLog
     <version>5.2.0</version>
     <systemPath>/Path/to/NetLogo.jar</systemPath>
   </dependency>
+  <dependency>
+    <groupId>org.scala-lang</groupId>
+    <artifactId>scala-library</artifactId>
+    <version>2.9.2</version>
+  </dependency>
 </dependencies>
 ```
 
