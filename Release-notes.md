@@ -6,9 +6,37 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 February 29, 2016 - [milestone](https://github.com/NetLogo/NetLogo/issues?q=milestone%3A5.3.1+is%3Aclosed)
 
+ * Add Link to StackOverflow Q & A. Close #887 ([#925](https://github.com/NetLogo/NetLogo/issues/925))
+ * bug: right mouse button confuses `mouse-down?` primitive ([#205](https://github.com/NetLogo/NetLogo/issues/205))
+ * bug: pen-down in certain conditions makes netlogo unresponsive ([#361](https://github.com/NetLogo/NetLogo/issues/361))
+ * bug: ClassCastException when using turtle-only primitive inside reporter task ([#902](https://github.com/NetLogo/NetLogo/issues/902))
+ * bug: Button remains pressed after ctrl-click in Mac ([#905](https://github.com/NetLogo/NetLogo/issues/905))
+ * bug: NullPointer Exception (occurs only in BehaviorSpace, not in single runs) ([#934](https://github.com/NetLogo/NetLogo/issues/934))
+ * bug, doc, quickfix: Bug or doc bug in `mean` primitive? ([#637](https://github.com/NetLogo/NetLogo/issues/637))
+ * bug, doc, quickfix: `my-links` documentation is wrong ([#639](https://github.com/NetLogo/NetLogo/issues/639))
+ * bug, extensions: No such method error in 5.3 for an old model ([#910](https://github.com/NetLogo/NetLogo/issues/910))
+ * bug, quickfix: `link-neighbor?` wrong for directed, breeded links ([#739](https://github.com/NetLogo/NetLogo/issues/739))
+ * doc: Update NetLogo documentation for OS version compatibility ([#938](https://github.com/NetLogo/NetLogo/issues/938))
+ * duplicate: heading through a corner with pendown ([#926](https://github.com/NetLogo/NetLogo/issues/926))
+
 ## NetLogo 5.3
 
 December 14, 2015 - [milestone](https://github.com/NetLogo/NetLogo/issues?q=milestone%3A5.3+is%3Aclosed)
+
+ * bug: Linux: shell script to run app handles relative paths incorrectly ([#44](https://github.com/NetLogo/NetLogo/issues/44))
+ * bug: OutOfMemoryError (PermGen) when compiling huge model with multiple includes ([#220](https://github.com/NetLogo/NetLogo/issues/220))
+ * bug: resolve status of Mathematica link (unbundle it?) ([#358](https://github.com/NetLogo/NetLogo/issues/358))
+ * bug: Mac OS X: ArrayIndexOutOfBoundsException in apple.awt.CWindow.displayChanged ([#541](https://github.com/NetLogo/NetLogo/issues/541))
+ * bug: Broken on OS X Yosemite? ([#659](https://github.com/NetLogo/NetLogo/issues/659))
+ * bug: International windows installation bug ([#680](https://github.com/NetLogo/NetLogo/issues/680))
+ * bug: Calling NetLogo Dictionary from "Help" causes Internal Error ([#758](https://github.com/NetLogo/NetLogo/issues/758))
+ * bug: uncaught .ArrayIndexOutOfBoundsException ([#810](https://github.com/NetLogo/NetLogo/issues/810))
+ * bug, windows: error in opening user manual ([#840](https://github.com/NetLogo/NetLogo/issues/840))
+ * doc: support for running NetLogo in a 64-bit JVM on 64-bit Windows ([#423](https://github.com/NetLogo/NetLogo/issues/423))
+ * doc: incorrect Mac/Java compatibility claim in User Manual ([#843](https://github.com/NetLogo/NetLogo/issues/843))
+ * enhancement: bundle Java 8 for Windows users ([#193](https://github.com/NetLogo/NetLogo/issues/193))
+ * enhancement: require (and bundle) Oracle Java for Mac OS X users ([#197](https://github.com/NetLogo/NetLogo/issues/197))
+ * enhancement: NetLogo shouldn't rely on current working directory to find its own files ([#415](https://github.com/NetLogo/NetLogo/issues/415))
 
 ## NetLogo 5.2
 
