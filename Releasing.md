@@ -6,38 +6,34 @@ As you work through these instructions, look for things which could be more full
 
 ## Prerequisites
 
-The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.7+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  Jason is currently the sole CCL proprietor of the necessary provisioning profile and password.  If Jason and Nicolas abruptly die and you don't know where to get the necessary certificate, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).
+The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.10+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  Jason and Robert are the current proprietors of the necessary provisioning profile and password.  If Jason and Robert abruptly die and you don't know where to get the necessary certificate, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).
 
-(Additionally, a patch that makes just the Linux tarball buildable on Linux would be a welcome contribution. That way developers who aren't on Mac could still do at least some testing of the release process and the resulting artifact.)
+The release build process is currently split into three steps:
+1. A full build of NetLogo and various components which can be done on any machine
+2. OS-specific packager generation which *must* be done on the target OS
+3. The NetLogo page generator and uploader, which can be done on any OS
 
-### Install4j
+### General dependencies
 
-Building the Windows installer is optional, but to build it, you must have Install4j, a commercial product that costs money.
+* `javapackager`: included with the JDK. Mac-specific packaging assumes it is the one at `JAVA_HOME`. On Windows, you will be prompted with `packageWindowsAggregate` to select which version of `javapackager` you use, this can be different than the version of java you compiled NetLogo with, but should be the same for both 32 and 64-bit and should be the same version as Mac and Linux.
+* `pandoc`: must be in your path. Tested using the mac version, but would probably work on Windows as well, provided it was on the path. [Installation information](http://pandoc.org/installing.html)
+* `wkhtmltopdf`: must be in your path. Used to build the PDF version of the NetLogo manual. [Installation information](http://wkhtmltopdf.org/downloads.html).
 
-You can download Install4j from http://www.ej-technologies.com/download/install4j/files.php. The script checks to be sure you have the right version, so run or look at the script to find out which version is currently expected. The release building script expects to find install4j in `/Applications`. The folder can be copied from machine to machine.
+### Building for Windows
 
-A license key, owned by Uri, is in Jason's possession.
+The windows build has been tested on Windows 7, but will probably work on other Windows platforms as well.
+To run the Windows packaging task, you will need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 3.10, but would probably work with 3.11.
+You will also need the JDK appropriate for the architecture and version of java for which you plan to build.
+You will be prompted for the version of `javapackager` to use, so the command you use will look something like:
 
-### htmldoc
 
-You must have the exact right version of `htmldoc` in your path. `release.sh` will test for this and complain if it doesn't find it.
+### Building for Mac OS X
 
-If it doesn't find it, then installing it involves either:
+You will need the XCode command line tools for codesigning.
 
-1. install Homebrew, then `brew install htmldoc` (at the time of writing, the recipe installs the right version)
-1. or, install it from source as follows:
- - go to http://htmldoc.org/software.php
- - download a source tarball
- - untar the tarball
- - from the command line, cd into the untarred source tree, then do:
+### Building for Linux
 
-```
-./configure --prefix=/usr/local`
-make
-sudo make install
-```
-
-If you need to look up `htmldoc` info on the web, be aware that the same company offers both a commercial version and a free, open source version.  They make the free one a bit hard to find, in an effort to steer you towards the paid version.
+The build uses the `alternatives` system to find the available versions of `javapackager`. Ensure any jdk you install makes `javapackager` available when running `update-alternatives --list javapackager`.
 
 ## Preparing
 
