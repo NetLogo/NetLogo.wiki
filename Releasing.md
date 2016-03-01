@@ -24,8 +24,9 @@ The release build process is currently split into three steps:
 The windows build has been tested on Windows 7, but will probably work on other Windows platforms as well.
 To run the Windows packaging task, you will need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 3.10, but would probably work with 3.11.
 You will also need the JDK appropriate for the architecture and version of java for which you plan to build.
-You will be prompted for the version of `javapackager` to use, so the command you use will look something like:
-
+You will be prompted for the version of `javapackager` to use, so the command you use will look something like `dist/packageWinAggregate 1.8.0_74-32`.
+The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
+When building a release, you should build both 32 and 64-bit packages.
 
 ### Building for Mac OS X
 
@@ -34,6 +35,17 @@ You will need the XCode command line tools for codesigning.
 ### Building for Linux
 
 The build uses the `alternatives` system to find the available versions of `javapackager`. Ensure any jdk you install makes `javapackager` available when running `update-alternatives --list javapackager`.
+You will be prompted for the version of `javapackager` to use, so the command you use will look something like
+`dist/packageLinuxAggregate 1.8.0_74-32`. The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
+When building a release, you should build both 32 and 64-bit packages.
+
+### Building everything
+
+The current setup assumes that the entire build lives in one directory.
+This is actually quite tricky when you consider that there are three OS's it must build under.
+It isn't a problem to build under just one OS, but if you would like to build for all three at once, the easiest approach is to use virtual machines with shared folders.
+Robert uses virtualbox with Windows 7 and Ubuntu running on a Mac OS X host as a build platform.
+Similar approaches are recommended if you don't have three computers laying around.
 
 ## Preparing
 
@@ -49,11 +61,9 @@ Also add the release notes to `docs/versions.html`, but only include the most si
 
 ### Bundling a newer Java
 
-Decide if you need to upgrade the bundled Java for Windows users—you probably do, unless you know that the latest version of Java will not help, or will make things worse.  Consult http://java.sun.com/javase/6/webnotes/ReleaseNotes.html for details on Java 6 updates. (At some point in the not too distant future we should start bundling Java 7 instead—probably not until NetLogo 6.0.)
+Decide if you need to upgrade the bundled Java. Consult http://www.oracle.com/technetwork/java/javase/8all-relnotes-2226344.html for details on Java 8 updates. Upgrades should be UI-tested on all platforms. A java release may introduce new UI bugs (this has happened on Mac) or it may remove previously buggy behavior that had been worked around. You may also find it helpful to look through differences in the openjdk and javafx mercurial repositories as the Java release notes have not always included all changes in the repositories.
 
-If it's upgrade time, make a new bundle using Install4j __on a Windows machine__ (Project -> Create JRE Bundles).  (The option won't be there in the Mac version of Install4J.) In order to make a VM pack with Install4J, you must first install onto your machine the JDK that you want to bundle. Make sure that it's the `x86` JDK, for maximum compatibility (for as long as we continue to support 32-bit Windows, at least). Remember to install the JDK—not just the JRE—so can you get the server VM.  When Install4J prompts you for a "Custom bundle id", enter "server".
-
-When you update the VM pack, you need to make it available on the ccl server under `http://ccl.northwestern.edu/devel/` and update the JRE URL in `release.sh` to point to it.
+If it's upgrade time, ensure you install identical JDK versions across all build machines. On Linux and Windows you should install both 32-bit and 64-bit JDKs.
 
 ### Model previews
 
@@ -65,13 +75,13 @@ __Look carefully for any preview-generation attempt that might throw an exceptio
 
 ### Version number and copyrights
 
-If needed, update the version number and build date in `resources/system/version.txt`. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`).  For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
+If needed, update the version number and build date in the appropriate `version.txt` file. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`).  For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
+
+If you plan to do a Windows build, you will need to add the UUIDs for your version number to the `productIDs` map. These can be generated on mac with `uuidgen` or [with `uuidgen` on Windows](https://msdn.microsoft.com/en-us/library/windows/desktop/aa373928%28v=vs.85%29.aspx).
 
 Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  (Also consider not updating them.)
 
-If needed, update the copyright year in `src/main/org/nlogo/app/AboutWindow.java`, `dist/readme.txt`, `docs/copyright.html`, and `resources/system/about.txt`.  If the year changed, it's also an opportune time to make sure all source files have the copyright and GitHub link at the top. (This should be automated, but presently isn't.)
-
-Update the version number in `docs/mathematica.html` (this doesn't need to track the specific version number, so e.g. 5.0, 5.0.1, 5.0beta1, etc all should use a URL that just says 5.0).
+If needed, update the copyright year in `AboutWindow.java`, `dist/readme.txt`, `docs/copyright.html`, and `resources/system/about.txt`.  If the year changed, it's also an opportune time to make sure all source files have the copyright and GitHub link at the top. (This should be automated, but presently isn't.)
 
 Update the transition guide URL in `src/main/org/nlogo/window/ModelLoader.scala` (this doesn't need to track the complete specific version number either).
 
@@ -87,7 +97,7 @@ For prereleases, don't forget to list all known issues (that is, known regressio
 
 ### Other preparation
 
-Do a trial run of `bin/release.sh` now, including Windows installers if possible, just to make sure something doesn't fail. This helps avoid nasty surprises later when you might be in a hurry.
+Do a trial run of `buildNetLogo` and as many platform-specific installers as you have time for, just to make sure something doesn't fail. This helps avoid nasty surprises later when you might be in a hurry.
  
 Make sure any uncommitted changes have been committed and pushed (`git status`).
 
@@ -103,11 +113,7 @@ The double-asterisk (**) syntax used throughout requires zsh.
 critical checks, never to be skipped for any external release:
 ===
 
-- did nightly.sh pass?
-- run tests:
-  - `./nightly.sh` on a Mac
-  - `./nightly.sh` on Windows
-  - (ok to skip Linux if Bitten passed)
+- did `sbt test` pass?
 - add new team members if any to resources/system/about.txt
 - think: are there any legal issues around the release?  e.g. any
   new third party software? any updated third party software whose
@@ -178,33 +184,44 @@ other:
 
 You may want to do a fresh checkout instead of using an old one.  Use `git log` to make sure any recent changes you made are there.
 
-If you want the release to work on Java 5 (including Mac OS X 10.5):
+Open `./sbt`.
 
- * Merge the relevant branch onto `java5` and continue the build there. see Trac issues #844, #1186
- * As you're building, you may discover some change to something is needed.  If so, to keep the history on your working branch clean, and because you can't directly merge `java5` onto most branches, you might prefer to commit the change to the working branch first, then merge it onto `java5`.  It's also fine to commit to `java5` and `cherry-pick` the commit over to the working branch, as well.
+Run `buildNetLogo`.
 
-Run `./sbt all`.
+On Mac, run `packageMacAggregate`.
 
-Run `bin/release.sh`.
+Exit SBT on mac, open the Windows VM.
 
-If you had to change NetLogo.install4j, commit the changes, and if you saved it from the Install4J, app make sure to remove Windows line endings so the diffs are clean, and put the @@@ placeholders back in.
+On Windows, open sbt.
 
-`bin/release.sh` prints out the appropriate `rsync` command when it finishes to upload it to `ccl.northwestern.edu`.
+run `;packageWinAggregate <version>-32;packageWinAggregate <version>-64`
+
+Close Windows SBT, open Linux VM
+
+run `;packageLinuxAggregate <version>-32;packageLinuxAggregate <version>-64`
+
+Close Linux SBT, open Mac SBT
+
+run `buildDownloadPages`
+
+run `uploadWebsite`
 
 If the permissions on the server don't come out right:
 
- * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/5.0.9` (or whatever number)
- * `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/5.0.9` (or whatever number)
+ * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
+ * `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
 
 ## Tagging
 
-Tag the release in git—even release candidates.  `bin/release.sh` prints the commands for this when it completes.
+Tag the release in git—even release candidates.
+```bash
+git tag <version> # don't prefix a `v`, just use the number
+git push origin <root> --tags # root being your current branch
+```
 
 If you don't feel the release is ready to tag, send yourself an email reminder or something.  It's super super easy to forget later.  It's such a trivial thing to do, though, that you should probably just do it right away, and, if you mess up, just tag the next build as a new release candidate.
 
 ## Testing
-
-Look at the Windows install log. Were there errors?
 
 Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in the other two modes?
 
@@ -218,9 +235,7 @@ Are all the changes that the release announcement claims are there actually ther
 
 Are the right models included? Are recent model changes included? Did the stuff in `bin/release.sh` that crosslists models in multiple folders work?
 
-Do all of the test applets work?  url is e.g. http://ccl.northwestern.edu/netlogo/5.0RC3/applet/
-
-Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `gogo`, `qtj`?
+Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `gogo`?
 
 Does the 3D view work?  does the 3D app work?
 
@@ -230,9 +245,7 @@ Does the logging launcher work?
 
 Does BehaviorSpace work?
 
-On Windows, after installing, does double clicking a model file open the new version?
-
-If you're building on the 5.x branch, does it work on Java 5, such as on Mac OS X 10.5?  (It'd be nice if we had an easy way to test this.)
+On Windows and Mac, after installing, does double clicking a model file open the new version?
 
 ## Releasing
 
@@ -282,5 +295,7 @@ Maybe update architecture page, devel requirements page, and others in wiki.
 If public, announce on the netlogo account on Twitter.
 
 If Uri made changes to the release announcement when he sent it, see if any corresponding changes need be made at [[Release notes]].
+
+Update wikipedia with the latest version number and date.
 
 **DID YOU TAG THE RELEASE YET?**
