@@ -42,7 +42,7 @@ When building a release, you should build both 32 and 64-bit packages.
 ### Building everything
 
 The current setup assumes that the entire build lives in one directory.
-This is actually quite tricky when you consider that there are three OS's it must build under.
+This is actually quite tricky when you consider that there are three operating systems the build must run under.
 It isn't a problem to build under just one OS, but if you would like to build for all three at once, the easiest approach is to use virtual machines with shared folders.
 Robert uses virtualbox with Windows 7 and Ubuntu running on a Mac OS X host as a build platform.
 Similar approaches are recommended if you don't have three computers laying around.
