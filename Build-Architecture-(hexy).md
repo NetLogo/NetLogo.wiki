@@ -20,6 +20,14 @@ The NetLogo Headless project is a stripped-down version of NetLogo. It has a sim
 
 The NetLogo Core project is a shared-source project which includes files shared between NetLogo GUI and NetLogo Desktop. Files added to this project are compiled alongside each project and included with the jar produced by each of them. At the moment, this package contains only the code for the `shape` and `api` packages, although other packages are likely to be moved into this package as similarities are identified between NetLogo GUI and NetLogo Headless.
 
+### Parser JVM (`parserJVM` in sbt)
+
+The Parser JVM project builds the NetLogo parser for use in the JVM environment. It shares the source found in Parser Core with the Parser JS project. As such, the sources in the parser-jvm directory are only used in the JVM version of the parser. The parser itself consists of three packages: core, lex, and parse. The core package contains classes used in lex and parse as well as throughout the rest of NetLogo. lex and parse are the NetLogo lexer and parser, respectively.
+
+### Parser JS (`parserJS` in sbt)
+
+coming soon!
+
 ## Why is the build like this?
 
 coming soon!
