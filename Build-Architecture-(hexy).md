@@ -42,7 +42,7 @@ This contains resources needed by the various parser projects. Note that the Mac
 
 ### Mac App (`macApp` in sbt)
 
-This project contains mac-specific code.
+This project contains mac-specific code. It interacts with the NetLogo project to enable mac-specific behavior. It is separate from the NetLogo build because it compiles against the Oracle apple SDK's (`com.apple.eawt`), which are available only on Mac builds of the jdk. In the future, this would ideally be moved to a completely separate repository and be depended upon either as a jar or a submodule.
 
 ## Why is the build like this?
 
