@@ -26,7 +26,23 @@ The Parser JVM project builds the NetLogo parser for use in the JVM environment.
 
 ### Parser JS (`parserJS` in sbt)
 
-coming soon!
+The Parser JS project builds the NetLogo parser for use in scala.js. At the moment, this project is used by the Tortoise project to generate scala.js for use in the Galapagos web app. It shares source from parser-core with Parser JVM. The code in the parser-js directory is only used in the JS version of the parser.
+
+### Parser Core (`parserCore` in sbt)
+
+The Parser Core shared-source project is where the majority of code for the NetLogo parser lives. Note that since this code is compiled for both the JVM and JS environments it should respect [the semantic differences of scala.js](http://www.scala-js.org/doc/semantics.html). The biggest limitation is that code using reflection must live in either Parser JVM or Parser JS because scala.js does not yet support reflection.
+
+### Macros (`macros` in sbt)
+
+The Macros project is used by the parser JS project to provide reflection-like capabilities. It's only a few files which read the class data available at compile-time and use it to generate code that doesn't require runtime reflection. Note that *only* the js parser should depend on this project.
+
+### Shared Resources (`sharedResources` in sbt)
+
+This contains resources needed by the various parser projects. Note that the Macros project depends on this one for the data needed for the I18n methods.
+
+### Mac App (`macApp` in sbt)
+
+This project contains mac-specific code.
 
 ## Why is the build like this?
 
