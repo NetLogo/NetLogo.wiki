@@ -18,7 +18,7 @@ The NetLogo Headless project is a stripped-down version of NetLogo. It has a sim
 
 ### NetLogo Core (`netlogoCore` in sbt)
 
-The NetLogo Core project is a shared-source project which includes files shared between NetLogo GUI and NetLogo Desktop. Files added to this project are compiled alongside each project and included with the jar produced by each of them. At the moment, this package contains only the code for the `shape` and `api` packages, although other packages are likely to be moved into this package as similarities are identified between NetLogo GUI and NetLogo Headless.
+The NetLogo Core project is a shared-source project which includes files shared between NetLogo Desktop and NetLogo Headless. Files added to this project are compiled alongside each project and included with the jar produced by each of them. At the moment, this package contains only the code for the `shape` and `api` packages, although other packages are likely to be moved into this package as similarities are identified between NetLogo GUI and NetLogo Headless.
 
 ### Parser JVM (`parserJVM` in sbt)
 
