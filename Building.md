@@ -185,7 +185,7 @@ Plus there are some extra files and directories at the root:
  * `tr`: runs org.nlogo.headless.TestReporters (to run one file do e.g. `tr Lists`)
  * `te`: runs org.nlogo.headless.TestExtensions (to run just one file do e.g. `te array`)
  * `tm`: runs org.nlogo.headless.TestModels (to run just one file do e.g. `tm Fire`)
- * `testOnly`: runs a specific case given by a full-qualified class name (e.g. `testOnly org.nlogo.generator.TestHelperMethodSafe`)
+ * `testOnly`: runs a specific test given by a class name (e.g. `testOnly org.nlogo.generator.TestHelperMethodSafe`)
  * `depend`: looks for dependencies between packages that aren't supposed to depend on each other; see Architecture for a list of what dependencies are and aren't allowed. included in `nightly.sh`
  * `pmd`: run PMD to check Java source files for flawed/suspicious code
  * `bench`: runs the engine benchmarks
