@@ -123,7 +123,7 @@ If you want to be more sure everything is built from scratch, you can do `./nigh
 
 ## IDEs
 
-Even if you setup an IDE with your project, you still need to run SBT in order to do the initial build.
+Even if you setup an IDE with your project, you still need to run `./sbt all` in order to do the initial build.
 
 ## Version control
 
