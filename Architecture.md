@@ -281,7 +281,7 @@ If you want to filter tests by name instead,
 
 ## Primitives
 
-see [[Primitives]]
+You might want to look at [[How to Add a Primitive]]
 
 ## Compiler and engine
 
