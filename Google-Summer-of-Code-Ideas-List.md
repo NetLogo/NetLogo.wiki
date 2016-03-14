@@ -257,7 +257,17 @@ Medium-High
 
 **Brief explanation**:
 
-NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse for Java).  However, the NetLogo IDE is a ways off from that.  This project would involve basically adding functionality of your choice to NetLogo's code editor.
+NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse for Java).  However, the NetLogo IDE is a ways off from that.  This project would involve basically adding functionality of your choice to NetLogo's code editor.  Here are some ideas of features that could be added:
+
+  * Auto-complete
+  * "Jump to definition"
+  * "Find usage"
+  * Common refactorings (e.g. renaming; "refactor selection into procedure", etc.)
+  * A step-through debugger
+  * Suggest similarly-named primitives when a user attempts to use a primitive that doesn't exist
+  * Show all compilation errors in the editor's "gutter"
+  * More-widespread "undo" support (particularly for widgets)
+  * Autosaves
 
 **Expected results**:
 
