@@ -50,11 +50,12 @@ On a Mac, Mac OS X 10.8 or 10.9 is required (probably; at least, no effort is go
 
 On Linux, the build has only been tested at Northwestern using a Sun JDK, not OpenJDK.  Who knows, a recent OpenJDK version might work.
 
-Our build script expects the JDK to be in `/usr/lib/jvm/java-6-sun`. This is where the Sun JDK is normally found on Ubuntu. (The easiest way to install the Sun 6 JDK on Ubuntu is to use the script at https://github.com/flexiondotorg/oab-java6. After running the script, run `sudo apt-get install sun-java6-jdk`.)
+On 5.x, our build script looks for the JDK in the following locations, in order: `/usr/lib/jvm/java-6-sun`, `/usr/lib/jvm/jdk1.6.0_45`, `$JAVA_HOME`. These are typical locations for the Sun JDK on Ubuntu. (The easiest way to install the Sun 6 JDK on Ubuntu is to use the script at https://github.com/flexiondotorg/oab-java6. After running the script, run `sudo apt-get install sun-java6-jdk`.)
 
 If don't already have the right JDK in the right location, you can either:
 
  * install it there
+ * always set `JAVA_HOME` in your shell `.rc`
  * make a symbolic link from `/usr/lib/jvm/java-6-sun` to the real location
  * just edit the `sbt` script to point to the right path
 
@@ -72,46 +73,45 @@ You don't need to install Scala or SBT.  The build will pull them down for you a
 
 ## Java version
 
-On `5.x` we support Java 5 and up for our users, and on `6.x`, Java 7 and up.  On the former branch, developers must run SBT on Java 6, not Java 7.  On the latter, Java 7 is required.
+On `5.x` we support Java 6 and up for our users, and on `hexy`, Java 8.  On the former branch, developers must run SBT on Java 6.  On the latter, Java 8 is required.
 
 ## Scala version
 
 As of April 2014:
 
 * the `5.x` branch uses Scala 2.9.2 (and will likely always remain on 2.9.x)
-* the `6.x` branch uses Scala 2.10.4
+* the `hexy` branch uses Scala 2.11.7 (and will continue to upgrade within the 2.11 series)
 
 If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
 
-There is an experimental `scala-2.11` branch over in the NetLogo-Headless repository. As of August 2014, no work has been done on a possible upgrade of the GUI codebase to Scala 2.11.
-
 ## About the build
 
-Our main build tool is SBT (Simple Build Tool) version 0.12 (`5.x` branch) or 0.13 (other branches).  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).  Note that some extensions still have Makefiles instead of SBT builds.
+Our main build tool is SBT (Scala Build Tool) version 0.13.  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).  Note that some extensions still have Makefiles instead of SBT builds on the `5.x` branch.
 
 You should run `git submodule update --init` and `./sbt all` once to get started.  Running `./nightly.sh` (or `./nightly.sh --clean`) runs `./sbt all` and also runs our automated tests.
 
 After having run `./sbt all` once, often you can just work in SBT. `./sbt` to start it up, then `test`, `test-fast`, `package` (builds JARs), `run`, etc.
 
-`6.x` has a main project and a `headless` subproject.  (`5.x` predates this split.)
+`hexy` has several projects. See [[the wiki page on Hexy build architecture|Build-Architecture-(hexy)]]. In sbt you can run a particular command on a particular project by prefixing the command with the name of the project and a slash. So compiling the netlogo project (on the hexy branch) becomes `./sbt netlogo/compile`.
 
-`./sbt run` runs the GUI, and (after running `./sbt package`) `bin/shell.sh` runs the NetLogo shell (`org.nlogo.headless.Shell`), which is like a terminal-based Command Center.
 
-### Headless subproject (6.x branch only)
-
-We use sbt's subproject feature to separate the code for the NetLogo GUI from the rest of the code. The core code is in the `headless` subproject. You can restrict most sbt commands to just the subproject by prefacing the command with `headless/`. So for example, `headless/test` will run only the headless tests, without even attempting to recompile the GUI code. This is useful, for example, if you want to work on the headless code without worrying yet about what impact your changes have on the GUI code.
 
 ### Submodules
 
-Some pieces of the full NetLogo package are kept in separate repositories, using git's submodules feature.
-
-The Models Library is also in a separate repo. All of the NetLogo branches use the 6.x branch of this repo.
-
-And each bundled extension lives its in own repo, to make it easier for extension developers to build and fork them individually.  (Extensions generally have a branch for each major NetLogo version.)
+Some pieces of the full NetLogo package are kept in separate repositories, using git's submodules feature. The Models Library, as well as each bundled extension live in individual repos, to make it easier for extension developers to build and fork them individually. Each extension submodule should have a `5.x` and a `hexy` branch, each of their respective HEADs tracked by the HEAD of the respective NetLogo branch.
 
 ### Incremental build
 
-SBT supports incremental building. Run `./sbt` to enter the SBT shell, then issue commands like `compile` (compile the main tree), `test:compile` (compile the tests too), `run` (launch the GUI), `fast:test` (run just those automated tests that run very quickly), `medium:test` (run just fast and medium-fast tests), `slow:test` (run just the slow tests), or plain old `test` (run all the tests).
+SBT supports incremental building. Run `./sbt` to enter the SBT shell, then issue commands like `compile`, which compiles the main tree. A table of some common tasks and the appropriate sbt command for each of them on each branch is below.
+
+| Task Description | 5.x | hexy |
+=================================
+| Compile | `compile` | `netlogo/compile` |
+| Run | `run` | `netlogo/run` |
+| Run NetLogo Shell | `runMain org.nlogo.headless.Shell` | `netlogo/runMain org.nlogo.headless.Shell` |
+| run quick tests | `fast:test` | `netlogo/test:fast` |
+| run fast and medium-fast tests | `medium:test` | `netlogo/test:medium` |
+| run slow tests only | `slow:test` | `netlogo/test:slow` |
 
 ## Tests
 
@@ -143,13 +143,9 @@ JVisualVM is also really useful. It comes with the Mac OS X Developer Tools; typ
 
 ## Building release bundles
 
-### 5.x and 6.x branches
+### 5.x and hexy branches
 
-`bin/release.sh` handles part of this.  To build Windows installers you'll need to buy a license for Install4J, which is a commercial product.  The release script will ask you if you want to skip this step and just build a Mac disk image and Linux tarball.
-
-Before running the release script, you may want to build sample model preview images first using `./sbt previews`, if you want the images to be included in the release bundles.
-
-Copious detail on the whole release process is in [[Releasing]].
+See [[Releasing]] for more details.
 
 ## Source tree
 
