@@ -31,18 +31,6 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 * **Trimmed:** No
 * **Purpose:** Continued feature development and enhancement for NetLogo. Will contain both the desktop and headless compiler changes when ready for release. Upgrades to Java 8 and Scala 2.11.
 
-## 6.x
-* **Active:** No
-* **Primary Maintainers:** N/A
-* **Trimmed:** No
-* **Purpose:** Forward-looking NetLogo development (hexy+)
-
-## java5
-* **Active:** No
-* **Primary Maintainers:** N/A
-* **Trimmed:** ___Yes___
-* **Purpose:** To be able to generate NetLogo 5.0.x builds that support Java 5. see [[Releasing]]
-
 ---------------------
 
 # Tags of interest
@@ -50,6 +38,8 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 The following are tags of old branches of development that may be of interest sometime in the future
 
 * **5.0.x-appletland** (Jason) - with hodge-podge applet enhancements 
+* **6.x** (Seth, others) - Modelruns and other features that hopefully will be backported to NetLogo at some point.
+* **java5** - To be able to generate NetLogo 5.0.x builds that support Java 5.
 * **abmcorey** (Corey) - A sandbox for Corey to play in for creating an ABMPLUS-/ModelSim-oriented version of NetLogo
 * **datagames** (Seth) - Integrating NetLogo with DataGames
 * **hubnet-conversions** (Seth) - Abandoned attempt to convert org.nlogo.hubnet.mirroring to Scala and clean it up as a basis for doing model runs. Instead we ended up writing fresh code as a basis for model runs. This branch could be revived if the HubNet mirroring code turns out to have any future at all, but it probably doesn't.
@@ -61,25 +51,4 @@ The following are tags of old branches of development that may be of interest so
 * **abmplus** (Seth, Josh) - ???
 * **unbundle-previews** (Seth) - Tinkering with the idea of lazily generating model preview images. Could be revived. The idea is to grab model preview images on the fly from the net, instead of chewing up tons of disk space bundling them.
 * **wip-clearall-notifies-listeners** (Seth, Nicolas) - Incomplete attempt to fix [#438](https://github.com/NetLogo/NetLogo/issues/438). Could be useful if attempted again. See the issue for details.
-
----------------------
-
-# Delete
-
-## core, minimal
-* **Active:** No
-* **Primary Maintainers:** Frank, if anyone
-* **Trimmed:** ___Yes___
-* **Purpose:** Stripping NetLogo down to its core components to make avant-garde development easier
-
-core removes non-essential features (info tab, behaviorspace GUI, sdm, 3d, etc) but keeps most of the GUI. headless removes all GUI code. minimal strips things down even further (no extensions) and is a suitable place for experimental engine and compiler hacking. see [[core branch]]
-
-Seth says: “core could probably be changed to a tag in case anyone ever wants to revive it (though if they do, just starting over might be easier). I'm certain I will never revive it myself.”
-
-These branches were primarily used by Seth, but haven't been touched in about 2 years.
-
-## deltatick
-* **Active:** No
-* **Primary Maintainers:** Aditi, Zifan
-* **Trimmed:** Not quite, but very much behind 5.x
-* **Purpose:** Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
+* **deltatick** - Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
