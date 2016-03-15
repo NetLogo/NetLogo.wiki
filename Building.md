@@ -105,7 +105,7 @@ Some pieces of the full NetLogo package are kept in separate repositories, using
 SBT supports incremental building. Run `./sbt` to enter the SBT shell, then issue commands like `compile`, which compiles the main tree. A table of some common tasks and the appropriate sbt command for each of them on each branch is below.
 
 | Task Description | 5.x | hexy |
-=================================
+-------------------|-----|-----------
 | Compile | `compile` | `netlogo/compile` |
 | Run | `run` | `netlogo/run` |
 | Run NetLogo Shell | `runMain org.nlogo.headless.Shell` | `netlogo/runMain org.nlogo.headless.Shell` |
