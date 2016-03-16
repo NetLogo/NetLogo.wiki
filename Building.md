@@ -40,7 +40,8 @@ For more details on all our development branches, see [[Branches]].
 
 #### Windows
 
-This is not currently supported.
+While not currently supported for 5.x, we hope to add Windows sbt support in hexy.
+The 5.x build runs on Windows using Cygwin, but you will need to ensure that Cygwin installs the necessary dependencies.
 
 #### Mac
 
@@ -124,6 +125,12 @@ If you want to be more sure everything is built from scratch, you can do `./nigh
 ## IDEs
 
 Even if you setup an IDE with your project, you still need to run `./sbt all` in order to do the initial build.
+No IDE files are checked into the source tree.
+If you use Eclipse, you may be able to use the [`sbteclipse`](https://github.com/typesafehub/sbteclipse) plugin to generate an eclipse build configuration.
+If you use IntelliJ, you may be able use the sbt project import tool in IntelliJ (sbt plugin) to create a Project.
+Please note that both Eclipse and IntelliJ are likely to miss `sbt` tasks used to build the project.
+If you're just looking to build the project without the command line, you might also check out [Lightbend Activator](http://www.lightbend.com/activator/download) which wraps sbt in a nice web UI.
+Note that you will still need to provide Activator with the correct java home depending on which branch of NetLogo you check out.
 
 ## Version control
 
@@ -143,9 +150,7 @@ JVisualVM is also really useful. It comes with the Mac OS X Developer Tools; typ
 
 ## Building release bundles
 
-### 5.x and hexy branches
-
-See [[Releasing]] for more details.
+See [[Releasing]] for details.
 
 ## Source tree
 
