@@ -82,7 +82,7 @@ The following table shows replacements:
 | `Link.class` | `org.nlogo.core.AgentKindJ.Link()` | `classOf[Link]` | `org.nlogo.core.AgentKind.Link` |
 | `Observer.class` | `org.nlogo.core.AgentKindJ.Observer()` | `classOf[Observer]` | `org.nlogo.core.AgentKind.Observer` |
 | `<agent>.getClass()` | `<agent>.kind()` | `<agent>.getClass` | `<agent>.kind` |
-| `<agentset>.type()` | `<agentset>.kind()` | `<agentset>.\`type\`` | `<agentset>.kind` |
+| `<agentset>.type()` | `<agentset>.kind()` | ``<agentset>.`type` `` | `<agentset>.kind` |
 
 Additionally, the following points are worth noticing:
 
