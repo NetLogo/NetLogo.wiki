@@ -14,7 +14,7 @@ The NetLogo project is the desktop NetLogo application. It depends on the JVM Pa
 
 ### NetLogo Headless (`headless` in sbt)
 
-The NetLogo Headless project is a stripped-down version of NetLogo. It has a similar engine to NetLogo GUI and they both share an `api` exposed by the NetLogo Core project. NetLogo Headless doesn't include 3D, nor does it include hubnet. While not currently part of the NetLogo package, it is used to verify that the results of NetLogo Web match those of NetLogo Desktop.
+The NetLogo Headless project is a stripped-down version of NetLogo. It has a similar engine to NetLogo GUI and they both share an `api` exposed by the NetLogo Core project. NetLogo Headless doesn't include 3D, nor does it include hubnet. While not currently part of the desktop package, it is used to verify that the results of NetLogo Web match those of NetLogo Desktop.
 
 ### NetLogo Core (`netlogoCore` in sbt)
 
