@@ -263,11 +263,9 @@ NetLogo (the JVM-based desktop application) has often been criticized for its ru
   * "Jump to definition"
   * "Find usage"
   * Common refactorings (e.g. renaming; "refactor selection into procedure", etc.)
-  * A step-through debugger
   * Suggest similarly-named primitives when a user attempts to use a primitive that doesn't exist
   * Show all compilation errors in the editor's "gutter"
-  * More-widespread "undo" support (particularly for widgets)
-  * Autosaves
+  * More-widespread "undo" support
 
 **Expected results**:
 
@@ -282,6 +280,53 @@ Better IDE-like capabilities in desktop NetLogo (e.g. "find usages", "refactor c
 **Skill level**:
 
 Medium
+
+## Desktop: Improved Editing Support for Widgets
+
+**Brief explanation**:
+
+When modelling in NetLogo, our users have often expressed the desire to be able to do more with our widgets and widget editor. The current editor is certainly serviceable, but we've had a number of requests come in over the years to make it more user-friendly. Some of these ideas are listed below. While each of these ideas is fairly modest individually, taken together they could make a big difference for our users.
+
+* Support Undo for widgets (this is actually much more complex than it sounds)
+* Support widget "default values"
+* Autosaving
+* Add model control widget - [Issue](https://github.com/NetLogo/NetLogo/issues/534)
+* Add a "multi-chooser" widget - [Issue](https://github.com/NetLogo/NetLogo/issues/824)
+* Add widget alignment/snapping lines - [Issue](https://github.com/NetLogo/NetLogo/issues/793)
+
+** Expected Results**:
+
+An easier-to-use experience when editing widgets in NetLogo, enhancing the capability of NetLogo widgets and removing some problems users encounter
+
+**Knowledge prerequisite**:
+
+  * Java
+  * Scala
+  * Swing
+
+**Skill level**:
+
+Easy-Medium
+
+## Desktop: Debugger
+
+**Brief explanation**:
+
+NetLogo is used both for teaching first-time programming to students as well as for complex modeling. Sometimes a debugger would make it easier to see what's going on in NetLogo, whether for a novice who's just learning or an experienced user with a complex model. Adding a debugger would involve modifying the code tab to make it possible to add breakpoints, adding a "debugging window" so users could see what was going on, and likely modifying the NetLogo virtual machine to make it friendlier to inspect and step through.
+
+**Expected results**:
+
+A visual debugger for NetLogo.
+
+**Knowledge prerequisite**:
+
+  * Java
+  * Scala
+  * Compilers and/or virtual machines
+
+**Skill level**:
+
+Medium-High
 
 ## Desktop: Extension Manager
 
