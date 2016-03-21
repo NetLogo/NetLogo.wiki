@@ -55,10 +55,10 @@ On 5.x, our build script looks for the JDK in the following locations, in order:
 
 If don't already have the right JDK in the right location, you can either:
 
- * install it there
- * always set `JAVA_HOME` in your shell `.rc`
- * make a symbolic link from `/usr/lib/jvm/java-6-sun` to the real location
- * just edit the `sbt` script to point to the right path
+ * Install it there
+ * Set `JAVA_HOME` in your shell `.rc` (or in any other way)
+ * Make a symbolic link from `/usr/lib/jvm/java-6-sun` to the real location
+ * Just edit the `sbt` script to point to the right path
 
 The disadvantage of the last option is that you might need to be careful about not committing the change to version control, or if you do, not accidentally including the change in pull requests, etc.
 
