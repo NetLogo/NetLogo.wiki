@@ -66,6 +66,10 @@ Some extension builds may also require [curl](http://curl.haxx.se/), which might
 
 Another issue that you will likely face on Linux is the need for QTJava.jar in order to build the QTJ extension (on branches that include it). This file is usually not available on Linux systems, and Apple does not permit us to redistribute it. The easiest way to deal with this is to find QTJava.zip on a Mac or Windows system with QuickTime installed, copy it to your home directory, and rename it to QTJava.jar. The QTJ extension's build will then copy it from there at the time of building.
 
+The following are needed to build hexy in ubuntu:
+* `git`
+* `java` (and friends) installed with `update-alternatives`
+* `curl`
 ### Tools
 
 You'll need a Java 6 JDK, a Git client, and GNU Make (some extension builds on at least some branches may still use it).
