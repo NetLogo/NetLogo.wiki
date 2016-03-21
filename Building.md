@@ -70,6 +70,7 @@ The following are needed to build hexy in ubuntu:
 * `git`
 * `java` (and friends) installed with `update-alternatives`
 * `curl`
+* `pandoc`
 
 ### Tools
 
