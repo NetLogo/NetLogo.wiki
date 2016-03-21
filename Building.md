@@ -70,6 +70,7 @@ The following are needed to build hexy in ubuntu:
 * `git`
 * `java` (and friends) installed with `update-alternatives`
 * `curl`
+
 ### Tools
 
 You'll need a Java 6 JDK, a Git client, and GNU Make (some extension builds on at least some branches may still use it).
