@@ -24,6 +24,7 @@ A number of classes have been renamed. The following is a list of top-level, pub
 * `api.WorldDimensions` -> `core.WorldDimensions` (now immutable)
 * `compiler.Instantiator` -> `core.Instantiator`
 * `util.MersenneTwisterFast` -> `api.MersenneTwisterFast`
+* `nvm.Workspace.UpdateMode` -> `core.UpdateMode`
 * More renames are likely to be listed in the future...
 
 ## Java 8 Changes
