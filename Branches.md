@@ -4,7 +4,7 @@ The two main branches of NetLogo development are 5.x and hexy.
 
 The default branch is **5.x**. At this point, only documentation and critical bugfix changes will be considered for this branch.
 
-The **hexy** branch contains work that will appear in a future, binary-incompatible release of NetLogo. New features and bugfixes are welcome. Please note that the [[directory structure of hexy|Build Architecture (Hexy)]] is very different from the one of 5.x and that pull requests that predates the directory structure change may need to be rebased in order to make them merge cleanly.
+The **hexy** branch contains work that will appear in a future, binary-incompatible release of NetLogo. New features and bugfixes are welcome. Please note that the [[directory structure of hexy|Build Architecture (hexy)]] is very different from the one of 5.x and that pull requests that predates the directory structure change may need to be rebased in order to make them merge cleanly.
 
 ## All branches
 
