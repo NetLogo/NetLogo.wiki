@@ -30,10 +30,10 @@ users must put on their web servers in order to publish NetLogo
 applets on the web.
 
 There are a number of places in the code where we need to do something
-special to decouple classes from each other in so that the applet can
+special to decouple classes from each other so that the applet can
 run without the application classes.  Two techniques are used:
- * interfaces and dependency injection (see DI section above)
- * events (see EVENT SYSTEM section below)
+ * interfaces and dependency injection (see Dependency Injection section above)
+ * events (see Events section below)
 
 ## Events
 
