@@ -2,11 +2,11 @@ See also [[Engine architecture]], since the design of the compiler and the desig
 
 ## Development branches
 
-As described at [[Branches]], NetLogo development work has diverged into three separate branches: the 5.x and 6.x branches in this repo, and headless in the NetLogo-Headless repo.
+As described at [[Branches]], NetLogo development work has diverged into two separate branches: 5.x and hexy.
 
-The compiler is rather different in all three branches. (Many other aspects of NetLogo are pretty much the same in all three branches, but the compiler isn't one of them.) A lot of refactoring work on the compiler was done for 6.x, most notably changes to the package structure and a complete rewrite of StructureParser. Then in NetLogo-Headless we took the 6.x compiler code as the starting point for even more ambitious refactorings, described at [[zOld: Compiler Refactoring Notes]].
+The compiler is rather different in these branches. A lot of refactoring work on the compiler was done for NetLogo-Headless, which was later merged into hexy, described at [[zOld: Compiler Refactoring Notes]].
 
-Major changes on NetLogo-Headless (some of which may also be present in 6.x) include:
+Major changes on hexy include:
 
  * `dist/depend.graffle` updated for package structure changes. prospective compiler hackers will want to study this.
  * `compile` package split into `parse` (aka "the front end"), `compile.middle`, and `compile.back` packages (formalizing the informal division that already existed).
@@ -18,7 +18,7 @@ Major changes on NetLogo-Headless (some of which may also be present in 6.x) inc
 
 The code for the middle and back ends hasn't changed much. The action has all been on the front end because the goal of these changes is to better support Tortoise, and Tortoise only uses the front end. In some instances code that was inappropriate for Tortoise was relocated from the front end to the middle end.
 
-The rest of this page describes the 5.x compiler. The 5.x information remains relevant since it will probably be maintained indefinitely and people are still building extensions and so forth for it. (Perhaps we should make separate wiki pages for the 6.x and headless compilers?)
+The rest of this page describes the 5.x compiler. The 5.x information remains relevant since it will probably be maintained indefinitely and people are still building extensions and so forth for it. (Perhaps we should make separate wiki pages for the hexy compiler?)
 
 ## Packages
 
@@ -26,17 +26,17 @@ The compiler is in the `org.nlogo.compiler`, `org.nlogo.generator`, and `org.nlo
 
 ## Main entry points
 
-The primary class is Compiler, which implements CompilerInterface. The main entry points  are compileProgram() and compileMoreCode(). These correspond to two different modes of operation: we're either compiling the entire Code tab, or we're compiling an additional snippet of code (e.g. code in a button, or typed into the Command Center) which is compiled with reference to an already-compiled Code tab.
+The primary class is `Compiler`, which implements `CompilerInterface`. The main entry points are `compileProgram()` and `compileMoreCode()`. These correspond to two different modes of operation: we're either compiling the entire Code tab, or we're compiling an additional snippet of code (e.g. code in a button, or typed into the Command Center) which is compiled with reference to an already-compiled Code tab.
 
-If compilation fails, a CompilerException is raised.
+If compilation fails, a `CompilerException` is raised.
 
-If compilation succeeds, the result of compilation is a CompilerResults object:
+If compilation succeeds, the result of compilation is a `CompilerResults` object:
 
 ```
 case class CompilerResults(procedures: Seq[Procedure], program: Program)
 ```
 
-In the case of compileMoreCode(), `procedures` will contain only a single Procedure.
+In the case of `compileMoreCode()`, `procedures` will contain only a single Procedure.
 
 ## Other entry points
 
@@ -44,7 +44,7 @@ Some additional entry points support things like syntax highlighting, syntax che
 
 ## Phases
 
-Compilation proceeds in phases. Each phase is implemented by a different class. If you read through Compiler.compile(), you will see each phase in order. The phases are: Tokenizer, StructureParser, IdentifierParser, ExpressionParser, Visitors, Optimizer, TypeParser, ArgumentStuffer, Assembler, Generator.
+Compilation proceeds in phases. Each phase is implemented by a different class. If you read through `Compiler.compile()`, you will see each phase in order. The phases are: Tokenizer, StructureParser, IdentifierParser, ExpressionParser, Visitors, Optimizer, TypeParser, ArgumentStuffer, Assembler, Generator.
 
 The phases may informally be divided into three groups: front end, middle end, and back end. The front end does parsing and some semantic analysis; the middle end does AST rewriting and further semantic analysis; the back end does linearization of control structures and code generation.
 
@@ -57,30 +57,30 @@ The phases are described individually below.
  * input: `String` containing program text
  * output: `Seq[Token]`
 
-The entry points are in Tokenizer, which uses the TokenLexer class automatically generated by JFlex from the specification in `autogen/TokenLexer.flex`.  (Tokenizing is also known as lexing.)
+The entry points are in `Tokenizer`, which uses the `TokenLexer` class automatically generated by JFlex from the specification in `autogen/TokenLexer.flex`.
 
-Tokenizing NetLogo isn't very different from tokenizing any other language.  One odd thing we do is distinguish between different kinds of identifiers (command primitives, reporter primitives, built-in variables, etc.) at tokenization time (using a helper class called TokenMapper); you might have expected that would be handled by IdentifierParser.  (I'm not aware of any special reason we do it here instead of there.)
+Tokenizing (a.k.a lexing) NetLogo isn't very different from tokenizing any other language. One odd thing we do is distinguish between different kinds of identifiers (command primitives, reporter primitives, built-in variables, etc.) at tokenization time (using a helper class called `TokenMapper`); you might have expected that would be handled by IdentifierParser. (I'm not aware of any special reason we do it here instead of there.)
 
 ### StructureParser
 
  * input: `Seq[Token]`
  * output: `StructureParser.Results` (comprising a `Program`, a `Map[String, Procedure]`, and a `Map[Procedure, Iterable[Token]]`)
 
-StructureParser breaks the code up into declarations and procedures.  The information in the declarations (such as globals, breeds, etc.) is stored in the new `Program` that is returned. `Procedure`s are created, and the tokens in each procedure body are stored in a map.
+`StructureParser` breaks the code up into declarations and procedures.  The information in the declarations (such as globals, breeds, etc.) is stored in the new `Program` that is returned. `Procedure`s are created, and the tokens in each procedure body are stored in a map.
 
 ### IdentifierParser
 
  * input: for each procedure, a `Procedure` and an `Iterator[Token]`
  * output: `Seq[Token]`
 
-IdentifierParser resolves named references in the program.  For example it connects procedure calls to the Procedure objects they call and connects variable references to the variables they refer to (be they observer, patch, turtle, breed, parameters, locals, or let).
+`IdentifierParser` resolves named references in the program.  For example it connects procedure calls to the Procedure objects they call and connects variable references to the variables they refer to (be they observer, patch, turtle, breed, parameters, locals, or let).
 
 ### ExpressionParser
 
  * input: `Procedure`, `Iterable[Token]`
  * output: `Seq[ProcedureDefinition]`
 
-Converts tokens to parse trees. This is what is usually meant by "parsing". It involves figuring out which reporters are inputs for which other reporters and commands, and interpreting brackets and parentheses, while taking operator precedence into account.
+`ExpressionParser` converts tokens to parse trees. This is what is usually meant by "parsing". It involves figuring out which reporters are inputs for which other reporters and commands, and interpreting brackets and parentheses, while taking operator precedence into account.
 
 The result type is `Seq[ProcedureDefinition]` rather than just `ProcedureDefinition` because any task bodies inside the procedure result in separate `ProcedureDefinition` objects.
 
@@ -93,17 +93,17 @@ The result type is `Seq[ProcedureDefinition]` rather than just `ProcedureDefinit
 
 This is actually several classes, each of which could be considered a distinct phase of compilation, but since each class does a very small job, we lump them together as a single "phase".
 
-Each visitor implements the `AstVisitor` interface.  This use of the “visitor pattern” makes it very easy to write new classes that do some kind of processing of the parse tree. Putting each kind of processing in a separate visitor keeps the code modular.
+Each visitor implements the `AstVisitor` interface.  This use of the Visitor Pattern makes it very easy to write new classes that do some kind of processing of the parse tree. Putting each kind of processing in a separate visitor keeps the code modular.
 
 At present there are eight visitors:
 
- * ReferenceVisitor: fill in reference field of prims that take references to agent variables
- * ConstantFolder: as an optimization, perform computations at compile time (see http://en.wikipedia.org/wiki/Constant_folding)
- * SimpleOfVisitor: convert `_of(_*variable)` to `_*variableof`
- * TaskVisitor: process reporter tasks and references to task variables
- * LocalsVisitor: change let variables into Procedure-level local variables (slots in the Activation) where possible
- * SetVisitor: make `_set` calls more specific, e.g. `_setobservervariable`
- * CarefullyVisitor: connect `_errormessage` reporters to their enclosing `_carefully` commands
+ * `ReferenceVisitor`: fill in reference field of prims that take references to agent variables
+ * `ConstantFolder`: as an optimization, perform computations at compile time (see http://en.wikipedia.org/wiki/Constant_folding)
+ * `SimpleOfVisitor`: convert `_of(_*variable)` to `_*variableof`
+ * `TaskVisitor`: process reporter tasks and references to task variables
+ * `LocalsVisitor`: change let variables into Procedure-level local variables (slots in the Activation) where possible
+ * `SetVisitor`: make `_set` calls more specific, e.g. `_setobservervariable`
+ * `CarefullyVisitor`: connect `_errormessage` reporters to their enclosing `_carefully` commands
 
 ### Optimizer
 
@@ -118,7 +118,7 @@ For example the combination of `_any` and `_with` is rewritten to a call to `_an
 
 Another example is the replacing of `_with(_patches,_equal(_patchvariable:PXCOR,_constdouble:5.0))` with `_patchcolumn:5`.
 
-Each optimization is a singleton object within Optimizer.
+Each optimization is a singleton object within `Optimizer`.
 
 Here's a probably very out of date list of the optimizations performed:
 
@@ -187,7 +187,7 @@ avoid constructing list, avoid shuffling (and for some, reduce interpreter overh
  * input: `Seq[ProcedureDefinition]`
  * side effects: mutates `usableBy` field in `Procedure`s
 
-This phase is unique to NetLogo. It involves figuring out what is observer code, what is turtle code, and what is patch code.  Code can be runnable by all three, or just by two, or just by one.  If it isn't runnable by any agent type, a compiler error occurs.
+This phase is unique to NetLogo. It involves figuring out what is observer code, what is turtle code, what is patch code and what is link code. Code can be runnable by all four, or just by some of them. If it isn't runnable by any agent type, a compiler error occurs.
 
 A long comment at the top of the class explains the details.
 
