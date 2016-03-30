@@ -110,6 +110,12 @@ No longer available:
 
 * `topLevel`
 
+### Changes to key interfaces
+
+#### `org.nlogo.api.JobOwner`
+
+* `innerSource(String)` has been changed to `innerSource_=(String)` (scala) and `innerSource_$eq(String)` java
+
 ### Removal of `DefaultCommand` and `DefaultReporter`
 
 coming soon!
