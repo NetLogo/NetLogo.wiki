@@ -22,7 +22,7 @@ Java applets (such as the NetLogo applet) have been a dying for more than a deca
  * Lack of investment from Oracle (the maker of the Java Virtual Machine)
  * Competition from other solutions for dynamic web content (Flash, Ajax, JavaScript, and so on)
  * Lack of support for applets on popular mobile operating systems (iOS and Android)
- * Security issues (especially the series of serious security issues with applets discovered in 2012 and 2013)
+ * Security issues (especially the series of serious security issues with applets discovered starting in 2012)
 
 ### They should no longer be used.
 
