@@ -128,6 +128,18 @@ All of our automated tests use the ScalaTest test framework.
 
 If you want to be more sure everything is built from scratch, you can do `./nightly.sh --clean` instead.
 
+### Which tests do I run?
+
+How can you be confident that your changes haven't broken anything? Our first line of defense is the compiler. A build that fails to compile is a broken build. Our last line of defense is Travis, which does some fairly exhaustive checking of the NetLogo internals to ensure that the build is good in corner cases that your tests may not cover. However, you can save a lot of time by testing the appropriate components before pushing to Travis.
+
+Ideally, the right way to get confidence in your changes is by writing a test that fails *before* you write any code, then write and/or change the code so that the test passes. This ensures that the test is correct and any future changes which break your code will result in a failing test. In general, when cleaning up or making small changes to existing code, you should run locally `test:fast` and all appropriate tests for the particular unit of code you changed with `testOnly`.
+
+The exceptions to this rule are changes which alter NetLogo primitives or the operation of the NetLogo engine. These have a bit more testing around them to ensure they work correctly. They are tested in three primary ways:
+
+1. They are tested by a suite of language tests (`tc`, `tr`, etc.)
+2. They are tested by model checksums, which ensure that each model produces the same output. These can be updated by running `netlogo/dump all`. Note that (unless the models library has been updated) changes to the benchmarks file usually mean that you have broken something. There are exceptions, but you should understand why the benchmarks are changing and have confidence about why they're being changed.
+3. They are tested to make sure the generated source for them is suitable for use in automatically generated primitives. This is done by dumping the JVM-generated source of a few benchmark files into `test/benchdumps`. These benchdumps can be updated with `netlogo/dump bench`. Only changes to primitives or the code generator should result in changes to the benchdump files, and these changes should be checked with caution to ensure correctness and performance.
+
 ## IDEs
 
 Even if you setup an IDE with your project, you still need to run `./sbt all` in order to do the initial build.
