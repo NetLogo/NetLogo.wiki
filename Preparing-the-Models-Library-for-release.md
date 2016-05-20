@@ -157,14 +157,10 @@ nl$ ./sbt
 This will take you to the sbt command prompt, indicated by a `>`. Now run the `ModelResaver`:
 
 ```text
-> test:run-main org.nlogo.tools.ModelResaver
+> netlogo/test:runMain org.nlogo.tools.ModelResaver
 ```
 
-It opens and saves all models in the library, excluding 3D and HubNet models.
-(3D and HubNet are excluded because they are not on the Modeling Commons, but if someone
-wants to bother adding support for those models in this script, it would be a good thing.)
-
-The `ModelResaver` fires up the NetLogo GUI because headless NetLogo has no saving facility.
+It opens and saves all models in the library, excluding 3D models. To resave the 3D models, you will need to run it again separately, starting sbt with `./sbt -Dorg.nlogo.is3d=true`.
 
 It's possible that you see some error message during the process (e.g., "MIDI is not available") but those should not interfere with the process. If some models truly fail, you should get a list of `FAILED MODELS:` at the end.
 
