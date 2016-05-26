@@ -67,7 +67,7 @@ More information on NetLogo Web (development status, architecture, source code, 
 
 # Project Ideas
 
-For all projects, the main mentor will be [Jason](https://github.com/TheBizzle), with support by [Robert](https://github.com/mrerrormessage/) and [Bryan](https://github.com/qiemem/).
+For NetLogo Web projects, the main mentor will be [Jason](https://github.com/TheBizzle).  For desktop NetLogo projects, the main mentor will be [Robert](https://github.com/mrerrormessage/).  Additional support will be offered by [Bryan](https://github.com/qiemem/).
 
 ## Web: Engine Performance
 
@@ -210,76 +210,6 @@ In desktop NetLogo, there exist many "extensions", which are basically packages 
 **Skill level**:
 
 Medium-High
-
-## Web: Agent Inspection
-
-**Brief explanation**:
-
-Since a common theme in NetLogo models is emergent complexity (that is, many single agents behaving in a way that gives rise to a complicated aggregate), it can be informative to just focus on a single agent while the simulation is running (instead of focusing on the aggregate).  This feature already exists in the desktop version of NetLogo, where agents can be "inspected", to watch their movements and how their variables change over time.  The inspection window can even be used to have the agent run code or update its variables on the fly.  We would like to add this "inspection" functionality to NetLogo Web.
-
-**Expected results**:
-
-  1. Essential: An interface for displaying the properties and position of an agent, as well as modifying those properties
-  2. Essential: Ability to inspect an agent by having it call the `inspect` command
-  3. Nice to Have: Ability to right-click an agent in the simulation and choose to inspect it
-
-**Knowledge prerequisite**:
-
-  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
-  * HTML
-  * CSS
-
-**Skill level**:
-
-Medium
-
-## Web: UI Redesign
-
-**Brief explanation**:
-
-While the user interface of NetLogo Web is a substantial improvement over that of the desktop version of NetLogo, the NetLogo Web interface is not entirely "modern".  We would like to improve the NetLogo Web UI to be more sleek, consistent, and pleasant-to-use.  We could use help in designing and implementing an improved GUI.
-
-**Expected results**:
-
-An overhauled, fresh, new, improved browser-based user interface for NetLogo Web.
-
-**Knowledge prerequisite**:
-
-  * HTML
-  * CSS
-  * JavaScript or another common compile-to-JavaScript language (e.g. CoffeeScript)
-
-**Skill level**:
-
-Medium-High
-
-## Desktop: Better IDE
-
-**Brief explanation**:
-
-NetLogo (the JVM-based desktop application) has often been criticized for its rudimentary IDE.  Many users wish to be able to work on NetLogo code with the types of features that you would expect to find in a fully-featured IDE (like Eclipse for Java).  However, the NetLogo IDE is a ways off from that.  This project would involve basically adding functionality of your choice to NetLogo's code editor.  Here are some ideas of features that could be added:
-
-  * Auto-complete
-  * "Jump to definition"
-  * "Find usage"
-  * Common refactorings (e.g. renaming; "refactor selection into procedure", etc.)
-  * Suggest similarly-named primitives when a user attempts to use a primitive that doesn't exist
-  * Show all compilation errors in the editor's "gutter"
-  * More-widespread "undo" support
-
-**Expected results**:
-
-Better IDE-like capabilities in desktop NetLogo (e.g. "find usages", "refactor code to function", a Vim editor mode, etc.)
-
-**Knowledge prerequisite**:
-
-  * Java
-  * Scala
-  * Swing
-
-**Skill level**:
-
-Medium
 
 ## Desktop: Improved Editing Support for Widgets
 
