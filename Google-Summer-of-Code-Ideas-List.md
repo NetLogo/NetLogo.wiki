@@ -300,6 +300,30 @@ A NetLogo UI that is entirely free of Swing and uses JavaFX instead.
 
 Medium-Hard
 
+## Desktop: Rewrite of HubNet Networking
+
+**Brief explanation**:
+
+Desktop NetLogo has a major component called HubNet which uses a client to connect participants to a NetLogo model running on a host machine (the HubNet "server"). The HubNet server runs normal NetLogo code using HubNet primitives to control interaction between the HubNet clients and the model. These primitives allow for the server to read values from the HubNet clients as well as to send information to the clients.
+
+The HubNet networking stack provides the foundation for this interaction. Unfortunately, this networking stack was written many years ago by developers who weren't seasoned hands at network interaction and has a lot of socket and threading code that should be abstracted away by a modern networking toolkit. The protocol is not well-specified and thus very difficult to test. In some cases, networking code is being run on the swing event thread. All of this results in hard-to-debug problems and unfixable (or nearly unfixable) bugs. 
+
+**Expected results**:
+
+A HubNet networking protocol and implementation which work and are well-tested. The networking protocol will preferably be built on a modern, well-tested networking toolkit such as [Netty](http://netty.io/wiki/user-guide-for-5.x.html) or [ZeroMQ](https://github.com/zeromq/jeromq).
+
+**Knowledge prerequisite**:
+
+  * Java
+  * Scala
+  * Networks / Distributed Systems
+  * Threading
+  * Swing (recommended, not required)
+
+**Skill level**:
+
+Hard
+
 # Questions?
 
 If you have questions, input, or ideas of your own to propose, please send them to the [netlogo-devel](https://groups.google.com/forum/#!forum/netlogo-devel) group.
