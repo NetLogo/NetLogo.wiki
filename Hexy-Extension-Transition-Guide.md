@@ -153,8 +153,26 @@ If your use of world depends on any of the methods in `api.WorldRenderable`, you
 
 ## Added functionality
 
-coming soon!
+### Improvements to `api.Context`
+
+`api.Context` now has `world` and `workspace` methods which make it possible to access the current world and workspace without needing to cast the `Context` to an `ExtensionContext`. It is recommended that extensions which *do* cast to an `ExtensionContext` rely on `Context.workspace` and the methods on `api.Workspace` if possible.
+
+### Introduction of `api.Workspace`
+
+`api.Workspace` was introduced in 6.0 and makes available a wealth of functionality which formerly was only available on `nvm.Workspace`. Since it's part of the `api` package, `api.Workspace` should remain binary-compatible for the duration of the 6.0 extensions API.
 
 ## Changes to LogoList
 
-coming soon!
+`LogoList` was moved from `org.nlogo.api` to `org.nlogo.core`.
+`api.LogoList` implemented `java.util.AbstractSequentialList<AnyRef>` while `core.LogoList does *not* implement it.
+It is possible to turn a `LogoList` into an `AbstractSequentialList` by using `toJava` (see table below).
+`LogoList` now implements `scala.collection.IndexedSeq[AnyRef]`, giving it access to a number of powerful features accessible from Scala extensions.
+ It also had a substantial number of method renames, see the table below:
+
+| 5.x name | hexy name | type |
+|----|----|----|
+| `iterator` | `javaIterator` | `java.util.Iterator<AnyRef>` |
+| `scalaIterator` | `iterator` | `scala.collection.Iterator[AnyRef]` |
+| - | `javaIterable`  | `java.lang.Iterable[AnyRef]` |
+| - | `apply(i: Int)` | `AnyRef` |
+| - | `toJava` | `java.util.AbstractSequentialList<AnyRef>` |
