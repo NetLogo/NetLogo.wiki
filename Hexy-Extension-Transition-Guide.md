@@ -164,7 +164,7 @@ If your use of world depends on any of the methods in `api.WorldRenderable`, you
 ## Changes to LogoList
 
 `LogoList` was moved from `org.nlogo.api` to `org.nlogo.core`.
-`api.LogoList` implemented `java.util.AbstractSequentialList<AnyRef>` while `core.LogoList does *not* implement it.
+`api.LogoList` implemented `java.util.AbstractSequentialList<AnyRef>` while `core.LogoList` does *not* implement it.
 It is possible to turn a `LogoList` into an `AbstractSequentialList` by using `toJava` (see table below).
 `LogoList` now implements `scala.collection.IndexedSeq[AnyRef]`, giving it access to a number of powerful features accessible from Scala extensions.
  It also had a substantial number of method renames, see the table below:
