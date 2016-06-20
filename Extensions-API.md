@@ -4,7 +4,7 @@ Several sample extensions are included with NetLogo. The full Java (or Scala) so
 
 Many extensions developed by users are available for download from the [[Extensions]] page. Most of them include source code.
 
-To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group.
+To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group, or come chat with us in [our gitter room](https://gitter.im/NetLogo/NetLogo).
 
 ## Writing Extensions
 
