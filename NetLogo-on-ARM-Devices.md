@@ -15,7 +15,11 @@ text of NetLogo.sh:
 ```bash
 #!/bin/sh
 cd "`dirname "$0"`"
-java -Xmx1024m -Dfile.encoding=UTF-8 -classpath app/NetLogo.jar org.nlogo.app.App "$@"
+java -Xmx1024m -Dfile.encoding=UTF-8 \
+ -Dnetlogo.models.dir=app/models \
+ -Dnetlogo.docs.dir=app/docs \
+ -Dnetlogo.extensions.dir=app/extensions \
+ -classpath app/NetLogo.jar org.nlogo.app.App "$@"
 ```
 
 You can use the same script to run HubNet by changing `org.nlogo.app.App` to `org.nlogo.hubnet.client.App`. In NetLogo 6 and later, `netlogo-headless.sh` is included in the distribution. `netlogo-headless.sh` contains basically the same information as the above file but runs netlogo headlessly instead of in GUI mode.
