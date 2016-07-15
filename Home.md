@@ -6,6 +6,7 @@ This wiki supplements the NetLogo User Manual.
 * [[Release notes]]
 * [[Extensions]]
 * [[Applets]]
+* [[Advanced Installation]]
 * [[Multiple views via HubNet]]
 * [[Unofficial features]]
 
