@@ -312,7 +312,7 @@ _by Dave Dixon_
 This extension provides the capability to record state symbols, report state symbol statistics real-time, 
 and output the symbolic trajectory in a form that allows comparison across multiple models or runs.
 
- * [info/download](https://github.com/NetLogo/SymbolicDynamics-Extension)
+ * [info/download](https://github.com/NetLogo/NetLogo/wiki/Symbolic-Dynamics-Extension)
 
 ## for NetLogo 4.1 only
 
