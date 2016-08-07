@@ -305,7 +305,7 @@ Supports communication with [Apache ActiveMQ](http://activemq.apache.org/).
 
  * [info/download](https://github.com/fribeiro1/ActiveMQ-Extension)
 
-### SymbolicDynamics
+### Symbolic Dynamics
 
 _by Dave Dixon_
 
