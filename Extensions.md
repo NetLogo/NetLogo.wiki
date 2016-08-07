@@ -31,7 +31,7 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 | **Runs**       | Interacts with the (yet unreleased) [Model Runs](https://github.com/NetLogo/NetLogo/wiki/Model-runs) feature | Nicolas Payette | [Info](https://github.com/NetLogo/Runs-Extension#readme) | [Download](https://github.com/NetLogo/Runs-Extension/releases) |
 | **Shell**      | Invokes external shell commands, reads and sets environment variables. | Eric Russell | [Info](https://github.com/NetLogo/Shell-Extension/#readme) | [Download](https://github.com/downloads/NetLogo/Shell-Extension/shell-5.0.zip) |
 | **Speech**     | Speech-synthesis for Mac OS X. | Andrei Scheinkman | [Info](https://github.com/NetLogo/Speech-Extension#readme) | (see [info](https://github.com/NetLogo/Speech-Extension#readme)) |
-| **Symbolic Dynamics**     | Record and analyse a symbolic representation of the state history of a simulation. | David S. Dixon | [Info](https://github.com/NetLogo/Symbolic-Dynamics#readme) | [Download](https://github.com/downloads/NetLogo/Symbolic-Dynamics-Extension/symbolicdynamics-0.1.zip) |
+| **Symbolic Dynamics**     | Record and analyse a symbolic representation of the state history of a simulation. | Dave Dixon | [Info](https://github.com/NetLogo/Symbolic-Dynamics#readme) | [Download](https://github.com/downloads/NetLogo/Symbolic-Dynamics-Extension/symbolicdynamics-0.1.zip) |
 | **Test**       | Allows writing unit tests in NetLogo. | Josh Cough | [Info](https://github.com/NetLogo/Test-Extension#readme) | (see [info](https://github.com/NetLogo/Test-Extension#readme))
 | **URL**        | Does HTTP GET and POST from NetLogo code. (Now superseded by the [Web extension](https://github.com/NetLogo/Web-Extension#readme)) | Forrest Stonedahl | [Info](https://github.com/NetLogo/URL-Extension?#readme) | [Download](https://github.com/downloads/NetLogo/URL-Extension/url-for-NetLogo-5.0beta4.zip) |
 | **VRML**       | Creates VRML files from NetLogo. | Forrest Stonedahl | [Info](https://github.com/NetLogo/VRML-Extension#readme) | (see [info](https://github.com/NetLogo/VRML-Extension#readme)) |
@@ -305,6 +305,15 @@ _by Fernando Ribeiro_
 Supports communication with [Apache ActiveMQ](http://activemq.apache.org/).
 
  * [info/download](https://github.com/fribeiro1/ActiveMQ-Extension)
+
+### SymbolicDynamics
+
+_by Dave Dixon_
+
+This extension provides the capability to record state symbols, report state symbol statistics real-time, 
+and output the symbolic trajectory in a form that allows comparison across multiple models or runs.
+
+ * [info/download](https://github.com/NetLogo/SymbolicDynamics-Extension)
 
 ## for NetLogo 4.1 only
 
