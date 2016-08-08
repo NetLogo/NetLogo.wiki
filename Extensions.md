@@ -310,7 +310,7 @@ Supports communication with [Apache ActiveMQ](http://activemq.apache.org/).
 _by Dave Dixon_
 
 This extension provides the capability to record state symbols, report state symbol statistics real-time, 
-and output the symbolic trajectory in a form that allows comparison across multiple models or runs.
+and output the symbolic trajectory in a form that allows comparison across multiple models or runs. Includes a version of the Heatbugs model from the NetLogo Library the includes symbolic dynamics monitors. 
 
  * [info/download](https://github.com/NetLogo/NetLogo/wiki/Symbolic-Dynamics-Extension)
 
