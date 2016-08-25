@@ -18,6 +18,9 @@ A number of classes have been renamed. The following is a list of top-level, pub
 * `api.Program` -> `core.Program`
 * `api.Shape` -> `core.Shape`
 * `api.ShapeList` -> `core.ShapeList`
+* `api.Task` -> `api.AnonymousProcedure`
+* `api.CommandTask` -> `api.AnonymousCommand`
+* `api.ReporterTask` -> `api.AnonymousReporter`
 * `api.Token` -> `core.Token` (several fields renamed as well)
 * `api.TokenType` -> `core.TokenType`
 * `api.TokenizerInterface` -> `core.TokenizerInterface`
