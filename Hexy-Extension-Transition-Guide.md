@@ -113,16 +113,27 @@ No longer available:
 
 * `topLevel`
 
-### Changes to key interfaces
+Renamed:
 
-#### `org.nlogo.api.JobOwner`
+* `taskFormals` -> `lambdaFormals`
+* `getTaskFormal` -> `getLambdaFormal`
+* `isTask` -> `isLambda`
+
+### Changes to `org.nlogo.api.JobOwner`
 
 * `innerSource(String)` has been changed to `innerSource_=(String)` (scala) and `innerSource_$eq(String)` java
 
-#### `org.nlogo.api.Argument`
+### Renames for task to anonymous procedure
+
+#### Renames in `org.nlogo.api.Argument`
 
 * `getReporterTask` has been renamed to `getReporter`
 * `getCommandTask` has been renamed to `getCommand`
+
+#### Renames in `org.nlogo.core.Syntax`
+
+* `Syntax.ReporterTaskType` has been renamed to `Syntax.ReporterType`
+* `Syntax.CommandTaskType` has been renamed to `Syntax.CommandType`
 
 ### Removal of `DefaultCommand` and `DefaultReporter`
 
