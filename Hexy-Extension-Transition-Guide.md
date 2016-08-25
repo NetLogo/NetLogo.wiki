@@ -119,6 +119,11 @@ No longer available:
 
 * `innerSource(String)` has been changed to `innerSource_=(String)` (scala) and `innerSource_$eq(String)` java
 
+#### `org.nlogo.api.Argument`
+
+* `getReporterTask` has been renamed to `getReporter`
+* `getCommandTask` has been renamed to `getCommand`
+
 ### Removal of `DefaultCommand` and `DefaultReporter`
 
 Instead of `org.nlogo.api.DefaultCommand` and `org.nlogo.api.DefaultReporter`, use `org.nlogo.api.Command` and `org.nlogo.api.Reporter`. In addition to renaming the superclass, if your primitive overrides `getAgentClassString` set that in the `Syntax` returned by `getSyntax`. If you use `core.Syntax` in scala, provide [the appropriate named parameter](https://github.com/NetLogo/NetLogo/blob/hexy/parser-core/src/main/core/Syntax.scala#L47) and if you use `core.SyntaxJ` in java, call [any](https://github.com/NetLogo/NetLogo/blob/hexy/parser-core/src/main/core/SyntaxJ.scala#L34) [of](https://github.com/NetLogo/NetLogo/blob/hexy/parser-core/src/main/core/SyntaxJ.scala#L38) [the](https://github.com/NetLogo/NetLogo/blob/hexy/parser-core/src/main/core/SyntaxJ.scala#L62) [methods](https://github.com/NetLogo/NetLogo/blob/hexy/parser-core/src/main/core/SyntaxJ.scala#L75-L76) which take `agentClassString` as a parameter.
