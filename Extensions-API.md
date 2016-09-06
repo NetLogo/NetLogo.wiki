@@ -6,11 +6,14 @@ Many extensions developed by users are available for download from the [[Extensi
 
 To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group, or come chat with us in [our gitter room](https://gitter.im/NetLogo/NetLogo).
 
+## Compatibility
+This page covers writing extensions for the NetLogo 6.0 (Beta) and later releases. For authoring extensions for NetLogo 5.3.1 and earlier, please see [link here]().
+
 ## Writing Extensions
 
 This page introduces this facility for Java programmers. We'll assume that you know the Java language and related tools and practices.
 
-Our API's are also usable from other languages for the Java Virtual Machine, such as Scala. Following the Java information is a section on how to write an extension in Scala.
+Our API's are also usable from other languages for the Java Virtual Machine, such as Scala. Following the Java information is a section on how to write an extension in Scala. If you have a choice between using Scala and using Java, we recommend using Scala as several sections of the API reference Scala library classes which are *much* easier to use from scala.
 
 ### Summary
 
@@ -19,7 +22,7 @@ A NetLogo extension consists of a folder with the following contents:
 **Required:**
 
 -   A JAR file with the same name as the extension, the following contents:
-    -   one or more classes that implementat `org.nlogo.api.Primitive`
+    -   one or more classes that implements `org.nlogo.api.Primitive`
     -   a main class that implements `org.nlogo.api.ClassManager`
     -   a NetLogo extension manifest file, with the following four tags:
         -   `Manifest-Version`, always 1.0
@@ -29,7 +32,6 @@ A NetLogo extension consists of a folder with the following contents:
 
 **Optional:**
 
--   If you want the extension to work in applets, `.jar.pack.gz` versions of the main JAR and all supporting JARs, compressed with Pack200
 -   One or more additional JAR files which the extension requires.
 -   A `lib` directory with any required native libraries.
 -   One or more NetLogo models demonstrating how the extension is used.
@@ -37,6 +39,16 @@ A NetLogo extension consists of a folder with the following contents:
 -   Documentation.
 
 To build your extension, you must include NetLogo.jar in your class path. In addition, the `lib` directory (also from the NetLogo distribution) must be in same location as NetLogo.jar; it contains additional libraries used by `NetLogo.jar`.
+
+#### The NetLogo Extension sbt plugin
+
+While a NetLogo extension can be built from any Java build system such as Ant, Gradle, or Maven, the CCL uses and recommends `sbt` along with the [NetLogo Extension Plugin](https://github.com/NetLogo/NetLogo-Extension-Plugin). This plugin handles the following steps:
+
+* Adding the appropriate NetLogo jar based on the `netLogoVersion` setting in your `build.sbt`.
+* Configuring `sbt` to attach the appropriate manifest to jars as part of the `package` task.
+* Packaging your extension and any jar dependencies into a `.zip` file which can be distributed to users. Alternatively, you may elect to have it relocate the `.jar` and any dependencies into the project root.
+
+Since the CCL uses the NetLogo extension plugin, it will always be up-to-date with the latest build steps necessary for using an extension without requiring user intervention.
 
 ### Tutorial
 
@@ -52,7 +64,7 @@ Since an extension is a folder with several items, we first need to create our f
 
 The primitives are implemented as one or more Java classes. The .java files for these classes should be put in the `src` sub-folder.
 
-A command performs an action; a reporter reports a value. To create a new command or reporter, create a class that implements the interface `org.nlogo.api.Command` or `org.nlogo.api.Reporter`, which extend `org.nlogo.api.Primitive`. In most cases, you can extend the abstract class `org.nlogo.api.DefaultReporter` or `org.nlogo.api.DefaultCommand`.
+A command performs an action; a reporter reports a value. To create a new command or reporter, create a class that implements the interface `org.nlogo.api.Command` or `org.nlogo.api.Reporter`, which extend `org.nlogo.api.Primitive`.
 
 `DefaultReporter` requires that we implement:
 
