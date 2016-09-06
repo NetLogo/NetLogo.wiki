@@ -274,7 +274,7 @@ One difference is worth noting. In the Java version, we explicitly converted int
 * any already valid recognized type (e.g. `String`, `ExtensionObject`) passes through unaltered
 * anything else results in an error
 
-The conversions to `LogoList` are recursive. Nested collections in the input will be converted to nested `LogoList`s in which all elements have been converted by `toLogoObject`. `ExtensionObjects, on the other hand, are not recursed into.
+The conversions to `LogoList` are recursive. Nested collections in the input will be converted to nested `LogoList`s in which all elements have been converted by `toLogoObject`. `ExtensionObject`s, on the other hand, are not recursed into.
 
 Using the `toLogoObject` conversion is simple. Just call the method on an an `Any`. Example: `7.toLogoObject`
 
