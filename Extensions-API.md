@@ -83,11 +83,13 @@ Here's the implementation of our reporter, in a file called `src/IntegerList.jav
 
 ```java
 import org.nlogo.api.*;
+import org.nlogo.core.Syntax;
+import org.nlogo.core.SyntaxJ;
 
-public class IntegerList extends DefaultReporter {
+public class IntegerList extends Reporter {
   // take one number as input, report a list
   public Syntax getSyntax() {
-    return Syntax.reporterSyntax(
+    return SyntaxJ.reporterSyntax(
 	new int[] {Syntax.NumberType()}, Syntax.ListType());
   }
   public Object report(Argument args[], Context context)
@@ -155,7 +157,7 @@ The manifest must contain three tags:
 -   `Class-Manager`, the fully-qualified name of a class implementing `org.nlogo.api.ClassManager`.
 -   `NetLogo-Extension-API-Version`, the version of NetLogo Extension API for which this JAR is intended. If a user opens the extension with NetLogo that has a different Extension API version, a warning message is issued. To tell which version of the Extension API your NetLogo supports, choose the "About NetLogo" item in the "Help" menu. Or, you can launch the `NetLogo.jar` with the `--extension-api-version` argument.
 
-Note that the API version is rarely the same as the NetLogo version. For example, all of the releases in the NetLogo 5.x series have the same API version, namely `5.0`.
+Note that the API version is rarely the same as the NetLogo version. The NetLogo 6.0 release will have an API version of `6.0`, but NetLogo 6.0.1 and quite possible NetLogo 6.1 are also likely to have the API version `6.0` as well. This version number will increment when a backwards-incompatible change is introduced to the `org.nlogo.api` or `org.nlogo.core` package. 
 
 Here's a manifest for our example extension, `manifest.txt`:
 
@@ -163,7 +165,7 @@ Here's a manifest for our example extension, `manifest.txt`:
 Manifest-Version: 1.0
 Extension-Name: example
 Class-Manager: SampleExtension
-NetLogo-Extension-API-Version: 5.0
+NetLogo-Extension-API-Version: 6.0
 ```
 
 The NetLogo-Extension-API-Version line should match the actual version of NetLogo Extension API you are using.
@@ -176,9 +178,7 @@ To create an extension's JAR file, first compile your classes as usual, either f
 
 **Important:** You must add `NetLogo.jar` (from the NetLogo distribution) to your classpath when compiling, and the lib directory must be accessible in the same location as `NetLogo.jar`.
 
-**Important:** If you're not careful, your extension won't work on Java 6, which means it won't work for most NetLogo users.  See the “Supporting old Java versions” section below.
-
-Each of our sample extensions on GitHub includes a command-line build, invoked with the `sbt package` or `make` command.
+Each of our sample extensions on GitHub includes a command-line build, invoked with the `sbt package` command.
 
 Here's an example of how compiling your extension might look from the command line if you aren't using sbt or make:
 
@@ -190,7 +190,7 @@ $ javac -classpath NetLogo.jar -d classes src/IntegerList.java src/SampleExtensi
 You will need to change the classpath argument to point to the NetLogo.jar file from your NetLogo installation. For example, on Mac OS X you'd do:
 
 ```text
-javac -classpath "/Applications/NetLogo 5.0/NetLogo.jar" -d classes src/IntegerList.java src/SampleExtension.java
+javac -classpath "/Applications/NetLogo 6.0-BETA1/Java/netlogo-6.0.0-BETA1.jar" -d classes src/IntegerList.java src/SampleExtension.java
 ```
 
 This command line will compile the .java and put the .class files in the `classes` subfolder.
@@ -201,7 +201,7 @@ Then create a JAR containing the resulting class files and the manifest. For exa
 $ jar cvfm example.jar manifest.txt -C classes .
 ```
 
-For information about manifest files, JAR files and Java tools, see [java.sun.com](http://java.sun.com/).
+For information about manifest files, JAR files and Java tools, see [Oracle's Java information](http://www.oracle.com/technetwork/java/index.html).
 
 #### 5. Use your extension in a model
 
@@ -222,7 +222,7 @@ observer: [0 1 2 3 4]
 
 Now let's rewrite the extension in Scala.
 
-If you are using Scala, you'll need to make sure you are using Scala 2.9.  (2.9.1, 2.9.2, and 2.9.3 are all acceptable.)  Other versions such as 2.10 or 2.11 will not work.
+If you are using Scala, you'll need to make sure you are using Scala 2.11.x.  (Any version where the first two parts are 2.11).  Other versions such as 2.10 or 2.12 will not work.
 
 #### 1. Create extension folder
 
@@ -234,8 +234,8 @@ We'll put all of the source code in one file. Here's the implementation of our r
 
 ```scala
 import org.nlogo.api._
-import org.nlogo.api.Syntax._
 import org.nlogo.api.ScalaConversions._
+import org.nlogo.core.Syntax._
 
 class SampleScalaExtension extends DefaultClassManager {
   def load(manager: PrimitiveManager) {
@@ -243,7 +243,7 @@ class SampleScalaExtension extends DefaultClassManager {
   }
 }
 
-class IntegerList extends DefaultReporter {
+class IntegerList extends Reporter {
   override def getSyntax = reporterSyntax(Array(NumberType), ListType)
   def report(args: Array[Argument], context: Context): AnyRef = {
     val n = try args(0).getIntValue
@@ -260,7 +260,7 @@ class IntegerList extends DefaultReporter {
 
 Mostly this is a straightforward, line-by-line translation of the Java version.
 
-One difference is worth noting. In the Java version, we explicitly converted ints to Double objects. As previously mentioned, all numbers used as NetLogo values must be of type Double, even if they happen to have no fractional part. In the Scala version we leverage implicit conversions to do this work for us. We do so by importing `org.nlogo.api.ScalaConversions._`, which provides us with two new methods via implicit conversions. The first is `toLogoList`, which converts Scala Seqs to LogoLists as seen in: `(0 until n).toLogoList`. The second is `toLogoObject`, which converts any supported Scala value to the appropriate NetLogo type. The conversions provided by `toLogoObject` are:
+One difference is worth noting. In the Java version, we explicitly converted ints to Double objects. As previously mentioned, all numbers used as NetLogo values must be of type Double, even if they happen to have no fractional part. In the Scala version we leverage implicit conversions to do this work for us. We do so by importing `org.nlogo.api.ScalaConversions._`, which provides us with two new methods via implicit conversions. The first is `toLogoList`, which converts Scala `Seq`s to `LogoList`s as seen in: `(0 until n).toLogoList`. The second is `toLogoObject`, which converts any supported Scala value to the appropriate NetLogo type. The conversions provided by `toLogoObject` are:
 
 * from `scala.Boolean, java.lang.Boolean` to `java.lang.Boolean`
 * from `scala.Char, java.lang.Character` to `String`
@@ -274,7 +274,7 @@ One difference is worth noting. In the Java version, we explicitly converted int
 * any already valid recognized type (e.g. `String`, `ExtensionObject`) passes through unaltered
 * anything else results in an error
 
-The conversions to LogoList are recursive. Nested collections in the input will be converted to nested LogoLists in which all elements have been converted by `toLogoObject`. ExtensionObjects, on the other hand, are not recursed into.
+The conversions to `LogoList` are recursive. Nested collections in the input will be converted to nested `LogoList`s in which all elements have been converted by `toLogoObject`. `ExtensionObjects, on the other hand, are not recursed into.
 
 Using the `toLogoObject` conversion is simple. Just call the method on an an `Any`. Example: `7.toLogoObject`
 
@@ -299,17 +299,7 @@ Then create a JAR containing the resulting class files and the manifest exactly 
 $ jar cvfm example-scala.jar manifest.txt -C classes .
 ```
 
-#### 4. Use your extension in a model
-
-Using a Scala extension is the same as using a Java extension. However there is one caveat: NetLogo ships with a stripped down version of scala-library.jar. While most common classes (Array, List, Map) are present, it may be best to check, especially if your extension makes use of less common classes.
-
-To check which classes are present in the scala-library.jar that ships with NetLogo, in the lib directory inside the NetLogo directory type this at the command line:
-
-```text
-$ jar tf scala-library.jar
-```
-
-If you find that a class used by your extension is missing (either by checking manually or via a ClassNotFound exception), there is still hope. Place a copy of a full version of scala-library.jar into the root of your extensions directory (in this case `example-scala`). Or, since the full scala-library.jar is large (over 4 megabytes), you may wish to prepare a smaller jar containing only the specific missing classes you need to supply.
+Note that NetLogo includes `scala-library.jar`, so you do not need to include `scala-library.jar` alongside your extension jar.
 
 ### Extension development tips
 
@@ -323,7 +313,8 @@ This is done so that extensions are unloadable, so that when you open a new mode
 
 Don't forget to include NetLogo.jar in your class path when compiling. This is the most common mistake made by new extension authors. (If the compiler can't find NetLogo.jar, you'll get error messages about classes in the org.nlogo.api package not being found. If the lib directory isn't in the same location as NetLogo.jar, you'll get errors about other classes not being found.)
 
-If you use sbt or maven, adding the NetLogo jar can be done through your build tool. In sbt, add the following to your `build.sbt`
+If you use sbt or maven, adding the NetLogo jar can be done through your build tool. NetLogo jars from 5.3.1 and later are hosted on bintray.
+ In sbt, add the following to your `build.sbt`
 
 ```scala
 libraryDependencies += "org.nlogo" % "NetLogo" % "5.2.0" from "http://ccl.northwestern.edu/netlogo/5.2/NetLogo.jar"
