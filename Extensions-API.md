@@ -313,36 +313,7 @@ This is done so that extensions are unloadable, so that when you open a new mode
 
 Don't forget to include NetLogo.jar in your class path when compiling. This is the most common mistake made by new extension authors. (If the compiler can't find NetLogo.jar, you'll get error messages about classes in the org.nlogo.api package not being found. If the lib directory isn't in the same location as NetLogo.jar, you'll get errors about other classes not being found.)
 
-If you use sbt or maven, adding the NetLogo jar can be done through your build tool. NetLogo jars from 5.3.1 and later are hosted on bintray. You can view the bintray page for the relevant artifacts [here](https://bintray.com/netlogo/NetLogo-JVM/netlogo). The bintray page also includes example code for adding NetLogo.jar as a dependency.  
-
-
-For maven, download the jar from `http://ccl.northwestern.edu/netlogo/5.2/NetLogo.jar` and add the following to your `pom.xml`.
-
-```xml
-<dependencies>
-  <dependency>
-    <groupId>org.nlogo</groupId>
-    <artifactId>NetLogo</artifactId>
-    <version>5.2.0</version>
-    <systemPath>/Path/to/NetLogo.jar</systemPath>
-  </dependency>
-  <dependency>
-    <groupId>org.scala-lang</groupId>
-    <artifactId>scala-library</artifactId>
-    <version>2.9.2</version>
-  </dependency>
-</dependencies>
-```
-
-#### Supporting old Java versions
-
-NetLogo is compiled targeting Java 6, but runs in a Oracle Java 8 VM. This means that your extension should be usable as long as it targets Java 6, 7, or 8. Be aware that if you are compiling with Apple Java 6 on a Mac, the Java distribution contains classes and methods which will *not* be available to NetLogo at runtime. Extension authors are encouraged to begin target Java 8 in future releases.
-
-If you would like to continue building against Java 6 for the time being, you can:
-
--   Specify the desired version with `-source 1.6 -target 1.6` options to javac (or equivalent in your IDE) to tell the newer compiler to emit class files that are compatible with the older Java versions. This ensures that your code doesn't use any Java 7-or-later-only Java language features.
--   Use the `-bootclasspath` option to javac (or IDE equivalent) to compile against the Java 6 class libraries. (Note that this requires installing Java 6 anyway.) This ensures that your code doesn't make any Java-7-or-later-only Java API calls.
--   Review the Oracle documentation on incompatibilities between [JVM 6 and 7](http://www.oracle.com/technetwork/java/javase/compatibility-417013.html#incompatibilities) and [JVM 7 and 8](http://www.oracle.com/technetwork/java/javase/8-compatibility-guide-2156366.html#A999198). While these lists of incompatibilities are quite short, they could cause unexpected problems if your code is affected.
+If you use sbt or maven, adding the NetLogo jar can be done through your build tool. NetLogo jars from 5.3.1 and later are hosted on bintray. You can view the bintray page for the relevant artifacts [here](https://bintray.com/netlogo/NetLogo-JVM/netlogo). The bintray page also includes example code for adding NetLogo.jar as a dependency. Note that if you use [the NetLogo extension sbt plugin](https://github.com/NetLogo/NetLogo/wiki/Extensions-API#the-netlogo-extension-sbt-plugin) that the NetLogo dependency will be added to your build automatically.
 
 #### Debugging extensions
 
@@ -354,7 +325,7 @@ There are special NetLogo primitives to help you as you develop and debug your e
 
 #### Language Tests
 
-You can run [language test](Language-tests) from within your extension's sbt session. The [NW-Extension](https://github.com/NetLogo/NW-Extension) uses this. See its `build.sbt` for an example.
+You can run [language test](Language-tests) from within your extension's sbt session. The [NW-Extension](https://github.com/NetLogo/NW-Extension) uses this. See its [`build.sbt`](https://github.com/NetLogo/NW-Extension/blob/hexy/build.sbt) for an example.
 
 #### Benchmarking
 
@@ -368,49 +339,13 @@ If your extension depends on code stored in a separate JAR, copy the extra JARs 
 
 If you plan to distribute your extension to other NetLogo users, make sure to provide installation instructions.
 
-#### Applet support
-
-[We no longer recommend using applets.](https://github.com/NetLogo/NetLogo/wiki/Applets)
-
-But if you want your extension to work in applets, compile it using `NetLogoLite.jar` instead of `NetLogo.jar`, to be sure you are only referencing classes and methods that are available in the applet jar.
-
-To keep the size of `NetLogoLite.jar` down, we use ProGuard to aggressively strip out unreferenced classes and methods. If ProGuard is removing something that your extension needs, let us know.
-
-You'll need to run your extension's main JAR, and any supporting JARs too, through Pack200 to produce compressed `.jar.pack.gz` versions that are much smaller and therefore load much faster than plain JARs. In theory including the packed jars should be optional, but we've found that in practice, without them applets won't work on some web servers. Here's an example command line for running the `pack200` tool:
-
-    pack200 --modification-time=latest --effort=9 --strip-debug \
-      --no-keep-file-order --unknown-attribute=strip \
-      sample.jar.pack.gz sample.jar
-
-If you have any required supporting JARs, you'll need to override the `additionalJars` method on ExtensionManager to return a list of their names.  (see e.g. https://github.com/NetLogo/GIS-Extension/blob/master/src/org/myworldgis/netlogo/GISExtension.java#L189-200)
-
-If you are with comfortable with [building NetLogo](https://github.com/NetLogo/NetLogo/wiki/Building) yourself, you can also experiment with adding stuff to the `project/proguard/lite.txt` file to change what is included in `NetLogoLite.jar` (see the [ProGuard documentation](http://proguard.sourceforge.net/#manual/usage.html)). We are trying to keep the size of that JAR as small as possible, but open to the idea of adding stuff that really should be there.
-
-For debugging applets, the [Java Console](http://docs.oracle.com/javase/7/docs/technotes/guides/deployment/deployment-guide/console.html) can be very useful: it will allow you to see exceptions that are raised by your code (`java.lang.NoSuchMethodError` exceptions are usually a sign of trying to use something that was stripped away by ProGuard).
-
-##### Extensions written in Scala
-
-If your extension is written in Scala, you may not be able to compile against the applet JAR, because we use ProGuard to strip ScalaSig attributes from that JAR, to save space. What this typically causes to fail is implicit conversions, such as the ones in `ScalaConversions` and `LogoList`, since the fact that a method is implicit is stored in the ScalaSig attribute. If you hit this problem, either compile against the regular JAR instead, or explicitly call the implicit methods by name.
-
-Even if you extension _does_ compile, it might still fail at runtime. One reason for that is because ProGuard also strips away parts of the Scala library that NetLogo does not use, but when you compile your extension, you compile it against the full Scala library, so you get no compile-time errors.
-
-And it is not always obvious: some things involving reflection do not work. Structural types use reflection under the hood and are amongst the things that do not work. A pattern like this involves structural types:
-```scala
-val y = new X { def someNewMethod = () }
-```
-This one can usually be replaced by something like:
-```scala
-object y extends X { def someNewMethod = () }
-```
-You might also find other patterns like this. Again, if that is the case, let us know.
-
 #### Documenting your extension
 
 Note that there is no way for the modeler to get a list of commands and reporters provided by an extension, so it's important that you provide adequate documentation.
 
 ### Conclusion
 
-Don't forget to consult the [NetLogo API Specification](http://ccl.northwestern.edu/netlogo/docs/scaladoc) for full details on these classes, interfaces, and methods.
+Don't forget to consult the [NetLogo API Specification](http://ccl.northwestern.edu/netlogo/6.0-BETA1/docs/scaladoc) for full details on these classes, interfaces, and methods.
 
 You may also find it useful to consult the [NetLogo source code](https://github.com/NetLogo/NetLogo) on GitHub.
 
@@ -418,28 +353,22 @@ The extensions facility is not yet complete. The API doesn't include everything 
 
 Hearing from users of this API will also allow us to appropriately focus our efforts for future releases. We are committed to making NetLogo flexible and extensible, and we very much welcome your feedback.
 
-## Building Pre-Made Extensions with sbt on Windows
-At times you may want to download extension code from GitHub and build it yourself (possibly for the purpose of making modifications).
-The following method will work for extensions built with "sbt package".
-For example:
-https://github.com/NetLogo/GoGo-Extension
-https://github.com/NetLogo/Network-Extension
-https://github.com/NetLogo/Sample-Scala-Extension
-Possibly https://github.com/NetLogo/NW-Extension
+## Building Pre-Made Extensions with `sbt` on Windows
+At times you may want to download extension code from GitHub and build it yourself (possibly for the purpose of making modifications). The following method will work for extensions built with `sbt package`, such as any of the bundled NetLogo Extensions. These are attached to the NetLogo GitHub and can be found via [searching for NetLogo repositories containing the word "Extension"](https://github.com/NetLogo/?utf8=%E2%9C%93&query=Extension). A few good extensions to look at  include:
+
+* The [NW Extension](https://github.com/NetLogo/NW-Extension)
+* The [scala sample extension](https://github.com/NetLogo/Sample-Scala-Extension)
+* The [gogo extension](https://github.com/NetLogo/GoGo-HID-Extension)
 
 First, navigate to the extension that you want to download on GitHub. Download the repository as a ZIP file and unzip it.
-If you wish to modify the code, open the /src directory and modify the text files inside using your text editor or IDE of choice.
+If you wish to modify the code, open the `/src` directory and modify the text files inside using your text editor or IDE of choice.
 
-Before building the extension, you require certain software packages. Firstly, you need sbt, or the Simple Build Tool, which will allow you to build the extension. Download and run the MSI under the "Windows" section at https://github.com/harrah/xsbt/wiki/Getting-Started-Setup.
+Before building the extension, you require certain software packages. Firstly, you need sbt, or the Simple Build Tool, which will allow you to build the extension. Download and run the MSI from [the sbt website](http://www.scala-sbt.org/). This will add `sbt` to your system path, allowing easy access to running `sbt` from any Command Prompt or Windows Powershell.
 
-Now you must add the sbt folder to your system path. This is so that when you tell the computer to run the program called "sbt," it knows where to find the program you're looking for. The sbt directory will probably be something like C:\Program Files (x86)\sbt. You can look up instructions for modifying your system path online. One way to do it is to navigate to System under the Control Panel, select "Advanced System Settings" on the left, select "Environmental Variables" in the "Advanced" tab, select "PATH" under "System Variables", and select "Edit." Then, add a semicolon at the end of the long text, and copy-paste the directory (C:\Program Files (x86)\sbt or similar).
-
-While you're in \sbt, you may want to run sbt.jar and sbt.bat. This step may or may not do anything.
-
-You also need javac.exe to compile the package. You can download the Java Development Kit, which contains this program, at http://www.oracle.com/technetwork/java/javase/downloads/index.html. If you have issues, version 1.6.0-31, at http://www.oracle.com/technetwork/java/javase/downloads/jdk-6u31-download-1501634.html, may be more successful. Once you download the JDK, add the directory which contains javac.exe to your system path as before: it should be something like C:\Program Files (x86)\Java\jdk1.7.0_03\bin. Check that the directory contains javac.exe.
+You also need javac.exe to compile the package. To get it, download the [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). Once you download the JDK, [add the directory which contains javac.exe to your system path](http://www.howtogeek.com/118594/how-to-edit-your-system-path-for-easy-command-line-access/): it should be something like C:\Program Files\Java\jdk1.8.0_102\jre\bin. Depending on your OS and the version of java downloaded, it may be in "Program Files (x86)" instead. Be sure the you add contains javac.exe.
 
 Finally, download Git from http://git-scm.com/download/win, and add the directory containing git.exe (C:\Program Files (x86)\Git\bin or similar) to your system path.
 
 You are now prepared to build the extension. Open the Command Prompt (search for "cmd" in the Start Menu). Enter the command "cd [directory]" to navigate to the extension (for example, "cd C:\GoGo Extension"). Then enter "sbt package." Your code should compile at this time. If there are errors in your code, the command prompt will output error messages.
 
-You should end up with a .jar file in the extension directory. Copy this .jar file to the appropriate directory in NetLogo (e.g. C:\Program Files (x86)\NetLogo 5.0.5\extensions\gogo). The next time you run NetLogo, you should have the new version of the extension.
+You should end up with a .jar file in the extension directory. Copy this .jar file to the appropriate directory in NetLogo (e.g. C:\Program Files (x86)\NetLogo 6.0\Java\extensions\gogo). The next time you run NetLogo, you should have the new version of the extension.
