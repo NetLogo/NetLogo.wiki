@@ -39,6 +39,16 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 ## Community extensions
 
+## Dist
+
+_by Nicolas Payette_
+
+The `dist` extension makes it easy to plot frequency distributions and complementary cumulative distribution functions in NetLogo.
+
+ * [info](https://github.com/nicolaspayette/DistExtension#readme)
+ * [download](https://github.com/nicolaspayette/DistExtension/releases)
+ * [source](https://github.com/nicolaspayette/DistExtension/)
+
 ## Vector View
 
 _by Ahmad Esmaeili_
