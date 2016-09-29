@@ -86,7 +86,7 @@ import org.nlogo.api.*;
 import org.nlogo.core.Syntax;
 import org.nlogo.core.SyntaxJ;
 
-public class IntegerList extends Reporter {
+public class IntegerList implements Reporter {
   // take one number as input, report a list
   public Syntax getSyntax() {
     return SyntaxJ.reporterSyntax(
