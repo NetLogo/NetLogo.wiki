@@ -157,9 +157,9 @@ _by Charles Staelin_
 
 An extension for working with files and directories in NetLogo.
 
-Pathdir provides tools for finding the name of the current model, the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories. Pathdir also allows one to find the size and modification date of files.
+Pathdir provides tools for finding the name of the current model, the current working, user and model directories; creating, moving, renaming, identifying and deleting directories; and listing the contents of directories. Pathdir also allows one to find the size and modification date of files. **Use Pathdir v2.0.0 for NetLogo 5.x and Pathdir v3.0.0 for NetLogo 6.0.**
 
- * [info/downloads](https://github.com/cstaelin/Pathdir-Extension/releases) (for NetLogo 5.x)
+ * [info/downloads](https://github.com/cstaelin/Pathdir-Extension/releases) (for NetLogo 5.x and 6.0)
 
 ### Random Number Generators
 
