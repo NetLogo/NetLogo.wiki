@@ -18,7 +18,7 @@ The `nvm` and `job` packages, on the other hand, are very much about NetLogo the
 
 Most of the language execution engine is here. Important classes include:
 
- * `Instruction`, an abstract class with two concrete subclasses `Command` and `Reporter`. These classes are in turn extended by the individual primitives in the `prim` package.  The key methods are `Command.perform` and `Reporter.report`. See [[Primitives]].
+ * `Instruction`, an abstract class with two concrete subclasses `Command` and `Reporter`. These classes are in turn extended by the individual primitives in the `prim` package.  The key methods are `Command.perform` and `Reporter.report`.
  * `Procedure` represents a user-defined procedure. The body of the procedure is an `Array[Command]`.
  * `Activation` is an activation record (aka stack frame); it represents an active procedure call at runtime. The NetLogo call stack is a chain of Activations. The arguments supplied to the procedure at runtime are an `Array[AnyRef]` stored in `Activation.args`.
  * `Job` represents the execution of code by an agentset. Every use of `ask` creates a job. It has two subclasses:
