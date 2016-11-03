@@ -21,7 +21,7 @@ If it fails with a bunch of errors about missing extensions and/or models, you p
 
 To run the GUI (on branches where there is one):
 ```text
-./sbt run
+./sbt netlogo/run
 ```
 
 ### Which branch?
