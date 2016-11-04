@@ -220,6 +220,15 @@ Coordinate conversion is done by the individual topology renderers (box, torus, 
 
 High-level rendering code uses only NetLogo coordinates. Low-level code uses only screen coordinates. Keeping the coordinate system distincts in both the code and in your mind will prevent you from going mad. As an aid to this, variables that are NetLogo coordinates should be named `xcor` and `ycor`. Variables that are screen coordinates should be named `x` and `y`.
 
+## Application Initialization
+
+NetLogo's `main` lives in App.scala. This file is pretty large and complex, so I'll offer a 10,000 ft view of what has to happen to start up the app and then drill into the minutiae of how this happens.
+
+From a high level, initializing the NetLogo application is complex because there are a lot of interdependencies. These could be considered design flaws, but it isn't obvious how to do things better in many cases. The most important objects and their roles are listed here:
+* `App`: Global state container. Holds on to virtually everything in the application. Note that the `App.app` method is a static reference to the global state. This has been used by extensions and other parts of the application historically, but new uses should be avoided where possible as global state creates real problems down the line.
+* `AppFrame`: The top-level frame that contains NetLogo. This frame doesn't actually have that much custom code, but does serve as the root for the event system (which is a pretty big deal in the world of the NetLogo UI).
+* `Tabs`: This is the container for the three NetLogo tabs (interface, info, code). This class is responsible for creating each of the three tabs and is used by various classes that want access to them.
+
 ## Testing
 
 We use ScalaTest for all tests.
