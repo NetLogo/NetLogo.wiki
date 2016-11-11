@@ -235,6 +235,16 @@ From a high level, initializing the NetLogo application is complex because there
 * `turtleShapesManager` / `linkShapesManager`: Hold the state of the model shapes. Provide actions for changing those shapes.
 * `MenuBar`: The main NetLogo menu bar. Initialized as a collection of empty menus and has actions added dynamically (see below).
 
+### `MenuBar`
+
+The NetLogo `MenuBar` holds the NetLogo menu items. These are added as `javax.swing.Action`s using the `offerMenu` method. The items are placed and positioned in menus based on the values they have set for various fields in `Action`'s internal key-value store (accessed using `putValue` / `getValue`). These keys are defined in `org.nlogo.swing.UserAction`:
+
+* `ActionCategoryKey`: Defines which menu an action's item will appear in. `FileCategory` indicates that the item belongs in the "File" menu, `EditCategory` indicates that it belongs in the "Edit" menu, etc.
+* `ActionGroupKey`: Defines which actions this will be grouped with. The menus will place menu separators between different groups. Additionally, each menu can define an order in which groups appear.
+* `ActionSubcategoryKey`: Defines the submenu in which an item will appear (used only for `Import` / `Export` submenus in the file menu at the moment).
+* `ActionRankKey`: Controls the action's placement within its group. This is a `java.lang.Double`. The lower the rank, the earlier in the group an action will be placed.
+
+Note that only `ActionCategoryKey` is required to be set for an `Action` to appear in a menu.
 
 ## Testing
 
