@@ -228,6 +228,13 @@ From a high level, initializing the NetLogo application is complex because there
 * `App`: Global state container. Holds on to virtually everything in the application. Note that the `App.app` method is a static reference to the global state. This has been used by extensions and other parts of the application historically, but new uses should be avoided where possible as global state creates real problems down the line.
 * `AppFrame`: The top-level frame that contains NetLogo. This frame doesn't actually have that much custom code, but does serve as the root for the event system (which is a pretty big deal in the world of the NetLogo UI).
 * `Tabs`: This is the container for the three NetLogo tabs (interface, info, code). This class is responsible for creating each of the three tabs and is used by various classes that want access to them.
+* `GUIWorkspace`: This class is defined in the `window` package, but is held as a field of `App`. A large function of `App` is to connect other classes with the workspace.
+* `World` / `World3D`: This class is initialized by `App` instead of by the workspace and contains the vast majority of the state of the model.
+* `FileManager`: This class handles the substance of operations listed in the file menu like saving and loading.
+* `ModelSaver`: Manages the runtime state of the model. Offers a consistent view of the model suitable for saving by aggregating the disparate components (code, interface, shapes) into a NetLogo `Model` object.
+* `turtleShapesManager` / `linkShapesManager`: Hold the state of the model shapes. Provide actions for changing those shapes.
+* `MenuBar`: The main NetLogo menu bar. Initialized as a collection of empty menus and has actions added dynamically (see below).
+
 
 ## Testing
 
