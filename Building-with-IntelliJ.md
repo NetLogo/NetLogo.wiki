@@ -16,6 +16,19 @@ After that, any recent version of IntelliJ really ought to work fine for you wit
 
 If you have IntelliJ 14+, you should just be able to open SBT projects (e.g. NetLogo, Headless, Tortoise, Galapagos) in IntelliJ.  In older versions of IntelliJ, I suggest checking out the [sbt-idea plugin](https://github.com/mpeltonen/sbt-idea).  It's pretty handy!  You just add a line to your `plugins.sbt`, and then type `gen-idea` in SBT to generate an IntelliJ configuration.  It has saved me a ton of time, and I love it!
 
+Note that the main NetLogo project requires a few more steps to get working. Basically, these steps will make all the NetLogo dependencies available for IntelliJ:
+
+1. Open build.sbt in the root NetLogo repository. Add the following lines right after line 118:
+
+    managedDirectory := baseDirectory.value / "../lib_idea",
+    retrieveManaged := true,
+
+2. In a terminal, navigate to the root NetLogo repository. Run ./sbt netlogo/update
+3. Run `cp $(find lib_idea -name '*.jar') lib_idea`
+4. Run `rm -rf lib_idea/bundles lib_idea/jars`
+5. Remove the two lines you added from build.sbt
+6. Open Intellij. Open the NetLogo repository (root directory) as an Intellij project. DO NOT import it as an SBT project.
+
 # Pre-Jason Content
 
 If the following instructions are unclear, incomplete, or incorrect, please help by improving them!  This is a wiki page that anyone can edit.
