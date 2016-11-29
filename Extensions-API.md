@@ -58,11 +58,11 @@ Let's write an extension that provides a single reporter called `first-n-integer
 
 #### 1. Create extension folder
 
-Since an extension is a folder with several items, we first need to create our folder. In this example, it is called `example`. We will be doing all of our work in that folder. We will also want to create a `src` sub-folder to hold our Java code, and a `classes` sub-folder for the compiled classes.
+Since an extension is a folder with several items, we first need to create our folder. In this example, it is called `example`. We will be doing all of our work in that folder. We will also want to create a `src/main/java` sub-folder to hold our Java code.
 
 #### 2. Write primitives
 
-The primitives are implemented as one or more Java classes. The .java files for these classes should be put in the `src` sub-folder.
+The primitives are implemented as one or more Java classes. The .java files for these classes should be put in the `src/main/java` sub-folder.
 
 A command performs an action; a reporter reports a value. To create a new command or reporter, create a class that implements the interface `org.nlogo.api.Command` or `org.nlogo.api.Reporter`, which extend `org.nlogo.api.Primitive`.
 
@@ -79,7 +79,7 @@ Since our reporter takes an argument, we also implement:
 Syntax getSyntax();
 ```
 
-Here's the implementation of our reporter, in a file called `src/IntegerList.java`:
+Here's the implementation of our reporter, in a file called `src/main/java/IntegerList.java`:
 
 ```java
 import org.nlogo.api.*;
@@ -132,7 +132,7 @@ A `Command` is just like a `Reporter`, except that reporters implement `Object r
 
 Each extension must include, in addition to any number of command and reporter classes, a class that implements the interface `org.nlogo.api.ClassManager`. The ClassManager tells NetLogo which primitives are part of this extension. In simple cases, extend the abstract class `org.nlogo.api.DefaultClassManager`, which provides empty implementations of the methods from `ClassManager` that you aren't likely to need.
 
-Here's the class manager for our example extension, `src/SampleExtension.java`:
+Here's the class manager for our example extension, `src/main/java/SampleExtension.java`:
 
 ```java
 import org.nlogo.api.*;
@@ -174,6 +174,10 @@ Make sure even the last line ends with a newline character.
 
 #### 4. Create a JAR
 
+If you're using the NetLogo sbt plugin, you can have sbt create the extension package for you by running `sbt package`.
+You will then find a .zip file in the project root, which can be unzipped in the NetLogo extensions directory to install the extension.
+If you would like to build the jar by hand, the instructions are as follows:
+
 To create an extension's JAR file, first compile your classes as usual, either from the command line or using an IDE.
 
 **Important:** You must add `NetLogo.jar` (from the NetLogo distribution) to your classpath when compiling, and the lib directory must be accessible in the same location as `NetLogo.jar`.
@@ -184,13 +188,13 @@ Here's an example of how compiling your extension might look from the command li
 
 ```text
 $ mkdir -p classes     # create the classes subfolder if it does not exist
-$ javac -classpath NetLogo.jar -d classes src/IntegerList.java src/SampleExtension.java
+$ javac -classpath NetLogo.jar -d classes src/main/java/IntegerList.java src/main/java/SampleExtension.java
 ```
 
 You will need to change the classpath argument to point to the NetLogo.jar file from your NetLogo installation. For example, on Mac OS X you'd do:
 
 ```text
-javac -classpath "/Applications/NetLogo 6.0-BETA1/Java/netlogo-6.0.0-BETA1.jar" -d classes src/IntegerList.java src/SampleExtension.java
+javac -classpath "/Applications/NetLogo 6.0-BETA2/Java/netlogo-6.0.0-BETA2.jar" -d classes src/main/java/IntegerList.java src/main/java/SampleExtension.java
 ```
 
 This command line will compile the .java and put the .class files in the `classes` subfolder.
@@ -222,15 +226,15 @@ observer: [0 1 2 3 4]
 
 Now let's rewrite the extension in Scala.
 
-If you are using Scala, you'll need to make sure you are using Scala 2.11.x.  (Any version where the first two parts are 2.11).  Other versions such as 2.10 or 2.12 will not work.
+If you are using Scala, you'll need to make sure you are using Scala 2.12.x.  (Any version where the first two parts are 2.12).  Other versions such as 2.10 or 2.11 will not work.
 
 #### 1. Create extension folder
 
-Let's start with a new folder called, `example-scala`. As with the Java example, create `src` and `classes` sub-folders.
+Let's start with a new folder called, `example-scala`. Similar to the Java example, create a `src/main/scala` sub-folder.
 
 #### 2. Write primitives and a Class Manager
 
-We'll put all of the source code in one file. Here's the implementation of our reporter, and our ClassManager, in a file called `src/IntegerList.scala`:
+We'll put all of the source code in one file. Here's the implementation of our reporter, and our ClassManager, in a file called `src/main/scala/IntegerList.scala`:
 
 ```scala
 import org.nlogo.api._
@@ -280,7 +284,9 @@ Using the `toLogoObject` conversion is simple. Just call the method on an an `An
 
 #### 3. Create a JAR
 
-To create an extension's JAR file, first compile your classes as usual, either from the command line or using an IDE.
+If you're using the NetLogo sbt plugin, you can have sbt create the extension package for you by running `sbt package`.
+You will then find a .zip file in the project root, which can be unzipped in the NetLogo extensions directory to install the extension.
+If you would like to build the jar by hand, the instructions are as follows:
 
 **Important:** As when compiling Java, you must add `NetLogo.jar` (from the NetLogo distribution) to your classpath when compiling.
 
@@ -288,7 +294,7 @@ Here's an example of how compiling your extension might look from the command li
 
 ```text
 $ mkdir -p classes     # create the classes subfolder if it does not exist
-$ scalac -classpath NetLogo.jar -d classes src/IntegerList.java
+$ scalac -classpath NetLogo.jar -d classes src/main/scala/IntegerList.java
 ```
 
 You will need to change the classpath argument to point to the NetLogo.jar file from your NetLogo installation. This command line will compile the .java and put the .class files in the `classes` subfolder.
@@ -363,7 +369,7 @@ At times you may want to download extension code from GitHub and build it yourse
 First, navigate to the extension that you want to download on GitHub. Download the repository as a ZIP file and unzip it.
 If you wish to modify the code, open the `/src` directory and modify the text files inside using your text editor or IDE of choice.
 
-Before building the extension, you require certain software packages. Firstly, you need sbt, or the Simple Build Tool, which will allow you to build the extension. Download and run the MSI from [the sbt website](http://www.scala-sbt.org/). This will add `sbt` to your system path, allowing easy access to running `sbt` from any Command Prompt or Windows Powershell.
+Before building the extension, you require certain software packages. Firstly, you need sbt, or the Scala Build Tool, which will allow you to build the extension. Download and run the MSI from [the sbt website](http://www.scala-sbt.org/). This will add `sbt` to your system path, allowing easy access to running `sbt` from any Command Prompt or Windows Powershell.
 
 You also need javac.exe to compile the package. To get it, download the [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). Once you download the JDK, [add the directory which contains javac.exe to your system path](http://www.howtogeek.com/118594/how-to-edit-your-system-path-for-easy-command-line-access/): it should be something like C:\Program Files\Java\jdk1.8.0_102\jre\bin. Depending on your OS and the version of java downloaded, it may be in "Program Files (x86)" instead. Be sure the you add contains javac.exe.
 
