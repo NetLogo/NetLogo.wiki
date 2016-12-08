@@ -39,6 +39,16 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 ## Community extensions
 
+## DBSCAN
+
+_by Christopher Frantz_
+
+The extension `dbscan` facilitates unsupervised clustering using the density-based clustering algorithm DBSCAN. Clustering can be performed based on specified agent variables or by location.
+
+* [info](https://github.com/chrfrantz/NetLogo-Extension-DBSCAN#readme)
+* [download](https://github.com/chrfrantz/NetLogo-Extension-DBSCAN/releases)
+* [source](https://github.com/chrfrantz/NetLogo-Extension-DBSCAN/)
+
 ## Dist
 
 _by Nicolas Payette_
