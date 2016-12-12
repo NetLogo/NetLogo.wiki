@@ -152,8 +152,8 @@ A `world` method has been added to `ExtensionContext` for easy access to the `wo
 
 ### Syntax representation
 
-`org.nlogo.core.Syntax` is the type now returned by `org.nlogo.api.Syntax` methods.
-`api.Syntax` is retained for ease of use from Java, but `core.Syntax` should be used for all new code written in scala.
+`org.nlogo.core.Syntax` replaces `org.nlogo.api.Syntax` methods.
+`core.SyntaxJ` is recommended for Java users, but it returns the same `core.Syntax` objects produced by `core.Syntax`.
 
 ### Observer changes
 
