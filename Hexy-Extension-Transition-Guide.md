@@ -1,4 +1,4 @@
-This is a guide for extension authors about how NetLogo internals will have changed in NetLogo 6.0.
+This is a guide for extension authors about how NetLogo internals have changed in NetLogo 6.0.
 
 ## Renames
 
