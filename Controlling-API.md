@@ -24,14 +24,6 @@ Force all file I/O to use UTF-8 encoding. Ensures that NetLogo can load and save
 
 ### Additional recommended options for GUI only
 
-`-XX:MaxPermSize=128m`
-
-Prevent the VM from running out of memory when repeatedly compiling a model with very long code.
-
-`-Djava.ext.dir=`
-
-Ignore any existing native libraries on the system. This avoids conflicts with other versions of JOGL. You may need to leave this option out, or modify it to point to your native libraries if you are using Java VM extensions.
-
 `-Djava.library.path=./lib`
 
 Not needed on Mac or Windows; may be needed on other OS's such as Linux. Ensures NetLogo can find native libraries for JOGL and other extensions. If you are not starting the VM in the top-level NetLogo directory, then `./lib` should be changed to point to the `lib` subdirectory of the NetLogo installation.
