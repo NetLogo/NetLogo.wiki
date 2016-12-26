@@ -6,7 +6,7 @@ This page introduces this facility for Java and Scala programmers. We'll assume 
 
 For discussion of NetLogo API's and NetLogo development in general, visit [http://groups.google.com/group/netlogo-devel](http://groups.google.com/group/netlogo-devel).
 
-The [NetLogo API Specification](http://ccl.northwestern.edu/netlogo/docs/scaladoc) contains further details. Details on transitioning from the NetLogo 5 to NetLogo 6 API can be found [in the 6.0 extension and controlling API transition guide](https://github.com/NetLogo/NetLogo/wiki/6.0-Extension-and-Controlling-Transition-Guide)
+The [NetLogo API Specification](http://ccl.northwestern.edu/netlogo/docs/scaladoc) contains further details. Details on transitioning from the NetLogo 5 to NetLogo 6 API can be found [in the 6.0 extension and controlling API transition guide](https://github.com/NetLogo/NetLogo/wiki/6.0-Extension-and-Controlling-API-Transition-Guide).
 
 ## Starting a Java VM for NetLogo
 
