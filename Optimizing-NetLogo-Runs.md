@@ -1,3 +1,7 @@
+## General Best Practices
+
+See [this paper](http://jasss.soc.surrey.ac.uk/20/1/3.html) for an overview of techniques which can improve model speed substantially.
+
 ## NetLogo Memory Usage
 
 An important first step in figuring out how to optimize your model is to estimate how much memory your model should consume. For the purposes of this page, let's assume that we're working in NetLogo 2D, version 5.3 (NetLogo 3D would give different, larger numbers). A standard Turtle in NetLogo takes 121 bytes of memory, and holds on to ("retains" in JVM parlance) another 316 bytes for a total "retained size" of 437 bytes. Similarly, we can obtain these numbers for each agent type:
