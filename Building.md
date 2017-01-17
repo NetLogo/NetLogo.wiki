@@ -71,23 +71,24 @@ The following are needed to build hexy in ubuntu:
 * `java` (and friends) installed with `update-alternatives`
 * `curl`
 * `pandoc`
+* `nodejs` (if building parserJS for tortoise)
 
 ### Tools
 
-You'll need a Java 6 JDK, a Git client, and GNU Make (some extension builds on at least some branches may still use it).
+You'll need a Java 8 JDK and a Git client.
 
 You don't need to install Scala or SBT.  The build will pull them down for you and use them, without needing to have them installed systemwide.
 
 ## Java version
 
-On `5.x` we support Java 6 and up for our users, and on `hexy`, Java 8.  On the former branch, developers must run SBT on Java 6.  On the latter, Java 8 is required.
+On `hexy`, Java 8.  On the `5.x` branch, developers must run SBT on Java 6.
 
 ## Scala version
 
-As of April 2014:
+As of January 2017:
 
+* the `hexy` branch uses Scala 2.12.1 (and will continue to upgrade within the 2.12 series)
 * the `5.x` branch uses Scala 2.9.2 (and will likely always remain on 2.9.x)
-* the `hexy` branch uses Scala 2.11.7 (and will continue to upgrade within the 2.11 series)
 
 If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
 
@@ -119,6 +120,7 @@ SBT supports incremental building. Run `./sbt` to enter the SBT shell, then issu
 | run quick tests | `fast:test` | `netlogo/test:fast` |
 | run fast and medium-fast tests | `medium:test` | `netlogo/test:medium` |
 | run slow tests only | `slow:test` | `netlogo/test:slow` |
+| run a specific test | N/A | `netlogo/testOnly <test class> -- -z <test name>` |
 
 ## Tests
 
@@ -182,10 +184,10 @@ Version-controlled resources are in the `resources` directory.  (Some internatio
 
 The following directories are accessed when you run the application:
 
- * `docs` -- User Manual in HTML. See [#616](https://github.com/NetLogo/NetLogo/issues/616)
+ * `netlogo-gui/docs` -- User Manual in HTML. See [#616](https://github.com/NetLogo/NetLogo/issues/616)
  * `models` -- Models Library
  * `extensions` -- submodules (see above) of the bundled extensions
- * `lib` -- native libraries for those libraries that use JNI
+ * `netlogo-gui/natives` -- native libraries for those libraries that use JNI
 
 These files and directories are not accessed by the application:
 
