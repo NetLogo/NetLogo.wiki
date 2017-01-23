@@ -45,4 +45,20 @@ The first step in JVM-tuning is usually to increase the amount of memory availab
 
 Using the amount of memory calculated in "NetLogo Memory Usage", you can provide the JVM option `-Xms<amount of memory>` to help speed up your model by telling Java to preallocate as much heap space as you will need. This flag looks like `-Xms2048m` or `-Xms2g` (use the suffix appropriate to the size of memory needed).
 
-If agents in your model appear and die throughout the lifetime of the model, it *may* be beneficial to consider changing the JVM's garbage-collection algorithm using JVM Options. The [Oracle documentation](http://docs.oracle.com/javase/8/docs/technotes/guides/vm/gc-ergonomics.html) provides guidance about GC tuning. 
+If agents in your model appear and die throughout the lifetime of the model, it *may* be beneficial to consider changing the JVM's garbage-collection algorithm using JVM Options. The [Oracle documentation](http://docs.oracle.com/javase/8/docs/technotes/guides/vm/gc-ergonomics.html) provides guidance about GC tuning.
+
+## High-Performance Headless Environments
+
+Some NetLogo users have access to high-performance machines and would like to optimize NetLogo for speed when running headlessly. Here are some ideas:
+
+### Increase memory limits
+
+Increasing the NetLogo memory usage in `netlogo-headless.sh` (or a custom shell / batch script if you've written your own) is a fast way to increase the performance of models with many agents. The default setting in `netlogo-headless.sh` uses just 1GB of RAM. Modern high-performance computers typically offer 16GB of memory or more. It is recommended to increase the amount of memory to at least 2GB or 4GB if you have access to more memory and are interested in running NetLogo more quickly. The 1GB default limit is largely to accommodate the often-limited resources of consumer and school computers, which may not have much memory to spare. Note that if you're using behaviorsearch, the `behaviorsearch_headless.sh` file also has a memory limit which can be increased for improved performance.
+
+### Remove plots
+
+NetLogo headless will still run plots (to facilitate primitives like `export-plots`). Disabling plots can result in speed increases and reduce memory usage, especially if the plots involve complex code. If your NetLogo model has plots, remove those before running headlessly unless you rely on the data they generate. If you want to continue to use the plots in the "normal" version of your model, you can use NetLogo's "Save As" option to save an alternate version of the model with the plots removed.
+
+### General Concurrency Information
+
+Increasing the amount of concurrency used by NetLogo (and/or Behaviorsearch) is useful for getting *more* model runs. It will *not* increase the speed at which any one model run occurs. If you have a model which needs to be run for many steps but only needs to be run a single time increasing concurrency (via the `--threads` parameter) will *not* decrease the amount of time necessary to run your model. If you have a model which needs to be run many times, increasing concurrency is likely to decrease the amount of time it takes to complete all runs of your model. Note that the number of threads used by NetLogo if the `--threads` parameter is omitted will be the value returned by [`Runtime.availableProcessors`](https://docs.oracle.com/javase/8/docs/api/java/lang/Runtime.html#availableProcessors--) at the time NetLogo is launched. If your model uses a large amount of memory, you *may* find that passing in a smaller value of `--threads` will cause the run to go faster since the run will require less time spent on garbage collection.
