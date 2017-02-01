@@ -1,5 +1,7 @@
 # NetLogo applet information
 
+**NOTE** As of NetLogo 6, Applets are no longer supported. User's looking for web-based model distribution should consider [NetLogo Web](http://netlogoweb.org/) instead.
+
 ## The short version
 
 __Applets are dead.__ They should no longer be used.
