@@ -5,7 +5,6 @@ This wiki supplements the NetLogo User Manual.
 * [Official NetLogo Site](http://ccl.northwestern.edu/netlogo/)
 * [[Release notes]]
 * [[Extensions]]
-* [[Applets]]
 * [[Advanced Installation]]
 * [[Multiple views via HubNet]]
 * [[Unofficial features]]
