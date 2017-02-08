@@ -4,6 +4,12 @@ For help running models made in old versions, see the [Transition Guide](http://
 
 We have a separate page for [more detailed model updates](https://github.com/NetLogo/models/wiki/Release-Notes).
 
+## NetLogo 6.0
+
+December 20, 2016
+
+[See release notes included with NetLogo](http://ccl.northwestern.edu/netlogo/docs/versions.html)
+
 ## NetLogo 5.3.1 
 
 February 29, 2016 - [milestone](https://github.com/NetLogo/NetLogo/issues?q=milestone%3A5.3.1+is%3Aclosed)
