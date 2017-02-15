@@ -4,15 +4,15 @@ Agentset-involved primitives
 |-----------------|------------------------------|---------|
 | all? | N/A | yes |
 |any?| N/A | yes |
-|at-points| maybe | maybe |
+|at-points| can (maybe shouldn't?) | can (maybe shouldn't?) |
 |count| N/A | yes |
 |oneof| N/A | yes |
 |with| yes | yes |
 |other| yes | yes |
 |with-max| no | can (no speedup) |
 |with-min| no | can (no speedup) |
-|in-cone| maybe | maybe |
-|in-radius| maybe | maybe |
+|in-cone| can (maybe shouldn't?) | can (maybe shouldn't?) |
+|in-radius| can (maybe shouldn't?) | can (maybe shouldn't?) |
 | n-of | no | yes |
 |max-one-of| N/A | can (no speedup) |
 |max-n-of| no | can (no speedup) |
