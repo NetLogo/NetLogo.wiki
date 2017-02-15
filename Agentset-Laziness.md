@@ -28,7 +28,6 @@ Agentset-involved primitives
 |noturtles| no | N/A |
 |neighbors4| no | N/A |
 |myoutlinks| no | N/A |
-|nof| maybe | maybe |
 |turtleson| no | N/A |
 |turtles| no | N/A |
 |turtleshere| no | N/A |
