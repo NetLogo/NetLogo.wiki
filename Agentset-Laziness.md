@@ -21,9 +21,9 @@ Agentset-involved primitives
 |min-n-of| no | can (no speedup) |
 |sortby| N/A | can (no speedup) |
 |sorton| N/A | can (no speedup) |
-|turtlesat| no | N / A |
-|mylinks| no | N / A |
-|inlinkneighbors| no | N / A |
+|turtlesat| no | N/A |
+|mylinks| no | N/A |
+|inlinkneighbors| no | N/A |
 |links| no | N/A |
 |nolinks| no | N/A |
 |outlinkneighbors| no | N/A |
