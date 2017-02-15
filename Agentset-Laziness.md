@@ -2,7 +2,7 @@ Agentset-involved primitives
 
 |primitive name | can / should return lazy agentset | can / should accept lazy agentset |
 |-----------------|------------------------------|---------|
-| all? | N/A | yes |
+| all? | N/A | can (no speedup) |
 |any?| N/A | yes |
 |at-points| can (maybe shouldn't?) | can (maybe shouldn't?) |
 |count| N/A | yes |
