@@ -9,8 +9,8 @@ Agentset-involved primitives
 |oneof| N/A | yes |
 |with| yes | yes |
 |other| yes | yes |
-|with-max| maybe | maybe |
-|with-min| maybe | maybe |
+|with-max| no | can (no speedup) |
+|with-min| no | can (no speedup) |
 |in-cone| maybe | maybe |
 |in-radius| maybe | maybe |
 | n-of | no | yes |
