@@ -14,11 +14,11 @@ Agentset-involved primitives
 |in-cone| maybe | maybe |
 |in-radius| maybe | maybe |
 | n-of | no | yes |
-|max-one-of| N/A | yes |
-|max-n-of| maybe | maybe |
+|max-one-of| N/A | can (no speedup) |
+|max-n-of| no | can (no speedup) |
 |member| N/A | yes |
-|min-one-of| N/A | yes | 
-|min-n-of| maybe | maybe |
+|min-one-of| N/A | can (no speedup) | 
+|min-n-of| no | can (no speedup) |
 |turtlesat| no | N / A |
 |mylinks| no | N / A |
 |inlinkneighbors| no | N / A |
