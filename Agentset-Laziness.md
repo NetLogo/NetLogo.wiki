@@ -1,6 +1,6 @@
 Agentset-involved primitives
 
-||primitive name || should return lazy agentset || should accept lazy agentset ||
+|primitive name | should return lazy agentset | should accept lazy agentset |
 |-----------------|------------------------------|---------|
 |turtlesat|
 |mylinks|
