@@ -50,8 +50,8 @@ Agentset-involved primitives
 |createlinksfrom| N/A | no |
 |layoutspring| N/A | no |
 |setdefaultshape| N/A | no |
-|sortby| N/A | ??? |
-|sorton| N/A | ??? |
+|sortby| N/A | can (no speedup) |
+|sorton| N/A | can (no speedup) |
 |list| N/A | no |
 |run| N/A | no |
 |runresult| no | no |
