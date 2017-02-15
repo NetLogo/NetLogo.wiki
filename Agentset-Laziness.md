@@ -1,8 +1,10 @@
 Agentset-involved primitives
 
-|primitive name | should return lazy agentset | should accept lazy agentset |
+|primitive name | can / should return lazy agentset | can / should accept lazy agentset |
 |-----------------|------------------------------|---------|
-|turtlesat|
+|with| yes | yes |
+|other| yes | yes |
+|turtlesat| 
 |mylinks|
 |withmax|
 |inlinkneighbors|
@@ -10,7 +12,6 @@ Agentset-involved primitives
 |links|
 |nolinks|
 |outlinkneighbors|
-|other|
 |noturtles|
 |neighbors4|
 |myoutlinks|
@@ -27,7 +28,7 @@ Agentset-involved primitives
 |turtleset|
 |myinlinks|
 |patchset|
-|with|
+
 |neighbors|
 |patches|
 |minnof|
@@ -39,7 +40,6 @@ Agentset-involved primitives
 |incone|
 |createlinksto|
 |sort|
-|other|
 |layouttutte|
 |layoutradial|
 |withmin|
@@ -62,7 +62,6 @@ Agentset-involved primitives
 |maxoneof|
 |member|
 |patchset|
-|with|
 |layoutcircle|
 |count|
 |minnof|
