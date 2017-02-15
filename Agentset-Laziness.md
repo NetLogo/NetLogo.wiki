@@ -19,6 +19,8 @@ Agentset-involved primitives
 |member| N/A | yes |
 |min-one-of| N/A | can (no speedup) | 
 |min-n-of| no | can (no speedup) |
+|sortby| N/A | can (no speedup) |
+|sorton| N/A | can (no speedup) |
 |turtlesat| no | N / A |
 |mylinks| no | N / A |
 |inlinkneighbors| no | N / A |
@@ -50,8 +52,6 @@ Agentset-involved primitives
 |createlinksfrom| N/A | no |
 |layoutspring| N/A | no |
 |setdefaultshape| N/A | no |
-|sortby| N/A | can (no speedup) |
-|sorton| N/A | can (no speedup) |
 |list| N/A | no |
 |run| N/A | no |
 |runresult| no | no |
