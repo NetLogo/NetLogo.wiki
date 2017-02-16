@@ -2,21 +2,21 @@ Agentset-involved primitives
 
 |primitive name | can / should return lazy agentset | can / should accept lazy agentset |
 |-----------------|------------------------------|---------|
-| all? | N/A | can (no speedup) |
 |any?| N/A | yes |
-|at-points| can (maybe shouldn't?) | can (maybe shouldn't?) |
 |count| N/A | yes |
 |oneof| N/A | yes |
 |with| yes | yes |
 |other| yes | yes |
+| n-of | no | yes |
+|member| N/A | yes |
 |with-max| no | can (no speedup) |
 |with-min| no | can (no speedup) |
+| all? | N/A | can (no speedup) |
 |in-cone| can (maybe shouldn't?) | can (maybe shouldn't?) |
 |in-radius| can (maybe shouldn't?) | can (maybe shouldn't?) |
-| n-of | no | yes |
+|at-points| can (maybe shouldn't?) | can (maybe shouldn't?) |
 |max-one-of| N/A | can (no speedup) |
 |max-n-of| no | can (no speedup) |
-|member| N/A | yes |
 |min-one-of| N/A | can (no speedup) | 
 |min-n-of| no | can (no speedup) |
 |sortby| N/A | can (no speedup) |
