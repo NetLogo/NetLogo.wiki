@@ -217,9 +217,7 @@ Medium-High
 
 When modelling in NetLogo, our users have often expressed the desire to be able to do more with our widgets and widget editor. The current editor is certainly serviceable, but we've had a number of requests come in over the years to make it more user-friendly. Some of these ideas are listed below. While each of these ideas is fairly modest individually, taken together they could make a big difference for our users.
 
-* Support Undo for widgets (this is actually much more complex than it sounds)
 * Support widget "default values"
-* Autosaving
 * Add model control widget - [Issue](https://github.com/NetLogo/NetLogo/issues/534)
 * Add a "multi-chooser" widget - [Issue](https://github.com/NetLogo/NetLogo/issues/824)
 * Add widget alignment/snapping lines - [Issue](https://github.com/NetLogo/NetLogo/issues/793)
@@ -237,6 +235,32 @@ An easier-to-use experience when editing widgets in NetLogo, enhancing the capab
 **Skill level**:
 
 Easy-Medium
+
+## Desktop: NetLogo Programming Assistant
+
+**Brief explanation**:
+
+NetLogo is not a particularly large or complex language, but many NetLogo users are novice programmers and may need (or want) assistance in producing working programs. For more advanced users, there multiple ways to construct semantically equivalent statements (some of which have vastly divergent performance). There are also many times when we're parsing NetLogo code when we would like to be able to analyze a complete program, even if it doesn't match the user's not-quite-complete program. The following tasks (or a subset thereof) could form a major enhancement to NetLogo.
+
+* Introduce a method to return warnings or suggestions from the NetLogo compiler
+* Add a mode to the NetLogo compiler which facilitates parsing incomplete or non-compiling programs
+* Add NetLogo compiler support for error recovery and/or repair to allow returning multiple errors and warnings
+* Extend the NetLogo user interface to present warnings or suggestions to the user
+
+** Expected Results**:
+
+A tool which offers suggestions to the user and potentially offers options to change the code as well as a few sample suggestions.
+
+**Knowledge prerequisite**:
+
+  * Java
+  * Scala
+  * Swing
+  * Compilers (preferred)
+
+**Skill level**:
+
+Medium-High
 
 ## Desktop: Debugger
 
