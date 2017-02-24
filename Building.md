@@ -223,3 +223,16 @@ There are also some scripts in the `bin` directory that do useful things.
  * `bin/profile.scala`: runs benchmark models under the HProf profiler, dumping results to `tmp/profiles`, suitable for viewing with PerfAnal
 
 this list isn't necessarily complete or up-to-date
+
+## Miscellaneous
+
+### How to fix bintray warnings
+
+If you don't have bintray credentials setup, you will see errors like: "Missing bintray credentials /Users/yourname/.bintray/.credentials. Some bintray features depend on this." You can fix these errors by creating the file suggested and adding the following text to it:
+
+```
+realm = Bintray API Realm
+host = api.bintray.com
+user = 
+password = 
+```
