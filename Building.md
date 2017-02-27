@@ -236,3 +236,14 @@ host = api.bintray.com
 user = 
 password = 
 ```
+
+### Git warnings on windows
+
+If building on Windows, you may see an error similar to the following:
+
+```
+[error] fatal: 'submodule' appears to be a git command, but we were not
+[error] able to execute it. Maybe git-submodule is broken?
+```
+
+As part of building extensions, NetLogo tries to checkout all git submodules to make sure you have the latest of each extension before building. On Windows, this sometimes fails with the error above. When the Windows git installer (not cygwin git) is used and configured to have `git` work in the Windows command prompt, this error should not appear.
