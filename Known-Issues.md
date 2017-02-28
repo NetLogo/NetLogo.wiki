@@ -5,32 +5,32 @@ We hope this will help users know whether or not their bug has been reported by 
 
 ## NetLogo Won't Start on Mac OS Sierra
 
-Reported in:
-Affects: NetLogo 6.0
-Fix Version: 
-Symptoms:
-Additional information:
+* Reported in:
+* Affects: NetLogo 6.0
+* Fix Version: 
+* Symptoms:
+* Additional information:
 
 ## Number-too-large causes NullPointerException
 
-Reported in:
-Affects: NetLogo 6.0
-Fix Version: NetLogo 6.0.1 (anticipated)
-Symptoms:
-Additional information:
+* Reported in:
+* Affects: NetLogo 6.0
+* Fix Version: NetLogo 6.0.1 (anticipated)
+* Symptoms:
+* Additional information:
 
 ## Certain models get much slower after many ticks
 
-Reported in:
-Affects: NetLogo 6.0
-Fix Version: NetLogo 6.0.1 (anticipated)
-Symptoms:
-Additional information:
+* Reported in:
+* Affects: NetLogo 6.0
+* Fix Version: NetLogo 6.0.1 (anticipated)
+* Symptoms:
+* Additional information:
 
 ## Editor / Indenter Slowness in very large code tabs
 
-Reported in:
-Affects: NetLogo 6.0
-Fix Version: NetLogo 6.0.1 (anticipated)
-Symptoms:
-Additional information:
+* Reported in:
+* Affects: NetLogo 6.0
+* Fix Version: NetLogo 6.0.1 (anticipated)
+* Symptoms:
+* Additional information:
