@@ -1,4 +1,4 @@
-We are updating the GoGo extension for use with new HID capable GoGo boards!  Unfortunately, models with the old extension will not work with version of NetLogo 5.2 and upwards as they are.  In order to get your extension working, you should choose one of the following three paths:
+We've updated the GoGo extension for use with new HID capable GoGo boards!  Unfortunately, models with the old extension will not work with version of NetLogo 5.2 and upwards as they are.  In order to get your extension working, you should choose one of the following three paths:
 
 # Migrate to GoGoHID (bundled with NetLogo)
 
@@ -43,12 +43,10 @@ Old primitives that no longer work:
 *  "set-output-port-power" command: Number     
 *  "stop-burst-mode" command: Unit
 
-# Migrate your model to GoGo-Serial (bundled with NetLogo) 
+# Migrate your model to GoGo-Serial (bundled with NetLogo 5.3.1 and earlier) 
 
 Do a simple find and replace from "gogo" to "gogo-serial" in your model.  Note that the following primitives no longer work:
 
 * "burst-value" reporter: Number -> Number
 * "set-burst-mode" command: List, Number
 * "stop-burst-mode" command: Unit
-
-# Get the old version of the GoGo extension (Not Recommended!)
