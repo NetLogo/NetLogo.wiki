@@ -41,13 +41,13 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
    * [[Preparing the Models Library for release]]
    * [[Releasing]]
  * [[Architecture]]
-  * [[Package guide]]
-  * [[Language tests]]
-  * [[Engine architecture]]
-  * [[Compiler architecture]]
-  * [[HubNet]]
-  * [[How to Add a Primitive]]
-  * [[How to Optimize a Primitive]]
+   * [[Package guide]]
+   * [[Language tests]]
+   * [[Engine architecture]]
+   * [[Compiler architecture]]
+   * [[HubNet]]
+   * [[How to Add a Primitive]]
+   * [[How to Optimize a Primitive]]
 
 ## Active Projects (Last Updated: 01/2016)
 
