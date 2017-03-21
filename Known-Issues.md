@@ -6,7 +6,7 @@ We hope this will help users know whether or not their bug has been reported by 
 ## NetLogo Won't Start on Mac OS Sierra
 
 * Reported in: [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302)
-* Affects: NetLogo 6.0
+* Affects: NetLogo 6.0, likely NetLogo 6.0.1 (unconfirmed)
 * Fix Version: 
 * Symptoms: NetLogo refuses to open on Mac OS Sierra.
 * Additional information: 
@@ -31,7 +31,7 @@ Note that if you plan to run NetLogo 3D, HubNet Client, or NetLogo Logging, you 
 
 * Reported in: [Issue 1277](https://github.com/NetLogo/NetLogo/pull/1277)
 * Affects: NetLogo 6.0
-* Fix Version: NetLogo 6.0.1 (anticipated).  Available when running from source.
+* Fix Version: NetLogo 6.0.1
 * Symptoms: NetLogo errors displaying a stack trace with the following lines first:
 ```
 java.lang.NullPointerException
@@ -45,7 +45,7 @@ at org.nlogo.nvm.RuntimePrimitiveException.computeRuntimeErrorMessage(EngineExce
 
 * Reported in: [Issue 1266](https://github.com/NetLogo/NetLogo/pull/1266)
 * Affects: NetLogo 6.0
-* Fix Version: NetLogo 6.0.1 (anticipated). Available when running from source.
+* Fix Version: NetLogo 6.0.1
 * Symptoms: A model will start off at normal speed, but slow down as forever buttons run.
 * Additional information: The workarounds for this involve ensuring that there are no `let` variables in the scope of functions which are called by forever buttons. The exact rules about which `let`s will and will not cause slowdowns are complicated to elaborate, so we encourage users to upgrade as soon as possible rather than modify their models.
 
@@ -53,7 +53,7 @@ at org.nlogo.nvm.RuntimePrimitiveException.computeRuntimeErrorMessage(EngineExce
 
 * Reported in: [Issue 1193](https://github.com/NetLogo/NetLogo/issues/1193), [Issue 1290](https://github.com/NetLogo/NetLogo/pull/1290)
 * Affects: NetLogo 6.0
-* Fix Version: NetLogo 6.0.1 (anticipated).  Available when running from source.
+* Fix Version: NetLogo 6.0.1
 * Symptoms: Models with large amounts of code (> 1000 lines) slow down immensely during navigation and freeze for several seconds during indentation.
 * Additional information: While we anticipate a fix in the next release, some models may benefit by moving sections of their code to ".nls" files. Navigating and indenting will always be faster on smaller amounts of code and ".nls" files offer the potential for code re-use between models without needing to copy-paste.
 
@@ -61,6 +61,6 @@ at org.nlogo.nvm.RuntimePrimitiveException.computeRuntimeErrorMessage(EngineExce
 
 * Reported in: [Issue 1325](https://github.com/NetLogo/NetLogo/issues/1325)
 * Affects: NetLogo 6.0
-* Fix Version: NetLogo 6.0.1 (anticipated).  Available when running from source.
+* Fix Version: NetLogo 6.0.1
 * Symptoms: Certain models (Bird Breeders HubNet seems to be among the worst) load and display their widgets, but may take up to tens of seconds to run their startup procedures or become responsive to user actions.
 * Additional information: While long load times are vexing, the behavior of models remains unchanged. If long load times are crippling, it may be faster to choose "New Model" (or use the keyboard shortcut to do the same) between opening large models. 
