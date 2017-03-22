@@ -60,7 +60,15 @@ We can express the speed of `in-radius` with the following
 * `in-radius` of a non-breeded patcheset (6.0 and earlier): `(2r)^2*(P + D + #s*Z)`
 * `in-radius` of a non-breeded turtleset (6.0 and earlier): `(2r)^2*P + #t*(D + #s*Z)`
 
-The following are relative measures of the constants circa the 6.0.1 release. Note that these reflect living code and it is possible (even likely) that they will change as the code evolves.
+The following are relative measures of the constants circa the 6.0.1 release. Note that these reflect living code and it is possible (even likely) that they will change as the code evolves. These are *not* absolute terms.
+
+| Constant | Relative Cost |
+|===========|===============|
+| `D` | |
+| `P` | |
+| `I` | |
+| `C` | |
+| `Z` | |
 
 ## Notes on possible optimizations and their speed consequences
 
