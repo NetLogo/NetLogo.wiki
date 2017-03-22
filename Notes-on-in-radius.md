@@ -48,7 +48,7 @@ The following are treated as constants:
 * `P` - the time to fetch a single patch
 * `I` - the cost to insert an agent ID into a hash set
 * `C` - the cost to determine whether an agent ID is in the hash set
-* `Z` - the cost per-agent of iterating through a set to determine whether it contains a specific agent
+* `Z` - the *average* cost per-agent of iterating through a set to determine whether it contains a specific agent, assuming that an agent has an equal chance of being included or not included.
 
 We can express the speed of `in-radius` with the following
 
