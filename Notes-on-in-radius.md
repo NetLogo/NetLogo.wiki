@@ -63,7 +63,7 @@ We can express the speed of `in-radius` with the following
 The following are relative measures of the constants circa the 6.0.1 release. Note that these reflect living code and it is possible (even likely) that they will change as the code evolves. These are *not* absolute terms.
 
 | Constant | Relative Cost |
-|===========|===============|
+|---|---|
 | `D` | |
 | `P` | |
 | `I` | |
