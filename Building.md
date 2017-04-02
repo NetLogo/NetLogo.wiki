@@ -154,7 +154,7 @@ See [[Releasing]] for details.
 
 ## Source tree
 
-See [[Build-Architecture-(hexy)]] for details.
+See [[Build-Architecture-(hexy)]] for details. Each project contains `src` which in turns contains `main` and `test`. These folders contain the sources (Java & Scala combined) in packages (the `org.nlogo.` prefix is not reflected in the source tree). For example, FileDialog.java can be found in `netlogo-gui/src/main/swing/FileDialog.java`.
 
 A few Java sources are automatically generated using JFlex, a lexer generator, or using custom Scala code. The input files for this are in `project/build/autogen`. The generated code is not kept in version control.
 
