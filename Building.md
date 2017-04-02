@@ -26,13 +26,9 @@ To run the GUI (on branches where there is one):
 
 ### Which branch?
 
-Most people will want to work on the `5.x` branch, which is the default.
+The major branch is `hexy`.
 
-The other major branch is `hexy`.  This will be the next major release of NetLogo.
-
-There used to be a `headless` branch, for the version of NetLogo used by Tortoise, but that's now in its own repository over at https://github.com/NetLogo/NetLogo-Headless.
-
-For more details on all our development branches, see [[Branches]].
+For details on all our development branches, see [[Branches]].
 
 ## Prerequisites
 
@@ -49,24 +45,11 @@ On a Mac, Mac OS X 10.8 or 10.9 is required (probably; at least, no effort is go
 
 #### Linux
 
-On Linux, the build has only been tested at Northwestern using a Sun JDK, not OpenJDK.  Who knows, a recent OpenJDK version might work.
-
-On 5.x, our build script looks for the JDK in the following locations, in order: `/usr/lib/jvm/java-6-sun`, `/usr/lib/jvm/jdk1.6.0_45`, `$JAVA_HOME`. These are typical locations for the Sun JDK on Ubuntu. (The easiest way to install the Sun 6 JDK on Ubuntu is to use the script at https://github.com/flexiondotorg/oab-java6. After running the script, run `sudo apt-get install sun-java6-jdk`.)
-
-If don't already have the right JDK in the right location, you can either:
-
- * Install it there
- * Set `JAVA_HOME` in your shell `.rc` (or in any other way)
- * Make a symbolic link from `/usr/lib/jvm/java-6-sun` to the real location
- * Just edit the `sbt` script to point to the right path
-
-The disadvantage of the last option is that you might need to be careful about not committing the change to version control, or if you do, not accidentally including the change in pull requests, etc.
+On Linux, the build has only been tested at Northwestern using a Sun JDK, not OpenJDK. OpenJDK works well too.
 
 Some extension builds may also require [curl](http://curl.haxx.se/), which might not be installed by default (on Ubuntu, you can `sudo apt-get install curl`; on Mac OS X, the same if you use Fink, or `brew install curl` if you use Homebrew).
 
-Another issue that you will likely face on Linux is the need for QTJava.jar in order to build the QTJ extension (on branches that include it). This file is usually not available on Linux systems, and Apple does not permit us to redistribute it. The easiest way to deal with this is to find QTJava.zip on a Mac or Windows system with QuickTime installed, copy it to your home directory, and rename it to QTJava.jar. The QTJ extension's build will then copy it from there at the time of building.
-
-The following are needed to build hexy in ubuntu:
+The following are needed to build hexy in Ubuntu:
 * `git`
 * `java` (and friends) installed with `update-alternatives`
 * `curl`
@@ -79,22 +62,15 @@ You'll need a Java 8 JDK and a Git client.
 
 You don't need to install Scala or SBT.  The build will pull them down for you and use them, without needing to have them installed systemwide.
 
-## Java version
+## Versions
 
-On `hexy`, Java 8.  On the `5.x` branch, developers must run SBT on Java 6.
-
-## Scala version
-
-As of January 2017:
-
-* the `hexy` branch uses Scala 2.12.1 (and will continue to upgrade within the 2.12 series)
-* the `5.x` branch uses Scala 2.9.2 (and will likely always remain on 2.9.x)
-
-If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
+* Java 8
+* Scala 2.12.1 (and will continue to upgrade within the 2.12 series)
+  * If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
 
 ## About the build
 
-Our main build tool is SBT (Scala Build Tool) version 0.13.  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).  Note that some extensions still have Makefiles instead of SBT builds on the `5.x` branch.
+Our main build tool is SBT (Scala Build Tool) version 0.13.  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).
 
 You should run `git submodule update --init` and `./sbt all` once to get started.  Running `./nightly.sh` (or `./nightly.sh --clean`) runs `./sbt all` and also runs our automated tests.
 
@@ -112,15 +88,17 @@ Some pieces of the full NetLogo package are kept in separate repositories, using
 
 SBT supports incremental building. Run `./sbt` to enter the SBT shell, then issue commands like `compile`, which compiles the main tree. A table of some common tasks and the appropriate sbt command for each of them on each branch is below.
 
-| Task Description | 5.x | hexy |
--------------------|-----|-----------
-| Compile | `compile` | `netlogo/compile` |
-| Run | `run` | `netlogo/run` |
-| Run NetLogo Shell | `runMain org.nlogo.headless.Shell` | `netlogo/runMain org.nlogo.headless.Shell` |
-| run quick tests | `fast:test` | `netlogo/test:fast` |
-| run fast and medium-fast tests | `medium:test` | `netlogo/test:medium` |
-| run slow tests only | `slow:test` | `netlogo/test:slow` |
-| run a specific test | N/A | `netlogo/testOnly <test class> -- -z <test name>` |
+| Task Description | command |
+-------------------|-----------
+| Compile | `netlogo/compile` |
+| Run | `netlogo/run` |
+| Run NetLogo Shell | `netlogo/runMain org.nlogo.headless.Shell` |
+| run quick tests | `netlogo/test:fast` |
+| run fast and medium-fast tests | `netlogo/test:medium` |
+| run slow tests only | `netlogo/test:slow` |
+| run a specific test | `netlogo/testOnly <test class> -- -z <test name>` |
+
+(If you're coming from 5.x development, the commands are generally the same as in 5.x but are prefixed with `netlogo/`)
 
 ## Tests
 
@@ -129,6 +107,8 @@ All of our automated tests use the ScalaTest test framework.
 `./nightly.sh` runs the whole test suite in several different ways (2D and 3D, bytecode generator on and off).  Note that running all of the tests takes a long time (20-30 minutes).
 
 If you want to be more sure everything is built from scratch, you can do `./nightly.sh --clean` instead.
+
+Alternatively, pushing your commits will let travis build and test your code, instead of running the tests on your local machine.
 
 ### Which tests do I run?
 
@@ -174,7 +154,7 @@ See [[Releasing]] for details.
 
 ## Source tree
 
-Sources are in the `src` directory, split into `main` and `test`. Java and Scala are mixed in the same directories rather than segregated.
+See [[Build-Architecture-(hexy)]] for details.
 
 A few Java sources are automatically generated using JFlex, a lexer generator, or using custom Scala code. The input files for this are in `project/build/autogen`. The generated code is not kept in version control.
 
