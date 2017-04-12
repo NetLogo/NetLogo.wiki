@@ -11,7 +11,7 @@ Here's how to run the benchmarks:
 % ./sbt
 [info] Loading global plugins from /Users/tisue/.sbt/plugins
 [info] Loading project definition from /Users/tisue/nl/project
-> run-main org.nlogo.headless.HeadlessBenchmarker Bureaucrats
+> runMain org.nlogo.headless.HeadlessBenchmarker Bureaucrats
 [info] Running org.nlogo.headless.HeadlessBenchmarker Bureaucrats
 [info] @@@@@@ benchmarking NetLogo 5.1.0-M1 (INTERIM DEVEL BUILD)
 [info] @@@@@@ warmup 60 seconds, min 60 seconds, max 300 seconds
@@ -22,7 +22,7 @@ Here's how to run the benchmarks:
 
 Here "4/340" means that NetLogo is predicting that 340 runs will be necessary to get reliable data.  (Quitting other apps, disconnecting the network, etc., helps keep these numbers down so you get good results faster.)
 
-You can add more arguments to `run-main` to specify a time-spent-per-model window of different than the default of min 30 seconds, max 300 seconds (5 minutes). The benchmarks will stop before the time limit if the results so far are statistically computed to be 98% likely to be within 0.5% of the "true" answer, so even with the 5 minute default, with any luck it'll move on to the next model in less than the full 5 minutes. The minimum number is also used as a warmup time, so the 30 second default minimum means each model will take at least 60 seconds: 30 to warm up, 30 to gather data. If you want reliable data I don't recommend using a warmup time of less than 30 seconds. If all you need is rough ballpark figures, `5 5` works OK.
+You can add more arguments to `runMain` to specify a time-spent-per-model window of different than the default of min 30 seconds, max 300 seconds (5 minutes). The benchmarks will stop before the time limit if the results so far are statistically computed to be 98% likely to be within 0.5% of the "true" answer, so even with the 5 minute default, with any luck it'll move on to the next model in less than the full 5 minutes. The minimum number is also used as a warmup time, so the 30 second default minimum means each model will take at least 60 seconds: 30 to warm up, 30 to gather data. If you want reliable data I don't recommend using a warmup time of less than 30 seconds. If all you need is rough ballpark figures, `5 5` works OK.
 
 A little progress report is printed every 10 seconds, so you have something to look at, and so you can stop the benchmark if you notice something going wrong. For example, if all of a sudden there is a big jump in the standard deviation, then your computer probably decided to perform some unrelated task in the middle of the benchmark, and now the results are screwed up. (This will result in the statistics code thinking a very large number of runs is needed, which means you'll hit your max time limit, so in the results that model will have "hit time limit" printed next to the final number; this is a sign that the result is probably not accurate.)
 
@@ -34,5 +34,5 @@ Accurate benchmarking is difficult and frustrating. Your results will be more re
 
 Writing benchmarks for an extension works the same as it would for NetLogo. You can either just put the benchmark model in `models/test/benchmarks`, or you can put it in your extension folder and run it with
 ```
-run-main org.nlogo.headless.HeadlessBenchmarker ../../../extension/my-extension/BenchmarkName
+runMain org.nlogo.headless.HeadlessBenchmarker ../../../extension/my-extension/BenchmarkName
 ```
