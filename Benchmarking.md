@@ -11,7 +11,7 @@ Here's how to run the benchmarks:
 % ./sbt
 [info] Loading global plugins from /Users/tisue/.sbt/plugins
 [info] Loading project definition from /Users/tisue/nl/project
-> runMain org.nlogo.headless.HeadlessBenchmarker Bureaucrats
+> headless/runMain org.nlogo.headless.HeadlessBenchmarker Bureaucrats
 [info] Running org.nlogo.headless.HeadlessBenchmarker Bureaucrats
 [info] @@@@@@ benchmarking NetLogo 5.1.0-M1 (INTERIM DEVEL BUILD)
 [info] @@@@@@ warmup 60 seconds, min 60 seconds, max 300 seconds
@@ -34,5 +34,5 @@ Accurate benchmarking is difficult and frustrating. Your results will be more re
 
 Writing benchmarks for an extension works the same as it would for NetLogo. You can either just put the benchmark model in `models/test/benchmarks`, or you can put it in your extension folder and run it with
 ```
-runMain org.nlogo.headless.HeadlessBenchmarker ../../../extension/my-extension/BenchmarkName
+headless/runMain org.nlogo.headless.HeadlessBenchmarker ../../../extension/my-extension/BenchmarkName
 ```
