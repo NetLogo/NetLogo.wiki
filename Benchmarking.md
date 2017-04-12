@@ -9,8 +9,7 @@ The benchmarks are run headless, from the command line. They're for measuring en
 Here's how to run the benchmarks:
 ```
 % ./sbt
-[info] Loading global plugins from /Users/tisue/.sbt/plugins
-[info] Loading project definition from /Users/tisue/nl/project
+...
 > headless/runMain org.nlogo.headless.HeadlessBenchmarker Bureaucrats
 [info] Running org.nlogo.headless.HeadlessBenchmarker Bureaucrats
 [info] @@@@@@ benchmarking NetLogo 5.1.0-M1 (INTERIM DEVEL BUILD)
