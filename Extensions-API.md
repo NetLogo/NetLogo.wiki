@@ -28,7 +28,7 @@ A NetLogo extension consists of a folder with the following contents:
         -   `Manifest-Version`, always 1.0
         -   `Extension-Name`, the name of the extension.
         -   `Class-Manager`, the fully-qualified name of a class implementing `org.nlogo.api.ClassManager`.
-        -   `NetLogo-Extension-API-Version`, the version of NetLogo Extension API for which this JAR is intended. If a user opens the extension with NetLogo that has a different Extension API version, a warning message is issued. To tell which version of the Extension API your NetLogo supports, choose the "About NetLogo" item in the "Help" menu and then click on the System tab. Or, you can launch `NetLogo.jar` with the `--extension-api-version` argument.
+        -   `NetLogo-Extension-API-Version`, the version of NetLogo Extension API for which this JAR is intended. If a user opens the extension with NetLogo that has a different Extension API version, a warning message is issued. To tell which version of the Extension API your NetLogo supports, choose the "About NetLogo" item in the "Help" menu and then click on the System tab. Or, you can launch `NetLogo.jar` with the `--extension-api-version` argument. On a mac, for example, you may find the `NetLogo.jar` at the following path: `/Applications/NetLogo 6.0/Java/netlogo-6.0.0.jar`.
 
 **Optional:**
 
