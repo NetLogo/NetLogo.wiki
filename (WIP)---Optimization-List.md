@@ -116,6 +116,7 @@ Transformation: Changes to an optimized crofast without a command block
 * Performance Changes:
 
 ## AnyWith2:
+
 * Sample Netlogo Code: if [count other turtles-here [with color = red]] != 5
 * Transformation: Changes to an optimized anywith2 that avoids calling != operator and countwith separately
 * Performance Changes:
