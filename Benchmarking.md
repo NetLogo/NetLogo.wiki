@@ -10,7 +10,7 @@ Here's how to run the benchmarks:
 ```
 % ./sbt
 ...
-> headless/runMain org.nlogo.headless.HeadlessBenchmarker Bureaucrats
+> netlogo/runMain org.nlogo.headless.HeadlessBenchmarker Bureaucrats
 [info] Running org.nlogo.headless.HeadlessBenchmarker Bureaucrats
 [info] @@@@@@ benchmarking NetLogo 5.1.0-M1 (INTERIM DEVEL BUILD)
 [info] @@@@@@ warmup 60 seconds, min 60 seconds, max 300 seconds
