@@ -6,7 +6,7 @@ We hope this will help users know whether or not their bug has been reported by 
 ## NetLogo Won't Start on Mac OS Sierra
 
 * Reported in: [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302)
-* Affects: NetLogo 5.3.1, NetLogo 6.0, likely NetLogo 6.0.1 (unconfirmed)
+* Affects: NetLogo 5.3.1, NetLogo 6.0.1 (unconfirmed)
 * Fix Version: 
 * Symptoms: NetLogo refuses to open on Mac OS Sierra.
 * Additional information: 
@@ -14,7 +14,7 @@ We hope this will help users know whether or not their bug has been reported by 
 We're looking for assistance from you if you've had trouble running NetLogo 6 in Mac OS Sierra. It would be extremely helpful if you could run the following command in the  "Terminal" application and post the output as a comment on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302). If you plan to use the workaround below, please run this command FIRST, as running the workaround command will destroy the data this command would provide us. Here is the command:
 
 ```
-xattr -pl com.apple.quarantine /Applications/NetLogo\ 6.0/NetLogo\ 6.0.app
+xattr -pl com.apple.quarantine /Applications/NetLogo\ 6.0.1/NetLogo\ 6.0.1.app
 ```
 
 running it should give you a single line of output (mine looks like "com.apple.quarantine: 01e1;58ac6af2;Firefox;F2E0B1E2-D203-4B05-8DF9-ABA58B52EFEA", yours will have different numbers, letters, and words). Please copy and paste this string into the email you send us.
@@ -22,10 +22,12 @@ running it should give you a single line of output (mine looks like "com.apple.q
 Now for the workaround! Running the following command in the Terminal will enable users to run NetLogo without turning Gatekeeper completely off. The command is:
 
 ```
-sudo xattr -dr com.apple.quarantine /Applications/NetLogo\ 6.0/NetLogo\ 6.0.app
+sudo xattr -dr com.apple.quarantine /Applications/NetLogo\ 6.0.1/NetLogo\ 6.0.1.app
 ```
 
 Note that if you plan to run NetLogo 3D, HubNet Client, or NetLogo Logging, you may also need to re-run that command once for each of those applications. Additionally, if the workaround is not effective for you, please comment on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302) and let us know!
+
+Also note that the above fix only affects NetLogo 6.0.1. If you are trying to fix NetLogo 6.0 (or NetLogo 5.3.1), change "6.0.1" in the above commands to "6.0" (or "5.3.1", respectively).
 
 ## Number-too-large causes NullPointerException
 
