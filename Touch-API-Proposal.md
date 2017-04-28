@@ -13,6 +13,8 @@ The current NetLogo API consists of the following methods:
 
 ### Level of abstraction - NetLogo Model
 
+
+
 ### Managing Multiple interaction streams
 
 ### Managing different types of interaction
