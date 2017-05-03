@@ -239,7 +239,8 @@ We'll put all of the source code in one file. Here's the implementation of our r
 ```scala
 import org.nlogo.api._
 import org.nlogo.api.ScalaConversions._
-import org.nlogo.core.Syntax._
+import org.nlogo.core.Syntax
+import org.nlogo.core.Syntax.{NumberType, ListType}
 
 class SampleScalaExtension extends DefaultClassManager {
   def load(manager: PrimitiveManager) {
@@ -248,7 +249,7 @@ class SampleScalaExtension extends DefaultClassManager {
 }
 
 class IntegerList extends Reporter {
-  override def getSyntax = reporterSyntax(Array(NumberType), ListType)
+  override def getSyntax = Syntax.reporterSyntax(right = Array(NumberType), ret = ListType)
   def report(args: Array[Argument], context: Context): AnyRef = {
     val n = try args(0).getIntValue
     catch {
