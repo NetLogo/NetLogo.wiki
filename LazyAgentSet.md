@@ -4,6 +4,14 @@ LazyAgentSet is a lazy implementation of NetLogo's AgentSet. It keeps track of o
 
 ## [Benchmarks](https://goo.gl/An2MwQ)
 
+
+## Assumptions
+1. agents only accessed after force
+2. agents only modified by side-effects of filters within force
+3. agents that pass filters are immediately included in the resulting AgentSet
+4. filters don't change between calls to hasNext
+5. once a lazy agent set is forced, it will never need to be forced again.
+
 ## Design Choices
 * LazyAgentSet's underlying data structure for storing agents is an ArrayAgentSet (as opposed to holding an array like ArrayAgentSet)
 * LazyAgentSet stores other and withs to be lazily forced later
@@ -15,10 +23,3 @@ LazyAgentSet is a lazy implementation of NetLogo's AgentSet. It keeps track of o
 * Random functions and toLogoList force 
 * Count, iterator, and shufflerator do not force
 * force at Statement boundaries for semantics
-
-## Assumptions
-1. agents only accessed after force
-2. agents only modified by side-effects of filters within force
-3. agents that pass filters are immediately included in the resulting AgentSet
-4. filters don't change between calls to hasNext
-5. once a lazy agent set is forced, it will never need to be forced again.
