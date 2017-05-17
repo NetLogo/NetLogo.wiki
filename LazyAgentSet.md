@@ -1,5 +1,24 @@
-## LazyAgentSet
+## What is it?
 
 LazyAgentSet is a lazy implementation of NetLogo's AgentSet. It keeps track of others and withs called on it, and lazily filters them out when needed. It would potentially replace the current system of essentially hard-coding specific optimizations for compounded filter cases [(e.g. otherwith, countotherwith, etc)](https://github.com/NetLogo/NetLogo/issues/679)  
 
 ## [Benchmarks](https://goo.gl/An2MwQ)
+
+## Design Choices
+* LazyAgentSet's underlying data structure for storing agents is an ArrayAgentSet (as opposed to holding an array like ArrayAgentSet)
+* LazyAgentSet stores other and withs to be lazily forced later
+* assume other is always a single agent or null
+* use java.util.ArrayList to store other and withs
+* Add getArray to AgentSet so LazyAgentSet has access to its underlying ArrayAgentSet's array of agents
+* Pass RNG to random methods
+* Did not reimplement random methods
+* Random functions and toLogoList force 
+* Count, iterator, and shufflerator do not force
+* force at Statement boundaries for semantics
+
+## Assumptions
+1. agents only accessed after force
+2. agents only modified by side-effects of filters within force
+3. agents that pass filters are immediately included in the resulting AgentSet
+4. filters don't change between calls to hasNext
+5. once a lazy agent set is forced, it will never need to be forced again.
