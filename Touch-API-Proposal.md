@@ -55,15 +55,10 @@ The touch event extension object encapsulates all relevant information about a s
 * API Stability: using a list to represent touch gives users the ability to "snoop" in the data, which means that changing the order or the number of elements in the list in the future may break user code. We don't want this.
 * Referential data: because lists hold data which is serializable (typically) we can't have references between two lists. It seems that we *may* want to reference between touch events at some point, and preserving the ability to do so is valuable.
 
-### Poll-based Touch Primitives
 
-#### `touch:events-waiting?`
+### Primitives acting on touch events
 
-Returns true if there are one or more touch events waiting, false otherwise
-
-#### `touch:fetch-events`
-
-Returns a list of touch events. The events retrieved by this are removed from the touch event queue. They will not be returned by subsequent calls to `touch:fetch-events`
+These primitives will apply to touch events regardless of whether the poll-based or event-based API is used.
 
 #### `touch:ing? touch-event`
 
@@ -84,3 +79,31 @@ Returns a numeric ID specifying the gesture to which the touch belongs. All touc
 #### `touch:turtles-here touch-event`, `touch:patch-here touch-event`
 
 These return an agentset (for `turtles-here`) and an agent (for `patch-here`) representing the agent/s located "at" the point the touch occurs.
+
+### Poll-based Touch Primitives
+
+#### `touch:events-waiting?`
+
+Returns true if there are one or more touch events waiting, false otherwise
+
+#### `touch:fetch-events`
+
+Returns a list of touch events. The events retrieved by this are removed from the touch event queue. They will not be returned by subsequent calls to `touch:fetch-events`
+
+### Event-based Touch Primitives
+
+#### `touch:on-press callback`
+
+Registers a handler for touch presses. The callback is a single-argument anonymous procedure which receives a touch event as an argument when run.
+
+#### `touch:on-move callback`
+
+Registers a handler for touch move events. The callback is a single-argument anonymous procedure which receives a touch event as an argument when run.
+
+#### `touch:on-release callback`
+
+Registers a handler for touch released events. The callback is a single-argument anonymous procedure which receives a touch event as an argument when run.
+
+#### `touch:process-events`
+
+Runs the callback for each touch event in the touch buffer. The appropriate callback is run for each touch event starting with the oldest touch event and moving to the newest. Touch events corresponding to an event type with no handler are discarded.
