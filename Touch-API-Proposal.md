@@ -104,6 +104,10 @@ Registers a handler for touch move events. The callback is a single-argument ano
 
 Registers a handler for touch released events. The callback is a single-argument anonymous procedure which receives a touch event as an argument when run.
 
+#### `touch:on-gesture callback`
+
+Registers a handler for "gesture" events. Gestures are recognized at a level above the three basic handlers (above) and will call back to this separately as they are recognized.
+
 #### `touch:process-events`
 
 Runs the callback for each touch event in the touch buffer. The appropriate callback is run for each touch event starting with the oldest touch event and moving to the newest. Touch events corresponding to an event type with no handler are discarded.
