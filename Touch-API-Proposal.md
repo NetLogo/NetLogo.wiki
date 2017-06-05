@@ -74,7 +74,7 @@ Gives the time delta (in milliseconds) between when the touch event happened and
 
 #### `touch:gesture-id touch-event`
 
-Returns a numeric ID specifying the gesture to which the touch belongs. All touch events within a gesture will have the same gesture ID, but gesture IDs *may be reused*.
+Returns a numeric ID specifying the gesture to which the touch belongs. All touch events within a single touch "frame" will have the same gesture ID, but gesture IDs *will be reused*.
 
 #### `touch:turtles-here touch-event`, `touch:patch-here touch-event`
 
