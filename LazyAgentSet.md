@@ -34,7 +34,7 @@ to setup
 end
 
 to go
-  ask turtles with [heading > 90] with [heading < 270] []
+  ask turtles with [heading < 90] with [heading > 270] []
 end
 
 to benchmark
@@ -45,7 +45,7 @@ to benchmark
   set result timer
 end
 ```
-LazyAgentSet was slower with **0.165** compared to hexy's **0.149**.
+LazyAgentSet was marginally faster with **0.087** compared to hexy's **0.089**.
 
 ## Recommendations
 To best help further LazyAgentSet's development, next steps might include setting up a Netlogo LazyAgentSet Extension as well as making code optimizations to improve performance to its full potential.
