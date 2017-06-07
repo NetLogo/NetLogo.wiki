@@ -1,6 +1,6 @@
 ## What is it?
 
-LazyAgentSet is a lazy implementation of NetLogo's AgentSet. It keeps track of others and withs called on it, and lazily filters them out when needed. It would potentially replace the current system of essentially hard-coding specific optimizations for compounded filter cases [(e.g. otherwith, countotherwith, etc)](https://github.com/NetLogo/NetLogo/issues/679)  
+LazyAgentSet is a lazy implementation of NetLogo's AgentSet. It keeps track of others and withs called on it, and lazily filters them out when needed. It would potentially replace the current system of essentially hard-coding specific optimizations for compounded filter cases [(e.g. otherwith, countotherwith, etc)](https://github.com/NetLogo/NetLogo/issues/679) as well as cover other cases currently not accounted for (e.g. withwith).
 
 ## [Benchmarks](https://goo.gl/An2MwQ)
 ![](https://i.imgur.com/07p5iE9.png)
