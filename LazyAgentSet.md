@@ -19,7 +19,11 @@ LazyAgentSet is a lazy implementation of NetLogo's AgentSet. It keeps track of o
 * use java.util.ArrayList to store other and withs
 * Add getArray to AgentSet so LazyAgentSet has access to its underlying ArrayAgentSet's array of agents
 * Pass RNG to random methods
-* Did not reimplement random methods
 * Random functions and toLogoList force 
 * Count, iterator, and shufflerator do not force
 * force at Statement boundaries for semantics
+
+## Results
+
+
+## Recommendations
