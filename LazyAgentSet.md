@@ -45,5 +45,7 @@ to benchmark
   set result timer
 end
 ```
+LazyAgentSet was slower with **0.165** compared to hexy's **0.149**.
 
 ## Recommendations
+To best help further LazyAgentSet's development, next steps might include setting up a Netlogo LazyAgentSet Extension as well as making code optimizations to improve performance to its full potential.
