@@ -24,6 +24,6 @@ LazyAgentSet is a lazy implementation of NetLogo's AgentSet. It keeps track of o
 * force at Statement boundaries for semantics
 
 ## Results
-
+As evident from numerous benchmarks, LazyAgentSet performs significantly worse for some benchmark models. Part of this is due to the necessary overhead of repeatedly generating and managing an extra layer of lazy abstraction. However, for those cases in which hexy's hard-coded optimizations don't cover, 
 
 ## Recommendations
