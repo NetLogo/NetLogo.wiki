@@ -29,6 +29,19 @@ Note that if you plan to run NetLogo 3D, HubNet Client, or NetLogo Logging, you 
 
 Also note that the above fix only affects NetLogo 6.0.1. If you are trying to fix NetLogo 6.0 (or NetLogo 5.3.1), change "6.0.1" in the above commands to "6.0" (or "5.3.1", respectively).
 
+## NetLogo won't start on Ubuntu 16 (and various other Linux systems)
+
+* Reported in: [Issue 1427](https://github.com/NetLogo/NetLogo/issues/1427)
+* Affects: NetLogo 6.0.1 (Confirmed), NetLogo 5.3-6.0 (Likely)
+* Fix Version: N/A
+* Symptoms: NetLogo crashes immediately upon startup. The crash may report SIGSEGV (segmentation fault) and/or trigger a core dump. This crash starts happening *after* an update and after June 20, 2017
+* Additional Information:
+
+This seems to have been caused by a security-related kernel update which has some incompatibilities with the bundled version of Java that we include with NetLogo. We are waiting for more information from Debian, Ubuntu, and/or Oracle before attempting to fix this problem, as it doesn't originate in NetLogo's code. In the meantime, affected users may work around the issue by installing Java 8 (Oracle Java recommended, but OpenJDK will most likely work as well) and taking the following steps to make a launcher script:
+
+  * Copy the `netlogo-headless.sh` file to `netlogo-gui.sh`
+  * Edit the copied file replacing `org.nlogo.headless.Main` with `org.nlogo.app.App`. Note that using this launcher requires having the java executable on your path.
+
 ## Number-too-large causes NullPointerException
 
 * Reported in: [Issue 1277](https://github.com/NetLogo/NetLogo/pull/1277)
@@ -42,27 +55,3 @@ at org.nlogo.nvm.StackTraceBuilt.computeRuntimeErrorMessage$(EngineException.sca
 at org.nlogo.nvm.RuntimePrimitiveException.computeRuntimeErrorMessage(EngineException.scala:51)
 ```
 * Additional information: This happens when the numeric values in a model are out of the numeric range NetLogo is capable of representing. This seems to happen frequently with the `acos` primitive, but could potentially happen with any of the mathematical primitives. This can often be worked around by ensuring that numeric values stay "small enough".
-
-## Certain models get much slower after many ticks
-
-* Reported in: [Issue 1266](https://github.com/NetLogo/NetLogo/pull/1266)
-* Affects: NetLogo 6.0
-* Fix Version: NetLogo 6.0.1
-* Symptoms: A model will start off at normal speed, but slow down as forever buttons run.
-* Additional information: The workarounds for this involve ensuring that there are no `let` variables in the scope of functions which are called by forever buttons. The exact rules about which `let`s will and will not cause slowdowns are complicated to elaborate, so we encourage users to upgrade as soon as possible rather than modify their models.
-
-## Editor / Indenter Slowness in very large code tabs
-
-* Reported in: [Issue 1193](https://github.com/NetLogo/NetLogo/issues/1193), [Issue 1290](https://github.com/NetLogo/NetLogo/pull/1290)
-* Affects: NetLogo 6.0
-* Fix Version: NetLogo 6.0.1
-* Symptoms: Models with large amounts of code (> 1000 lines) slow down immensely during navigation and freeze for several seconds during indentation.
-* Additional information: While we anticipate a fix in the next release, some models may benefit by moving sections of their code to ".nls" files. Navigating and indenting will always be faster on smaller amounts of code and ".nls" files offer the potential for code re-use between models without needing to copy-paste.
-
-## Slowness Loading Models
-
-* Reported in: [Issue 1325](https://github.com/NetLogo/NetLogo/issues/1325)
-* Affects: NetLogo 6.0
-* Fix Version: NetLogo 6.0.1
-* Symptoms: Certain models (Bird Breeders HubNet seems to be among the worst) load and display their widgets, but may take up to tens of seconds to run their startup procedures or become responsive to user actions.
-* Additional information: While long load times are vexing, the behavior of models remains unchanged. If long load times are crippling, it may be faster to choose "New Model" (or use the keyboard shortcut to do the same) between opening large models. 
