@@ -6,10 +6,12 @@ We hope this will help users know whether or not their bug has been reported by 
 ## NetLogo Won't Start on Mac OS Sierra
 
 * Reported in: [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302)
-* Affects: NetLogo 5.3.1, NetLogo 6.0.1 (unconfirmed)
-* Fix Version: 
+* Affects: NetLogo 5.3.1, NetLogo 6, NetLogo 6.0.1
+* Fix Version: NetLogo 6.0.2 (attempted)
 * Symptoms: NetLogo refuses to open on Mac OS Sierra.
 * Additional information: 
+
+**Update:** We're making changes to our build process in 6.0.2 which we hope will fix this issue. If you experience this issue in 6.0.2, *please* post as soon as possible on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302) so we can continue looking into how to address this issue.
 
 We're looking for assistance from you if you've had trouble running NetLogo 6 in Mac OS Sierra. It would be extremely helpful if you could run the following command in the  "Terminal" application and post the output as a comment on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302). If you plan to use the workaround below, please run this command FIRST, as running the workaround command will destroy the data this command would provide us. Here is the command:
 
@@ -27,7 +29,7 @@ sudo xattr -dr com.apple.quarantine /Applications/NetLogo\ 6.0.1/NetLogo\ 6.0.1.
 
 Note that if you plan to run NetLogo 3D, HubNet Client, or NetLogo Logging, you may also need to re-run that command once for each of those applications. Additionally, if the workaround is not effective for you, please comment on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302) and let us know!
 
-Also note that the above fix only affects NetLogo 6.0.1. If you are trying to fix NetLogo 6.0 (or NetLogo 5.3.1), change "6.0.1" in the above commands to "6.0" (or "5.3.1", respectively).
+Also note that the above fix only affects NetLogo 6.0.1. If you are trying to fix NetLogo 6.0 (or 5.3.1, or 6.0.2), change "6.0.1" in the above commands to "6.0" (or "5.3.1", or "6.0.2" respectively).
 
 ## NetLogo won't start on Ubuntu 16 (and various other Linux systems)
 
