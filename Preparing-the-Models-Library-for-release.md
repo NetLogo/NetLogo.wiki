@@ -236,7 +236,7 @@ If any models need to be multiply categorized (e.g. in both **Sample Models** an
 
 Any change to `release.sh` should be reviewed by the developer responsible for building the release.
 
-NOTE: Once [PR#1465](https://github.com/NetLogo/NetLogo/pull/1465) has been merged, cross-referencing models is done by updating changes in crossReference.conf within the models library repository. The developer responsible for building the release may be asked to review this file.
+NOTE: Once [PR#1465](https://github.com/NetLogo/NetLogo/pull/1465) has been merged, cross-referencing models is done by updating changes in crossReference.conf within the models library repository. The developer responsible for building the release may be asked to review this file. See [the models library wiki](https://github.com/NetLogo/models/wiki/Models-Cross-Referencing) for more information on updating this file.
 
 ### Updating the credits
 
