@@ -7,10 +7,9 @@ It isn't connected to BehaviorSpace (for now) and (for now) only records visible
 On this page you can learn [how to run it](#how-to-run-it), [how to record your runs](#recording-your-runs), about [the review tab interface](#the-review-tab-interface), and about [the runs extension](#the-runs-extension).
 
 
-The following pages give more information about the state of the project:
+The following pages give more information about the state of the project including incompleted tasks and an overview of the code:
 
-* [[Model Runs: About the code]]
-* [[zOld: Model-Runs: To-Do]]
+* [[Model Runs: To Do]]
 
 (Please note: The information on this page describes functionality that does not yet exist in any official release of NetLogo; the stuff that it says you can "now" do refers to functionality that lives on the `6.x` branch, which is intended to become NetLogo 6.0.)
 
