@@ -30,8 +30,7 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
 
  * [[Licenses]]
  * [[Syntax highlighting]]
- * [[Roadmap]]
- * [[Contributing]]
+ * Contributing
    * [[Building]]
    * [[Code formatting]]
    * [[Continuous integration]] (Travis)
@@ -56,10 +55,8 @@ Ready to start contributing to NetLogo but unsure about something?  Maybe check 
 
  * NetLogo Web and friends (Jason, Bryan):
   * [[NetLogo Web]]
-   * [[Tortoise year 3]] (in progress)
   * [Galapagos](https://github.com/NetLogo/Galapagos)
  * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.) (was: Nicolas)
  * LevelSpace (Arthur, Robert, Bryan)
- * [[NetLogo "Hexy Honeycomb"]] (Robert) (version number and feature set TBD)
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
