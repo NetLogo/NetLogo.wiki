@@ -2,7 +2,7 @@ This wiki supplements the NetLogo User Manual.
 
 ### A Brief Note
 
-We're reorganizing our wiki over summer 2017. Please pardon our dust! If you run into problems while using the wiki, we encourage you to report them by editing the [Issues, Questions, and Comments](https://github.com/NetLogo/NetLogo/wiki/Wiki-Issues,-Questions,-Comments) page. After the reorganization, we hope the wiki will be even more helpful to you as you use NetLogo.
+We're reorganizing our wiki over summer 2017. Please pardon our dust! If you run into problems while using the wiki, we encourage you to report them by editing the [Issues, Questions, and Comments](https://github.com/NetLogo/NetLogo/wiki/Wiki-Issues,-Questions,-Comments) page. After the reorganization, we hope the wiki will be even more helpful to you as you use NetLogo. A number of pages were deleted on July 19. If you need information about those pages, please clone the wiki and checkout c18e7ff5660b6c958afc1b7e05643b03fbf36a1c~1
 
 ## For Users
 
