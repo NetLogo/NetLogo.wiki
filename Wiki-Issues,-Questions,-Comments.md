@@ -11,7 +11,7 @@ We ask that you use the following format when posting:
 * Use an H4 as the title of your post
 * Include links to the relevant pages
 
-Here is an example?
+Here is an example:
 
 #### Where did the page on running NetLogo on my toaster go?
 
