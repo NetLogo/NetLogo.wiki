@@ -47,7 +47,7 @@ end
 ```
 LazyAgentSet was marginally faster with **0.087** compared to hexy's **0.089**.
 
-##Agentset-Involved Primitives Table
+## Agentset-Involved Primitives Table
 
 |primitive name | can / should return lazy agentset | can / should accept lazy agentset |
 |-----------------|------------------------------|---------|
