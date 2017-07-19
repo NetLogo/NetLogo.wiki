@@ -1,9 +1,12 @@
 This wiki supplements the NetLogo User Manual.
 
+### A Brief Note
+
+We're reorganizing our wiki over summer 2017. Please pardon our dust! If you run into problems while using the wiki, we encourage you to report them by editing the [Issues, Questions, and Comments](https://github.com/NetLogo/NetLogo/wiki/Wiki-Issues,-Questions,-Comments) page. After the reorganization, we hope the wiki will be even more helpful to you as you use NetLogo.
+
 ## For Users
 
 * [Official NetLogo Site](http://ccl.northwestern.edu/netlogo/)
-* [[Release notes]]
 * [[Extensions]]
 * [[Advanced Installation]]
 * [[Multiple views via HubNet]]
