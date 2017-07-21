@@ -48,3 +48,4 @@ The following are tags of old branches of development that may be of interest so
 * **unbundle-previews** (Seth) - Tinkering with the idea of lazily generating model preview images. Could be revived. The idea is to grab model preview images on the fly from the net, instead of chewing up tons of disk space bundling them.
 * **wip-clearall-notifies-listeners** (Seth, Nicolas) - Incomplete attempt to fix [#438](https://github.com/NetLogo/NetLogo/issues/438). Could be useful if attempted again. See the issue for details.
 * **deltatick** - Carrying on with Michelle Wilkerson's work DeltaTick (a block-based programming environment in NetLogo)
+* **archive-lazy-agentset-benchmarking** - Speculative work done on lazy-agentsets, with benchmarking integrated into the build. This was formerly the early-2017 branch "topic-benchmarking".
