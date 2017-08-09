@@ -1,4 +1,3 @@
-# Advanced User
 If you’re an advanced user of NetLogo, the resources below will help you. 
 
  * [[Controlling API]]
