@@ -1,10 +1,10 @@
 I can add coverage of particular topics on request. — Seth
 
-In this page you can find information on [Packages](##packages), a [Walkthrough](##walkthrough), and a [Package Guide](##package-guide).
+In this page you can find information on [Packages](#packages), a [Walkthrough](#walkthrough), and a [Package Guide](#package-guide).
 
 See also [[Compiler architecture]], since the design of the compiler and the design of the engine are of course intertwined.
 
-## Packages
+# Packages
 
 The execution engine is in the `org.nlogo.agent`, `org.nlogo.nvm`, and `org.nlogo.job` packages. job depends on nvm; nvm depends on agent. And they all use the api package, of course. They have no other dependencies.
 
@@ -38,7 +38,7 @@ JobManager has methods for adding and removing jobs and for halting the engine. 
 
 Jobs can be added from any thread, but they always run on the job thread, which is always a separate thread that only runs NetLogo code.
 
-## Walkthrough
+# Walkthrough
 
 You fire up NetLogo, type `ask patches [ set pcolor red ]` into the Command Center, and press return. Voila, red patches. What happened to make that happen?
 
@@ -141,7 +141,7 @@ Command Center:[]{O---}:
 
 The numbers here are the indices of the Commmand objects in `Procedure.code` — the successive values that `Context.ip` will take on. Arguments to the Commands are indicated by nested indentation. `ask:+4` means that when the ask completes, ip will have 4 added to it to go to the next command. The first `_done` is inside the body of the ask. The second `_done` terminates the procedure as a whole. The `_return` at the end is never executed, since this is a top level job.
 
-## Package Guide
+# Package Guide
 
 This is most illuminating if used as a key to the graffle, rather than read in order.
 
