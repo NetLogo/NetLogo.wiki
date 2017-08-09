@@ -50,6 +50,10 @@
  * [[Tortoise]]
  * [[SimServer, WebStart, and NetLogo in Classrooms]]
 
+[[NetLogo Web]]
+
+[[Wiki Issues, Questions, Comments]]
+
 [[Licenses]]
 
 [[Known Issues]]
