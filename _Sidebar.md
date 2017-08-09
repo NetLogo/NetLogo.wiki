@@ -1,4 +1,5 @@
 [Home](https://github.com/NetLogo/NetLogo/wiki)
+
 [Advanced Users](https://github.com/NetLogo/NetLogo/wiki/Advanced-Users)
  * [[Controlling API]]
  * [[Extensions API]]
@@ -10,6 +11,7 @@
  * [[(WIP)   Optimization List]]
  * [[NetLogo on ARM Devices]]
  * [[Multiple Views via HubNet]]
+
 [Contributers](https://github.com/NetLogo/NetLogo/wiki/Contributing)
  * [[Branches]]
  * [[Building]]
@@ -20,6 +22,7 @@
  * [[Building with IntelliJ]]
  * [[Code Formatting]]
  * [[Localization]]
+
 [Internal Home](https://github.com/NetLogo/NetLogo/wiki/Internal-Home)
  * [[File (.nlogo) and Widget Format]]
  * [[Benchmarking]]
