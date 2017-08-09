@@ -2,7 +2,7 @@ This wiki supplements the [NetLogo User’s Manual](https://ccl.northwestern.edu
 
 Contributors can find project ideas and information at the [[Contributing]] page.
 
-Advanced users can find everything they need at the [[Advanced Users]] page. 
+Advanced users can find everything they need at the [[Advanced Users]] page and the [[Extensions]] page. 
 
 # Developers
 Developers can find resources as the [[Internal Home]] page.
