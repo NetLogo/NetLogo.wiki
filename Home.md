@@ -1,5 +1,7 @@
 This wiki supplements the [NetLogo User’s Manual](https://ccl.northwestern.edu/netlogo/docs/). 
 
+Before reporting an issue, take a look at our [[Known Issues]].
+
 Contributors can find project ideas and information at the [[Contributing]] page.
 
 Advanced users can find everything they need at the [[Advanced Users]] page and the [[Extensions]] page. 
@@ -24,3 +26,5 @@ We've been reorganizing our wiki over summer 2017. Please pardon our dust! If yo
  * LevelSpace (Arthur, Robert, Bryan)
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
+
+[[Licenses]]
