@@ -49,3 +49,7 @@
  * [[Potential Speedups]]
  * [[Tortoise]]
  * [[SimServer, WebStart, and NetLogo in Classrooms]]
+
+[[Licenses]]
+
+[[Known Issues]]
