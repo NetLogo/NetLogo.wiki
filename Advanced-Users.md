@@ -1,5 +1,6 @@
 If you’re an advanced user of NetLogo, the resources below will help you. 
 
+ * [[Extensions]]
  * [[Controlling API]]
  * [[Extensions API]]
  * [[6.0 Extension and Controlling API Transition-Guide]]
