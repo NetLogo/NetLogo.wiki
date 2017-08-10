@@ -13,7 +13,7 @@
  * [[NetLogo on ARM Devices]]
  * [[Multiple Views via HubNet]]
 
-[Contributers](https://github.com/NetLogo/NetLogo/wiki/Contributing)
+[Contributors](https://github.com/NetLogo/NetLogo/wiki/Contributing)
  * [[Branches]]
  * [[Building]]
  * [[Continuous Integration]]
