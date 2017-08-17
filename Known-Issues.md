@@ -57,3 +57,11 @@ at org.nlogo.nvm.StackTraceBuilt.computeRuntimeErrorMessage$(EngineException.sca
 at org.nlogo.nvm.RuntimePrimitiveException.computeRuntimeErrorMessage(EngineException.scala:51)
 ```
 * Additional information: This happens when the numeric values in a model are out of the numeric range NetLogo is capable of representing. This seems to happen frequently with the `acos` primitive, but could potentially happen with any of the mathematical primitives. This can often be worked around by ensuring that numeric values stay "small enough".
+
+## HubNet Interface Import makes HubNet Client Editor Non-Functional
+
+* Reported in: [Issue 1145](https://github.com/NetLogo/NetLogo/issues/1145)
+* Affects: NetLogo 5.3.1-6.0.2
+* Fix Version:
+* Symptoms: After using "Import > Import HubNet Client Interface...", the HubNet client editor can perform some operations on the widget (repositioning for instance) but cannot perform others (like editing).
+* Additional information: It is possible to workaround this by saving the model, opening a different model (or a new model), then reopening the saved model.
