@@ -15,7 +15,7 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 
 ## Other CCL extensions
 
-Note: Due to low adoption for some of these extensions, we do not plan to update all of them to work with NetLogo 6. If you use one of the extensions below and would like to see it upgraded to 6.x, please send an email to our [feedback address](mailto:feedback@ccl.northwestern.edu).
+Note: Due to low adoption for some of these extensions, we do not plan to update all of them to work with NetLogo 6. If you use one or more of the extensions listed in this table and would like to see it upgraded to 6.x, please send an email to our [feedback address](mailto:feedback@ccl.northwestern.edu).
 
 | Name           | Description | Author(s) | Info | Download  |
 |:---------------|:------------|:----------|:-----|:----------|
