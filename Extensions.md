@@ -246,7 +246,7 @@ Requires
 
 _by Colin Sheppard and Steve Railsback_
 
-The extension provides tools for common date and time operations, discrete event scheduling, and using time-series input data.  This extension replaces (and dramatically improves upon) the previously published "dynamic-scheduler" extension which is now deprecated.
+The extension provides tools for common date and time operations, discrete event scheduling, and using time-series input data.
 
 * [info/downloads](https://github.com/colinsheppard/time/) (for NetLogo 6.x, 5.x)
 
