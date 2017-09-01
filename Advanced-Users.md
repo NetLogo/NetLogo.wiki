@@ -10,4 +10,5 @@ If you’re an advanced user of NetLogo, the resources below will help you.
  * [[Advanced Installation]]
  * [[(WIP)   Optimization List]]
  * [[NetLogo on ARM Devices]]
+ * [[NetLogo and security]]
  * [[Multiple Views via HubNet]]
