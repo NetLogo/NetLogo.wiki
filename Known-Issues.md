@@ -11,25 +11,17 @@ We hope this will help users know whether or not their bug has been reported by 
 * Symptoms: NetLogo refuses to open on Mac OS Sierra.
 * Additional information: 
 
-**Update:** We're making changes to our build process in 6.0.2 which we hope will fix this issue. If you experience this issue in 6.0.2, *please* post as soon as possible on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302) so we can continue looking into how to address this issue.
+**Update:** We made changes to our build process for 6.0.2, hoping these would fix this issue. However, they seem to have been ineffective for at least some users. We're continuing to think about the problem, but don't have any promising avenues to fixing it at the moment.
 
-We're looking for assistance from you if you've had trouble running NetLogo 6 in Mac OS Sierra. It would be extremely helpful if you could run the following command in the  "Terminal" application and post the output as a comment on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302). If you plan to use the workaround below, please run this command FIRST, as running the workaround command will destroy the data this command would provide us. Here is the command:
-
-```
-xattr -pl com.apple.quarantine /Applications/NetLogo\ 6.0.1/NetLogo\ 6.0.1.app
-```
-
-running it should give you a single line of output (mine looks like "com.apple.quarantine: 01e1;58ac6af2;Firefox;F2E0B1E2-D203-4B05-8DF9-ABA58B52EFEA", yours will have different numbers, letters, and words). Please copy and paste this string into the email you send us.
-
-Now for the workaround! Running the following command in the Terminal will enable users to run NetLogo without turning Gatekeeper completely off. The command is:
+There is a workaround for fixing this. Running the following command in the Terminal will enable you to run NetLogo without turning Gatekeeper completely off. The command is:
 
 ```
-sudo xattr -dr com.apple.quarantine /Applications/NetLogo\ 6.0.1/NetLogo\ 6.0.1.app
+sudo xattr -dr com.apple.quarantine /Applications/NetLogo\ 6.0.2/NetLogo\ 6.0.2.app
 ```
 
 Note that if you plan to run NetLogo 3D, HubNet Client, or NetLogo Logging, you may also need to re-run that command once for each of those applications. Additionally, if the workaround is not effective for you, please comment on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302) and let us know!
 
-Also note that the above fix only affects NetLogo 6.0.1. If you are trying to fix NetLogo 6.0 (or 5.3.1, or 6.0.2), change "6.0.1" in the above commands to "6.0" (or "5.3.1", or "6.0.2" respectively).
+Also note that the above fix only affects NetLogo 6.0.2. If you are trying to fix NetLogo 6.0 (or 5.3.1, or 6.0.1), change "6.0.2" in the above commands to "6.0" (or "5.3.1", or "6.0.1" respectively).
 
 ## NetLogo won't start on Ubuntu 16 (and various other Linux systems)
 
