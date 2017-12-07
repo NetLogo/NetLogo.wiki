@@ -65,3 +65,10 @@ at org.nlogo.nvm.RuntimePrimitiveException.computeRuntimeErrorMessage(EngineExce
 * Fix Version:
 * Symptoms: After using "Import > Import HubNet Client Interface...", the HubNet client editor can perform some operations on the widget (repositioning for instance) but cannot perform others (like editing).
 * Additional information: It is possible to workaround this by saving the model, opening a different model (or a new model), then reopening the saved model.
+
+## NetLogo freezes on 41st Command Center entry
+
+* Affects: NetLogo 5.3.1-6.0.2
+* Fix Version: Next release of NetLogo
+* Symptoms: On entering the 41st unique command in the command center, NetLogo will become unresponsive and have to be terminated. Halt doesn't work to stop the problem.
+* Additional information: Users are advised to save / restart frequently when working extensively with the command center. Note that clicking the "Down Arrow" to the right of the command center and choosing "Clear History" will reset the history. By clearing history before the 41st entry, this problem can be effectively worked around.
