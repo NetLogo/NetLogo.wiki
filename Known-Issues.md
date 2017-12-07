@@ -6,8 +6,8 @@ We hope this will help users know whether or not their bug has been reported by 
 ## NetLogo Won't Start on Mac OS Sierra
 
 * Reported in: [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302)
-* Affects: NetLogo 5.3.1, NetLogo 6, NetLogo 6.0.1
-* Fix Version: NetLogo 6.0.2 (attempted)
+* Affects: NetLogo 5.3.1, NetLogo 6, NetLogo 6.0.1, NetLogo 6.0.2
+* Fix Version: ???
 * Symptoms: NetLogo refuses to open on Mac OS Sierra.
 * Additional information: 
 
