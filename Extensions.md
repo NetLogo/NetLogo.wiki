@@ -131,6 +131,15 @@ The package consists of:
 
 * [infos/download](http://www.lifl.fr/SMAC/projects/ioda/ioda_for_netlogo/) (for NetLogo 5.x and 4.1)
 
+## CogLogo
+
+_by François Suro_ (suro@lirmm.fr)
+
+Provides a NetLogo implementation of the Cogniton architecture, which focuses on the design of multiagent simulations of complex socio-cognitive systems. 
+
+* [info](https://github.com/suroFr/CogLogo/blob/master/readMe.txt)
+* [download](https://github.com/suroFr/CogLogo/tree/master/Dists)
+* [source](https://github.com/suroFr/CogLogo/tree/master/CogLogo)
 ### R
 
 _by Jan C. Thiele and Volker Grimm_
