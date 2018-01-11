@@ -1,4 +1,4 @@
-This page lists .nls source files which can be used to let the community know about code you have written which you would like to share. Please see [Listing Your Library](#Listing-Your-Library) for instructions on how to add yours.
+This page lists .nls source files which can be used to let the community know about code you have written which you would like to share. Please see [Listing Your Library](#listing-your-library) for instructions on how to add yours.
 
 ## How to use these libraries
 
