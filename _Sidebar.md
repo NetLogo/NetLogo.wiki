@@ -2,6 +2,7 @@
 
 [Advanced Users](https://github.com/NetLogo/NetLogo/wiki/Advanced-Users)
  * [[Extensions]]
+ * [[NetLogo Libraries]]
  * [[Controlling API]]
  * [[Extensions API]]
  * [[6.0 Extension and Controlling API Transition-Guide]]
