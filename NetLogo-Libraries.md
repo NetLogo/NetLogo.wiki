@@ -8,7 +8,7 @@ NetLogo offers [the ability to import source files using the `__includes` keywor
 
 Name | Link | Authors | License | Notes
 ----|---|----|----|----
-coffee-pot | [Coffee Project](https://github.com/NetLogo/Coffee-Project) | <ul><li>Mr. Coffee</li><li>Joe Einstein</li><li>Peet</li></ul> | [Creative Commons 0](https://creativecommons.org/share-your-work/public-domain/cc0/) | Requires `cf` extension
+Random Number Generation | [GitHub Project](https://github.com/CoachEd/netlogo-extensions) | <ul><li>Edwin R. Torres</li><li>Christopher J. Willy</li></ul> | MIT License |
 
 ## Listing Your Library
 
