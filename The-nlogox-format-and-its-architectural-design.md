@@ -50,7 +50,7 @@ NetLogo 6.0.2 and earlier have a fixed concept of arity per-application. If you 
 
 In NetLogo 6.0.2 and prior, the workspace was initialized along with its dependencies, frequently introducing dependency cycles. For instance, workspace had a field for `evaluator: Evaluator`, but `Evaluator` depended on `Workspace`! This sort of system made it hard to initialize and re-use the workspace, and it meant that workspace was passed as a dependency to client classes "half-initialized". As part of the effort to clean and consolidate workspace, `WorkspaceDependencies` was introduced. This trait lists all objects needed by a workspace to start. Some of these depend on each other in turn, but that configuration is done outside of the workspace. The primary implementation of `WorkspaceDependencies` is in `WorkspaceConfig`, which uses the builder pattern to allow classes which need a workspace to incrementally construct its dependencies. A dependency diagram for a typical NetLogo workspace and collaborators looks like this:
 
-
+[[workspace-deps.png]]
 
 ### Changes to information available at the time extensions are loaded
 
