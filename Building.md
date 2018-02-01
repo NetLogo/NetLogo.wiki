@@ -39,6 +39,8 @@ For details on all our development branches, see [[Branches]].
 While not currently supported for 5.x, we hope to add Windows sbt support in hexy.
 The 5.x build runs on Windows using Cygwin, but you will need to ensure that Cygwin installs the necessary dependencies.
 
+Windows `sbt` support is available for NetLogo 6.0 and later. You must have JDK 1.8 or later and you must have the JAVA_HOME environment variable set to point to your JDK installation. You also must have sbt installed separately, as we do not include a Windows launcher in the project.
+
 #### Mac
 
 On a Mac, Mac OS X 10.8 or 10.9 is required (probably; at least, no effort is going into testing or maintaining the build on older OS versions).  You must install Xcode, a free download from Apple through the App Store. Once Xcode is installed, you must also run Xcode and install the optional Command Line Tools component.
@@ -65,7 +67,7 @@ You don't need to install Scala or SBT.  The build will pull them down for you a
 ## Versions
 
 * Java 8
-* Scala 2.12.1 (and will continue to upgrade within the 2.12 series)
+* Scala 2.12.2 (and will continue to upgrade within the 2.12 series)
   * If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
 
 ## About the build
