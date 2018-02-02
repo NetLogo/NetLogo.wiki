@@ -45,6 +45,7 @@
  * [[Model Runs and Review Tab]]
  * [[Model Runs: To Do and Code Overview]]
  * [[Notes on in Radius]]
+ * [[The nlogox format]]
  * [[Touch API Proposal]]
  * [[Why isn't NetLogo "Parallel"?]]
  * [[Potential Speedups]]
