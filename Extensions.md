@@ -108,6 +108,16 @@ Provides primitives to send data from NetLogo models via OSC (Open Sound Control
  * [info](https://github.com/byronhiggs/OSC-extension#readme)
  * [download](http://88.198.115.120/files/osc-netlogo.zip)
 
+## Queue
+
+_by Ruth Meyer_
+
+Extension providing a new data type: a queue with time-weighted statistics. This is a commonly used component in discrete event simulations, particularly in models of queueing systems.
+
+* [info/download](http://cfpm.org/discussionpapers/200/queue-a-netlogo-extension)
+* [source](https://github.com/ruthmore/netlogo-queue)
+
+
 ### SQL
 
 _by Jan Blom, Rene Quakkelaar and Mark Rotteveel_
