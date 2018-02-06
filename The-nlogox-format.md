@@ -52,7 +52,7 @@ In NetLogo 6.0.2 and prior, the workspace was initialized along with its depende
 
 [[workspace-deps.png]]
 
-Future authors and maintainers should strive to prevent circular dependencies, particularly involving the workspace, because it is such a critical component which many parts of the system use. Future maintainers may want to consider when it is possible and safe to "re-use" components between workspaces. Workspaces and there components are currently re-created from scratch when switching between 2D and 3D. Reusing some of these components would likely shave a bit of time off the startup of the changed arity.
+Future authors and maintainers should strive to prevent circular dependencies, particularly involving the workspace, because it is such a critical component which many parts of the system use. Future maintainers may want to consider when it is possible and safe to "re-use" components between workspaces. Workspaces and their components are currently re-created from scratch when switching between 2D and 3D. Reusing some of these components would likely shave a bit of time off the startup of the changed arity.
 
 Another change to be aware of is the addition of workspace `MessageCenter`. This class allows disparate parts of the workspace to communicate by exchanging messages. At the moment, it is primarily used by classes which want to know when the `Model` has changed in order to update relevant information they hold.
 
