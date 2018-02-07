@@ -186,25 +186,25 @@ You may want to do a fresh checkout instead of using an old one.  Use `git log` 
 
 Open `./sbt`.
 
-Run `buildNetLogo`.
+Run `dist/buildNetLogo`.
 
-On Mac, run `packageMacAggregate`.
+On Mac, run `dist/packageMacAggregate`.
 
 Exit SBT on mac, open the Windows VM.
 
 On Windows, open sbt.
 
-run `;packageWinAggregate <version>-32;packageWinAggregate <version>-64`
+run `;dist/packageWinAggregate <version>-32;dist/packageWinAggregate <version>-64`
 
 Close Windows SBT, open Linux VM
 
-run `;packageLinuxAggregate <version>-32;packageLinuxAggregate <version>-64`
+run `;dist/packageLinuxAggregate <version>-32;dist/packageLinuxAggregate <version>-64`
 
 Close Linux SBT, open Mac SBT
 
-run `buildDownloadPages`
+run `dist/buildDownloadPages`
 
-run `uploadWebsite`
+run `dist/uploadWebsite`
 
 If the permissions on the server don't come out right:
 
