@@ -23,8 +23,8 @@ TODO - Add some NLW items here.
 
 ## For Developers
 
-- Solve [bugs](https://github.com/NetLogo/NetLogo/issues?q=label:bug) (easy ones can be found [here](https://github.com/NetLogo/NetLogo/issues?q=is%3Aopen+label%3Aquickfix+label%3Abug))
-- [Make NetLogo better](https://github.com/NetLogo/NetLogo/issues?q=label:enhancement) (easy enhancements can be found [here](https://github.com/NetLogo/NetLogo/issues?q=is%3Aopen+label%3Aquickfix+label%3Aenhancement))
+- Solve [bugs](https://github.com/NetLogo/NetLogo/issues?q=label:bug) (easy ones can be found [here](https://github.com/NetLogo/NetLogo/issues?q=is%3Aopen+label%3Abug+label%3A%22good+first+issue%22))
+- [Make NetLogo better](https://github.com/NetLogo/NetLogo/issues?q=label:enhancement) (easy enhancements can be found [here](https://github.com/NetLogo/NetLogo/issues?utf8=%E2%9C%93&q=is%3Aopen+label%3Aenhancement+label%3A%22good+first+issue%22))
 - [Consult us](https://gitter.im/NetLogo/NetLogo) about new features and other improvements you want to make
 - [Write extensions](https://github.com/NetLogo/NetLogo/wiki/Extensions-API) and add them to the [list of extensions](https://github.com/NetLogo/NetLogo/wiki/Extensions)
 - Keep the [wiki](https://github.com/NetLogo/NetLogo/wiki) up-to-date
