@@ -67,12 +67,12 @@ You don't need to install Scala or SBT.  The build will pull them down for you a
 ## Versions
 
 * Java 8
-* Scala 2.12.2 (and will continue to upgrade within the 2.12 series)
+* Scala 2.12.4 (and will continue to upgrade within the 2.12 series)
   * If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
 
 ## About the build
 
-Our main build tool is SBT (Scala Build Tool) version 0.13.  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).
+Our main build tool is SBT (Scala Build Tool) version 1.x.  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).
 
 You should run `git submodule update --init` and `./sbt all` once to get started.  Running `./nightly.sh` (or `./nightly.sh --clean`) runs `./sbt all` and also runs our automated tests.
 
