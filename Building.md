@@ -34,12 +34,14 @@ For details on all our development branches, see [[Branches]].
 
 ### Operating systems
 
+You must have JDK 1.8 (JDK 9 doesn't work). We test and build releases using only Oracle JDK. The build is not known to have any problems running under OpenJDK, but we do not guarantee that the build runs on OpenJDK either.
+
 #### Windows
 
 While not currently supported for 5.x, we hope to add Windows sbt support in hexy.
 The 5.x build runs on Windows using Cygwin, but you will need to ensure that Cygwin installs the necessary dependencies.
 
-Windows `sbt` support is available for NetLogo 6.0 and later. You must have JDK 1.8 or later and you must have the JAVA_HOME environment variable set to point to your JDK installation. You also must have sbt installed separately, as we do not include a Windows launcher in the project.
+Windows `sbt` support is available for NetLogo 6.0 and later. You must have the JAVA_HOME environment variable set to point to your JDK installation. You also must have sbt installed separately, as we do not include a Windows launcher in the project.
 
 #### Mac
 
