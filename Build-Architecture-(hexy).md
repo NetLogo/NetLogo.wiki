@@ -74,3 +74,49 @@ This diagram should offer a good start:
 ### ...change something about the build?
 
 First, consider the size of the change. Updating a dependency or adding a resource generator can be done with relative ease and little oversight, while adding a new project should prompt some serious discussion and testing. Before changing anything major in the build, ask around in the Gitter room to determine whether the change is necessary and, if so, what testing needs to be done after it's made.
+
+## File-by-file Project Breakdown
+
+Files in project directory: 
+* AggregateLinuxBuild.scala: Builds linux application for distribution.
+* AggregateMacBuild.scala: Builds Mac application for distribution.
+* AggregateWindowsBuild.scala: Builds Windows application for distribution.
+* Build.scala: Defines various version and build-date related settings
+* BuildJDK.scala: Utility class for packaging system.
+* BundledDirectory.scala: Classes for packaging system to abstract over the various subdirectories included in the build. If you want to customize how models, natives, docs, or Behaviorsearch are packaged, look here first.
+* ChecksumsAndPreviews.scala: tasks for computing checksums and previews.
+* CommonConfiguration.scala: Utility class for packaging system which specifies inputs given to javapackager.
+* Depend.scala: Defines the build's `depend` task. If you have questions about which dependencies are legal (or ever want to change that) look here.
+* Docs.scala: Provides high-level documentation tasks used in packaging NetLogo.
+* Dump.scala: Provides tools for doing benchdumps (dumping the bytecode generated from a given NetLogo model).
+* EventsGenerator.scala: Generates Swing events from the events.txt file.
+* ExtensionDocs.scala: Generates documentation pages for the NetLogo extensions.
+* Extensions.scala: Builds the NetLogo extensions
+* FileActions.scala: Abstracts over common file operations. This was created initially because we were sometimes using sbt.io and sometimes using java.nio and it made sense to abstract over common tasks in a consistent location.
+* GUISettings.scala: Sets properties to make NetLogo behave like a mac-app when being run on a Mac.
+* HarvestResources.scala: Replaces the [WiX Harvest Tool](http://wixtoolset.org/documentation/manual/v3/overview/heat.html) with a scala-native solution. This allows us to generate consistently-named components (I believe it also offers a slight speed improvement).
+* I18n.scala: Translates the UTF-8 properties files into ISO-8859-1 encoding used by Java. When the project is upgraded to Java 9 (which reads properties files as UTF-8 by default), the files should be moved to the correct location and this should be removed.
+* InfoTab.scala: Builds the info tab section of the user manual from the info tab model.
+* InfoTabGenerator.scala: Fetches the info section out of a given model (only used on InfoTab model at the moment). 
+* JFlexRunner.scala: Runs jflex to generate the ImportLexer. Note that this lexer differs slightly from the lexer used by the NetLogo parser and has to be able to handle certain items which the parser-lexer isn't able to handle.
+* JavaPackager.scala: Abstraction over the JavaPackager tool. Used to build platform-specific binaries and bundle the JRE with them.
+* Markdown.scala: Renders the markdown pages of the NetLogo user manual.
+* ModelsLibrary.scala: Contains various models-library grooming tasks, such as index generation (rendering info tab markdown into a HOCON file for display in the models library dialog), and resaving models (done before each release to bring them up-to-date).
+* Mustache.scala: Renders mustache used in the NetLogo user manual.
+* NativeLibs.scala: Fetches the native libraries required by JOGL.
+* NetLogoDocs.scala: Actually does most of the work of documentation 
+* NetLogoDocsTest.scala: Tests for broken links in the NetLogo docs
+* NetLogoPackaging.scala: Contains a number of tasks used to build NetLogo release packages.
+* NetLogoWebExport.scala: Updates the template file used to export NetLogo web based on the latest available online release.
+* Packaging.scala: Customizes the class-path set in generated jars
+* PlatformBuild.scala: Utility classes used to abstract over the differences between packaging for different platforms
+* PrimIndex.scala: Builds per-primitive "quick-help" files.
+* Running.scala: Customizes the options used to start NetLogo
+* SbtSubdirectory.scala: Code for running sbt tasks in subdirectories without listing them as subprojects. Why not list them as subprojects? That involves upgrading in lockstep, which is often very difficult.
+* Scaladoc.scala: Generates scaladoc for NetLogo.
+* SubApplication.scala: Utility classes representing the various sub-applications (Logging, 3D) included in the NetLogo package.
+* Testing.scala: Defines the build-specific testing tasks (`test:fast`, `test:medium`, `test:slow`)
+* build.properties: Defines the version of sbt.
+* build.sbt: Turns on deprecation warnings for our sbt code
+* documentation.conf: Used to format extension primitives
+* plugins.sbt: Configures build plugins
