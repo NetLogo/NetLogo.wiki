@@ -21,8 +21,8 @@ The release build process is currently split into three steps:
 
 ### Building for Windows
 
-The windows build has been tested on Windows 7, but will probably work on other Windows platforms as well.
-To run the Windows packaging task, you will need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 3.10, but would probably work with 3.11.
+The windows build has been tested on Windows 10, but will probably work on other Windows platforms as well.
+To run the Windows packaging task, you will need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 3.10, but would probably work with 3.11 (and future 3.x versions).
 You will also need the JDK appropriate for the architecture and version of java for which you plan to build.
 You will be prompted for the version of `javapackager` to use, so the command you use will look something like `dist/packageWinAggregate 1.8.0_74-32`.
 The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
@@ -43,9 +43,10 @@ When building a release, you should build both 32 and 64-bit packages.
 
 The current setup assumes that the entire build lives in one directory.
 This is actually quite tricky when you consider that there are three operating systems the build must run under.
-It isn't a problem to build under just one OS, but if you would like to build for all three at once, the easiest approach is to use virtual machines with shared folders.
-Robert uses virtualbox with Windows 7 and Ubuntu running on a Mac OS X host as a build platform.
+It isn't a problem to build under just one OS, but if you would like to build for all three at once, the easiest approach is to use virtual machines with shared/networked folders.
+Robert uses Virtualbox with Windows 10 and Ubuntu running on a Mac OS X host as a build platform.
 Similar approaches are recommended if you don't have three computers laying around.
+As of 2017, Robert recommend using NFS to share files between Mac OS and Linux as it's much faster than Virtualbox shared folders.
 
 ## Preparing
 
