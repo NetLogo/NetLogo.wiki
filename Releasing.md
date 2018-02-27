@@ -52,17 +52,17 @@ As of 2017, Robert recommend using NFS to share files between Mac OS and Linux a
 
 ### Writing release bullets
 
-If this is for public release, construct the release notes from GitHub Issues by running the `bin/issues.scala` script. Add them to [[Release notes]].  It's wise to use [[Release Notes]] as a basis for the release announcement that will be negotiated with Uri.
+If this is for public release, construct the base release notes from GitHub Issues / Pull Requests. If you like, you may be able to use the `bin/issues.scala` script. We maintain a private [release notes repository](https://github.com/NetLogo/release-notes/wiki/) with a wiki page maintaining historical release notes. Copy one of those and add bullets to get a draft of the release announcement that will be negotiated with Uri.
 
 <b><u>Note</u></b>: Leveraging `bin/issues.scala` depends on having issues that are complete and accurate. Developers are very strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.
 
 Then, add any changes to the Models Library. You can probably get the Model Czar to supply you with this information.
 
-Also add the release notes to `docs/versions.html`, but only include the most significant changes. It's sufficient to have all the gory details in the wiki; they don't need to be in the User Manual too. For bugs, a simple `various bugfixes` is usually enough here.
+Also add the release notes to `docs/versions.md`. For a long time, we only listed the most significant changes, since roughly 6.0 we've listed all changes. Prior to 6.0, we listed all the gory details in the wiki, since then we've just included them in the User Manual.
 
 ### Bundling a newer Java
 
-Decide if you need to upgrade the bundled Java. Consult http://www.oracle.com/technetwork/java/javase/8all-relnotes-2226344.html for details on Java 8 updates. Upgrades should be UI-tested on all platforms. A java release may introduce new UI bugs (this has happened on Mac) or it may remove previously buggy behavior that had been worked around. You may also find it helpful to look through differences in the openjdk and javafx mercurial repositories as the Java release notes have not always included all changes in the repositories.
+Decide if you need to upgrade the bundled Java. Consult http://www.oracle.com/technetwork/java/javase/8all-relnotes-2226344.html for details on Java 8 updates. Upgrades should be UI-tested on all platforms. A Java release may introduce new UI bugs (this has happened on Mac) or it may remove previously buggy behavior that had been worked around. You may also find it helpful to look through differences in the openjdk and javafx mercurial repositories as the Java release notes have not always included all changes in the repositories.
 
 If it's upgrade time, ensure you install identical JDK versions across all build machines. On Linux and Windows you should install both 32-bit and 64-bit JDKs.
 
@@ -70,7 +70,7 @@ If it's upgrade time, ensure you install identical JDK versions across all build
 
 This step can be skipped if it's not a real release.
 
-To build all of the model previews—it takes a while!—run `./sbt all-previews`.
+To build all of the model previews—it takes a while!—run `./sbt netlogo/allPreviews`.
 
 __Look carefully for any preview-generation attempt that might throw an exception—especially in a recently overhauled model.__  If you find yourself confused about a preview problem, see [here](https://github.com/NetLogo/NetLogo/wiki/Preparing-the-Models-Library-for-release#make-sure-each-model-has-a-suitable-preview-image).
 
@@ -78,17 +78,17 @@ __Look carefully for any preview-generation attempt that might throw an exceptio
 
 If needed, update the version number and build date in the appropriate `version.txt` file. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`).  For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
 
-If you plan to do a Windows build, you will need to add the UUIDs for your version number to the `productIDs` map. These can be generated on mac with `uuidgen` or [with `uuidgen` on Windows](https://msdn.microsoft.com/en-us/library/windows/desktop/aa373928%28v=vs.85%29.aspx).
+If you plan to do a Windows build, UUIDs will be added for your version number on Windows. These are non-secret and should be checked into GitHub for builds that go out to more than a few users.
 
 Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  (Also consider not updating them.)
 
-If needed, update the copyright year in `AboutWindow.java`, `dist/readme.txt`, `docs/copyright.html`, and `resources/system/about.txt`.  If the year changed, it's also an opportune time to make sure all source files have the copyright and GitHub link at the top. (This should be automated, but presently isn't.)
+If needed, update the copyright year in `resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
 
-Update the transition guide URL in `src/main/org/nlogo/window/ModelLoader.scala` (this doesn't need to track the complete specific version number either).
+If the major or minor version number has changed, update the transition guide URL (stored under key  `file.open.transitionGuide.url` in GUI_Strings). Note this doesn't need to track the complete specific version number either.
 
-Update `docs/versions.html` (and consider: if the release is on a branch, do other branches need to be updated as well?).
+Update `docs/versions.md` (and consider: if the release is on a branch, do other branches need to be updated as well?).
 
-Update `docs/requirements.html` if system requirements have changed.
+Update `docs/requirements.md` if system requirements have changed.
 
 ### Release announcement
 
@@ -98,7 +98,7 @@ For prereleases, don't forget to list all known issues (that is, known regressio
 
 ### Other preparation
 
-Do a trial run of `buildNetLogo` and as many platform-specific installers as you have time for, just to make sure something doesn't fail. This helps avoid nasty surprises later when you might be in a hurry.
+Do a trial run of `dist/buildNetLogo` and as many platform-specific installers as you have time for, just to make sure something doesn't fail. This helps avoid nasty surprises later when you might be in a hurry.
  
 Make sure any uncommitted changes have been committed and pushed (`git status`).
 
@@ -148,12 +148,6 @@ checks on docs:
 - bin/spellcheckdocs.scala
   (make false positives go away by adding to dist/docwords.txt)
 - bin/tidydocs.scala
-- make sure we don't use &[rl][sd]quo; or &[mn]dash; because they
-  won't show up in the PDF (I guess it's htmldoc's fault?)
-  grep squo docs/*.html
-  grep dquo docs/*.html
-  grep mdash docs/*.html
-  grep ndash docs/*.html
 - generally make sure the docs are in sync with the software
 - check the model count in tutorial1.html ("over 200 models"); also
   see if the list of sections in the Models Library has changed
@@ -167,18 +161,14 @@ checks on everything:
   updating isn't enough.
 
 checks on software:
-- have we regressed on speed since the last release?
-  (use "__bench -1", or "__bench 3" or something if you're in
-  a hurry)
-- does everything work? even extras like shapes editor,
+- Have we regressed on speed since the last release?
+  (use "./bin/benches.scala" to check by running overnight)
+- Does everything work? even extras like shapes editor,
   BehaviorSpace, system dynamics modeler, 3D, sound...
-- build the jars (use `sbt package`);
-  check lite jar to make sure it hasn't swollen unreasonably
-  in size since the last build (maybe even look at the contents
-  to see if there are class files there that shouldn't be there)
+- build the jars (use `sbt package`)
 
 other:
-- newer Quaqua, Log4j, JOGL, asm, JMF, PicoContainer, others?
+- newer Log4j, JOGL, asm, PicoContainer, others?
 ```
 
 ## Building
@@ -272,6 +262,12 @@ Files that probably have an old version number
 In `models/community/model.cgi`, make sure to add or update the case that sets the most up-to-date version of each release (i.e. 3.0 -> 3.0.2).
 
 There's probably a better way to do this stuff.  If so, do it!
+
+## Release Artifacts
+
+**DID YOU TAG THE RELEASE YET?**
+
+Publish by using `./sbt ';parserJS/publish;parserJVM/publish;netlogo/publish;headless/publish'`. Ensure that the tagged version is the version published. Releases after this point must be published under a different version number (I've used "-mk2" for that before, when a release has required last-minute fixes). If you publish before you meant to, Bintray *does* let you delete the artifact.
 
 ## Announcing
 
