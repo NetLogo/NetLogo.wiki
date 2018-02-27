@@ -118,9 +118,9 @@ nl$ ./sbt
 
 This will take you to the **sbt** command prompt. You can get out of **sbt** at any time by typing `exit`.
 
-If you now type `tasks`, you will get a list of all the tasks that **sbt** supports. Those tasks are defined in a bunch of `.scala` files in the `project/` directory, should you ever want to look at them. The two tasks we are interested in at the moment are `all-previews` and `preview`. As you might guess, `all-previews` generates preview images for all models in the library, while `preview` takes the name of a model as an argument and generates the preview image for that specific model.
+If you now type `tasks`, you will get a list of all the tasks that **sbt** supports. Those tasks are defined in a bunch of `.scala` files in the `project/` directory, should you ever want to look at them. The two tasks we are interested in at the moment are `allPreviews` and `preview`. As you might guess, `allPreviews` generates preview images for all models in the library, while `preview` takes the name of a model as an argument and generates the preview image for that specific model.
 
-Running `all-previews` will take a while, but might be worth it if you have a bunch of new models. When you are in the refining stage (i.e., tweaking a preview for a specific model), `preview` is your friend:
+Running `allPreviews` will take a while, but might be worth it if you have a bunch of new models. When you are in the refining stage (i.e., tweaking a preview for a specific model), `preview` is your friend:
 
 ```text
 > preview "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"
@@ -186,11 +186,11 @@ You can also find a bit of info about checksums in the **Model checksums** secti
 From the main repo, do:
 
 ```text
-nl$ ./sbt all-checksums
+nl$ ./sbt allChecksums
 ```
-Note, however that `all-checksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (you can `echo "" > test/checksums.txt`) and let `all-checksums` regenerate the whole thing.
+Note, however that `allChecksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (you can `echo "" > test/checksums.txt`) and let `all-checksums` regenerate the whole thing.
 
-**sbt** takes care of updating `test/checksums.txt`. The only thing left for you to do is to make sure `./sbt test-checksums` still passes.
+**sbt** takes care of updating `test/checksums.txt`. The only thing left for you to do is to make sure `./sbt testOnly org.nlogo.headless.ChecksumsTests` still passes.
 
 ### A note about previews and checksums for 3D models
 
@@ -207,7 +207,7 @@ There are three things that need to be done in the main repo:
 
 ### Updating the `models` submodule
 
-As we mentionned earlier, the `models` repo acts as a git submodule in the main `5.x` repo. This means that the main repo points to a particular commit in the `models` repo. We need to update it up to point to the latest commit.
+As we mentioned earlier, the `models` repo acts as a git submodule in the main `5.x` repo. This means that the main repo points to a particular commit in the `models` repo. We need to update it up to point to the latest commit.
 
 **git** should already be aware that some changes have been made in the submodule. If you go to the main repo and do `git status` you should see:
 
@@ -232,11 +232,7 @@ nl/models$ git log -1
 
 ### Updating the multiply categorized models in `bin/release.sh`
 
-If any models need to be multiply categorized (e.g. in both **Sample Models** and **Curricular Models**, or in both **Biology** and **Social Science**), make the needed changes to `bin/release.sh`.
-
-Any change to `release.sh` should be reviewed by the developer responsible for building the release.
-
-NOTE: Once [PR#1465](https://github.com/NetLogo/NetLogo/pull/1465) has been merged, cross-referencing models is done by updating changes in crossReference.conf within the models library repository. The developer responsible for building the release may be asked to review this file. See [the models library wiki](https://github.com/NetLogo/models/wiki/Models-Cross-Referencing) for more information on updating this file.
+Cross-referencing models is done by updating changes in crossReference.conf within the models library repository. The developer responsible for building the release may be asked to review this file. See [the models library wiki](https://github.com/NetLogo/models/wiki/Models-Cross-Referencing) for more information on updating this file.
 
 ### Updating the credits
 
@@ -255,29 +251,6 @@ Note that these tests can be brittle. The tests using `Artificial Neural Net - M
 ## Doing a final check
 
 At this point you should make sure that you don't have any un-committed changes in either the main or the `models` repo. This would also be a good time to push your changes to GitHub if you have not already done so.
-
-When you think everything is done for release, run `bin/release.sh` (fom the main repo) yourself and make sure that it doesn't fail because of models issues. (This is the same script someone on the devel team will run; you might as well catch any problems ahead of time.)
-
-(Note: **Don't** commit models once you've run `release.sh`. If the script made any changes to models, use `git reset --hard` to undo them.)
-
-The script is made to be run on MacOS. It will perform at least _some_ steps correctly on Linux, but you should **not** rely on that.
-
-The script is going to start by asking you a bunch of questions:
-
-```
-Do you want to build Windows installers?
-Require model preview images be present?
-Rsync to CCL server when done?
-```
-
-Since you are just testing, you can answer <kbd>N</kbd> to all of those.
-
-It is also possible that you get warned that:
-
-```text
-Mathematica-Link/JLink.jar missing. copy it from a Mathematica installation (or the 4.1 branch, if you're a CCL'er)
-(it's needed to compile the link, but we don't have a license to distribute it)
-```
 
 Further instructions for CCLers are [here](https://capture.sesp.northwestern.edu/wiki/pages/c3u4B1d7/NetLogo_in_Subversion.html) (but you can also just ask someone from the dev team).
 
