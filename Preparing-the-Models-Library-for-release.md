@@ -7,13 +7,13 @@ We are going to start from scratch, only assuming that you have a Unix terminal 
 First, let's get a copy of NetLogo from GitHub. Move to the directory under which you want to clone NetLogo and run:
 
 ```text
-$ git clone -b 5.x https://github.com/NetLogo/NetLogo.git nl
+$ git clone -b hexy https://github.com/NetLogo/NetLogo.git nl
 $ cd nl
 ```
 
 This will put the NetLogo code in the `nl` directory. In the steps that follow, you will have to run some commands from the `nl` directory and other commands from the `models` directory under it. To make clear which location you have to run them from, we will try to prefix commands with either a `nl$` or a `nl/models$` prompt.
 
-Don't forget the `-b 5.x` part of the `git clone` command. This will tell git to get the `5.x` branch
+Don't forget the `-b hexy` part of the `git clone` command. This will tell git to get the `hexy` branch
 
 At this point, your `models` directory will be created, but empty. To download the content from the models repo, do:
 
@@ -21,7 +21,7 @@ At this point, your `models` directory will be created, but empty. To download t
 nl$ git submodule update --init
 ```
 
-This will initialize and update all the NetLogo submodules, including the models library but also the bundled extensions and the Mathematica-Link.
+This will initialize and update all the NetLogo submodules, including the models library but also the bundled extensions, Behviorsearch, and the Mathematica-Link.
 
 At this point, you should try to build NetLogo:
 
@@ -57,16 +57,16 @@ nl/models$ git branch
 
 ```text
 * (no branch)
-  5.x
+  hexy
 ```
 
-We're not on a branch! The reason for this is related to the way git submodules work. A submodule doesn't point to a branch: it points to a particular commit. So your git head is currently at whichever commit the NetLogo `5.x` branch points the `models` submodule to. This is fine if you plan to leave the model library alone, but that is not our case. We need to be on the models' `5.x` branch:
+We're not on a branch! The reason for this is related to the way git submodules work. A submodule doesn't point to a branch: it points to a particular commit. So your git head is currently at whichever commit the NetLogo `hexy` branch points the `models` submodule to. This is fine if you plan to leave the model library alone, but that is not our case. We need to be on the models' `hexy` branch:
 
 ```text
-nl/models$ git checkout 5.x
+nl/models$ git checkout hexy
 ```
 
-Again, make sure you are in the `models` folder. You do **not** want to check out the `5.x` branch of the main NetLogo repo. (Note that both the all branches of NetLogo currently use the `master` branch of the models library.)
+Again, make sure you are in the `models` folder. You do **not** want to check out the `hexy` branch of the main NetLogo repo. (Note that both the all branches of NetLogo currently use the `master` branch of the models library.)
 
 You should also generally be careful that the branch checked out in models submodule is not changed without you realizing it. Running `nightly.sh` on the main repo, for example, runs `git submodule update --init`, which checks out whichever commit the submodule points to. So if you run `nightly.sh` at any point, `master` won't be checkout anymore in `models` (and you'll need to check it out again). Running the `extensions` task in `sbt` (or anything that depends on it, including `all`) also has the side effect of running `git submodule update --init`.
 
