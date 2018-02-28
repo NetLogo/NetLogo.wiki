@@ -75,7 +75,9 @@ __Look carefully for any preview-generation attempt that might throw an exceptio
 
 ### Version number and copyrights
 
-If needed, update the version number and build date in the appropriate `version.txt` file. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`).  For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
+If needed, update the version number and build date in the appropriate `version.txt` file. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`). For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
+
+For any externally released builds, you will also want to update version numbers in `build.sbt` and `project/Build.scala`, as well setting `isSnapshot` to false.
 
 If you plan to do a Windows build, UUIDs will be added for your version number on Windows. These are non-secret and should be checked into GitHub for builds that go out to more than a few users.
 
