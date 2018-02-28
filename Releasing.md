@@ -16,7 +16,6 @@ The release build process is currently split into three steps:
 ### General dependencies
 
 * `javapackager`: included with the JDK. Mac-specific packaging assumes it is the one at `JAVA_HOME`. On Windows, you will be prompted with `packageWindowsAggregate` to select which version of `javapackager` you use, this can be different than the version of java you compiled NetLogo with, but should be the same for both 32 and 64-bit and should be the same version as Mac and Linux.
-* `pandoc`: must be in your path. Tested using the mac version, but would probably work on Windows as well, provided it was on the path. [Installation information](http://pandoc.org/installing.html)
 * `wkhtmltopdf`: must be in your path. Used to build the PDF version of the NetLogo manual. [Installation information](http://wkhtmltopdf.org/downloads.html).
 
 ### Building for Windows
