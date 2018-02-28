@@ -215,7 +215,7 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
 
 ## Testing
 
-Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in the other two modes?
+Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in the other mode?
 
 Are the version number (twice) and build date right in the readme?
 
@@ -225,9 +225,9 @@ Can the doc be opened from the Help menu in the app? With F1?
 
 Are all the changes that the release announcement claims are there actually there?
 
-Are the right models included? Are recent model changes included? Did the stuff in `bin/release.sh` that crosslists models in multiple folders work?
+Are the right models included? Are recent model changes included? Are models properly cross-referenced (Altruism is a good one to check)?
 
-Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `gogo`?
+Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `arduino`?
 
 Does the 3D view work?  does the 3D app work?
 
@@ -236,6 +236,8 @@ Does the system dynamics modeler work?
 Does the logging launcher work?
 
 Does BehaviorSpace work?
+
+Does Behaviorsearch work?
 
 On Windows and Mac, after installing, does double clicking a model file open the new version?
 
