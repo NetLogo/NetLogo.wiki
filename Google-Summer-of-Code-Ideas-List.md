@@ -179,7 +179,7 @@ When modelling in NetLogo, our users have often expressed the desire to be able 
 * Add a "multi-chooser" widget - [Issue](https://github.com/NetLogo/NetLogo/issues/824)
 * Add widget alignment/snapping lines - [Issue](https://github.com/NetLogo/NetLogo/issues/793)
 
-** Expected Results**:
+**Expected Results**:
 
 An easier-to-use experience when editing widgets in NetLogo, enhancing the capability of NetLogo widgets and removing some problems users encounter
 
@@ -204,7 +204,7 @@ NetLogo is not a particularly large or complex language, but many NetLogo users 
 * Add NetLogo compiler support for error recovery and/or repair to allow returning multiple errors and warnings
 * Extend the NetLogo user interface to present warnings or suggestions to the user
 
-** Expected Results**:
+**Expected Results**:
 
 A tool which offers suggestions to the user and potentially offers options to change the code as well as a few sample suggestions.
 
@@ -243,7 +243,7 @@ Medium-High
 
 **Brief explanation**:
 
-Desktop NetLogo comes bundled with many "extensions", which are basically packages of Java/Scala code that can be called from within NetLogo.  This is essentially the community's way of building libraries for NetLogo, or extending NetLogo in their own way, and the community has produced many extensions in this way.  However, discovering extensions and installing them can be difficult for users.  It would greatly improve the user experience for the NEtLogo community if we had a proper system within NetLogo that allowed people to find extensions easily and install them with the click of a button.
+Desktop NetLogo comes bundled with many "extensions", which are basically packages of Java/Scala code that can be called from within NetLogo.  This is essentially the community's way of building libraries for NetLogo, or extending NetLogo in their own way, and the community has produced many extensions in this way.  However, discovering extensions and installing them can be difficult for users.  It would greatly improve the user experience for the NetLogo community if we had a proper system within NetLogo that allowed people to find extensions easily and install them with the click of a button.
 
 **Expected results**:
 
