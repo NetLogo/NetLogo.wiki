@@ -68,6 +68,8 @@ The phases are described individually below.
 
 ## Front end phases
 
+[[images/Compiler-Front-End-Parse.png]]
+
 ### Tokenizer
 
  * input: `String` containing program text
@@ -91,6 +93,8 @@ Tokenizing (a.k.a lexing) NetLogo isn't very different from tokenizing any other
 
 `IdentifierParser` resolves named references in the program.  For example it connects procedure calls to the Procedure objects they call and connects variable references to the variables they refer to (be they observer, patch, turtle, breed, parameters, locals, or let).
 
+[[images/Compiler-Front-End-Transformation.png]]
+
 ### ExpressionParser
 
  * input: `Procedure`, `Iterable[Token]`
@@ -101,6 +105,8 @@ Tokenizing (a.k.a lexing) NetLogo isn't very different from tokenizing any other
 The result type is `Seq[ProcedureDefinition]` rather than just `ProcedureDefinition` because any task bodies inside the procedure result in separate `ProcedureDefinition` objects.
 
 ## Middle end phases
+
+[[images/Compiler-Middle-End.png]]
 
 ### Visitors
 
@@ -208,6 +214,8 @@ This phase is unique to NetLogo. It involves figuring out what is observer code,
 A long comment at the top of the class explains the details.
 
 ## Back end phases
+
+[[images/Compiler-Back-End.png]]
 
 ### ArgumentStuffer
 
