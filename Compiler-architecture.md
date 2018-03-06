@@ -1,28 +1,38 @@
 See also [[Engine architecture]], since the design of the compiler and the design of the engine are of course intertwined.
 
-## Development branches
+## Compiler Versions
 
-As described at [[Branches]], NetLogo development work has diverged into two separate branches: 5.x and hexy.
+When thinking about the NetLogo compiler, it helps to think of it as three separate compilers which share a number of components.
+The three compilers are:
 
-The compiler is rather different in these branches. A lot of refactoring work on the compiler was done for NetLogo-Headless, which was later merged into hexy, described at [[zOld: Compiler Refactoring Notes]].
+* The Desktop compiler: designed to be run in the front-end GUI, supports all desktop extensions
+* The Headless compiler: a stripped-down JVM-only compiler designed to support and validate NetLogo Web
+* The NetLogo Web compiler: A NetLogo-to-Javascript compiler written in scala.js and designed to be run in-browser.
 
-Major changes on hexy include:
+The compiler infrastructure can be divided into several distinct components which will make it helpful to compare the differences between these versions:
 
- * `dist/depend.graffle` updated for package structure changes. prospective compiler hackers will want to study this.
- * `compile` package split into `parse` (aka "the front end"), `compile.middle`, and `compile.back` packages (formalizing the informal division that already existed).
- * Most common stuff, including the AST classes for representing procedure bodies, has been moved to the `core` package.
- * new `parse` package. depends only on `core` package, unlike `compile` which still has grungy ties to `agent` and `nvm`.
- * `StructureParser` rewritten from scratch, using Scala's parser combinators library. top-level `StructureParser` class is in `parse`; the combinators live in `parse.StructureCombinators`. `StructureConverter` takes the nice clean top-level AST classes in `parse.StructureDeclarations` and turns them into grungy `api.Program` and `nvm.Procedure` objects 
- * `IdentifierParser` is now called `Namer` and was rewritten by decomposing it into a bunch of independent `NameHandlers`
- * Some things that were formerly considered optimizations, like `let`-verification, agent type checking, and task variable verification, now live in the parser so that they can be used by Tortoise. 
+* Main: The top level of the compiler which coordinates all other activities
+* Lex: The process of turning a character stream into syntactic tokens
+* Parse: The process of turning a stream of tokens into an AST
+* AST Validation: Inspecting the AST to ensure that it represents a valid NetLogo program
+* AST Conversion: Connecting parsed primitives with their runtime representation
+* AST Transformation: Inspecting, optimizing, and transforming the AST for use in a particular runtime
+* Last-Line Optimization: Optimizations which mutate the AST substantially and may make other optimizations impossible (such as constant folding)
+* Code Generation ("Back end"): Turning the AST into JVM or Javascript code
 
-The code for the middle and back ends hasn't changed much. The action has all been on the front end because the goal of these changes is to better support Tortoise, and Tortoise only uses the front end. In some instances code that was inappropriate for Tortoise was relocated from the front end to the middle end.
+We can make a table comparing which classes / packages implement which functionality in each version of the compiler.
+N/A indicates that a given compiler phase is skipped for that compiler.
 
-The rest of this page describes the 5.x compiler. The 5.x information remains relevant since it will probably be maintained indefinitely and people are still building extensions and so forth for it. (Perhaps we should make separate wiki pages for the hexy compiler?)
-
-## Packages
-
-The compiler is in the `org.nlogo.compiler`, `org.nlogo.generator`, and `org.nlogo.lex` packages.
+| Phase \ Compiler | Desktop | Headless | Web |
+|-----|-----|------|-----|
+| Main | org.nlogo.compile.CompilerMain | org.nlogo.compile.Compiler | org.nlogo.tortoise.Compiler |
+| Lex | org.nlogo.lex | org.nlogo.lex | org.nlogo.lex |
+| Parse | org.nlogo.parse | org.nlogo.parse | org.nlogo.parse |
+| AST Validation | org.nlogo.parse | org.nlogo.parse | org.nlogo.parse |
+| AST Conversion | org.nlogo.compile.middle.FrontMiddleBridge | org.nlogo.compile.middle.FrontMiddleBridge | N/A |
+| AST Transformation | org.nlogo.compile.middle.MiddleEnd | org.nlogo.compile.middle.MiddleEnd | N/A |
+| Last-Line Optimization | org.nlogo.compile | org.nlogo.compile.back | N/A |
+| Code Generation | org.nlogo.compile / org.nlogo.generate | org.nlogo.compile.back / org.nlogo.generate | org.nlogo.tortoise.{ Handler, Prims } |
 
 ## Main entry points
 
@@ -38,7 +48,7 @@ case class CompilerResults(procedures: Seq[Procedure], program: Program)
 
 In the case of `compileMoreCode()`, `procedures` will contain only a single Procedure.
 
-## Other entry points
+### Other entry points
 
 Some additional entry points support things like syntax highlighting, syntax checking, etc.
 
@@ -47,6 +57,12 @@ Some additional entry points support things like syntax highlighting, syntax che
 Compilation proceeds in phases. Each phase is implemented by a different class. If you read through `Compiler.compile()`, you will see each phase in order. The phases are: Tokenizer, StructureParser, IdentifierParser, ExpressionParser, Visitors, Optimizer, TypeParser, ArgumentStuffer, Assembler, Generator.
 
 The phases may informally be divided into three groups: front end, middle end, and back end. The front end does parsing and some semantic analysis; the middle end does AST rewriting and further semantic analysis; the back end does linearization of control structures and code generation.
+
+This diagram illustrates the overall structure of compilation:
+
+![Top-Level compiler architecture](images/CompilerArchitecture-Compiler-Top-Level.svg)
+
+(See [the diagram legend](#diagram-legend) below for how to read this diagram)
 
 The phases are described individually below.
 
@@ -221,3 +237,8 @@ Most commands are assembled generically, but some commands are “custom assembl
 Translates some commands and reporters directly into JVM byte code.  Replaces Command and Reporter instances with instances of built-on-the-fly custom subclasses of GeneratedCommand and GeneratedReporter.
 
 Optional phase, can be disabled. Doesn't run in applet, since applets can't use custom classloaders.
+
+### Diagram Legend
+
+![Legend](images/CompilerArchitecture-Legend.svg)
+
