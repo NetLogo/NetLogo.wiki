@@ -60,7 +60,7 @@ The phases may informally be divided into three groups: front end, middle end, a
 
 This diagram illustrates the overall structure of compilation:
 
-![Top-Level compiler architecture](images/CompilerArchitecture-Compiler-Top-Level.svg)
+[[images/CompilerArchitecture-Compiler-Top-Level.svg]]
 
 (See [the diagram legend](#diagram-legend) below for how to read this diagram)
 
@@ -240,5 +240,5 @@ Optional phase, can be disabled. Doesn't run in applet, since applets can't use 
 
 ### Diagram Legend
 
-![Legend](images/CompilerArchitecture-Legend.svg)
+[[images/CompilerArchitecture-Legend.svg]]
 
