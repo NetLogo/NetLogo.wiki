@@ -1,4 +1,4 @@
-See also [[Engine-Architecture-and-Package-Guide]], since the design of the compiler and the design of the engine are of course intertwined.
+See also [[Engine Architecture and Package Guide]], since the design of the compiler and the design of the engine are of course intertwined.
 
 ## Compiler Versions
 
