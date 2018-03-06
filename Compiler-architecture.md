@@ -66,7 +66,10 @@ This diagram illustrates the overall structure of compilation:
 
 The phases are described individually below.
 
-## Front end phases
+## Front End: Parse
+
+We can subdivide the front-end into two subphases - parsing and transformations.
+We will cover these in order.
 
 [[images/Compiler-Front-End-Parse.png]]
 
@@ -93,7 +96,9 @@ Tokenizing (a.k.a lexing) NetLogo isn't very different from tokenizing any other
 
 `IdentifierParser` resolves named references in the program.  For example it connects procedure calls to the Procedure objects they call and connects variable references to the variables they refer to (be they observer, patch, turtle, breed, parameters, locals, or let).
 
-[[images/Compiler-Front-End-Transformation.png]]
+## Front End: Transformations
+
+[[images/Compiler-Front-End-Transformations.png]]
 
 ### ExpressionParser
 
