@@ -115,7 +115,9 @@ where the boxes are patches, and the black boxes are the patches that need to be
 | Row Processed |                  Result                  |  
 |:-------------:|:----------------------------------------:|  
 |       1       | [(0,2), (4,5)]                           |  
-|       2       | [(0,2), (4,7), (9,10)]                   |  
+|       2       | [(0,2), (4,7), (9,10)]                   |  <-- (5,7) gets merged with (4,5) when it is added.
 |       3       | [(0,2), (4,7), (9,10), (20,22), (24,25)] |   
 ```
- 
+The final returned list `[(0,2), (4,7), (9,10), (20,22), (24,25)]` is as contiguous as possible.
+
+### `in-cone` Filter
