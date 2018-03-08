@@ -128,5 +128,5 @@ TODO.
 ### Special-Casing Small Radii
 TODO.
 
-### Introductory Benchmarks
+### Preliminary Benchmark Results
 TODO.
