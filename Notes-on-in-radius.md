@@ -101,10 +101,12 @@ State:
 Call:  
 `getRegion(initialX = 0, initialY = 0, initialR = 1)`  
   
+Result:  
 This results in this:    
-■ ■ ▢ ▢ ■  
-■ ■ ▢ ▢ ■  
-▢ ▢ ▢ ▢ ▢   
-▢ ▢ ▢ ▢ ▢  
-■ ■ ▢ ▢ ■  
-where the boxes are patches, and the black boxes are the patches that need to be retrieved.
+    ----x---->
+ |  ■ ■ ▢ ▢ ■  
+ |  ■ ■ ▢ ▢ ■  
+ y  ▢ ▢ ▢ ▢ ▢    
+ |  ▢ ▢ ▢ ▢ ▢  
+ v  ■ ■ ▢ ▢ ■  
+where the boxes are patches, and the black boxes are the patches that need to be retrieved. In this case, `getRegion` starts by identifying that this is case 
