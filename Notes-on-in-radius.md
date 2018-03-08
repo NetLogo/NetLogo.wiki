@@ -103,14 +103,19 @@ Call:
   
 Result:  
 This results in this:    
-■ ■ ▢ ▢ ■  
-■ ■ ▢ ▢ ■  
-▢ ▢ ▢ ▢ ▢    
-▢ ▢ ▢ ▢ ▢  
-■ ■ ▢ ▢ ■  
+```
+■ ■ □ □ ■  
+■ ■ □ □ ■  
+□ □ □ □ □  
+□ □ □ □ □    
+■ ■ □ □ ■  
+```
 where the boxes are patches, and the black boxes are the patches that need to be retrieved. In this case, `getRegion` starts by identifying that this is case 3 for the columns, and case 3 for each row, and creates a list of ranges, merging on every add if necessary:  
+```
 | Row Processed |                  Result                  |  
 |:-------------:|:----------------------------------------:|  
 |       1       | [(0,2), (4,5)]                           |  
 |       2       | [(0,2), (4,7), (9,10)]                   |  
-|       3       | [(0,2), (4,7), (9,10), (20,22), (24,25)] |    
+|       3       | [(0,2), (4,7), (9,10), (20,22), (24,25)] |   
+```
+ 
