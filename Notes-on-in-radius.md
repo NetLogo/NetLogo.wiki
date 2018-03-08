@@ -80,3 +80,28 @@ Patch retrieval is extremely slow in the current implementation - it takes more 
 ### Alternative implementations
 
 One alternative to the current implementation is simply to perform the radius calculation on each agent in the `sourceSet`. This tends to be faster in many cases, especially when the world is densely packed and the `sourceSet` is small compared to the total number of turtles. This fix was considered for 6.0.1 but later dropped because it would affect the random order that agents are returned in on later operations (we try to preserve this order between minor releases and only break it in major releases).
+
+## InRadiusOrCone Optimization and Implementation
+
+We implemented an improvement to get patches via `System.arraycopy` instead of the relatively slow `getPatchAtOffsets`. In order for `System.arraycopy` to work, it needs to know which contiguous blocks of patches to copy. Therefore a key part of this implementation was to implement `getRegion` in `Topology`, which organizes the patches' indices in a concise contiguous manner. To streamline this implementation, `InRadiusOrCone` was also converted to scala. A significant improvement was also implemented within `in-cone`, by filtering out (sometimes many) world offsets with a single check.
+
+### `getRegion`
+
+`getRegion`'s task is to group patch indices as ranges for `System.arraycopy` to use. It does this by considering four cases for each row:
+1. the row of patches is contiguous -> it does not wrap.
+2. the row of patches wraps in both directions -> the entire row must be included.
+3. the row of patches wraps in the negative direction -> there are two contiguous pieces with the wrapped piece second.
+4. the row of patches wraps in the positive direction -> there are two contiguous pieces, with the wrapped piece first.  
+
+These conditions are taken and ranges of indices are created for each case. As they are created, they are added to a list of all ranges. If an added range is adjacent/contiguous with the previous range added, they can be merged with the previous range. Ranges are stored as a `(Int, Int)`, where the first `Int` represents the starting index, and the second `Int` represents the last index plus one. To further show how `getRegion` works, here is an example:   
+
+State:    □`resize-world 0 4 0 4`  
+  
+Call:  
+`getRegion(initialX = 1, initialY = 1, initialR = 2)`  
+  
+□□□□□  
+□□□□□  
+□□□□□  
+□□□□□  
+□□□□□
