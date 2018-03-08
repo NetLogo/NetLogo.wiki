@@ -102,7 +102,6 @@ Call:
 `getRegion(initialX = 0, initialY = 0, initialR = 1)`  
   
 Result:  
-This results in this:    
 ```
 ■ ■ □ □ ■  
 ■ ■ □ □ ■  
