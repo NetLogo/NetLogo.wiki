@@ -85,7 +85,7 @@ One alternative to the current implementation is simply to perform the radius ca
 
 We implemented an improvement to get patches via `System.arraycopy` instead of the relatively slow `getPatchAtOffsets`. In order for `System.arraycopy` to work, it needs to know which contiguous blocks of patches to copy. Therefore a key part of this implementation was to implement `getRegion` in `Topology`, which organizes the patches' indices in a concise contiguous manner. To streamline this implementation, `InRadiusOrCone` was also converted to scala. A significant improvement was also implemented within `in-cone`, by filtering out (sometimes many) world offsets with a single check.
 
-### `getRegion`
+### What `getRegion` Does
 
 `getRegion`'s task is to group patch indices as ranges for `System.arraycopy` to use. It does this by considering four cases for each row:
 1. the row of patches is contiguous -> it does not wrap.
@@ -120,4 +120,5 @@ where the boxes are patches, and the black boxes are the patches that need to be
 ```
 The final returned list `[(0,2), (4,7), (9,10), (20,22), (24,25)]` is as contiguous as possible.
 
-### `in-cone` Filter
+### How the `in-cone` Filter Works
+`TODO`
