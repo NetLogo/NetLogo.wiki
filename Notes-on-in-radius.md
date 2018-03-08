@@ -101,8 +101,9 @@ resize-world 0 4 0 4
 __change-topology true true
 ```
 Call:  
-`getRegion(initialX = 0, initialY = 0, initialR = 1)`  
-  
+```
+getRegion(initialX = 0, initialY = 0, initialR = 1)
+```  
 Result:  
 ```
 ■ ■ □ □ ■  
