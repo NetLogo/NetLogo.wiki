@@ -109,7 +109,7 @@ Result:
 □ □ □ □ □    
 ■ ■ □ □ ■  
 ```
-where the boxes are patches, and the black boxes are the patches that need to be retrieved. In this case, `getRegion` starts by identifying that this is case 3 for the columns, and case 3 for each row, and creates a list of ranges, merging on every add if necessary:  
+where the boxes are patches, and the black boxes are the patches that need to be retrieved. In this case, `getRegion` starts by identifying that this is case 3 for the columns, and case 3 for each row, and creates a list of ranges, merging on any add if necessary:  
 ```
 | Row Processed |                  Result                  |  
 |:-------------:|:----------------------------------------:|  
@@ -120,4 +120,4 @@ where the boxes are patches, and the black boxes are the patches that need to be
 The final returned list `[(0,2), (4,7), (9,10), (20,22), (24,25)]` is as contiguous as possible.
 
 ### How the `in-cone` Filter Works
-`TODO`
+TODO.
