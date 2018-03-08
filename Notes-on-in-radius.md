@@ -83,7 +83,7 @@ One alternative to the current implementation is simply to perform the radius ca
 
 ## InRadiusOrCone Optimization and Implementation
 
-We implemented an improvement to get patches via `System.arraycopy` instead of the relatively slow `getPatchAtOffsets`. In order for `System.arraycopy` to work, it needs to know which contiguous blocks of patches to copy. Therefore a key part of this implementation was to implement `getRegion` in `Topology`, which organizes the patches' indices in a concise contiguous manner. To streamline this implementation, `InRadiusOrCone` was also converted to scala. A significant improvement was also implemented within `in-cone`, by filtering out (sometimes many) world offsets with a single check.
+We implemented an improvement to get patches via `System.arraycopy` instead of the relatively slow `getPatchAtOffsets`. In order for `System.arraycopy` to work, it needs to know which contiguous blocks of patches to copy. Therefore a key part of this implementation was to implement `getRegion` in `Topology`, which organizes the patches' indices in a concise contiguous manner. To streamline this implementation, `InRadiusOrCone` was also converted to scala. A significant improvement was also implemented within `in-cone`, by filtering out (sometimes many) world offsets with a single check. 
 
 ### What `getRegion` Does
 
@@ -123,4 +123,10 @@ where the boxes are patches, and the black boxes are the patches that need to be
 The final returned list `[(0,2), (4,7), (9,10), (20,22), (24,25)]` is as contiguous as possible.
 
 ### How the `in-cone` Filter Works
+TODO.
+
+### Special-Casing Small Radii
+TODO.
+
+### Introductory Benchmarks
 TODO.
