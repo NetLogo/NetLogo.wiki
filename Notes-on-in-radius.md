@@ -123,7 +123,17 @@ where the boxes are patches, and the black boxes are the patches that need to be
 The final returned list `[(0,2), (4,7), (9,10), (20,22), (24,25)]` is as contiguous as possible.
 
 ### How the `in-cone` Filter Works
-TODO.
+Recall that `inCone` works by calculating if agents are within a cone. It takes into account wrapping by creating "world offsets" and checking if agents in the offset worlds are within the cone. Previously, all world offsets within a given radius were tried. Now, a simple filter is applied that checks if any part of a world offset is within the radius. If no part of a world offset is within the radius, then there is no point in checking if an agent in that world offset is within the cone. This can be done trivially by checking if the nearest point on the edge of the world offset is within the radius. `closestPointIsInRadius` performs this check and is now used in `inCone` to filter out world offsets. Below is a quick illustration.  
+Previously, given the world marked with `X` and a radius of 1, there are 8 world offsets around the world that are tested
+```
+ ___ ___ ___
+|   |   |   |
+ --- --- ---
+|   | X |   |
+ --- --- ---
+|   |   |   |
+ ¯¯¯ ¯¯¯ ¯¯¯
+``` 
 
 ### Special-Casing Small Radii
 TODO.
