@@ -93,7 +93,7 @@ We implemented an improvement to get patches via `System.arraycopy` instead of t
 3. the row of patches wraps in the negative direction -> there are two contiguous pieces with the wrapped piece second.
 4. the row of patches wraps in the positive direction -> there are two contiguous pieces, with the wrapped piece first.  
 
-These conditions are taken and ranges of indices are created for each case. As they are created, they are added to a list of all ranges. If an added range is adjacent/contiguous with the previous range added, they can be merged with the previous range. Ranges are stored as a `(Int, Int)`, where the first `Int` represents the starting index, and the second `Int` represents the last index plus one. To further show how `getRegion` works, here is an example:   
+These conditions are taken and ranges of indices are created for each case. As they are created, they are added to a list of all ranges. If an added range is adjacent/contiguous with the previous range added, they can be merged with the previous range. Ranges are stored as a `(Int, Int)`, where the first `Int` represents the starting index, and the second `Int` represents the last index plus one. To further show how `getRegion` works, an example follows. Note that patches are stored in a 2D arrangement where the top left patch has the indices (0,0).
 
 State:    
 ```
