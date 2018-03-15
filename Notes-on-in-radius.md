@@ -155,7 +155,7 @@ For example, if the original agent is very close to the top-right corner of worl
 | F | F | F |
  ¯¯¯ ¯¯¯ ¯¯¯
 ``` 
-This results in significant computational savings with a single check in most cases. 
+This results in significant computational savings in most cases. 
 
 ### Special-Casing Small Radii
 Using `getRegion` and `System.arraycopy` achieved significant improvements in the case of larger radii (`r > 3`), but left smaller radii cases slightly slower than previous implementations due to the overhead introduced by `getRegion`. 
