@@ -232,7 +232,7 @@ Finally, a table with the percent increase in speed from old to new (`-(new-old)
 | 4        | 36.11%    | 20.44%  | 45.41%   | 46.99%    | 50.68%  | 40.98%   |
 | 5        | 37.70%    | 27.58%  | 49.80%   | 47.43%    | 50.31%  | 44.74%   |
 ```
-As the radius increases past 5, the speed improvements increase exponentially.
+As the radius increases past 5, the speed improvements increase exponentially for `in-radius`.
 
 ## General structure of `in-radius` algorithm (6.0.1 and earlier)
 
