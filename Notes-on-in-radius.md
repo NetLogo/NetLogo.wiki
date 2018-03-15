@@ -2,7 +2,7 @@
 
 This page has been updated to describe early-2018 improvements to `in-radius` and `in-cone` at a high level.  
   
-This page also contains some mid-2017 notes, starting [here](https://github.com/NetLogo/NetLogo/wiki/Notes-on-in-radius/_edit#general-structure-of-in-radius-algorithm-601-and-earlier), on how we might optimize `in-radius`. Most of the details on here also apply to `in-cone`, but in slightly modified form.
+This page also contains some mid-2017 notes, starting [here](https://github.com/NetLogo/NetLogo/wiki/Notes-on-in-radius/#general-structure-of-in-radius-algorithm-601-and-earlier), on how we might optimize `in-radius`. Most of the details on here also apply to `in-cone`, but in slightly modified form.
 
 ## `InRadiusOrCone.scala` Optimization and Implementation
 
