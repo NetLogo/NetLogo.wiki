@@ -81,9 +81,9 @@ Patch retrieval is extremely slow in the current implementation - it takes more 
 
 One alternative to the current implementation is simply to perform the radius calculation on each agent in the `sourceSet`. This tends to be faster in many cases, especially when the world is densely packed and the `sourceSet` is small compared to the total number of turtles. This fix was considered for 6.0.1 but later dropped because it would affect the random order that agents are returned in on later operations (we try to preserve this order between minor releases and only break it in major releases).
 
-## `InRadiusOrCone.scala` Optimization and Implementation
+## `InRadiusOrCone.scala` Optimization and Implementation (Eric Hao 3/14/2018)
 
-We implemented an improvement to get patches via `System.arraycopy` instead of the relatively slow `getPatchAtOffsets`. In order for `System.arraycopy` to work, it needs to know which contiguous blocks of patches to copy. Therefore a key part of this implementation was to implement `getRegion` in `Topology`, which organizes the patches' indices in a concise contiguous manner. To streamline this implementation, `InRadiusOrCone` was also converted to scala. A significant improvement was also implemented within `in-cone`, by filtering out (sometimes many) world offsets with a single check. 
+We (Robert Grider and I) implemented an improvement that gets patches via `System.arraycopy` instead of the relatively slow `getPatchAtOffsets`. In order for `System.arraycopy` to work, it needs to know which contiguous blocks of patches to copy. Therefore a key part of this implementation was to implement `getRegion` in `Topology`, which organizes the patches' indices in a concise contiguous manner. To streamline this implementation, `InRadiusOrCone` was also converted to scala. A significant improvement was also implemented within `in-cone`, by filtering out (sometimes many) world offsets with a single check. 
 
 ### What `getRegion` Does
 
@@ -161,4 +161,133 @@ This results in significant computational savings in most cases.
 Using `getRegion` and `System.arraycopy` achieved significant improvements in the case of larger radii (`r > 2`), but left smaller radii cases slightly slower than previous implementations due to the overhead introduced by `getRegion`. We managed to improve these cases by special casing radius 1 and 2 by taking advantage of `getNeighbors` caching. See `setPatches1` and `setPatches2`. These functions never call `getRegion`, so the implementation discussed previously that uses `System.arraycopy` is not used for these small radii.
 
 ### Preliminary Benchmark Results
-TODO.
+The following preliminary NetLogo benchmark was used to compare performance between the old and new implementations:
+```
+extensions [ profiler cf ]
+globals [ profiler-agent-set profiler-reporter profiler-result]
+turtles-own [ near-me ]
+
+to setup
+  random-seed 0
+  clear-all
+  create-turtles 100 [ setxy random-xcor random-ycor ]
+  reset-ticks
+end
+
+to go
+  move-turtles
+  tick
+end
+
+to move-turtles
+  ask turtles [
+    right (count turtles in-cone ((random (max-pxcor - min-pxcor)) + 1) ((random 360) + 1)) * 25
+    forward (count turtles in-radius (random (max-pxcor - min-pxcor)) + 1)
+  ]
+end
+
+to profile-basic
+  setup
+  repeat 200 [ go ]
+  profiler:start
+  repeat 1000 [ go ]
+  profiler:stop
+  print profiler:report
+  profiler:reset
+end
+
+to profile-go [ agents ]
+  ask agents [ set near-me (run-result profiler-reporter radius-size) ]
+end
+
+to profile
+  random-seed 0
+  clear-all
+  reset-ticks
+
+  set profiler-agent-set
+  cf:select
+  cf:case [agent = "patch"] [patches]
+  cf:else [turtles]
+
+  let radius-reporter [ [x] -> profiler-agent-set in-radius x ]
+  let cone-reporter [ [x] -> profiler-agent-set in-cone x 60 ]
+
+  set profiler-reporter
+  cf:select
+  cf:case [ function = "radius" ] [ radius-reporter ]
+  cf:else [ cone-reporter ]
+
+  let nturtles
+  cf:select
+  cf:case [ turtle-density = "sparse" ] [ count patches / 3 ]
+  cf:case [ turtle-density = "average" ] [ count patches ]
+  cf:else [ count patches * 4 ]
+
+  create-turtles nturtles [ setxy random-xcor random-ycor ]
+
+  let agents (n-of (count patches / 10) turtles)
+  repeat 200 [ profile-go agents ]
+  profiler:start
+  repeat 1000 [ profile-go agents ]
+  profiler:stop
+  set profiler-result (profiler:inclusive-time "profile-go") / (profiler:calls "profile-go")
+  profiler:reset
+  stop
+
+end
+```
+This was run as a BehaviorSpace Experiment with the following parameters:  
+  
+Variables:
+```
+["turtle-density" "sparse" "average" "dense"]
+["radius-size" 1 2 3 4 5]
+["function" "radius" "cone"]
+["agent" "patch" "turtle"]
+```
+Repetitions: `5`   
+Run combinations in sequential order: Unchecked  
+Measure runs using these reporters: `profiler-result`  
+Measure runs at every step: Checked  
+Setup commands: `profile`  
+Go commands: None  
+Stop condition: `true`  
+Time limit: `0`  
+  
+The results on hexy (6.0.2) are:
+```
+|   hexy   | "radius"    |             |             | "cone"      |             |             |
+|          | "average"   | "dense"     | "sparse"    | "average"   | "dense"     | "sparse"    |
+|----------|-------------|-------------|-------------|-------------|-------------|-------------|
+| "patch"  |             |             |             |             |             |             |
+| 1        | 0.42356578  | 0.415211964 | 0.447924489 | 0.643343218 | 0.653342778 | 0.658662075 |
+| 2        | 0.765174188 | 0.755083149 | 0.798701274 | 1.619584988 | 1.609069376 | 1.63029553  |
+| 3        | 1.349323757 | 1.423747792 | 1.431566501 | 3.048253953 | 3.087273826 | 3.073600844 |
+| 4        | 2.099994937 | 2.147415704 | 2.209340976 | 5.088709769 | 5.070102749 | 5.04299285  |
+| 5        | 3.144040517 | 3.175777021 | 3.12565473  | 7.597543335 | 7.628076702 | 7.540777485 |
+| "turtle" |             |             |             |             |             |             |
+| 1        | 0.479421554 | 0.935529033 | 0.369713571 | 0.794886621 | 2.381225315 | 0.464317636 |
+| 2        | 1.073975247 | 2.392927506 | 0.740152201 | 1.962893479 | 6.410227509 | 0.971958586 |
+| 3        | 2.044676106 | 4.894963461 | 1.32739544  | 3.715223945 | 12.40143037 | 1.722480897 |
+| 4        | 3.231826062 | 7.521266154 | 2.149901187 | 5.753639775 | 18.72294019 | 2.668533445 |
+| 5        | 4.694879076 | 10.86470665 | 3.121346507 | 8.304177011 | 26.87364897 | 3.948171305 |
+```
+And for our new `InRadiusOrCone.scala` implemenation:
+```
+|   New    | "radius"    |             |             | "cone"      |             |             |
+|          | "average"   | "dense"     | "sparse"    | "average"   | "dense"     | "sparse"    |
+|----------|-------------|-------------|-------------|-------------|-------------|-------------|
+| "patch"  |             |             |             |             |             |             |
+| 1        | 0.289079671 | 0.275225819 | 0.276215298 | 0.274820714 | 0.313149421 | 0.281473333 |
+| 2        | 0.545929921 | 0.544369947 | 0.653777005 | 0.811499492 | 0.783968303 | 0.770931155 |
+| 3        | 1.230538925 | 1.238099073 | 1.258571036 | 1.583966713 | 1.584773997 | 1.59336633  |
+| 4        | 1.752392825 | 1.802672396 | 1.775644464 | 2.419219188 | 2.448583919 | 2.546160449 |
+| 5        | 2.450282659 | 2.396128118 | 2.393427568 | 3.669244181 | 3.703793228 | 3.704711838 |
+| "turtle" |             |             |             |             |             |             |
+| 1        | 0.281424219 | 0.678918119 | 0.201757588 | 0.393713016 | 1.009525492 | 0.291293826 |
+| 2        | 0.707423928 | 1.952373726 | 0.430213617 | 1.114570949 | 2.988804263 | 0.620638501 |
+| 3        | 1.377638427 | 3.979828554 | 0.802219568 | 1.949493884 | 5.896653957 | 1.04611047  |
+| 4        | 2.064942684 | 5.98387757  | 1.173704629 | 3.050284819 | 9.233598343 | 1.575043888 |
+| 5        | 2.925055705 | 7.868025705 | 1.566913489 | 4.365741384 | 13.35471968 | 2.181650227 |
+```
