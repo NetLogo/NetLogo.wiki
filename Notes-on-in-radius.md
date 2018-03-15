@@ -255,7 +255,7 @@ Go commands: None
 Stop condition: `true`  
 Time limit: `0`  
   
-The results on hexy (6.0.2) are:
+The results on hexy (6.0.2) were:
 ```
 |   hexy   | "radius"    |             |             | "cone"      |             |             |
 |          | "average"   | "dense"     | "sparse"    | "average"   | "dense"     | "sparse"    |
@@ -273,7 +273,7 @@ The results on hexy (6.0.2) are:
 | 4        | 3.231826062 | 7.521266154 | 2.149901187 | 5.753639775 | 18.72294019 | 2.668533445 |
 | 5        | 4.694879076 | 10.86470665 | 3.121346507 | 8.304177011 | 26.87364897 | 3.948171305 |
 ```
-And for our new `InRadiusOrCone.scala` implemenation:
+And for our new `InRadiusOrCone.scala` implementation:
 ```
 |   New    | "radius"    |             |             | "cone"      |             |             |
 |          | "average"   | "dense"     | "sparse"    | "average"   | "dense"     | "sparse"    |
@@ -291,3 +291,22 @@ And for our new `InRadiusOrCone.scala` implemenation:
 | 4        | 2.064942684 | 5.98387757  | 1.173704629 | 3.050284819 | 9.233598343 | 1.575043888 |
 | 5        | 2.925055705 | 7.868025705 | 1.566913489 | 4.365741384 | 13.35471968 | 2.181650227 |
 ```
+Finally, a table with the percent increase in speed from old to new (`-(new-old)/old`):
+```
+|% increase| "radius"  |         |          | "cone"    |         |          |
+|          | "average" | "dense" | "sparse" | "average" | "dense" | "sparse" |
+|----------|-----------|---------|----------|-----------|---------|----------|
+| "patch"  |           |         |          |           |         |          |
+| 1        | 31.75%    | 33.71%  | 38.33%   | 57.28%    | 52.07%  | 57.27%   |
+| 2        | 28.65%    | 27.91%  | 18.14%   | 49.89%    | 51.28%  | 52.71%   |
+| 3        | 8.80%     | 13.04%  | 12.08%   | 48.04%    | 48.67%  | 48.16%   |
+| 4        | 16.55%    | 16.05%  | 19.63%   | 52.46%    | 51.71%  | 49.51%   |
+| 5        | 22.07%    | 24.55%  | 23.43%   | 51.70%    | 51.45%  | 50.87%   |
+| "turtle" |           |         |          |           |         |          |
+| 1        | 41.30%    | 27.43%  | 45.43%   | 50.47%    | 57.60%  | 37.26%   |
+| 2        | 34.13%    | 18.41%  | 41.87%   | 43.22%    | 53.37%  | 36.15%   |
+| 3        | 32.62%    | 18.70%  | 39.56%   | 47.53%    | 52.45%  | 39.27%   |
+| 4        | 36.11%    | 20.44%  | 45.41%   | 46.99%    | 50.68%  | 40.98%   |
+| 5        | 37.70%    | 27.58%  | 49.80%   | 47.43%    | 50.31%  | 44.74%   |
+```
+As the radius increases past 5, the speed improvements increase exponentially.
