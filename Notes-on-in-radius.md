@@ -158,7 +158,7 @@ For example, if the original agent is very close to the top-right corner of worl
 This results in significant computational savings in most cases. 
 
 ### Special-Casing Small Radii
-Using `getRegion` and `System.arraycopy` achieved significant improvements in the case of larger radii (`r > 3`), but left smaller radii cases slightly slower than previous implementations due to the overhead introduced by `getRegion`. 
+Using `getRegion` and `System.arraycopy` achieved significant improvements in the case of larger radii (`r > 2`), but left smaller radii cases slightly slower than previous implementations due to the overhead introduced by `getRegion`. We managed to improve these cases by special casing radius 1 and 2 by taking advantage of `getNeighbors` caching. See `setPatches1` and `setPatches2`. These functions never call `getRegion`, so the implementation discussed previously that uses `System.arraycopy` is not used for these small radii.
 
 ### Preliminary Benchmark Results
 TODO.
