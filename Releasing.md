@@ -194,6 +194,12 @@ run `;dist/packageLinuxAggregate <version>-32;dist/packageLinuxAggregate <versio
 
 Close Linux SBT, open Mac SBT
 
+Check-in the generated windows ".properties" file.
+
+Check-in the modified models library.
+
+run `dist/generateLocalWebsite`
+
 run `dist/buildDownloadPages`
 
 run `dist/uploadWebsite`
