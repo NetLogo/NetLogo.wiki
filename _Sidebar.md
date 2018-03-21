@@ -10,7 +10,7 @@
  * [[Setting English as the Default Language when Running NetLogo]]
  * [[Unofficial Features]]
  * [[Advanced Installation]]
- * [[(WIP)   Optimization List]]
+ * [[Optimization List]]
  * [[NetLogo on ARM Devices]]
  * [[Multiple Views via HubNet]]
 
@@ -40,7 +40,7 @@
    * [[HubNet Internals]]
    * [[How to Add a Primitive]]
    * [[How to Optimize a Primitive]]
-   * [[(WIP)   Optimization List]]
+   * [[Optimization List]]
  * [[LazyAgentset]]
  * [[Model Runs and Review Tab]]
  * [[Model Runs: To Do and Code Overview]]
