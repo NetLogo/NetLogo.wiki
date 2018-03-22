@@ -27,7 +27,7 @@ Most of the language execution engine is here. Important classes include:
   * `ConcurrentJob`: a job whose execution can be paused and resumed, so other jobs can have a chance to run. Used for top-level jobs (e.g. for button and command center jobs) and by `ask-concurrent`.
   * `ExclusiveJob`: a job that hogs the engine until it finishes. Simpler and faster than a concurrent job.
  * `Context`. When an agentset runs a job, each agent runs the job in its own `Context`. The main fields in `Context` are `Context.agent` (what agent is running code), `Context.activation` (what procedure is it in), and `Context.ip` (= instruction pointer; what command in the Procedure's command array is the agent running).
- * `LetBinding`. Holds the value of a variable bound with `let`. (But note that not all uses of `let` result in LetBindings; in the compiler, `LocalsVisitor` converts some `let` variables to invisible extra inputs to the procedure, for efficiency.)
+ * `Binding`. Holds the values variables bound with `let`. (But note that not all uses of `let` will be represented using `Binding`; in the compiler, `LocalsVisitor` converts some `let` variables to invisible extra inputs to the procedure, for efficiency.)
  * `Task`. Represents a command task or reporter task.
 
 ### `job` package
