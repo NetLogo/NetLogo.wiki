@@ -11,6 +11,7 @@
  * [[Unofficial Features]]
  * [[Advanced Installation]]
  * [[Optimization List]]
+ * [[Java System Properties and how to use them]]
  * [[NetLogo on ARM Devices]]
  * [[Multiple Views via HubNet]]
 
