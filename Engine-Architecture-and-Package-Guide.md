@@ -161,13 +161,21 @@ The parts of the NetLogo GUI that are used only in the full application, not the
 
 GUI code that isn't NetLogo-specific, depending only on AWT.  There's also a `swing` directory for similar code that uses Swing.
 
-### `compiler`
+### `compile`
 
 Compiles NetLogo source to NetLogo byte code.  Also has the routines that parse Logo constant syntax and return Logo objects (e.g. to support `read` and `read-from-string`).
 
+### `core`
+
+Contains API and data classes used by both NetLogo and NetLogo Web.
+
 ### `editor`
 
-The syntax-highlighting code editor. Doesn't know NetLogo language details; those are added from `org.nlogo.window`.
+The syntax-highlighting code editor. Doesn't know NetLogo language details; those are added from `org.nlogo.window` and/or `org.nlogo.ide`.
+
+### `fileformat`
+
+Classes for file loading and autoconversion.
 
 ### `generator`
 
@@ -184,6 +192,10 @@ Top-level classes of headless (command line, no GUI) support.
 ### `hubnet`
 
 HubNet. The GUI portions are divided into `hubnet.client` and `hubnet.server`, both of which depend on the low-level `connection`, `mirroring`, and `protocol` packages.
+
+### `ide`
+
+Classes which understand the structure of NetLogo code and can be used to display information about it or transform it.
 
 ### `job`
 
@@ -212,6 +224,10 @@ Stands for "Modeling Commons".  This code primarily relates to/performs the "Upl
 ### `nvm`
 
 Stands for "NetLogo Virtual Machine". This is the model execution engine. Important classes include Job, Context, and Activation. Context represents the current state of execution of a particular agent on a particular job. See also `org.nlogo.job`.
+
+### `parse`
+
+Contains the NetLogo parser which turns a stream of tokens into an AST.
 
 ### `plot`
 
