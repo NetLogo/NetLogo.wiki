@@ -187,7 +187,7 @@ In order to run 3D headless you must make sure that the `org.nlogo.is3D` propert
 
 ```java
 public static void main(String[] args) {
-  org.nlogo.awt.Utils.invokeLater(
+  org.nlogo.awt.EventQueue.invokeLater(
     new Runnable() {
       public void run() {
 	System.setProperty("org.nlogo.is3d", "true");
