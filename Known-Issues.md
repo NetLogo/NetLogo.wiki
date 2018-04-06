@@ -73,6 +73,6 @@ at org.nlogo.nvm.RuntimePrimitiveException.computeRuntimeErrorMessage(EngineExce
 ## NetLogo freezes on 41st Command Center entry
 
 * Affects: NetLogo 5.3.1-6.0.2
-* Fix Version: Next release of NetLogo
+* Fix Version: NetLogo 6.0.3
 * Symptoms: On entering the 41st unique command in the command center, NetLogo will become unresponsive and have to be terminated. Halt doesn't work to stop the problem.
 * Additional information: Users are advised to save / restart frequently when working extensively with the command center. Note that clicking the "Down Arrow" to the right of the command center and choosing "Clear History" will reset the history. By clearing history before the 41st entry, this problem can be effectively worked around.
