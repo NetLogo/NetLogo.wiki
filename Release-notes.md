@@ -1,14 +1,36 @@
-For less detail, see the [condensed version history](http://ccl.northwestern.edu/netlogo/docs/versions.html) in the NetLogo User Manual.
+For more details, including model library changes, see the [version history](http://ccl.northwestern.edu/netlogo/docs/versions.html) in the NetLogo User Manual.
 
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/docs/transition.html).
 
-We have a separate page for [more detailed model updates](https://github.com/NetLogo/models/wiki/Release-Notes).
+## NetLogo 6.0.3
+
+March 2018
+
+[See release notes included with NetLogo](http://ccl.northwestern.edu/netlogo/docs/versions.html#version-603-march-2018)
+
+[See Github issues closed for this release](https://github.com/NetLogo/NetLogo/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aclosed+closed%3A2017-08-07..2018-03-19)
+
+## NetLogo 6.0.2
+
+August 2017
+
+[See release notes included with NetLogo](http://ccl.northwestern.edu/netlogo/docs/versions.html#version-602-august-2017)
+
+[See Github issues closed for this release](https://github.com/NetLogo/NetLogo/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aclosed+closed%3A2017-03-21..2017-08-07)
+
+## NetLogo 6.0.1
+
+March 2017
+
+[See release notes included with NetLogo](http://ccl.northwestern.edu/netlogo/docs/versions.html#version-601-march-2017)
+
+[See Github issues closed for this release](https://github.com/NetLogo/NetLogo/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aclosed+closed%3A2016-12-23..2017-03-21)
 
 ## NetLogo 6.0
 
 December 20, 2016
 
-[See release notes included with NetLogo](http://ccl.northwestern.edu/netlogo/docs/versions.html)
+[See release notes included with NetLogo](http://ccl.northwestern.edu/netlogo/docs/versions.html#version-60-december-2016)
 
 ## NetLogo 5.3.1 
 
