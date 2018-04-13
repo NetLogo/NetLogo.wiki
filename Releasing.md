@@ -6,7 +6,7 @@ As you work through these instructions, look for things which could be more full
 
 ## Prerequisites
 
-The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.10+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  Jason and Robert are the current proprietors of the necessary provisioning profile and password.  If Jason and Robert abruptly die and you don't know where to get the necessary certificate, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).
+The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.10+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  If you can't find anyone who has the certificates you need, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).
 
 The release build process is currently split into three steps:
 1. A full build of NetLogo and various components which can be done on any machine
