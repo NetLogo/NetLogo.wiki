@@ -11,7 +11,7 @@ We hope this will help users know whether or not their bug has been reported by 
 * Symptoms: NetLogo does not start on Windows 10, instead gives an error message about a missing `jvm.dll`
 * Additional information:
 
-On certain version of Windows 10, NetLogo 6.0.3 fails to open, giving an error that it failed to find the library `C:\Program Files\NetLogo 6.0.3\runtime\bin\server\jvm.dll`.  This is very likely [this issue with Java 8](https://bugs.java.com/view_bug.do?bug_id=JDK-8191176).  It looks like it affects more versions of Windows 10 than just those listed in that issue.  I confirmed it on Windows 10 Pro 64 bit.  Our possible solutions are limited, but the best is to wait for 8u172 which should resolve this completely.  
+On certain versions of Windows 10, NetLogo 6.0.3 fails to open, giving an error that it failed to find the library `C:\Program Files\NetLogo 6.0.3\runtime\bin\server\jvm.dll`.  This is very likely [this issue with Java 8](https://bugs.java.com/view_bug.do?bug_id=JDK-8191176).  It looks like it affects more versions of Windows 10 than just those listed in that issue.  I confirmed it on Windows 10 Pro 64 bit running in VirtualBox.  Our possible solutions are limited, but the best is to wait for 8u172 which should resolve this completely.  
 
 Until 8u172 is in general release, our best workaround is to use the prior version of NetLogo, [6.0.2](https://ccl.northwestern.edu/netlogo/6.0.2/), on Windows 10 computers that encounter the problem.  Some users reported, and the CCL confirmed in one case, that after installing 6.0.2, 6.0.3 will begin working when it didn't before.  So it's worth a try to re-open 6.0.3 once 6.0.2 is installed.  
 
