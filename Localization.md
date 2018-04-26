@@ -33,10 +33,10 @@ Select the file and then click Open."
 
 Each of the files is a series of key value pairs, separated by an equals sign like so: `key = value`. The content on the right hand side of the equals sign (the value) is what needs to be translated to the target language. The key must be left exactly the same. For example:
 
-In GUI_Strings_en.txt we have:
+In `GUI_Strings_en.txt` we have:
 `common.observer = observer`
 
-and in GUI_Strings_ja.txt we have:
+and in `GUI_Strings_ja.txt` we have:
 `common.observer = オブザーバ`
 
 You should translate all of the file. However, this isn't 100% required, you can translate just some of the values, leaving the English in place for the others. Doing this will cause the application to display some strings in the target language, and some in English. This is reasonable during testing. 
