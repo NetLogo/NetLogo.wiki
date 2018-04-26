@@ -51,18 +51,18 @@ Java's built in internationalization library won't read the files in UTF-8. Firs
 native2ascii -encoding UTF-8 GUI_Strings_ja.txt > GUI_Strings_ja.properties
 ```
 
-This creates an ascii file called GUI_Strings_ja.properties that contains the same contents of the original file, except in an encoding that Java can read it in. 
+This creates an ascii file called `GUI_Strings_ja.properties` that contains the same contents of the original file, except in an encoding that Java can read it in. 
 
-Do the same thing for the Errors_ja.txt
+Do the same thing for the `Errors_ja.txt`
 
 ### 5. Testing
 
 Currently, to test the localization, you must:
 
- * unpack NetLogo.jar
- * add the .properties files to it
- * repack NetLogo.jar
- * rerun the application
+* Unpack NetLogo.jar
+* Add the .properties files to it
+* Repack NetLogo.jar
+* Rerun the application
 
 See the attached script for the commands needed to do steps 1-3.
 
