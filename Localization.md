@@ -12,7 +12,7 @@ We don't currently have any automated assistance for this.  As far as we know, a
 
 ### 1. Copy the files
 
-Grab GUI_Strings_en.txt and Errors_en.txt from https://github.com/NetLogo/NetLogo/tree/hexy/netlogo-gui/project/autogen/i18n, or from your clone of the NetLogo git repo, and copy them to `GUI_Strings_ja.txt` and `Errors_ja.txt`
+Download `GUI_Strings_en.txt` and `Errors_en.txt` from https://github.com/NetLogo/NetLogo/tree/hexy/netlogo-gui/project/autogen/i18n, or get them from your clone of the NetLogo git repo, and copy them to `GUI_Strings_ja.txt` and `Errors_ja.txt`
 
 Notice that `en` is renamed to `ja`. `ja` is the language code for Japanese. Localizers will (instead of using `ja`) have to use the language code for their target language, obviously. Language codes can be found here: http://www.loc.gov/standards/iso639-2/php/code_list.php
 
