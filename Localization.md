@@ -1,22 +1,22 @@
 # Localization
 
-This document describes the process of localizing NetLogo. Localization is the process of translating strings in NetLogo to another language. This document assumes that you are using NetLogo 5.0. 
+This document describes the process of localizing NetLogo.  Localization is the process of translating strings in NetLogo to another language.
 
 ## User Manual
 
-all or part of the User Manual has been translated into Czech, Chinese, and Japanese. these translations are available from http://ccl.northwestern.edu/netlogo/ . all of them are now somewhat out of date. updates by volunteers would be very welcome. new translations are also very welcome.
+All or part of the User Manual has been translated into Czech, Chinese, and Japanese. these translations are available from http://ccl.northwestern.edu/netlogo/.  All of them are now somewhat out of date.  Updates by volunteers would be very welcome.  New translations are also very welcome.
 
-we don't currently have any automated assistance for this. as far as we know, all of the translations made so far were done by hand and independently.
+We don't currently have any automated assistance for this.  As far as we know, all of the translations made so far were done by hand and independently.
 
 ## GUI localization
 
 ### 1. Copy the files
 
-Grab GUI_Strings_en.txt and Errors_en.txt from https://github.com/NetLogo/NetLogo/tree/5.x/dist/i18n, or from your clone of the NetLogo git repo, and copy them to Copy GUI_Strings_ja.txt and Errors_ja.txt
+Grab GUI_Strings_en.txt and Errors_en.txt from https://github.com/NetLogo/NetLogo/tree/hexy/netlogo-gui/project/autogen/i18n, or from your clone of the NetLogo git repo, and copy them to `GUI_Strings_ja.txt` and `Errors_ja.txt`
 
-Notice that en is renamed to ja. ja is the language code for Japanese. Localizers will (instead of using ja) have to use the language code for their target language, obviously. Language codes can be found here: http://www.loc.gov/standards/iso639-2/php/code_list.php
+Notice that `en` is renamed to `ja`. `ja` is the language code for Japanese. Localizers will (instead of using `ja`) have to use the language code for their target language, obviously. Language codes can be found here: http://www.loc.gov/standards/iso639-2/php/code_list.php
 
-(We also support adding a country code, for example: GUI_Strings_ja_JP.txt. However, the reasons for doing that are more complicated and I'm not ready to explain them just yet.)
+We also support adding a country code, for example: `GUI_Strings_ja_JP.txt`. However, the reasons for doing that are more complicated and I'm not ready to explain them just yet.
 
 ### 2. Open the files
 
@@ -31,13 +31,13 @@ Select the file and then click Open."
 
 ### 3. Translate the files
 
-Each of the files is a series of key value pairs, separated by an equals sign like so: key = value. The content on the right hand side of the equals sign (the value) is what needs to be translated to the target language. The key must be left exactly the same. For example:
+Each of the files is a series of key value pairs, separated by an equals sign like so: `key = value`. The content on the right hand side of the equals sign (the value) is what needs to be translated to the target language. The key must be left exactly the same. For example:
 
 In GUI_Strings_en.txt we have:
-common.observer = observer
+`common.observer = observer`
 
 and in GUI_Strings_ja.txt we have:
-common.observer =オブザーバ
+`common.observer = オブザーバ`
 
 You should translate all of the file. However, this isn't 100% required, you can translate just some of the values, leaving the English in place for the others. Doing this will cause the application to display some strings in the target language, and some in English. This is reasonable during testing. 
 
@@ -80,7 +80,7 @@ substituting the appropriate language code for `ja`.
 
 ## Error message localization
 
- 1. find the string (not as easy as it sounds because you have to look at every string and determine if it is something that needs to be pulled out into the properties file). devel/all-strings.txt has all the strings. if you see something there that doesn't need i18n, move it to devel/strings-not-being-globalized.txt.
+ 1. Find the string (not as easy as it sounds because you have to look at every string and determine if it is something that needs to be pulled out into the properties file). devel/all-strings.txt has all the strings. if you see something there that doesn't need i18n, move it to devel/strings-not-being-globalized.txt.
  2. look at the string and the way its concatenated (if it is) and figure out what all of its arguments are and what their types are (the types part i did not show above, but you can get more information here:  http://download.oracle.com/javase/1.5.0/docs/api/java/text/MessageFormat.html)
  3. create the result string that is going to go into the properties file (above: can't set {1} variable {2} to non-{3} {4})
  4. choose a name for the key in the properties file. 
