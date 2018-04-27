@@ -34,7 +34,6 @@ link shapes
 model settings
 @#$#@#$#@
 DeltaTick
-@#$#@#$#@
 ```
 
 ## Code
