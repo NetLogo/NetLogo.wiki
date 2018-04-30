@@ -41,7 +41,7 @@ Note: Due to low adoption for some of these extensions, we do not plan to update
 
 ## Community extensions
 
-## DBSCAN
+### DBSCAN
 
 _by Christopher Frantz_
 
@@ -51,7 +51,7 @@ The extension `dbscan` facilitates unsupervised clustering using the density-bas
 * [download](https://github.com/chrfrantz/NetLogo-Extension-DBSCAN/releases)
 * [source](https://github.com/chrfrantz/NetLogo-Extension-DBSCAN/)
 
-## Dist
+### Dist
 
 _by Nicolas Payette_
 
@@ -61,7 +61,7 @@ The `dist` extension makes it easy to plot frequency distributions and complemen
  * [download](https://github.com/nicolaspayette/DistExtension/releases)
  * [source](https://github.com/nicolaspayette/DistExtension/)
 
-## Vector View
+### Vector View
 
 _by Ahmad Esmaeili_
 
@@ -71,7 +71,7 @@ This extension enables exporting models' current view to a vector image file. Th
  * [download](https://github.com/aesmaeili/vectorview/blob/master/releases/vectorview.zip)
  * [source](https://github.com/aesmaeili/vectorview/src/)
 
-## FactBase
+### FactBase
 
 _by Ruth Meyer_
 
@@ -108,7 +108,7 @@ Provides primitives to send data from NetLogo models via OSC (Open Sound Control
  * [info](https://github.com/byronhiggs/OSC-extension#readme)
  * [download](http://88.198.115.120/files/osc-netlogo.zip)
 
-## Queue
+### Queue
 
 _by Ruth Meyer_
 
@@ -141,7 +141,7 @@ The package consists of:
 
 * [infos/download](http://www.lifl.fr/SMAC/projects/ioda/ioda_for_netlogo/) (for NetLogo 5.x and 4.1)
 
-## CogLogo
+### CogLogo
 
 _by François Suro_ (suro@lirmm.fr)
 
@@ -359,7 +359,7 @@ The symbolic dynamics extension adds a system-state viewpoint to a NetLogo simul
  * [documentation](http://drdangerousdave.bitbucket.org/symbolicdynamics.html)
  * [browse/download](https://bitbucket.org/DrDangerousDave/symbolicdynamics)
 
-## for NetLogo 4.1 only
+## For NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.x.
 
