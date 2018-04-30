@@ -113,11 +113,11 @@ or by editing `dist/NetLogo.install4j` (Windows) or `dist/NetLogo.app/Contents/I
 
 Model checksums make sure that when we change NetLogo, we don't inadvertently change the results of model runs. 
 
- * The file `test/modelchecks.txt` has a list of models and checksums. The first column is the model name; the second column is the checksum of the world after running the model's preview commands, and the third column is the checksum of the contents of the 2D view after running the model's preview commands. 
+ * The file `test/checksums.txt` has a list of models and checksums. The first column is the model name; the second column is the checksum of the world after running the model's preview commands, and the third column is the checksum of the contents of the 2D view after running the model's preview commands. 
 
- * To check current checksums against the values saved in `modelchecks.txt`, type `sbt test-checksums`
+ * To check current checksums against the values saved in `checksums.txt`, type `./sbt headless/testOnly *TestChecksums`
 
- * `sbt checksum` adds an entry for a new model, or updates the entry of a model in `modelchecks.txt`. It runs the preview commands for the model and calculates both a checksum of the world and of the contents of the view. Type, for example, in sbt, `checksum "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"`
+ * `./sbt checksum` adds an entry for a new model, or updates the entry of a model in `checksums.txt`. It runs the preview commands for the model and calculates both a checksum of the world and of the contents of the view. Type, for example, in sbt, `checksum "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"`
 
  * To generate new checksums for the entire library, type `sbt all-checksums`
 
