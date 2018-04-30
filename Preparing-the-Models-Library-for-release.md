@@ -188,7 +188,7 @@ From the main repo, do:
 ```text
 nl$ ./sbt allChecksums
 ```
-Note, however that `allChecksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (you can `echo "" > test/checksums.txt`) and let `all-checksums` regenerate the whole thing.
+Note, however that `allChecksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (you can `echo "" > test/checksums.txt`) and let `allChecksums` regenerate the whole thing.
 
 **sbt** takes care of updating `test/checksums.txt`. The only thing left for you to do is to make sure `./sbt testOnly org.nlogo.headless.ChecksumsTests` still passes.
 
