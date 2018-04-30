@@ -37,7 +37,7 @@ Note: Due to low adoption for some of these extensions, we do not plan to update
 | **URL**        | Does HTTP GET and POST from NetLogo code. (Now superseded by the [Web extension](https://github.com/NetLogo/Web-Extension#readme)) | Forrest Stonedahl | [Info](https://github.com/NetLogo/URL-Extension?#readme) | [Download 5.x](https://github.com/downloads/NetLogo/URL-Extension/url-for-NetLogo-5.0beta4.zip) |
 | **VRML**       | Creates VRML files from NetLogo. | Forrest Stonedahl | [Info](https://github.com/NetLogo/VRML-Extension#readme) | (see [info 5.x](https://github.com/NetLogo/VRML-Extension#readme)) |
 | **Web**        | Allows you to import/export all sorts of NetLogo-specific data over HTTP, and overall allows you to make HTTP requests to your heart's content. | Jason Bertsche | [Info](https://github.com/NetLogo/Web-Extension#readme) | [Download 5.x](http://ccl.northwestern.edu/devel/web-e1476d6f.zip) |
-| **Wiimote**    | Interfaces with the Nintendo Wiimote. | Michelle Wilkerson-Jerde, Gregory Dam, Nathan Holbert | [Info](https://github.com/NetLogo/Wiimote-Extension#readme) | (see [info 5.x(https://github.com/NetLogo/Wiimote-Extension#readme)) |
+| **Wiimote**    | Interfaces with the Nintendo Wiimote. | Michelle Wilkerson-Jerde, Gregory Dam, Nathan Holbert | [Info](https://github.com/NetLogo/Wiimote-Extension#readme) | (see [info 5.x](https://github.com/NetLogo/Wiimote-Extension#readme)) |
 
 ## Community extensions
 
