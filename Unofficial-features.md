@@ -119,7 +119,7 @@ Model checksums make sure that when we change NetLogo, we don't inadvertently ch
 
  * `./sbt checksum` adds an entry for a new model, or updates the entry of a model in `checksums.txt`. It runs the preview commands for the model and calculates both a checksum of the world and of the contents of the view. Type, for example, in sbt, `checksum "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"`
 
- * To generate new checksums for the entire library, type `sbt all-checksums`
+ * To generate new checksums for the entire library, type `./sbt allChecksums`
 
 ### HubNet stuff
 
