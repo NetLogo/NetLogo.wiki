@@ -183,14 +183,17 @@ Resaving all the models like that with require regenerating all the model checks
 
 You can also find a bit of info about checksums in the **Model checksums** section of [[Unofficial features]]. Actually, you should read that before you go on. Checksums are built by running a models' preview commands and taking the SHA hashes of the resulting world (via `export-world`) and view image. All models that were changed need to have their checksums updated, and since we updated version numbers in models in the previous step, that's all of them.
 
+Note there are two steps, since the NetLogo GUI project will generate `test/checksums.txt` and the headless project will generate `test/checksums-headless.txt`.
+
 From the main repo, do:
 
 ```text
-nl$ ./sbt allChecksums
+nl$ ./sbt netlogo/allChecksums
+nl$ ./sbt headless/allChecksums
 ```
-Note, however that `allChecksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (you can `echo "" > test/checksums.txt`) and let `allChecksums` regenerate the whole thing.
+Note, however that `allChecksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (and `test/checksums-headless.txt`, you can `echo "" > test/checksums.txt`) and let `allChecksums` regenerate the whole thing.
 
-**sbt** takes care of updating `test/checksums.txt`. The only thing left for you to do is to make sure `./sbt testOnly org.nlogo.headless.ChecksumsTests` still passes.
+**sbt** takes care of updating `test/checksums.txt` (and `test/checksums-headless.txt`). The only thing left for you to do is to make sure `./sbt testOnly *TestChecksums` still passes.
 
 ### A note about previews and checksums for 3D models
 
