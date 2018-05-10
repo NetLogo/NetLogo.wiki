@@ -11,7 +11,27 @@ We strongly encourage authors to share their extensions with the community.  Eve
 
 ## Bundled extensions
 
-For descriptions of the extensions bundled with NetLogo, see the Extensions section of the NetLogo User Manual. Source code (Scala or Java) for the bundled extensions is hosted here on GitHub: [array](https://github.com/NetLogo/Array-Extension), [table](https://github.com/NetLogo/Table-Extension), [matrix](https://github.com/NetLogo/Matrix-Extension), [gogo](https://github.com/NetLogo/GoGo-HID-Extension), [gogo-serial](https://github.com/NetLogo/GoGo-Serial-Extension), [arduino](https://github.com/NetLogo/Arduino-Extension/#readme), [palette](https://github.com/NetLogo/Palette-Extension), [profiler](https://github.com/NetLogo/Profiler-Extension), [sound](https://github.com/NetLogo/Sound-Extension), [gis](https://github.com/NetLogo/GIS-Extension), [bitmap](https://github.com/NetLogo/Bitmap-Extension), [qtj](https://github.com/NetLogo/QTJ-Extension), [csv](https://github.com/NetLogo/CSV-Extension), [nw](https://github.com/NetLogo/NW-Extension) and the old [network](https://github.com/NetLogo/Network-Extension) extension.
+For descriptions of the extensions bundled with NetLogo, see the Extensions section of the NetLogo User Manual. Source code (Scala or Java) for the bundled extensions is hosted here on GitHub:
+
+- [Arduino](https://github.com/NetLogo/Arduino-Extension)
+- [Array](https://github.com/NetLogo/Array-Extension)
+- [Bitmap](https://github.com/NetLogo/Bitmap-Extension)
+- [Control Flow](https://github.com/qiemem/ControlFlowExtension/)
+- [CSV](https://github.com/NetLogo/CSV-Extension)
+- [GIS](https://github.com/NetLogo/GIS-Extension)
+- [GoGo](https://github.com/NetLogo/GoGo-HID-Extension)
+- [LevelSpace](https://github.com/NetLogo/LevelSpace)
+- [Matrix](https://github.com/NetLogo/Matrix-Extension)
+- [Network](https://github.com/NetLogo/NW-Extension)
+- [Palette](https://github.com/NetLogo/Palette-Extension)
+- [Profiler](https://github.com/NetLogo/Profiler-Extension)
+- [R](https://github.com/NetLogo/R-Extension)
+- [Rnd](https://github.com/NetLogo/Rnd-Extension)
+- [Sound](https://github.com/NetLogo/Sound-Extension)
+- [Table](https://github.com/NetLogo/Table-Extension)
+- [Vid](https://github.com/NetLogo/vid)
+- [View2.5D](https://github.com/NetLogo/View2.5D)
+
 
 ## Other CCL extensions
 
