@@ -125,7 +125,7 @@ def foo(x: String): Int = {
 }
 ```
 
-Imports should be listed explicitly (no wildcards), and in an alphabetized, optimized tree form.  Unused imports should not be.
+Imports should be listed explicitly (no wildcards) and somewhat alphabetized.  Unused imports should not be.
 
 Bad code:
 
@@ -148,16 +148,12 @@ object Derp extends App {
 Less-bad code:
 
 ```
-import
-  java.{ net, util => jutil },
-    jutil.Date,
-    net.URL
+import java.net.URL
+import java.util.Date
 
-import
-  scala.{ collection, util => sutil },
-    collection.{ Seq, Set },
-      Seq.empty,
-    sutil.Try
+import scala.collection.{ Seq, Set }
+import scala.collection.Seq.empty
+import scala.util.Try
 
 object Derp extends App {
   val set = Set(new Date, new Date, new Date)
