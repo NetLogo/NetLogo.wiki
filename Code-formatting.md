@@ -544,3 +544,21 @@ Semicolons may be used for combining multiple short statements onto the same lin
 ### Reason
 
 Scala infers semicolons at newlines, so explicitly placing them is needless.  For the sake of consistency with the rich collection of already-existent code that doesn't use them, you should also avoid them.
+
+## Comments
+
+### Rule
+
+Don't check in commented-out code.
+
+Other than that, comments should be "signed" with your initials and the date.
+
+### Exceptions
+
+Really small/incontrovertible comments might not require a signature, but, if you have a comment like that, you can usually communicate the same idea *without* a comment by simply writing clearer code (e.g. instead of `val c = "%20" // Space char`, you could write `val spaceChar = "%20"`).
+
+### Reason
+
+We don't check commented-out code into version control, because, umm... that's what version control's for.  You can use Git to quickly return to the version of the code before you commented it out/deleted it, so commenting it out usually very unnecessary.
+
+The reason that comments should be initialled is because that helps any reader of the comment to easily track down the commenter for further explanation of the comment.  The reason that comments should be dated is because the date adds a bit of context to the comment, and, also, the more recent a comment is, the more likely it is to still be true.
