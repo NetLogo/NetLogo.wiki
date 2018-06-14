@@ -2,6 +2,12 @@ For more details, including model library changes, see the [version history](htt
 
 For help running models made in old versions, see the [Transition Guide](http://ccl.northwestern.edu/netlogo/docs/transition.html).
 
+## NetLogo 6.0.4
+
+June 2018
+
+[See release notes included with NetLogo](http://ccl.northwestern.edu/netlogo/docs/versions.html#version-604-may-2018)
+
 ## NetLogo 6.0.3
 
 March 2018
