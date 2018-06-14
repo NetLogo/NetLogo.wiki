@@ -3,18 +3,6 @@ However, our resources are limited and we are often unable to address them as qu
 This page is intended to serve as a sort of repository for information about known issues, workarounds, and potential fixes.
 We hope this will help users know whether or not their bug has been reported by another user as well as consolidate information about causes and workarounds in one easy-to-access, easy-to-search location.
 
-## NetLogo Won't Start on Windows 10
-
-* Report in: [Issue 1603](https://github.com/NetLogo/NetLogo/issues/1603)
-* Affects: NetLogo 6.0.3
-* Fix Version: ???
-* Symptoms: NetLogo does not start on Windows 10, instead gives an error message about a missing `jvm.dll`
-* Additional information:
-
-On certain versions of Windows 10, NetLogo 6.0.3 fails to open, giving an error that it failed to find the library `C:\Program Files\NetLogo 6.0.3\runtime\bin\server\jvm.dll`.  This is very likely [this issue with Java 8](https://bugs.java.com/view_bug.do?bug_id=JDK-8191176).  It looks like it affects more versions of Windows 10 than just those listed in that issue.  I confirmed it on Windows 10 Pro 64 bit running in VirtualBox.  Our possible solutions are limited, but the best is to wait for 8u172 which should resolve this completely.  
-
-Until 8u172 is in general release, our best workaround is to use the prior version of NetLogo, [6.0.2](https://ccl.northwestern.edu/netlogo/6.0.2/), on Windows 10 computers that encounter the problem.  Some users reported, and the CCL confirmed in one case, that after installing 6.0.2, 6.0.3 will begin working when it didn't before.  So it's worth a try to re-open 6.0.3 once 6.0.2 is installed.  
-
 ## NetLogo Won't Start on Mac OS Sierra
 
 * Reported in: [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302)
@@ -48,7 +36,15 @@ This seems to have been caused by a security-related kernel update which has som
   * Copy the `netlogo-headless.sh` file to `netlogo-gui.sh`
   * Edit the copied file replacing `org.nlogo.headless.Main` with `org.nlogo.app.App`. Note that using this launcher requires having the java executable on your path.
 
-## Number-too-large causes NullPointerException
+## HubNet Interface Import makes HubNet Client Editor Non-Functional
+
+* Reported in: [Issue 1145](https://github.com/NetLogo/NetLogo/issues/1145)
+* Affects: NetLogo 5.3.1-6.0.2
+* Fix Version:
+* Symptoms: After using "Import > Import HubNet Client Interface...", the HubNet client editor can perform some operations on the widget (repositioning for instance) but cannot perform others (like editing).
+* Additional information: It is possible to workaround this by saving the model, opening a different model (or a new model), then reopening the saved model.
+
+## Fixed - Number-too-large causes NullPointerException
 
 * Reported in: [Issue 1277](https://github.com/NetLogo/NetLogo/pull/1277)
 * Affects: NetLogo 6.0
@@ -62,17 +58,22 @@ at org.nlogo.nvm.RuntimePrimitiveException.computeRuntimeErrorMessage(EngineExce
 ```
 * Additional information: This happens when the numeric values in a model are out of the numeric range NetLogo is capable of representing. This seems to happen frequently with the `acos` primitive, but could potentially happen with any of the mathematical primitives. This can often be worked around by ensuring that numeric values stay "small enough".
 
-## HubNet Interface Import makes HubNet Client Editor Non-Functional
-
-* Reported in: [Issue 1145](https://github.com/NetLogo/NetLogo/issues/1145)
-* Affects: NetLogo 5.3.1-6.0.2
-* Fix Version:
-* Symptoms: After using "Import > Import HubNet Client Interface...", the HubNet client editor can perform some operations on the widget (repositioning for instance) but cannot perform others (like editing).
-* Additional information: It is possible to workaround this by saving the model, opening a different model (or a new model), then reopening the saved model.
-
-## NetLogo freezes on 41st Command Center entry
+## Fixed - NetLogo freezes on 41st Command Center entry
 
 * Affects: NetLogo 5.3.1-6.0.2
 * Fix Version: NetLogo 6.0.3
 * Symptoms: On entering the 41st unique command in the command center, NetLogo will become unresponsive and have to be terminated. Halt doesn't work to stop the problem.
 * Additional information: Users are advised to save / restart frequently when working extensively with the command center. Note that clicking the "Down Arrow" to the right of the command center and choosing "Clear History" will reset the history. By clearing history before the 41st entry, this problem can be effectively worked around.
+
+## Fixed - NetLogo Won't Start on Windows 10
+
+* Report in: [Issue 1603](https://github.com/NetLogo/NetLogo/issues/1603)
+* Affects: NetLogo 6.0.3
+* Fix Version: NetLogo 6.0.4
+* Symptoms: NetLogo does not start on Windows 10, instead gives an error message about a missing `jvm.dll`
+* Additional information:
+
+On certain versions of Windows 10, NetLogo 6.0.3 fails to open, giving an error that it failed to find the library `C:\Program Files\NetLogo 6.0.3\runtime\bin\server\jvm.dll`.  This is very likely [this issue with Java 8](https://bugs.java.com/view_bug.do?bug_id=JDK-8191176).  It looks like it affects more versions of Windows 10 than just those listed in that issue.  I confirmed it on Windows 10 Pro 64 bit running in VirtualBox.  Our possible solutions are limited, but the best is to wait for 8u172 which should resolve this completely.  
+
+Until 8u172 is in general release, our best workaround is to use the prior version of NetLogo, [6.0.2](https://ccl.northwestern.edu/netlogo/6.0.2/), on Windows 10 computers that encounter the problem.  Some users reported, and the CCL confirmed in one case, that after installing 6.0.2, 6.0.3 will begin working when it didn't before.  So it's worth a try to re-open 6.0.3 once 6.0.2 is installed.  
+
