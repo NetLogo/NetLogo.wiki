@@ -35,4 +35,8 @@ Note that this cask is *not* officially supported by the CCL and may not be up-t
 
 ## Linux
 
-If you're interested in helping us come up with a ".deb" or ".rpm" for Linux, please let us know.
+### Command Line installation
+
+* Obtain the URL for the latest NetLogo.tgz from the CCL website. Such as http://ccl.northwestern.edu/netlogo/6.0.4/NetLogo-6.0.4-64.tgz
+* `wget NetLogo.tgz`
+* `tar -xzf NetLogo.tgz`
