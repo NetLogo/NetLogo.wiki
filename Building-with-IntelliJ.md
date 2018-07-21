@@ -18,7 +18,7 @@ If you have IntelliJ 14+, you should just be able to open SBT projects (e.g. Net
 
 Note that the main NetLogo project requires a few more steps to get working. Basically, these steps will make all the NetLogo dependencies available for IntelliJ:
 
-1. Open build.sbt in the root NetLogo repository. Add the following lines right after line 118:
+1. Open build.sbt in the root NetLogo repository. Add the following lines right after line 130 (in the `settings(...)`):
 
 ```
     managedDirectory := baseDirectory.value / "../lib_idea",
