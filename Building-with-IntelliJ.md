@@ -20,8 +20,10 @@ Note that the main NetLogo project requires a few more steps to get working. Bas
 
 1. Open build.sbt in the root NetLogo repository. Add the following lines right after line 118:
 
+```
     managedDirectory := baseDirectory.value / "../lib_idea",
     retrieveManaged := true,
+```
 
 2. In a terminal, navigate to the root NetLogo repository. Run ./sbt netlogo/update
 3. Run `cp $(find lib_idea -name '*.jar') lib_idea`
