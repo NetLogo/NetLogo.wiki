@@ -25,7 +25,7 @@ Note that the main NetLogo project requires a few more steps to get working. Bas
     retrieveManaged := true,
 ```
 
-2. In a terminal, navigate to the root NetLogo repository. Run ./sbt netlogo/update
+2. In a terminal, navigate to the root NetLogo repository. Run `./sbt netlogo/update`
 3. Run `cp $(find lib_idea -name '*.jar') lib_idea`
 4. Run `rm -rf lib_idea/bundles lib_idea/jars`
 5. Remove the two lines you added from build.sbt
