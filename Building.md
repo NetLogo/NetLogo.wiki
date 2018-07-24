@@ -41,7 +41,7 @@ You must have JDK 1.8 (JDK 9 doesn't work). We test and build releases using onl
 While not currently supported for 5.x, we hope to add Windows sbt support in hexy.
 The 5.x build runs on Windows using Cygwin, but you will need to ensure that Cygwin installs the necessary dependencies.
 
-Windows `sbt` support is available for NetLogo 6.0 and later. You must have the JAVA_HOME environment variable set to point to your JDK installation. You also must have sbt installed separately, as we do not include a Windows launcher in the project.
+Windows `sbt` support is available for NetLogo 6.0 and later.  See our detailed [[Windows Setup]] instructions for configuring a Windows development environment.
 
 #### Mac
 
@@ -200,7 +200,7 @@ this list isn't necessarily complete or up-to-date
 
 ## Extra scripts
 
-There are also some scripts in the `bin` directory that do useful things. 
+There are also some scripts in the `bin` directory that do useful things.
 
  * `bin/shell.sh`: does `run-main org.nlogo.headless.Shell` inside `rlwrap`, so you get a headless "command center" with GNU Readline niceness
  * `bin/benches.scala`: repeatedly runs our entire benchmark suite. suitable for overnight runs. See [[Benchmarking]]
@@ -217,8 +217,8 @@ If you don't have bintray credentials setup, you will see errors like: "Missing 
 ```
 realm = Bintray API Realm
 host = api.bintray.com
-user = 
-password = 
+user =
+password =
 ```
 
 ### Git warnings on windows

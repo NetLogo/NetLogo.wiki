@@ -97,10 +97,10 @@ public class IntegerList implements Reporter {
     // create a NetLogo list for the result
     LogoListBuilder list = new LogoListBuilder();
     int n ;
-    // use typesafe helper method from 
+    // use typesafe helper method from
     // org.nlogo.api.Argument to access argument
     try {
-      n = args[0].getIntValue();  
+      n = args[0].getIntValue();
     }
     catch(LogoException e) {
       throw new ExtensionException( e.getMessage() ) ;
@@ -157,7 +157,7 @@ The manifest must contain three tags:
 -   `Class-Manager`, the fully-qualified name of a class implementing `org.nlogo.api.ClassManager`.
 -   `NetLogo-Extension-API-Version`, the version of NetLogo Extension API for which this JAR is intended. If a user opens the extension with NetLogo that has a different Extension API version, a warning message is issued. To tell which version of the Extension API your NetLogo supports, choose the "About NetLogo" item in the "Help" menu. Or, you can launch the `NetLogo.jar` with the `--extension-api-version` argument.
 
-Note that the API version is rarely the same as the NetLogo version. The NetLogo 6.0 release will have an API version of `6.0`, but NetLogo 6.0.1 and quite possible NetLogo 6.1 are also likely to have the API version `6.0` as well. This version number will increment when a backwards-incompatible change is introduced to the `org.nlogo.api` or `org.nlogo.core` package. 
+Note that the API version is rarely the same as the NetLogo version. The NetLogo 6.0 release will have an API version of `6.0`, but NetLogo 6.0.1 and quite possible NetLogo 6.1 are also likely to have the API version `6.0` as well. This version number will increment when a backwards-incompatible change is introduced to the `org.nlogo.api` or `org.nlogo.core` package.
 
 Here's a manifest for our example extension, `manifest.txt`:
 
@@ -370,11 +370,7 @@ At times you may want to download extension code from GitHub and build it yourse
 First, navigate to the extension that you want to download on GitHub. Download the repository as a ZIP file and unzip it.
 If you wish to modify the code, open the `/src` directory and modify the text files inside using your text editor or IDE of choice.
 
-Before building the extension, you require certain software packages. Firstly, you need sbt, or the Scala Build Tool, which will allow you to build the extension. Download and run the MSI from [the sbt website](http://www.scala-sbt.org/). This will add `sbt` to your system path, allowing easy access to running `sbt` from any Command Prompt or Windows Powershell.
-
-You also need javac.exe to compile the package. To get it, download the [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). Once you download the JDK, [add the directory which contains javac.exe to your system path](http://www.howtogeek.com/118594/how-to-edit-your-system-path-for-easy-command-line-access/): it should be something like C:\Program Files\Java\jdk1.8.0_102\jre\bin. Depending on your OS and the version of java downloaded, it may be in "Program Files (x86)" instead. Be sure the you add contains javac.exe.
-
-Finally, download Git from http://git-scm.com/download/win, and add the directory containing git.exe (C:\Program Files (x86)\Git\bin or similar) to your system path.
+Some install and configuration steps are required for the tools for building an extension.  See the [[Windows Setup]] page for the details, and complete those steps before continuing.
 
 You are now prepared to build the extension. Open the Command Prompt (search for "cmd" in the Start Menu). Enter the command "cd [directory]" to navigate to the extension (for example, "cd C:\GoGo Extension"). Then enter "sbt package." Your code should compile at this time. If there are errors in your code, the command prompt will output error messages.
 
