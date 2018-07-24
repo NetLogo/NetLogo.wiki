@@ -17,6 +17,12 @@ The Scala Build Tool, abbreviated sbt, allows you to build NetLogo or NetLogo ex
 
 ## Environment Variables
 
+Environment variables are just simple settings that are available in your console, and also to programs that you run (like sbt).
+
+To set a user's environment variable in Windows 7, right click on My Computer -> Properties -> Advanced -> Environment Variables.  There you can add a `New...` variable for `JAVA_HOME`, `JAVA_OPTS` and `Edit...` the `PATH` if you need to.
+
+To set an environment variable in Windows 8 or 10 it should be the same steps.  You can search for "Environment Variables" in the search bar to open the editor.
+
 - Add a `JAVA_HOME` user environment variable to points to your JDK installation (not the `bin` folder, the root of the install), as well.
   - If you see a "`native2ascii` not found" error when running `sbt`, this is probably the step you were missing.  Note you have to close and re-open your console to get the new value.
   - In ConEmu or the Command Prompt, use `echo %JAVA_HOME%` to confirm it is set correctly, in PowerShell use `$env:JAVA_HOME`.
@@ -28,11 +34,7 @@ There are some extra settings that may be necessary in order for sbt and Java to
 
 If you do not want to use these settings for all `sbt` projects, you can instead setup your own batch file or PowerShell script to set this variable before running `sbt.bat` for NetLogo development only.
 
-To set a user's environment variable in Windows 7, right click on My Computer -> Properties -> Advanced -> Environment Variables.  There you can add a `New...` variable for `JAVA_HOME`, `JAVA_OPTS` and `Edit...` the `PATH` if you need to.
-
-To set an environment variable in Windows 8 or 10 it should be the same steps.  You can search for "Environment Variables" in the search bar to open the editor.
-
-## Running `sbt.bet` for NetLogo
+## Running `sbt.bat` for NetLogo
 
 You don't need to do the below if you are developing an extension, but it isn't a bad idea to have a local clone of NetLogo setup for easy extension testing.  It will also confirm your development environment is ready to work.
 
