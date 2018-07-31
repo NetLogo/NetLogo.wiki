@@ -18,6 +18,7 @@
 [Contributors](https://github.com/NetLogo/NetLogo/wiki/Contributing)
  * [[Branches]]
  * [[Building]]
+ * [[Windows Setup]]
  * [[Continuous Integration]]
  * [[Draft: How to Help]]
  * [[Google Summer of Code Ideas List]]
