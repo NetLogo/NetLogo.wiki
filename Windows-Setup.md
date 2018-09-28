@@ -29,7 +29,7 @@ To set an environment variable in Windows 8 or 10 it should be the same steps.  
 
 There are some extra settings that may be necessary in order for sbt and Java to compile NetLogo, increasing available memory and disabling some runtime features that slow compilation way down.  The `sbt.bat` file that comes with sbt will look for settings in the `JAVA_OPTS` environment variable.
 
-- Add a `JAVA_OPTS` user environment variable.  `-Xmx2048M -Xss10M -XX:+UseParallelGC -Dfile.encoding=UTF-8 -Dsbt.log.format=true -Dsbt.io.jdktimestamps=true`
+- Add a `JAVA_OPTS` user environment variable with a value of `-Xmx2048M -Xss10M -XX:+UseParallelGC -Dfile.encoding=UTF-8 -Dsbt.log.format=true -Dsbt.io.jdktimestamps=true`
   - In ConEmu or the Command Prompt, use `echo %JAVA_OPTS%` to confirm it is set correctly, in PowerShell use `$env:JAVA_OPTS`.
 
 If you do not want to use these settings for all `sbt` projects, you can instead setup your own batch file or PowerShell script to set this variable before running `sbt.bat` for NetLogo development only.
