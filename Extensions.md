@@ -61,6 +61,18 @@ Note: Due to low adoption for some of these extensions, we do not plan to update
 
 ## Community extensions
 
+### Auction
+
+_by Mike Tamillow @ Unicorn Markets_
+
+Extension implementing a discrete-time auction to find an ideal price for all fills and execute fills during a market clearing event. Transactional currencies and assets are defined by the user allowing trades to be conducted where an asset in one market becomes a currency in another market. Currently, only supports the return of the traded market-price data and volume during the most recent clearing event. Advancements include digesting data in discrete time from continuous time, providing more detailed resultant data, giving users the option to keep or delete orders (currently deletes all every clear), and giving priority to standing orders on this criteria.
+
+Auctions in multi-agent simulations are a field of study under [Agent-Based Computational Economics](http://www2.econ.iastate.edu/tesfatsi/ace.htm) and application to industry is the practice of [Unicorn Markets](http://www.unicornmarkets.com/)
+
+* [info](https://github.com/UnicornMarkets/Auction/blob/master/examples/FinalPoster.pdf)
+* [download](https://codeload.github.com/UnicornMarkets/Auction/zip/v1.0)
+* [source](https://github.com/UnicornMarkets/Auction)
+
 ### DBSCAN
 
 _by Christopher Frantz_
