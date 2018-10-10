@@ -133,12 +133,11 @@ An example code-base for integrating NetLogo with FEBio (a software package for 
 
 ### OSC
 
-_by Rodrigo F. Cadiz & Marco Colasso, Byron Christodoulou_
+_by Rodrigo F. Cadiz, Marco Colasso, Byron Christodoulou & Teodoro Dannemann_
 
-Provides primitives to send data from NetLogo models via OSC (Open Sound Control) to third party applications.
+Updated for Netlogo 6.x. Provides primitives to send data from NetLogo models via OSC (Open Sound Control) to third party applications.
 
- * [info](https://github.com/byronhiggs/OSC-extension#readme)
- * [download](http://88.198.115.120/files/osc-netlogo.zip)
+ * [info & download](https://github.com/teo523/netlogo-osc)
 
 ### Queue
 
