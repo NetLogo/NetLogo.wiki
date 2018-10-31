@@ -124,7 +124,7 @@ The exceptions to this rule are changes which alter NetLogo primitives or the op
 
 1. They are tested by a suite of language tests (`tc`, `tr`, etc.)
 2. They are tested by model checksums, which ensure that each model produces the same output. These can be updated by running `netlogo/dump all`. Note that (unless the models library has been updated) changes to the benchmarks file usually mean that you have broken something. There are exceptions, but you should understand why the benchmarks are changing and have confidence about why they're being changed.
-3. They are tested to make sure the generated source for them is suitable for use in automatically generated primitives. This is done by dumping the JVM-generated source of a few benchmark files into `test/benchdumps`. These benchdumps can be updated with `netlogo/dump bench`. Only changes to primitives or the code generator should result in changes to the benchdump files, and these changes should be checked with caution to ensure correctness and performance.
+3. They are tested to make sure the generated source for them is suitable for use in automatically generated primitives. This is done by dumping the JVM-generated source of a few benchmark files into `test/benchdumps`. These benchdumps can be updated with `netlogo/dump bench` for the GUI and `headless/dump bench` for headless.  You can use `netlogo/testOnly *TestCompileBenchmarks` to check the GUI results and `headless/testOnly *TestCompileBenchmarks` to check headless. Only changes to primitives or the code generator should result in changes to the benchdump files, and these changes should be checked with caution to ensure correctness and performance.
 
 ## IDEs
 
