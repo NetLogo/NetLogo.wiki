@@ -16,6 +16,16 @@ To install with Desktop shortcuts, use:
 msiexec.exe /i C:\Path\to\NetLogo.msi ALLUSERS=1 ADDLOCAL=Shortcuts
 ```
 
+To uninstall you can use:
+
+```
+msiexec.exe /uninstall {PRODUCT.GUID}
+```
+
+Where the `PRODUCT.GUID` is the matching `product.64` or `product.32` value for the MSI you installed.  You can look up these values in our (archive of them)[https://github.com/NetLogo/NetLogo/tree/hexy/dist/configuration/aggregate/win/archive], just find the appropriate version number and look inside for the GUID.  For NetLogo 6.0.3 64-bit you would check `603.properties`, and see that `product.64` has a value of `35DA2B12-ABAE-4CE6-9A5F-A61C4CD9113C`.  You can also inject the MSI packages to find these values.  
+
+You can run the MSI commands silently with the `/quiet` command-line switch, but make sure to run them with administrator rights so that they complete correctly.
+
 The MSI installer was added in NetLogo 5.3 and we're still in the process of tweaking it to get it "just right". Please create a GitHub issue or email bugs@ccl.northwestern.edu if you encounter problems with the MSI installer.
 
 ## Mac OS X
