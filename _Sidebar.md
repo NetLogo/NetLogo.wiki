@@ -33,6 +33,7 @@
  * [[Releasing]]
  * [[Preparing the Models Library for Release]]
  * [[Publishing Artifacts]]
+ * [[NetLogo Bundled Java Versions]]
  * [[Plugins API]]
  * [[Architecture]]
    * [[Language Tests]]
