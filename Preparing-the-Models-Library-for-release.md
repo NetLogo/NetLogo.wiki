@@ -193,7 +193,7 @@ nl$ ./sbt headless/allChecksums
 ```
 Note, however that `allChecksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (and `test/checksums-headless.txt`, you can `echo "" > test/checksums.txt`) and let `allChecksums` regenerate the whole thing.
 
-**sbt** takes care of updating `test/checksums.txt` (and `test/checksums-headless.txt`). The only thing left for you to do is to make sure `./sbt testOnly *TestChecksums` still passes.
+**sbt** takes care of updating `test/checksums.txt` (and `test/checksums-headless.txt`). The only thing left for you to do is to make sure `./sbt netlogo/testOnly *TestChecksums` and `./sbt headless/testOnly *TestChecksums` pass.
 
 ### A note about previews and checksums for 3D models
 
