@@ -60,7 +60,7 @@ Mitigation steps are organized by the level of security-consciousness. It is rec
 ### Normal
 
 * Follow all precautions listed above under "Low"
-* Consider using NetLogo Web to run or distribute your model. While it doesn't have widget authoring support at the time of this email, it replicates most of the language features of NetLogo Desktop faithfully and is continuing to grow and improve. Because modern browsers have a rigorous Javascript sandbox, NetLogo Web models pose virtually no security risk.
+* Consider using NetLogo Web to run or distribute your model.  It replicates many of the language features of NetLogo Desktop faithfully and is continuing to grow and improve. Because modern browsers have a rigorous Javascript sandbox, NetLogo Web models pose virtually no security risk.
 * Be very cautious when opening a model from a user you don't know. If you're unsure what a model does or what extensions it uses, ".nlogo" files should be opened for inspection using a text editor before opening them in NetLogo. In addition to looking at what extensions an unknown model loads, look carefully at whether the model contains a startup procedure and what that procedure does.
 * Treat models which load non-bundled extensions with caution.
 
