@@ -16,7 +16,7 @@ This might interest you if you want to:
 
 # What is NetLogo?
 
-![banner](https://upload.wikimedia.org/wikipedia/en/4/43/Netlogo.png)
+[[images/NetLogo.jpg]]
 
 NetLogo is a programming language for kids, teachers, and scientists to build simulations and games. Anyone can use it to learn how to program. Teachers use NetLogo simulations to teach science, math, social studies, and other subjects. Researchers in many fields build simulations and study their behavior.
 
@@ -43,7 +43,7 @@ Running that code produces this:
 
 Here are some other models from our [Models Library](http://ccl.northwestern.edu/netlogo/models) of hundreds of examples:
 
-![models](http://ccl.northwestern.edu/netlogo/docs/images/thumbnails.png)
+[[images/thumbnails.png]]
 
 # What is NetLogo Web?
 
@@ -67,7 +67,7 @@ More information on NetLogo Web (development status, architecture, source code, 
 
 # Project Ideas
 
-For NetLogo Web projects, the main mentor will be [Jason](https://github.com/TheBizzle).  For desktop NetLogo projects, the main mentor will be [Robert](https://github.com/mrerrormessage/).  Additional support will be offered by [Bryan](https://github.com/qiemem/).
+The main point of contact for projects will be [Jeremy](https://github.com/LaCuneta).  Additional support will be offered by [Jason](https://github.com/TheBizzle/).
 
 ## Web: Engine Performance
 
@@ -226,7 +226,7 @@ Medium-Hard
 
 Desktop NetLogo has a major component called HubNet which uses a client to connect participants to a NetLogo model running on a host machine (the HubNet "server"). The HubNet server runs normal NetLogo code using HubNet primitives to control interaction between the HubNet clients and the model. These primitives allow for the server to read values from the HubNet clients as well as to send information to the clients.
 
-The HubNet networking stack provides the foundation for this interaction. Unfortunately, this networking stack was written many years ago by developers who weren't seasoned hands at network interaction and has a lot of socket and threading code that should be abstracted away by a modern networking toolkit. The protocol is not well-specified and thus very difficult to test. In some cases, networking code is being run on the swing event thread. All of this results in hard-to-debug problems and unfixable (or nearly unfixable) bugs. 
+The HubNet networking stack provides the foundation for this interaction. Unfortunately, this networking stack was written many years ago by developers who weren't seasoned hands at network interaction and has a lot of socket and threading code that should be abstracted away by a modern networking toolkit. The protocol is not well-specified and thus very difficult to test. In some cases, networking code is being run on the swing event thread. All of this results in hard-to-debug problems and unfixable (or nearly unfixable) bugs.
 
 **Expected results**:
 
