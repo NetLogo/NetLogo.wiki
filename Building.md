@@ -60,6 +60,8 @@ The following are needed to build hexy in Ubuntu:
 * `pandoc`
 * `nodejs` (if building parserJS for tortoise)
 
+To build NetLogo in Fedora, you need to install openjfx: `dnf install java-1.8.0-openjdk-openjfx-devel`.
+
 ### Tools
 
 You'll need a Java 8 JDK and a Git client.
