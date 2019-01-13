@@ -36,6 +36,8 @@ For details on all our development branches, see [[Branches]].
 
 You must have JDK 1.8 (JDK 9 doesn't work). We test and build releases using only Oracle JDK. The build is not known to have any problems running under OpenJDK, but we do not guarantee that the build runs on OpenJDK either.
 
+Note: Some of the NetLogo code use JavaPackager, which is provided by Oracle JDK only. Builds using OpenJDK should avoid using the packaging function.
+
 #### Windows
 
 While not currently supported for 5.x, we hope to add Windows sbt support in hexy.
@@ -61,6 +63,9 @@ The following are needed to build hexy in Ubuntu:
 * `nodejs` (if building parserJS for tortoise)
 
 To build NetLogo in Fedora using OpenJDK, you need to install OpenJFX besides the previous dependencies: `dnf install java-1.8.0-openjdk-openjfx-devel`.
+
+To build NetLogo in OpenSUSE using OpenJDK:
+1. openjfx is not included in the official repository, you may need to install community package for [your distribution] (https://software.opensuse.org/package/java-1_8_0-openjfx).
 
 ### Tools
 
