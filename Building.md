@@ -64,8 +64,11 @@ The following are needed to build hexy in Ubuntu:
 
 To build NetLogo in Fedora using OpenJDK, you need to install OpenJFX besides the previous dependencies: `dnf install java-1.8.0-openjdk-openjfx-devel`.
 
-To build NetLogo in OpenSUSE using OpenJDK:
-1. openjfx is not included in the official repository, you may need to install community package for [your distribution] (https://software.opensuse.org/package/java-1_8_0-openjfx).
+To build NetLogo in openSUSE using OpenJDK:
+1. openjfx is not included in the official repository, you may need to install community package (https://software.opensuse.org/package/java-1_8_0-openjfx).
+2. Try `ping $HOSTNAME`. If there are errors, then you can do the following: get your hostname by `echo $HOSTNAME`, add `127.0.0.2 your-host-name` to /etc/hosts, you may also need to add your-host-name to the right of `::1`.
+3. Admin right is needed to run `update-alternatives --display` in NetLogo code. A quick fix to this is to modify all `update-alternatives` to `sudo update-alternatives` manually. To know where you need to modify, you can run `grep -r update-alternatives` at the root directory of NetLogo.
+
 
 ### Tools
 
