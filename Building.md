@@ -36,7 +36,7 @@ For details on all our development branches, see [[Branches]].
 
 You must have JDK 1.8 (JDK 9 doesn't work). We test and build releases using only Oracle JDK. The build is not known to have any problems running under OpenJDK, but we do not guarantee that the build runs on OpenJDK either.
 
-Note: Some of the NetLogo code use JavaPackager, which is provided by Oracle JDK only. Builds using OpenJDK should avoid using the packaging function.
+Note: Some of the NetLogo code use JavaPackager, which is not included in OpenJDK only. Normally, JavaPackager is included in the OpenJFX package.
 
 #### Windows
 
