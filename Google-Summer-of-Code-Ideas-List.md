@@ -67,7 +67,7 @@ More information on NetLogo Web (development status, architecture, source code, 
 
 # Project Ideas
 
-The main point of contact for projects will be [Jeremy](https://github.com/LaCuneta).  Additional support will be offered by [Jason](https://github.com/TheBizzle/).
+The main point of contact for projects will be [Jeremy](https://github.com/LaCuneta).  Additional support will be offered by [Charly](https://github.com/charlesres).
 
 ## Web: Engine Performance
 
