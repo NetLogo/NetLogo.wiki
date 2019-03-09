@@ -7,7 +7,7 @@ The CCL has authored a number of extensions that are bundled with NetLogo. Commu
 
 ## Sharing your extension
 
-We strongly encourage authors to share their extensions with the community.  Even if your extension is not completely finished or documented, it may be still be useful to others. This wiki page is community-editable; please add your extension here.
+We strongly encourage authors to share their extensions with the community.  Even if your extension is not completely finished or documented, it may be still be useful to others. This wiki page is community-editable; please add your extension here. Better yet, you can make your extension easily accessible to the NetLogo community by getting it listed in the Extension Manager. For information on how to do that, see [this page](https://github.com/NetLogo/NetLogo-Libraries#netlogo-libraries).
 
 ## Bundled extensions
 
