@@ -105,7 +105,9 @@ Make sure any uncommitted changes have been committed and pushed (`git status`).
 
 ### Extensions
 
-`bundled-libraries.conf` needs to be updated to list *all* bundled libraries and their latest version numbers.  Also, if you're publishing a version of NetLogo with a new minor version (e.g. following up NetLogo 6.1.8 with NetLogo 6.2.0), ensure that the respective (e.g. 6.2) branch exists in the NetLogo/NetLogo-Libraries repository.  If it doesn't, the Extension Manager will break.
+`bundled-libraries.conf` needs to be updated to list *all* bundled libraries and their latest version numbers.
+
+If you are publishing a version of NetLogo with a new minor version (e.g. following up NetLogo 6.1.8 with NetLogo 6.2.0), ensure that the respective (e.g. 6.2) branch exists in the NetLogo/NetLogo-Libraries repository.  If it doesn't, the Extension Manager will break.  You must also update the `libraries.conf` file in that repository so that all of the `downloadURL` values point to files on the new branch.
 
 ### Checks
 
