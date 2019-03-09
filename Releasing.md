@@ -103,6 +103,10 @@ Do a trial run of `dist/buildNetLogo` and as many platform-specific installers a
  
 Make sure any uncommitted changes have been committed and pushed (`git status`).
 
+### Extensions
+
+`bundled-libraries.conf` needs to be updated to list *all* bundled libraries and their latest version numbers.  Also, if you're publishing a version of NetLogo with a new minor version (e.g. following up NetLogo 6.1.8 with NetLogo 6.2.0), ensure that the respective (e.g. 6.2) branch exists in the NetLogo/NetLogo-Libraries repository.  If it doesn't, the Extension Manager will break.
+
 ### Checks
 
 ```text
@@ -232,6 +236,8 @@ Can the doc be opened from the Help menu in the app? With F1?
 Are all the changes that the release announcement claims are there actually there?
 
 Are the right models included? Are recent model changes included? Are models properly cross-referenced (Altruism is a good one to check)?
+
+Does the Extension Manager work?  Does it display a list of extensions?  Can you download and use new extensions?
 
 Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `arduino`?
 
