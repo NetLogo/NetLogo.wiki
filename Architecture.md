@@ -10,7 +10,7 @@ The packages are arranged in ascending layers of increasing functionality. Lower
 
 Dependencies are transitive, so if A may depend on B and B may depend on C, then it's implicitly allowed for A to depend on C, too.
 
-The [[Package guide]] says what each package does.
+The [[Engine Architecture and Package Guide]] says what each package does.
 
 ## Dependency injection
 
@@ -307,7 +307,7 @@ If you want to filter tests by name instead,
 
 ## Compiler and engine
 
-see [[Compiler architecture]] and [[Engine architecture]]
+see [[Compiler architecture]] and [[Engine Architecture and Package Guide]]
 
 ## Primitives
 
