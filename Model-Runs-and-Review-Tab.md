@@ -41,7 +41,7 @@ NetLogo now allows you to record, replay, annotate, and save specific runs of a 
 
 To make use of this feature, you need to bring up the **Review** tab by seleting it from the **Tools** menu or by pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.
 
-<img src="https://raw.github.com/NetLogo/NetLogo/6.x/docs/images/reviewtab/blank_review_tab.png" alt="Blank Review tab" style="width: 800px;"/>
+<img src="https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/docs/images/reviewtab/blank_review_tab.png" alt="Blank Review tab" style="width: 800px;"/>
 
 Notice the **Recording** check box in the toolbar. It has to be checked for recording to take place. It is checked by default when you first activate the **Review** tab.
 
@@ -77,7 +77,7 @@ We will use the classic [Wolf Sheep Predation](http://ccl.northwestern.edu/netlo
 
 If you look at the **Code** tab, you can see that the `setup` procedure ends with `reset-ticks` and that the `go` procedure issues the `tick` command towards its end. Running `setup` should thus start recording a new run, and a new frame should be created each time `go` is executed. Let us try this from the interface by first clicking the **setup** button and then the **go** button and letting the model run for a while (or until all wolves and sheep die out, like it happens sometimes). After stopping the model, switch to the **Review** tab.
 
-<img src="https://raw.github.com/NetLogo/NetLogo/6.x/docs/images/reviewtab/review_wolf_sheep_initial.png" alt="Initial state of the Review tab" style="width: 800px;"/>
+<img src="https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/docs/images/reviewtab/review_wolf_sheep_initial.png" alt="Initial state of the Review tab" style="width: 800px;"/>
 
 The first thing you should notice is that the interface of the model is also shown in the **Review** tab. You can't, however, interact with it in the same way as you can in the regular **Interface** tab. The **setup** and **go** buttons are not clickable and other widgets can't be interacted with either.
 
@@ -87,7 +87,7 @@ When you navigate through the run, though, you will see the interface panel bein
 
 Navigation is done through what we call the "scrubber panel," which is located right below the model's interface:
 
-<img src="https://raw.github.com/NetLogo/NetLogo/6.x/docs/images/reviewtab/scrubber.png" alt="The scrubber panel" style="width: 800px;"/>
+<img src="https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/docs/images/reviewtab/scrubber.png" alt="The scrubber panel" style="width: 800px;"/>
 
 The first thing indicated is the current frame. Again, do not confuse frames with ticks: ticks are shown at the top of the view widget, just like in the **Interface** tab.
 
@@ -97,12 +97,12 @@ To the right are five buttons allowing you to perform the following actions:
 
 Button | Action
 :---: | ---
-![¦<](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/all-back.gif) | Go to **first** frame
-![<<](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/big-back.gif) | Go **back 5** frames
-![<](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/back.gif) | Go **back 1** frame
-![>](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/forward.gif) | Go **forward 1** frame
-![>>](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/big-forward.gif) | Go **forward 5** frames
-![>¦](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/all-forward.gif) | Go to **last** frame
+![¦<](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/all-back.gif) | Go to **first** frame
+![<<](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/big-back.gif) | Go **back 5** frames
+![<](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/back.gif) | Go **back 1** frame
+![>](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/forward.gif) | Go **forward 1** frame
+![>>](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/big-forward.gif) | Go **forward 5** frames
+![>¦](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/all-forward.gif) | Go to **last** frame
 
 ## Navigating between runs
 
@@ -110,7 +110,7 @@ The left of the window is occupied by the list of loaded runs. If you have follo
 
 Let us go back to the interface tab and record a few more runs of **Wolf Sheep Predation**. Click on **setup**, and then **go**. Let the model run for a little bit, and then click on **setup** again. You don't have to unpress **go**: you can just leave it running and click **setup** a few more times. When you think you have enough runs, you can unpress **go** and switch back to the **Review** tab. The run list should now look something like this:
 
-<img src="https://raw.github.com/NetLogo/NetLogo/6.x/docs/images/reviewtab/run_list.png" alt="The run list">
+<img src="https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/docs/images/reviewtab/run_list.png" alt="The run list">
 
 You can see that NetLogo added numbers in parenthesis to differentiate the runs from one another. As we will see later, you can always rename a run if you don't like that.
 
@@ -122,7 +122,7 @@ To see how it works, go back to the model library and open the **Ants (Perspecti
 
 In the **Interface** tab, click **setup** and then **go**. While the model is running, you can successively click the **watch one-of turtles** and **follow one-of turtles** buttons. Then stop the model and switch back to the **Review** tab. The run list should now look like this:
 
-<img src="https://raw.github.com/NetLogo/NetLogo/6.x/docs/images/reviewtab/run_list_with_ants.png" alt="The run list, with 'Ants (Perspective Demo)'">
+<img src="https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/docs/images/reviewtab/run_list_with_ants.png" alt="The run list, with 'Ants (Perspective Demo)'">
 
 Your **Ants** run is loaded in the **Review** tab. And if you scrub back and forth, you will see that the different perspectives you tried during the run are taken into account.
 
@@ -134,7 +134,7 @@ You should also keep in mind that, from the point of view of NetLogo, any change
 
 We haven't said anything about it yet, but you probably have noticed that the bottom section of the **Review** tab is occupied by two sub-tabs named **Indexed notes** and **General notes**:
 
-![Note tabs](https://raw.github.com/NetLogo/NetLogo/6.x/docs/images/reviewtab/note_tabs.png)
+![Note tabs](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/docs/images/reviewtab/note_tabs.png)
 
 As you might have guessed, these allow you to annotate your runs. Annotations are saved with a run, so you will get them back when you load the run again later.
 
@@ -142,17 +142,17 @@ As you might have guessed, these allow you to annotate your runs. Annotations ar
 
 Indexed notes are associated with a particular frame of the current run. To add a new note, scrub to the frame of interest and click the **Add note** button. This will add a new note and take your cursor inside the **Notes** column of the table shown below:
 
-![Indexed notes example](https://raw.github.com/NetLogo/NetLogo/6.x/docs/images/reviewtab/indexed_notes.png)
+![Indexed notes example](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/docs/images/reviewtab/indexed_notes.png)
 
 The first two columns indicate the **Frame** and **Ticks** that the note is associated with. In most cases, these numbers will be equal, but as we have seen earlier with the **Fireworks** example, they can sometimes be different.
 
-The **Notes** column doesn't give you a lot of space for editing, but if you want to enter more extensive notes, you can click the button on the right with the little pen: <img src="https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/edit.gif" alt="pen" />. This will bring up a separate edit window:
+The **Notes** column doesn't give you a lot of space for editing, but if you want to enter more extensive notes, you can click the button on the right with the little pen: <img src="https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/edit.gif" alt="pen" />. This will bring up a separate edit window:
 
-![Indexed notes editor](https://raw.github.com/NetLogo/NetLogo/6.x/docs/images/reviewtab/notes_editor.png)
+![Indexed notes editor](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/docs/images/reviewtab/notes_editor.png)
 
 Just click **OK** to save your changes (or **Cancel** if you don't want to save them.)
 
-If you want to delete a note altogether, you can click on the little thrashcan button to the right of it: <img src="https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/delete.gif" alt="delete" />.
+If you want to delete a note altogether, you can click on the little thrashcan button to the right of it: <img src="https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/delete.gif" alt="delete" />.
 
 One last thing to note about indexed notes is that clicking on one of them will automatically scrub to the corresponding frame in your run. Thus, they can act as some sort of bookmarks, allowing you to quickly jump to points of interest in your runs.
 
@@ -160,23 +160,23 @@ One last thing to note about indexed notes is that clicking on one of them will 
 
 There is not much to say about general notes. They are what they are:
 
-![General notes](https://raw.github.com/NetLogo/NetLogo/6.x/docs/images/reviewtab/general_notes.png)
+![General notes](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/docs/images/reviewtab/general_notes.png)
 
 ## The Toolbar
 
 At the top of the **Review** tab, there is a toolbar:
 
-<img src="https://raw.github.com/NetLogo/NetLogo/6.x/docs/images/reviewtab/toolbar.png" alt="The Review tab toolbar">
+<img src="https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/docs/images/reviewtab/toolbar.png" alt="The Review tab toolbar">
 
 We have already seen what the **Recording** check box is for (i.e., turning recording On or Off). The button names should be pretty self-explanatory, but here are some short explanations nonetheless:
 
 Button | Action | Description
 :---: | --- | ---
-![Save](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/save.gif) | **Save** the current run. | NetLogo will bring up the regular "Save as..." dialog box and give you a chance to save your run file. The default extension is `.nlrun`, but you can name it however you like. A copy of the model is stored inside the run file.
-![Load](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/open.gif) | **Load** a new run. | Brings up a dialog for you to choose the run file that you want to load in memory. The model that the run was generated from is loaded as well.
-![Rename](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/edit.gif) | **Rename** the current run. | Brings up a simple input dialog allowing you to enter a new name for the run.
-![Close](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/close.gif) | **Close** the current run. | If the run is not saved yet, you will be offered to save it.
-![Close all](https://raw.github.com/NetLogo/NetLogo/6.x/resources/images/close-all.gif) | **Close all** loaded runs. | For each unsaved run, NetLogo will ask you if you want to save it.
+![Save](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/save.gif) | **Save** the current run. | NetLogo will bring up the regular "Save as..." dialog box and give you a chance to save your run file. The default extension is `.nlrun`, but you can name it however you like. A copy of the model is stored inside the run file.
+![Load](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/open.gif) | **Load** a new run. | Brings up a dialog for you to choose the run file that you want to load in memory. The model that the run was generated from is loaded as well.
+![Rename](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/edit.gif) | **Rename** the current run. | Brings up a simple input dialog allowing you to enter a new name for the run.
+![Close](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/close.gif) | **Close** the current run. | If the run is not saved yet, you will be offered to save it.
+![Close all](https://raw.github.com/NetLogo/NetLogo/8afde2c0e1990e7045629945d39982770a138fa7/resources/images/close-all.gif) | **Close all** loaded runs. | For each unsaved run, NetLogo will ask you if you want to save it.
 
 # The **Runs** extension
 
