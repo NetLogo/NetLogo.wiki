@@ -1,3 +1,7 @@
+**Note:** development of this feature has been on the shelf for a while. Some of the information on this page is outdated, but it should still be possible to try out the feature using the instructions in the [**How to run it**](#how-to-run-it) section.
+
+***
+
 The NetLogo devel team at Northwestern is making model runs be artifacts that can be recorded, replayed, saved to disk, emailed, etc. This is for possible inclusion in some future release of NetLogo.
 
 This support exists both headless and in the NetLogo GUI.
@@ -7,7 +11,7 @@ It isn't connected to BehaviorSpace (for now) and (for now) only records visible
 On this page you can learn [how to run it](#how-to-run-it), [how to record your runs](#recording-your-runs), about [the review tab interface](#the-review-tab-interface), and about [the runs extension](#the-runs-extension).
 
 
-The following pages give more information about the state of the project including incompleted tasks and an overview of the code:
+The following pages give more information about the state of the project including incomplete tasks and an overview of the code:
 
 * [[Model Runs: To Do and Code Overview]]
 
