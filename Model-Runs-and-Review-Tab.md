@@ -21,9 +21,9 @@ The following pages give more information about the state of the project includi
 
 #### Compile from source
 
-Development work is happening on the [6.x](https://github.com/NetLogo/NetLogo/commits/6.x) branch.
+Development work is currently stopped. The most recent version of the code lives at the [`6.x-archive`](https://github.com/NetLogo/NetLogo/releases/tag/6.x-archive) tag.
 
-Here's how to build and run the branch:
+Here's how to build and run it:
 
 ```text
 git clone git@github.com:NetLogo/NetLogo.git
