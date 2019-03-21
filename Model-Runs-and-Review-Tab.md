@@ -22,12 +22,15 @@ Development work is happening on the [6.x](https://github.com/NetLogo/NetLogo/co
 Here's how to build and run the branch:
 
 ```text
-% git clone -b 6.x https://github.com/NetLogo/NetLogo.git nl.6.x
-% cd nl.6.x
-% git submodule update --init
-% ./sbt all
-% ./sbt run
+git clone git@github.com:NetLogo/NetLogo.git
+cd NetLogo/
+git checkout 6.x-archive
+git submodule update --init
+./sbt all
+./sbt run
 ```
+
+(Note that you'll need a Java 7 JDK, which might be tricky to install nowadays since its support from Oracle has reached end of life.)
 
 The last command should launch the GUI.  It's also the only command you need to repeat in order to launch it again.
 
