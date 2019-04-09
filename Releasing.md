@@ -59,11 +59,21 @@ Then, add any changes to the Models Library. You can probably get the Model Czar
 
 Also add the release notes to `docs/versions.md`. For a long time, we only listed the most significant changes, since roughly 6.0 we've listed all changes. Prior to 6.0, we listed all the gory details in the wiki, since then we've just included them in the User Manual.
 
-### Bundling a newer Java
+### Bundling a Newer Java
 
 Decide if you need to upgrade the bundled Java. Consult http://www.oracle.com/technetwork/java/javase/8all-relnotes-2226344.html for details on Java 8 updates. Upgrades should be UI-tested on all platforms. A Java release may introduce new UI bugs (this has happened on Mac) or it may remove previously buggy behavior that had been worked around. You may also find it helpful to look through differences in the openjdk and javafx mercurial repositories as the Java release notes have not always included all changes in the repositories.
 
 If it's upgrade time, ensure you install identical JDK versions across all build machines. On Linux and Windows you should install both 32-bit and 64-bit JDKs.
+
+### NetLogo Web Export Page
+
+NetLogo desktop includes [a standalone version of the NetLogo Web simulation page](https://github.com/NetLogo/NetLogo/blob/hexy/netlogo-gui/resources/system/net-logo-web.html).  This needs to be periodically re-updated to include the latest work on NetLogo Web.  To update:
+
+- Browse to http://www.netlogoweb.org/web, then click the HTML export button to get a static copy of the page.
+- Rename and replace the existing `net-logo-web.html` file in the NetLogo repository
+- Open the file, find the `<script>` element with `id="nlogo-code"`.
+- Delete and replace the empty model code that was inserted into the the element with a couple of special tags, like so:  `<script type="text/nlogo" id="nlogo-code" data-filename="<NetLogoModelName />"><NetLogoModel /></script>`
+- Test it out with `File > Save As NetLogo Web...` from the GUI.
 
 ### Model previews
 
@@ -79,13 +89,20 @@ If needed, update the version number and build date in the appropriate `version.
 
 For any externally released builds, you will also want to update version numbers in `build.sbt` and `project/Build.scala`, as well setting `isSnapshot` to false. For major releases, you will also want to update Mathematica Link to reflect the version number of NetLogo being released.
 
-If you plan to do a Windows build, UUIDs will be added for your version number on Windows. These are non-secret and should be checked into GitHub for builds that go out to more than a few users.
+[Here is a sample version update commit](https://github.com/NetLogo/NetLogo/commit/bbdb2479257efd37921a1e1d400f2e40c2618f06) for reference.  Note that it sets the version snapshot values to false in `build.sbt`.  This is for release purposes only, and the snapshot should be [reset immediately] after the build and package are complete](https://github.com/NetLogo/NetLogo/commit/7d3e2a1e128f43c122c6e6551b020a727a77cf0c).
 
-Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  (Also consider not updating them.)
+If you plan to do a Windows build, UUIDs will be added for your version number on Windows. These are non-secret and should be checked into GitHub for builds that go out to more than a few users.
 
 If needed, update the copyright year in `resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
 
-If the major or minor version number has changed, update the transition guide URL (stored under key  `file.open.transitionGuide.url` in GUI_Strings). Note this doesn't need to track the complete specific version number either.
+If you're updating a minor version (6.0 to 6.1), also consider these updates:
+
+- If the major or minor version number has changed, update the transition guide URL (stored under key  `file.open.transitionGuide.url` in GUI_Strings). Note this doesn't need to track the complete specific version number either.
+- Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  Here is [an example commit](https://github.com/NetLogo/NetLogo/commit/46b87594ecef16ea18f4ac9de42eb46db53c7b92) with minor version test changes.  Potentially these tests could be completely automated to handle these minor (and major) version updates).
+
+If you're updating a major version (6.1 to 7.0), also consider these updates:
+
+- Check all deprecated API functions and remove them entirely.  Make sure to document these removals in the appropriate wiki locations, like the [[Controlling API]] and the [[Extensions API]].
 
 Update `docs/versions.md` (and consider: if the release is on a branch, do other branches need to be updated as well?).
 
@@ -100,7 +117,7 @@ For prereleases, don't forget to list all known issues (that is, known regressio
 ### Other preparation
 
 Do a trial run of `dist/buildNetLogo` and as many platform-specific installers as you have time for, just to make sure something doesn't fail. This helps avoid nasty surprises later when you might be in a hurry.
- 
+
 Make sure any uncommitted changes have been committed and pushed (`git status`).
 
 ### Extensions
@@ -108,6 +125,8 @@ Make sure any uncommitted changes have been committed and pushed (`git status`).
 `bundled-libraries.conf` needs to be updated to list *all* bundled libraries and their latest version numbers.
 
 If you are publishing a version of NetLogo with a new minor version (e.g. following up NetLogo 6.1.8 with NetLogo 6.2.0), ensure that the respective (e.g. 6.2) branch exists in the NetLogo/NetLogo-Libraries repository.  If it doesn't, the Extension Manager will break.  You must also update the `libraries.conf` file in that repository so that all of the `downloadURL` values point to files on the new branch.
+
+The location of the `libraries.conf` file is controlled by [a config file on the CCL server](https://ccl.northwestern.edu/netlogo/config/libraries-location.conf) that can be updated without a full re-release of the NetLogo desktop package.
 
 ### Checks
 
