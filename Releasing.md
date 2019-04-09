@@ -89,7 +89,7 @@ If needed, update the version number and build date in the appropriate `version.
 
 For any externally released builds, you will also want to update version numbers in `build.sbt` and `project/Build.scala`, as well setting `isSnapshot` to false. For major releases, you will also want to update Mathematica Link to reflect the version number of NetLogo being released.
 
-[Here is a sample version update commit](https://github.com/NetLogo/NetLogo/commit/bbdb2479257efd37921a1e1d400f2e40c2618f06) for reference.  Note that it sets the version snapshot values to false in `build.sbt`.  This is for release purposes only, and the snapshot should be [reset immediately] after the build and package are complete](https://github.com/NetLogo/NetLogo/commit/7d3e2a1e128f43c122c6e6551b020a727a77cf0c).
+[Here is a sample version update commit](https://github.com/NetLogo/NetLogo/commit/bbdb2479257efd37921a1e1d400f2e40c2618f06) for reference.  Note that it sets the version snapshot values to false in `build.sbt`.  This is for release purposes only, and the snapshot should be [reset immediately after the build and package are complete](https://github.com/NetLogo/NetLogo/commit/7d3e2a1e128f43c122c6e6551b020a727a77cf0c).
 
 If you plan to do a Windows build, UUIDs will be added for your version number on Windows. These are non-secret and should be checked into GitHub for builds that go out to more than a few users.
 
@@ -98,7 +98,7 @@ If needed, update the copyright year in `resources/system/about.txt`. If the yea
 If you're updating a minor version (6.0 to 6.1), also consider these updates:
 
 - If the major or minor version number has changed, update the transition guide URL (stored under key  `file.open.transitionGuide.url` in GUI_Strings). Note this doesn't need to track the complete specific version number either.
-- Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  Here is [an example commit](https://github.com/NetLogo/NetLogo/commit/46b87594ecef16ea18f4ac9de42eb46db53c7b92) with minor version test changes.  Potentially these tests could be completely automated to handle these minor (and major) version updates).
+- Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  Here is [an example commit](https://github.com/NetLogo/NetLogo/commit/46b87594ecef16ea18f4ac9de42eb46db53c7b92) with minor version test changes.  Potentially these tests could be completely automated to handle these minor (and major) version updates.
 
 If you're updating a major version (6.1 to 7.0), also consider these updates:
 
