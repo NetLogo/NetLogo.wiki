@@ -25,18 +25,10 @@
 
 -   From an archived branch
 
-For most users, the saving, opening, and editing features should be sufficient for normal users.
+For most users, the saving, opening, and editing features should be sufficient.
 The schema for the nlogox format is built using W3C XML schema (sometimes referred to as xsd).
 It is a standard format for describing xml-based data representations. NLogoX files are also valid
 XML files and may be operated on using XMl tools such as XSLT and Xpath.
-
-There are several major areas that this guide covers. Many users are only interested in a single
-type or section of the format; we recommend using the table of contents (below) to learn more about
-your area of interest.
-
-This page is divided into several topics. The first of these mentions concerns addressed with
-the feature. The later sections discuss how recent changes may influence how updates are applied.
-Their content in terms of these types have links where appropriate.
 
 <a id="org0682311"></a>
 
@@ -50,7 +42,9 @@ By adding support for XML, it would address the limitations of the old file form
 would encode more data into the file. With XML, one thing that encourages this change 
 is the use XML generators instead of coding the parser, which is less error-prone.
 
-### Brief Note
+<a id="org786c951"></a>
+
+## File-loading relies on the source instead of the file extension
 
 With the partial addition of the NLogoX branch, there are a couple commits that need to
 be included to ensure the NLogoX branch works with the latest branch. Some features include:
@@ -62,15 +56,12 @@ This means that the project would need to mention the Cats library, I believe. S
 included are cats-core and cats-kernel
 Reference: <https://github.com/NetLogo/NetLogo/commit/63ffff618a1ca3bed3b5a27bc1df9f5a3c6a2204>
 
-
-<a id="org786c951"></a>
-
-## File-loading relies on the source instead of the file extension
+### Brief Note
 
 With a recent change between 6.0.4 and 6.1, the file loader module no longer determines its
 model dimension through the file extension, but through the source code. This changes some of
 the expectations with the earlier NLogoX branch that utilizes the old mechanism for determining
-model dimension. With the update in file extensions, this might influence how XML loaders will 
+model dimension. With the update in file extensions, this could influencing how XML loaders will 
 determine their NetLogo representation, which could be a time consuming read in NetLogo.
 
 
