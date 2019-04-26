@@ -2,7 +2,6 @@
 
 -   From an archived branch
 
-For most users, the saving, opening, and editing features should be sufficient.
 The schema for the nlogox format is built using W3C XML schema (sometimes referred to as xsd).
 It is a standard format for describing xml-based data representations. NLogoX files are also valid
 XML files and may be operated on using XMl tools such as XSLT and Xpath.
@@ -21,28 +20,27 @@ is the use XML generators instead of coding the parser, which is less error-pron
 
 With the partial addition of the NLogoX branch, there are a couple commits that need to
 be included to ensure the NLogoX branch works with the latest branch. Some features include:
-  - Adding the world dimension update, which updates how models are represented in space in NetLogo
-  - Adding the new xml generators, which produce the XML reader and writer
+  - Including the world dimension update, which updates how models are represented in space in NetLogo
+  - Including the new xml generators, which produce the XML reader and writer
 
 With the NLogoX update, the file loading in NetLogo relies on code provided by the Cats library.
 This means that the project would need to mention the Cats library, I believe. Some dependencies
 included are cats-core and cats-kernel
 Reference: <https://github.com/NetLogo/NetLogo/commit/63ffff618a1ca3bed3b5a27bc1df9f5a3c6a2204>
 
-### Brief Note
+### NetLogo File Extensions and Loaders
 
-With a recent change between 6.0.4 and 6.1, the file loader module no longer determines its
-model dimension through the file extension, but through the source code. This changes some of
+With a recent change between 6.0.4 and 6.1, the loader module no longer determines its
+model dimension through the file extension, instead through its source code. This changes some of
 the expectations with the earlier NLogoX branch that utilizes the old mechanism for determining
-model dimension. With the update in file extensions, this could influencing how XML loaders will 
-determine their NetLogo representation, which could be a time consuming read in NetLogo.
+model dimensions. With the update, this influences how XML loaders will 
+determine their NetLogo representation with various extensions.
 
 ## Word of Caution with Duplicate Commits from the Archive NLogoX Branch
 
 One of the issues with the old NLogoX branch was that it contained duplicate commits that appear
-in the history of the master branch (hexy, at the time). This would cause some mismatch with the
-commit history. So, the next section would be on which branches should be considered for updating
-the NLogoX branch
+in the commit history of the master branch (hexy). This could lead to mismatches in the
+commit history.
 
 ## Key Commits
 
@@ -53,8 +51,8 @@ together the expected result.
 
 -   f938458d6ae5849329b92674aec32cfa11e037b2
 
-This initial commit provided the first working example for NLogoX and can be "easily" merged with 
-minimal adjustments (though it does exist in wip-add-nlogox)
+The initial commit provides a working example for NLogoX and can be "easily" merged with 
+minimal adjustments (it does exist in wip-add-nlogox)
 
 ### Consolidate view display mode logic and resizing methods
 
@@ -63,9 +61,8 @@ minimal adjustments (though it does exist in wip-add-nlogox)
 ### Switch XmlReader generation to plugin
 
 -   a5030ef9576686859642794a43237f72646fdfc8
--   This requires caution since it commits changes to the WorldDimension which could cause some
-    issues
--   This commit has two features added in and is somewhat confusing.
+-   This commit requires caution since there are changes to the WorldDimension class
+-   This commit has two features included
     -   Adding a new world data structure for NetLogo, along with updating imports
     -   Update XML schema and plugin (branch contained a simpler generator, but with this commit the
         generator is added as a plugin)
@@ -73,8 +70,7 @@ minimal adjustments (though it does exist in wip-add-nlogox)
 ### Make .nlogox authoritative for 2D & 3D
 
 -   e058dbf30d84569fadf9b3898d922e95fa33fe9c
--   This commits adds XML and XSD updates
--   Along with adding more XSD updates, NLogoFormats no longer apply
+-   This commits includes XML schema updates
 
 ## Notes on the File Loader
 
