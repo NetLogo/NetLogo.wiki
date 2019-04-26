@@ -1,6 +1,3 @@
-
-# Table of Contents
-
 # Introduction into the NLogoX branch
 
 -   From an archived branch
