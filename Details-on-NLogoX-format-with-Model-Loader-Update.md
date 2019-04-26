@@ -1,26 +1,6 @@
 
 # Table of Contents
 
-1.  [Introduction into the NLogoX branch](#orgf41edbe)
-    1.  [Concerns addressed by the NLogoX branch](#org0682311)
-    2.  [File-loading relies on the text instead of the file format](#org786c951)
-    3.  [Word of Caution with Duplicate Commits from the Archive](#org873bc75)
-    4.  [Key Commits](#org028303e)
-        1.  [Adds first pass ".nlogox" format, simplifies ".nlogo" loading](#org4b4d69a)
-        2.  [Consolidate view display mode logic and resizing methods](#orgf9d9b18)
-        3.  [Switch XmlReader generation to plugin](#org1fff359)
-        4.  [Make .nlogox authoritative for 2D & 3D](#orgcb24101)
-    5.  [File Loader](#org5e1e185)
-    6.  [Code Generation](#org2dee695)
-    7.  [Default XML Saving/Opening](#org6ba97f8)
-        1.  [Non-XML](#orgaff2553)
-        2.  [XML](#org708f033)
-    8. [Test Files have not been included](#orgf97f530)
-
-
-
-<a id="orgf41edbe"></a>
-
 # Introduction into the NLogoX branch
 
 -   From an archived branch
@@ -29,8 +9,6 @@ For most users, the saving, opening, and editing features should be sufficient.
 The schema for the nlogox format is built using W3C XML schema (sometimes referred to as xsd).
 It is a standard format for describing xml-based data representations. NLogoX files are also valid
 XML files and may be operated on using XMl tools such as XSLT and Xpath.
-
-<a id="org0682311"></a>
 
 ## Concerns addressed by the NLogoX branch
 
@@ -41,8 +19,6 @@ few programs (besides NetLogo) could understand the details of objects stored in
 By adding support for XML, it would address the limitations of the old file format, which
 would encode more data into the file. With XML, one thing that encourages this change 
 is the use XML generators instead of coding the parser, which is less error-prone.
-
-<a id="org786c951"></a>
 
 ## File-loading relies on the source instead of the file extension
 
@@ -64,9 +40,6 @@ the expectations with the earlier NLogoX branch that utilizes the old mechanism 
 model dimension. With the update in file extensions, this could influencing how XML loaders will 
 determine their NetLogo representation, which could be a time consuming read in NetLogo.
 
-
-<a id="org873bc75"></a>
-
 ## Word of Caution with Duplicate Commits from the Archive NLogoX Branch
 
 One of the issues with the old NLogoX branch was that it contained duplicate commits that appear
@@ -74,15 +47,10 @@ in the history of the master branch (hexy, at the time). This would cause some m
 commit history. So, the next section would be on which branches should be considered for updating
 the NLogoX branch
 
-
-<a id="org028303e"></a>
-
 ## Key Commits
 
 These commits contain major changes that apply for the NLogoX branch, which will help with piecing
 together the expected result.
-
-<a id="org4b4d69a"></a>
 
 ### Adds first pass ".nlogox" format, simplifies ".nlogo" loading
 
@@ -91,14 +59,9 @@ together the expected result.
 This initial commit provided the first working example for NLogoX and can be "easily" merged with 
 minimal adjustments (though it does exist in wip-add-nlogox)
 
-<a id="orgf9d9b18"></a>
-
 ### Consolidate view display mode logic and resizing methods
 
 -   a747984293ce656de338f41c36ec8d953ebc9bf0
-
-
-<a id="org1fff359"></a>
 
 ### Switch XmlReader generation to plugin
 
@@ -110,16 +73,11 @@ minimal adjustments (though it does exist in wip-add-nlogox)
     -   Update XML schema and plugin (branch contained a simpler generator, but with this commit the
         generator is added as a plugin)
 
-
-<a id="orgcb24101"></a>
-
 ### Make .nlogox authoritative for 2D & 3D
 
 -   e058dbf30d84569fadf9b3898d922e95fa33fe9c
 -   This commits adds XML and XSD updates
 -   Along with adding more XSD updates, NLogoFormats no longer apply
-
-<a id="org5e1e185"></a>
 
 ## Notes on the File Loader
 
@@ -137,9 +95,6 @@ may need to be updated to parse a source with a NLogoX format.
     with different serializers/deserializers
 
 
-
-<a id="org2dee695"></a>
-
 ## Code Generation
 
 With the xml plugin, there are a couple external requirements:
@@ -148,12 +103,7 @@ in the NetLogo organization. The repository is private and required updates on t
 project. This may need to be updated again later in the process.
 
 
-<a id="org6ba97f8"></a>
-
 ## Default XML Saving/Opening
-
-
-<a id="orgaff2553"></a>
 
 ### Non-XML
 
@@ -161,17 +111,11 @@ project. This may need to be updated again later in the process.
 -   Saving: The model is saved as its original format
 -   Save as: The model is defaulted to an XML format
 
-
-<a id="org708f033"></a>
-
 ### XML
 
 -   Opening: The model is read normally, creating a model that will save as an xml file
 -   Saving: The model is saved as its original format
 -   Save as: The model is defaulted to an XML format
-
-
-<a id="orgf97f530"></a>
 
 ## Test Files have not been included
 
