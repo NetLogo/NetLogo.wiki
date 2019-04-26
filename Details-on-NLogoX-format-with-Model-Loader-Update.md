@@ -61,8 +61,8 @@ minimal adjustments (it does exist in wip-add-nlogox)
 ### Switch XmlReader generation to plugin
 
 -   a5030ef9576686859642794a43237f72646fdfc8
--   This commit requires caution since there are changes to the WorldDimension class
--   This commit has two features included
+-   Requires caution since there are changes to the WorldDimension class
+-   Contains two features:
     -   Adding a new world data structure for NetLogo, along with updating imports
     -   Update XML schema and plugin (branch contained a simpler generator, but with this commit the
         generator is added as a plugin)
@@ -70,7 +70,7 @@ minimal adjustments (it does exist in wip-add-nlogox)
 ### Make .nlogox authoritative for 2D & 3D
 
 -   e058dbf30d84569fadf9b3898d922e95fa33fe9c
--   This commits includes XML schema updates
+-   Includes XML schema updates
 
 ## Notes on the File Loader
 
