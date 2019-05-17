@@ -211,11 +211,13 @@ Exit SBT on mac, open the Windows VM.
 
 On Windows, open sbt.
 
-run `;dist/packageWinAggregate <version>-32;dist/packageWinAggregate <version>-64`
+run `;dist/packageWinAggregate <java-version>-32;dist/packageWinAggregate <java-version>-64`
 
 Close Windows SBT, open Linux VM
 
-run `;dist/packageLinuxAggregate <version>-32;dist/packageLinuxAggregate <version>-64`
+run `;dist/packageLinuxAggregate <java-version>-32;dist/packageLinuxAggregate <java-version>-64`
+
+Where `<java-version>` is something like `1.8.0_202`, depending on which JDK you are targeting.
 
 Close Linux SBT, open Mac SBT
 
