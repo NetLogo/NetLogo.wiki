@@ -279,7 +279,7 @@ The “**stats**” extension provides basic statistical functions for data gene
 
 Although **stats** can be used to analyze the overall results of a run of a model, it is intended mostly for the use of “smart” agents who gather and analyze data in order to make decisions.  Agents can maintain their private data tables, or use tables shared as globals, or both.
 
-* [info/downloads](https://github.com/cstaelin/Stats-Extension/releases) (for NetLogo 6.0 and 5.x)
+* [info/downloads](https://github.com/cstaelin/Stats-Extension/releases) (for NetLogo 6.1, 6.0 and 5.x)
 
 ### uneof
 
