@@ -77,7 +77,7 @@ Auctions in multi-agent simulations are a field of study under [Agent-Based Comp
 
 _by Christopher Frantz_
 
-The extension `dbscan` facilitates unsupervised clustering using the density-based clustering algorithm DBSCAN. Clustering can be performed based on specified agent variables or by location.
+The extension `dbscan` facilitates unsupervised clustering of agents and patches using the density-based clustering algorithm DBSCAN. Clustering can be performed based on specified agent/patch variables or by location.
 
 * [info](https://github.com/chrfrantz/NetLogo-Extension-DBSCAN#readme)
 * [download](https://github.com/chrfrantz/NetLogo-Extension-DBSCAN/releases)
