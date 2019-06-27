@@ -51,7 +51,7 @@ As of 2017, Robert recommend using NFS to share files between Mac OS and Linux a
 
 ### Writing release bullets
 
-If this is for public release, construct the base release notes from GitHub Issues / Pull Requests. If you like, you may be able to use the `bin/issues.scala` script. We maintain a private [release notes repository](https://github.com/NetLogo/release-notes/wiki/) with a wiki page maintaining historical release notes. Copy one of those and add bullets to get a draft of the release announcement that will be negotiated with Uri.
+If this is for public release, construct the base release notes from GitHub Issues / Pull Requests. If you like, you may be able to use the `bin/issues.scala` script. We maintain a private [release notes repository](https://github.com/NetLogo/ccl-devel-internal/wiki/) with a wiki page maintaining historical release notes. Copy one of those and add bullets to get a draft of the release announcement that will be negotiated with Uri.
 
 <b><u>Note</u></b>: Leveraging `bin/issues.scala` depends on having issues that are complete and accurate. Developers are very strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.
 
