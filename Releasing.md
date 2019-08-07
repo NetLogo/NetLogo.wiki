@@ -47,6 +47,8 @@ Robert uses Virtualbox with Windows 10 and Ubuntu running on a Mac OS X host as 
 Similar approaches are recommended if you don't have three computers laying around.
 As of 2017, Robert recommend using NFS to share files between Mac OS and Linux as it's much faster than Virtualbox shared folders.
 
+See the [[releasing Linux VM setup]] page for more info on configuring shared folders and the JDK on a Linux VM for NetLogo packaging purposes.
+
 ## Preparing
 
 ### Writing release bullets
