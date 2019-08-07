@@ -199,6 +199,8 @@ other:
 
 ## Building
 
+**Did you update `bundled-libraries.conf` with any extension version changes?**
+
 You may want to do a fresh checkout instead of using an old one.  Use `git log` to make sure any recent changes you made are there.
 
 Open `./sbt`.
