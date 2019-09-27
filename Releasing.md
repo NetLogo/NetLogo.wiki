@@ -218,11 +218,11 @@ You may want to do a fresh checkout instead of using an old one (or use `git cle
     - Once the packages are made, it is a good idea to immediately smoke-test them, installing on the system and running through basic testing (see the testing section below).
 - Exit sbt on Linux, shut down the Linux virtual machine, and return to the macOS system.
 
-Where `<java-version>` is something like `1.8.0_202`, depending on which JDK you are targeting.  The sbt console will auto-complete those version with tab, so you can see what's available.  If you don't see the version you want, you have to tweak your config settings for the OS.
+Where `<java-version>` is something like `1.8.0_202`, depending on which JDK you are targeting.  The sbt console will auto-tab-complete those version numbers so you can see what's available.  If you don't see the version you want, you have to tweak your config settings for the OS.
 
-- Check-in the generated windows ".properties" file.  See [this commit](https://github.com/NetLogo/NetLogo/commit/fe6027defb7e5a1197a0b4fbb05268b80f15ad36) for an example.
+- Check-in the generated windows `.properties` file.  See [this commit](https://github.com/NetLogo/NetLogo/commit/fe6027defb7e5a1197a0b4fbb05268b80f15ad36) for an example.
 - The version numbers of all models will be updated during the final build and packaging, so we'll nee to check-in those modifications for future reference.
-    - Just add all he changed models and commit them on a separate branch from the models library's `master` branch.
+    - Just add all the changed models and commit them on a separate branch from the models library's `master` branch.
     - Tag the branch with a name matching the release and then push the branch and tags up.
     - You can then delete the branch from the models library repository, since this release is just for posterity, we don't ever merge it back to `master`.
 - Open `./sbt` again on your macOS system.
@@ -233,7 +233,7 @@ Where `<java-version>` is something like `1.8.0_202`, depending on which JDK you
     - `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
     - `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
 
-At this point you have built, packaged, and deployed a release.  If you're doing a beta or release candidate, this might be all you need to do (other than tagging the release in the NetLogo repository).  If you're doing a final release, you have more work in the releasing section below.
+At this point you have built, packaged, and deployed a release.  If you're doing a beta or release candidate, this might be all you need to do, other than tagging the release in the NetLogo repository and maybe publishing artifacts to BinTray.  If you're doing a final release, you have more work in the releasing section below.
 
 ## Tagging
 
@@ -264,19 +264,21 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
 
 ## Releasing
 
-The folder setup on the NetLogo website uses a series of symbolic links to try to keep URL updates to a minimum.  It kind-of works.  For example, the `docs` link points to the latest minor version, so `docs -> ./6.1/docs`, but the minor version is just a symlink to the latest patch version, so `docs -> ./6.1/docs -> ./6.1.1/docs`.
+A public release requires updating the NetLogo website with some links and HTML file changes so the lates documentation is presented, and the new version appears in the download options for users.
+
+The folder setup on the NetLogo website uses a series of symbolic links to try to keep URL updates to a minimum.  It kind-of works.  For example, the `docs` link points to the latest minor version, so `docs -> ./6.1/docs`, but the minor version is just a symlink to the latest patch version, so really `docs -> ./6.1/docs -> ./6.1.1/docs`.
 
 - Pull down the latest version of the `netlogo-site` repository.
 - In your command shell in that repository (for a patch version update):
     - `mkdir 6.1.1; mkdir 6.1.1/docs; mkdir 6.1.1/models`
-    - `rm 6.1  # remove old minor-version symbolic link -- check first`
+    - `rm 6.1  # remove old minor-version symbolic link that was pointing to 6.1.0 -- check first`
     - `ln -s 6.1.1 6.1`
 - If you're doing a major or minor version update (say, 6.1 to 6.2):
     - `rm docs; rm models/models`
     - `ln -s 6.2/docs docs; ln -s 6.2/models models/models`
 - You can then search (via `grep -R` or `git grep` or your text editor's search) for files containing the old version you are replacing.
     - However, don't blindly delete occurrences of the previous version number; some (such as in `oldversions.html`) are to coexist with the new version number.
-- Commit your changes and push them up to the server.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/d3546785c12042e5b20d95d4d5b0a9cc6aea967a) of some updates for a patch-version release.  There may be more changes for a minor or major version release.
+- Commit all your changes (including the symlink changes) and push them up to the server.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/d3546785c12042e5b20d95d4d5b0a9cc6aea967a) of some updates for a patch-version release.  There may be more changes for a minor or major version release.
 - Once the Jenkins deploy is done (you can kick it off early if you're impatient), everything should be updated on the server.
 - Browse the site and make sure the download links and documentation links are all correct.
 - Make sure the Models Library and Community Models pages are correct.
