@@ -199,46 +199,41 @@ other:
 - newer Log4j, JOGL, asm, PicoContainer, others?
 ```
 
-## Building
+## Building and Packaging
+
+These are the steps to actually get the full build complete and the installer packages generated and uploaded to the CCL website for a wider release (beta or final).
 
 **Did you update `bundled-libraries.conf` with any extension version changes?**
 
-You may want to do a fresh checkout instead of using an old one.  Use `git log` to make sure any recent changes you made are there.
+You may want to do a fresh checkout instead of using an old one (or use `git clean -xdf` and `git submodule foreach git clean -fdx` and make sure your `git status` is totally clean).  Use `git log` to make sure any recent changes you made are there.
 
-Open `./sbt`.
+- Open `./sbt` on your macOS system.
+    - `dist/buildNetLogo`.
+    - `dist/packageMacAggregate`.
+- Exit sbt on macOS, open the Windows virtual machine.  Run `sbt` in the same directory you ran your macOS commands.
+    - `; dist/packageWinAggregate <java-version>-32 ; dist/packageWinAggregate <java-version>-64`
+    - Once the packages are made, it is a good idea to immediately smoke-test them, installing on the system and running through basic testing (see the testing section below).
+- Exit sbt on Windows, shut down the Windows virtual machine, and open the Linux virtual machine.  Run `./sbt` again in the same directory you ran your macOS commands.
+    - `; dist/packageLinuxAggregate <java-version>-32 ; dist/packageLinuxAggregate <java-version>-64`
+    - Once the packages are made, it is a good idea to immediately smoke-test them, installing on the system and running through basic testing (see the testing section below).
+- Exit sbt on Linux, shut down the Linux virtual machine, and return to the macOS system.
 
-Run `dist/buildNetLogo`.
+Where `<java-version>` is something like `1.8.0_202`, depending on which JDK you are targeting.  The sbt console will auto-complete those version with tab, so you can see what's available.  If you don't see the version you want, you have to tweak your config settings for the OS.
 
-On Mac, run `dist/packageMacAggregate`.
+- Check-in the generated windows ".properties" file.  See [this commit](https://github.com/NetLogo/NetLogo/commit/fe6027defb7e5a1197a0b4fbb05268b80f15ad36) for an example.
+- The version numbers of all models will be updated during the final build and packaging, so we'll nee to check-in those modifications for future reference.
+    - Just add all he changed models and commit them on a separate branch from the models library's `master` branch.
+    - Tag the branch with a name matching the release and then push the branch and tags up.
+    - You can then delete the branch from the models library repository, since this release is just for posterity, we don't ever merge it back to `master`.
+- Open `./sbt` again on your macOS system.
+    - `dist/generateLocalWebsite`
+    - `dist/buildDownloadPages`
+    - `dist/uploadWebsite`
+- Check permissions on the server (they are usually wrong)
+    - `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
+    - `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
 
-Exit SBT on mac, open the Windows VM.
-
-On Windows, open sbt.
-
-run `;dist/packageWinAggregate <java-version>-32;dist/packageWinAggregate <java-version>-64`
-
-Close Windows SBT, open Linux VM
-
-run `;dist/packageLinuxAggregate <java-version>-32;dist/packageLinuxAggregate <java-version>-64`
-
-Where `<java-version>` is something like `1.8.0_202`, depending on which JDK you are targeting.
-
-Close Linux SBT, open Mac SBT
-
-Check-in the generated windows ".properties" file.
-
-Check-in the modified models library.
-
-run `dist/generateLocalWebsite`
-
-run `dist/buildDownloadPages`
-
-run `dist/uploadWebsite`
-
-If the permissions on the server don't come out right:
-
- * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
- * `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
+At this point you have built, packaged, and deployed a release.  If you're doing a beta or release candidate, this might be all you need to do (other than tagging the release in the NetLogo repository).  If you're doing a final release, you have more work in the releasing section below.
 
 ## Tagging
 
@@ -252,56 +247,39 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
 
 ## Testing
 
-Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in the other mode?
-
-Are the version number (twice) and build date right in the readme?
-
-Is the version number right in the app about box, in the HTML doc, in the PDF doc?
-
-Can the doc be opened from the Help menu in the app? With F1?
-
-Are all the changes that the release announcement claims are there actually there?
-
-Are the right models included? Are recent model changes included? Are models properly cross-referenced (Altruism is a good one to check)?
-
-Does the Extension Manager work?  Does it display a list of extensions?  Can you download and use new extensions?
-
-Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `arduino`?
-
-Does the 3D view work?  does the 3D app work?
-
-Does the system dynamics modeler work?
-
-Does the logging launcher work?
-
-Does BehaviorSpace work?
-
-Does Behaviorsearch work?
-
-On Windows and Mac, after installing, does double clicking a model file open the new version?
+- Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in the other mode?
+- Are the version number (twice) and build date right in the readme?
+- Is the version number right in the app about box, in the HTML doc, in the PDF doc?
+- Can the doc be opened from the Help menu in the app? With F1?
+- Are all the changes that the release announcement claims are there actually there?
+- Are the right models included? Are recent model changes included? Are models properly cross-referenced (Altruism is a good one to check)?
+- Does the Extension Manager work?  Does it display a list of extensions?  Can you download and use new extensions?
+- Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `arduino`?
+- Does the 3D view work?  does the 3D app work?
+- Does the system dynamics modeler work?
+- Does the logging launcher work?
+- Does BehaviorSpace work?
+- Does Behaviorsearch work?
+- On Windows and Mac, after installing, does double clicking a model file open the new version?
 
 ## Releasing
 
-on `ccl.northwestern.edu`:
+The folder setup on the NetLogo website uses a series of symbolic links to try to keep URL updates to a minimum.  It kind-of works.  For example, the `docs` link points to the latest minor version, so `docs -> ./6.1/docs`, but the minor version is just a symlink to the latest patch version, so `docs -> ./6.1/docs -> ./6.1.1/docs`.
 
-```shell
-  cd /usr/local/www/netlogo/5.0.9
-  chgrp -R apache . ; chmod -R g=rwX,o=rX .
-  cd ..
-  rm 5.0  # remove symbolic link -- check first
-  ln -s 5.0.9 5.0
-```
-
-`grep -R` (or, better yet, `git grep`) for files referencing the previous version of NetLogo and bump there where appropriate.  However, don't blindly delete occurrences of the previous version number; some (such as in `oldversions.html`) are to coexist with the new version number.  Make sure the Models Library and Community Models pages are correct.  Hand-update models/index.cgi with "Added on ...".
-
-Files that probably have an old version number
-  * faq.html
-  * behaviorspace.html
-  * hubnet.html
-  * models/model.cgi
-  * models/community/model.cgi
-
-In `models/community/model.cgi`, make sure to add or update the case that sets the most up-to-date version of each release (i.e. 3.0 -> 3.0.2).
+- Pull down the latest version of the `netlogo-site` repository.
+- In your command shell in that repository (for a patch version update):
+    - `mkdir 6.1.1; mkdir 6.1.1/docs; mkdir 6.1.1/models`
+    - `rm 6.1  # remove old minor-version symbolic link -- check first`
+    - `ln -s 6.1.1 6.1`
+- If you're doing a major or minor version update (say, 6.1 to 6.2):
+    - `rm docs; rm models/models`
+    - `ln -s 6.2/docs docs; ln -s 6.2/models models/models`
+- You can then search (via `grep -R` or `git grep` or your text editor's search) for files containing the old version you are replacing.
+    - However, don't blindly delete occurrences of the previous version number; some (such as in `oldversions.html`) are to coexist with the new version number.
+- Commit your changes and push them up to the server.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/d3546785c12042e5b20d95d4d5b0a9cc6aea967a) of some updates for a patch-version release.  There may be more changes for a minor or major version release.
+- Once the Jenkins deploy is done (you can kick it off early if you're impatient), everything should be updated on the server.
+- Browse the site and make sure the download links and documentation links are all correct.
+- Make sure the Models Library and Community Models pages are correct.
 
 There's probably a better way to do this stuff.  If so, do it!
 
@@ -323,7 +301,7 @@ Send the public release announcement to Uri for him to send out.
 
 **DID YOU TAG THE RELEASE YET?**
 
-## After releasing
+## After Releasing
 
 Bump the version number again in version.txt and change the build date back to `INTERIM DEVEL BUILD`.
 
