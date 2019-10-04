@@ -295,7 +295,7 @@ Here's an example of how compiling your extension might look from the command li
 
 ```text
 $ mkdir -p classes     # create the classes subfolder if it does not exist
-$ scalac -classpath NetLogo.jar -d classes src/main/scala/IntegerList.java
+$ scalac -classpath NetLogo.jar -d classes src/main/scala/IntegerList.scala
 ```
 
 You will need to change the classpath argument to point to the NetLogo.jar file from your NetLogo installation. This command line will compile the .java and put the .class files in the `classes` subfolder.
