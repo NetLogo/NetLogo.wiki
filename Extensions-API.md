@@ -361,10 +361,11 @@ The extensions facility is not yet complete. The API doesn't include everything 
 Hearing from users of this API will also allow us to appropriately focus our efforts for future releases. We are committed to making NetLogo flexible and extensible, and we very much welcome your feedback.
 
 ## Building Pre-Made Extensions with `sbt` on Windows
-At times you may want to download extension code from GitHub and build it yourself (possibly for the purpose of making modifications). The following method will work for extensions built with `sbt package`, such as any of the bundled NetLogo Extensions. These are attached to the NetLogo GitHub and can be found via [searching for NetLogo repositories containing the word "Extension"](https://github.com/NetLogo/?utf8=%E2%9C%93&query=Extension). A few good extensions to look at  include:
+At times you may want to download extension code from GitHub and build it yourself (possibly for the purpose of making modifications). The following method will work for extensions built with `sbt package`, such as any of the bundled NetLogo Extensions. These are attached to the NetLogo GitHub and can be found via [searching for NetLogo repositories containing the word "Extension"](https://github.com/NetLogo/?utf8=%E2%9C%93&query=Extension). A few good extensions to look at include:
 
+* The [Scala sample extension](https://github.com/NetLogo/Sample-Scala-Extension)
+* The [Java sample extension](https://github.com/NetLogo/Sample-Extension)
 * The [NW Extension](https://github.com/NetLogo/NW-Extension)
-* The [scala sample extension](https://github.com/NetLogo/Sample-Scala-Extension)
 * The [gogo extension](https://github.com/NetLogo/GoGo-HID-Extension)
 
 First, navigate to the extension that you want to download on GitHub. Download the repository as a ZIP file and unzip it.
