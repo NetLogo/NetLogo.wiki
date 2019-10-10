@@ -5,7 +5,7 @@ We hope this will help users know whether or not their bug has been reported by 
 
 ## NetLogo Won't Start on Mac OS Catalina, Mojave, High Sierra, and Sierra
 
-* Reported in: [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302)
+* Reported in: [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302), and [1788](https://github.com/NetLogo/NetLogo/issues/1788)
 * Affects: NetLogo 5.3.1, NetLogo 6.0 (all), NetLogo 6.1 (all)
 * Fix Version: ???
 * Symptoms: NetLogo refuses to open on Mac OS Catalina, Mojave, High Sierra, and Sierra (10.12 - 10.15).
@@ -19,7 +19,7 @@ There is a workaround for fixing this. Running the following command in the the 
 sudo xattr -dr com.apple.quarantine /Applications/NetLogo\ 6.1.1/NetLogo\ 6.1.1.app
 ```
 
-Note that if you plan to run NetLogo 3D, HubNet Client, or NetLogo Logging, you may also need to re-run that command once for each of those applications. Additionally, if the workaround is not effective for you, please comment on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302) and let us know!
+Note that if you plan to run NetLogo 3D, HubNet Client, or NetLogo Logging, you may also need to re-run that command once for each of those applications. Additionally, if the workaround is not effective for you, please comment on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302) with the versions of NetLogo and Mac OS you are running and let us know!
 
 Also note that the above fix only affects NetLogo 6.1.1. If you are trying to fix NetLogo 6.0 (or 5.3.1, or 6.0.4), change "6.1.1" in the above commands to "6.0" (or "5.3.1", or "6.0.4" respectively).
 
