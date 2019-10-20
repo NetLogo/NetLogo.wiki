@@ -9,7 +9,7 @@ NetLogo offers [the ability to import source files using the `__includes` keywor
 Name | Link | Authors | License | Notes
 ----|---|----|----|----
 Random Number Generation | [GitHub Project](https://github.com/CoachEd/netlogo-extensions) | <ul><li>Edwin R. Torres</li><li>Christopher J. Willy</li></ul> | MIT License |
-AI Collection | [GitHub Project](https://github.com/fsancho/IA) | F. Sancho Caparrini | MIT License | It is a work in progress. In the repository you can find several libraries, demo models and documentatio (in english and spanish)
+AI Collection | [GitHub Project](https://github.com/fsancho/IA) | F. Sancho Caparrini | MIT License | It is a work in progress. In the repository you can find several libraries, demo models and documentation (in english and spanish) to apply Artificial Intelligence techniques in NetLogo projects.
 
 ## Listing Your Library
 
