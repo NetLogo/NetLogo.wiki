@@ -6,7 +6,7 @@ As you work through these instructions, look for things which could be more full
 
 ## Prerequisites
 
-The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.10+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  If you can't find anyone who has the certificates you need, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).
+The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.10+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  If you can't find anyone who has the certificates you need, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).  You will also need your Apple developer account added to the Northwestern University organization in order to submit the package for notarization.
 
 The release build process is currently split into three steps:
 1. A full build of NetLogo and various components which can be done on any machine
@@ -29,7 +29,7 @@ When building a release, you should build both 32 and 64-bit packages.
 
 ### Building for Mac OS X
 
-You will need the XCode command line tools for codesigning.
+You will need the XCode command line tools for codesigning and notarization.
 
 ### Building for Linux
 
@@ -241,33 +241,45 @@ At this point you have built, packaged, and deployed a release.  If you're doing
 
 The below command will submit the generated macOS package for notarization to apple.  The password prompts for all of these are the "app-specific password for your Apple ID", which you'll need to have generated (see [Apple's documentation for more](https://developer.apple.com/documentation/xcode/notarizing_your_app_before_distribution/customizing_the_notarization_workflow)).  This can take a while to complete since the package is around 215 megabytes, so I highly recommend the `--verbose` option to get some status updates.
 
-`xcrun altool -u your.apple.user@northwestern.edu --notarize-app --primary-bundle-id org.nlogo.NetLogo -f ./dist/target/downloadPages/NetLogo-#.#.#.dmg --verbose`
+```
+xcrun altool -u your.apple.user@northwestern.edu --notarize-app --primary-bundle-id org.nlogo.NetLogo -f ./dist/target/downloadPages/NetLogo-#.#.#.dmg --verbose
+```
 
 That will return a `<RequestUUID>` you can use with other commands.  You can use that ID to check on the progress with this command:
 
-`xcrun altool -u your.apple.user@northwestern.edu --notarization-info <RequestUUID>`
+```
+xcrun altool -u your.apple.user@northwestern.edu --notarization-info <RequestUUID>
+```
 
 If you lose the `<RequestUUID>` you can get it through your history:
 
-`xcrun altool -u your.apple.user@northwestern.edu --notarization-history 0`
+```
+xcrun altool -u your.apple.user@northwestern.edu --notarization-history 0
+```
 
 Once the notarization is complete, you should get an email alert.  Otherwise, you'll see the status in the `--notarization-info` command output.
 
 Then you can staple the disk image with the notarization.  It's weird that we don't have to give any kind of request ID or whatever, but the command goes out and verifies the notarization somehow.
 
-`xcrun stapler staple ./dist/target/downloadPages/NetLogo-#.#.#.dmg`
+```
+xcrun stapler staple ./dist/target/downloadPages/NetLogo-#.#.#.dmg
+```
 
-Finally, you can the notarization of a disk image with this command.  You should see something like `NetLogo-#.#.#.dmg: accepted, source=Notarized Developer ID`.
+Finally, you can validate the notarization of a disk image with this command.  You should see something like `NetLogo-#.#.#.dmg: accepted, source=Notarized Developer ID`.
 
-`spctl -a -t open --context context:primary-signature -v /path/to/NetLogo-#.#.#.dmg`
+```
+spctl -a -t open --context context:primary-signature -v /path/to/NetLogo-#.#.#.dmg
+```
 
 And to check an app:
 
-`spctl -a -vv /path/to/NetLogo\ #.#.#/NetLogo\ #.#.#.app`
+```
+spctl -a -vv /path/to/NetLogo\ #.#.#/NetLogo\ #.#.#.app
+```
 
 ### Automating macOS Package Notarization
 
-In theory the notarization submission could be automated, but many times when we generate macOS packages, we're not doing it for release.  Also, if we go to the lengths to automate submission, it'd be better still to automate stapling.  Unfortunately that part is harder since notarization takes an unknown amount of time.  It supposed to be very fast, but I've seen it take 2+ hours.  The service has also been down for maintenance.
+In theory the notarization submission could be automated, but many times when we generate macOS packages, we're not doing it for release.  Also, if we put in the effort to automate submission, it'd be even better to automate stapling after notarizing.  Unfortunately that would be harder as notarization takes an unknown amount of time.  It supposed to be very fast, but I've seen it take 2+ hours.  The service has also been down for maintenance.
 
 ## Tagging
 
