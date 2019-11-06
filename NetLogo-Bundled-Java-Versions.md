@@ -12,3 +12,4 @@ NetLogo bundles a Java runtime so users can get up and running very quickly, wit
 | NetLogo 6.0.4   | Linux            | 1.8.0_172    |
 | NetLogo 6.0.4   | Windows          | 1.8.0_172    |
 | NetLogo 6.1.0   | All platforms    | 1.8.0_202    |
+| NetLogo 6.1.1   | All platforms    | 1.8.0_202    |
