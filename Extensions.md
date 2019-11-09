@@ -257,7 +257,7 @@ Lets you use an Arduino board with NetLogo
 
 _by Charles Staelin_
 
-The NumAnal extension contains methods for finding the roots of single equations (Brent) and multivariable systems of equations (Newton and Broyden), for optimizing (finding the minima of) single equations (Brent) and multivariable functions (BOBYQA, CDS, CGS, CMAES, DES and Simplex), for finding fixed points (Scarf), and for evaluating definite integrals (Romberg).  
+The NumAnal extension contains methods for finding the roots of single equations (Brent) and multivariable systems of equations (Newton and Broyden), for optimizing (finding the minima of) single equations (Brent) and multivariable functions (BOBYQA, CDS, CGS, CMAES, DES and Simplex), for solving linear programming problems, for finding fixed points (Scarf), and for evaluating definite integrals (Romberg).  
 
 * [info/downloads](https://github.com/cstaelin/NumAnal-Extension/releases) (for NetLogo 6.1)
 
