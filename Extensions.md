@@ -269,6 +269,16 @@ NetProLogo (NetLogo + Prolog) is a NetLogo extension that allows to run Prolog i
 
 * [info/downloads](https://github.com/jgalanp/NetProLogo/releases) (NetLogo 5.x + SWI-Prolog 6.x).
 
+### Linear Programming Solver
+
+_by Adam MacKenzie_
+
+Calls out to LPsolve55 mixed-integer linear programming solver.
+
+This is an extension that integrates functionality from the lp_solve MILP library into NetLogo.  Optimizations can be in the form of max or min problems.  The dual of the max problem can be solved as well.  Distribution files include an example .nlogo file with explanations of syntax.
+
+ * [info/download](https://github.com/AFMac/NetLogoLPSolver) (for NetLogo 4.1, 5.x and 6.1)
+
 ### stats (some statistical procedures)
 
 _by Charles Staelin_
@@ -391,16 +401,6 @@ The symbolic dynamics extension adds a system-state viewpoint to a NetLogo simul
 ## For NetLogo 4.1 only
 
 The following extensions are not yet available for NetLogo 5.x.
-
-### Linear Programming Solver
-
-_by Adam MacKenzie_
-
-Calls out to LPsolve55 mixed-integer linear programming solver.
-
-This is an extension that integrates functionality from the lp_solve MILP library into NetLogo.  Optimizations can be in the form of max or min problems.  Distribution files include an example .nlogo file with explanations of syntax.
-
- * [info/download](https://github.com/AFMac/NetLogoLPSolver) (for NetLogo 4.1)
 
 ### SynthExtension
 
