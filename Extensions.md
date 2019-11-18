@@ -233,9 +233,9 @@ An extension that allows for designation of multiple independent random number s
 
 ### Mixed Integer Linear Program (MILP) Solver
 
-This is an extension that integrates functionality from the lp_solve MILP library into NetLogo.  Optimizations can be in the form of max or min problems.  Distribution files include an example .nlogo file with explanations of syntax.
+This is an extension that integrates functionality from the lp_solve MILP library into NetLogo.  Optimizations can be in the form of max or min problems.  The dual of maximization problems can also be solved.  Distribution files include an example .nlogo file with explanations of syntax.
 
- * [info/downloads](https://github.com/AFMac/NetLogoLPSolver)
+ * [info/downloads](https://github.com/AFMac/NetLogoLPSolver) (for NetLogo 4.x, 5.x and 6.1)
 
 ### String
 
@@ -268,16 +268,6 @@ _by Juan Galán Páez_
 NetProLogo (NetLogo + Prolog) is a NetLogo extension that allows to run Prolog inside NetLogo in order to add the good Prolog features about reasoning to NetLogo agents (turtles, links and patches... or the observer). On May 2015 we have published a new version based on SWI-Prolog engine.
 
 * [info/downloads](https://github.com/jgalanp/NetProLogo/releases) (NetLogo 5.x + SWI-Prolog 6.x).
-
-### Linear Programming Solver
-
-_by Adam MacKenzie_
-
-Calls out to LPsolve55 mixed-integer linear programming solver.
-
-This is an extension that integrates functionality from the lp_solve MILP library into NetLogo.  Optimizations can be in the form of max or min problems.  The dual of the max problem can be solved as well.  Distribution files include an example .nlogo file with explanations of syntax.
-
- * [info/download](https://github.com/AFMac/NetLogoLPSolver) (for NetLogo 4.1, 5.x and 6.1)
 
 ### stats (some statistical procedures)
 
