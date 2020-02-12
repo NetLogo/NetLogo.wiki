@@ -10,7 +10,7 @@ The next step is the actual implementation of the optimization.  This consists o
 
 Rejiggering relies on classes having a `report`/`perform`, a `report_1`/`perform_1`, a `report_2`/`perform_2`, and so on.  If there's nothing more than the basic `report`/`perform`, no rejiggering occurs, and the error listed above should never occur.  Ideally, you could get your code to work with rejiggering, hopefully by avoiding the use of particular Scala features that seem to upset the thing, but, if you can't, there _is_ a precedent in `headless`—a precedent set by Seth—to just say, "Well, this stuff is years old and the optimizations probably don't matter on a modern JVM, so just forget the rejiggering."  Hopefully, your optimization is adding more in terms of performance than the rejiggering is.
 
-After all that, go to `compile/optimize/package.scala`, create an optimization object like all the other ones you see there.
+After all that, go to `compile/middle/optimize/package.scala`, create an optimization object like all the other ones you see there.
 In your `munge` definition, start by storing each of the primitive's arugments into a variable via `root.matchArg`.  You don't want to try to match them after you've started messing with the tree, because you might get some unexpected results—or at least I did.  Then, do `root.strip()`, `root.replace(classOf[<your new optimized prim>])`, and graft any arguments into place.  Simple.
 Next, open `nvm/Optimizations.scala` and add the name of your optimization where appropriate.
 
