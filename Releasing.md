@@ -15,6 +15,10 @@ The release build process is currently split into three steps:
 
 * `javapackager`: included with the JDK. Mac-specific packaging assumes it is the one at `JAVA_HOME`. On Windows, you will be prompted with `packageWindowsAggregate` to select which version of `javapackager` you use, this can be different than the version of java you compiled NetLogo with, but should be the same for both 32 and 64-bit and should be the same version as Mac and Linux.
 * `wkhtmltopdf`: must be in your path. Used to build the PDF version of the NetLogo manual. [Installation information](http://wkhtmltopdf.org/downloads.html).
+* `python3` and `numpy`: must be in your path Needed for the python extension test.
+* `aspell` : must be in your path. Needed for documentation spellchecking. On MacOS can `brew install aspell` in a terminal window if you have `Homebrew`.
+* `Mathematica` installation (or a copy of the file JLink.jar in the directory /Applications/Mathematica.app/Contents/SystemFiles/Links/JLink.) Northwestern students, faculty and staff can obtain `Mathematica` version 12.0.0.0 by following the [Installation information](https://www.it.northwestern.edu/software/mathematica-fac/index.html)
+
 
 ### Building for Windows
 
@@ -30,6 +34,8 @@ When building a release, you should build both 32 and 64-bit packages.
 You will need the XCode command line tools for codesigning and notarization.
 
 The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.10+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  If you can't find anyone who has the certificates you need, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).  You will also need your Apple developer account added to the Northwestern University organization in order to submit the package for notarization.
+
+Details on installing the proper signing certificates. Copy their folder (Currently “MacOS - generated on 2018-03-05”) to your hard drive. Open the app `Keychain Access.` In the upper left corner of the App Window under `Keychains` select `login.` Unlock the item if necessary. From `File Menu` select `Import Items…` Use the `Chooser` to select one of the files and enter the required password (available from dev-core). Repeat for the second file. These files are currently “MacOs - Application ID.p12” and “MacOS - Installer.p12”
 
 ### Building for Linux
 
@@ -76,6 +82,7 @@ NetLogo desktop includes [a standalone version of the NetLogo Web simulation pag
 - Open the file, find the `<script>` element with `id="nlogo-code"`.
 - Delete and replace the empty model code that was inserted into the the element with a couple of special tags, like so:  `<script type="text/nlogo" id="nlogo-code" data-filename="<NetLogoModelName />"><NetLogoModel /></script>`
 - Test it out with `File > Save As NetLogo Web...` from the GUI.
+- This step creates a lot of differences with the previous version, so you might want to make a separate commit for it.
 
 ### Model previews
 
@@ -95,7 +102,7 @@ For any externally released builds, you will also want to update version numbers
 
 If you plan to do a Windows build, UUIDs will be added for your version number on Windows. These are non-secret and should be checked into GitHub for builds that go out to more than a few users.
 
-If needed, update the copyright year in `resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
+If needed, update the copyright year in `shared/resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
 
 If you're updating a minor version (6.0 to 6.1), also consider these updates:
 
@@ -132,34 +139,40 @@ The location of the `libraries.conf` file is controlled by [a config file on the
 
 ### Checks
 
-```text
 As you work through these instructions, look for things which
 could be automated -- and automate them!
 
-The double-asterisk (**) syntax used throughout requires zsh.
+The double-asterisk (**) syntax used throughout requires zsh or bash >= 4.0. In bash it is an option. At the command line `shopt globstar` will tell you if it is on or off, `shopt -s globstar` will turn it on, and `shopt -u globstar` will turn it off.
 
-===
-critical checks, never to be skipped for any external release:
-===
+#### Critical checks, never to be skipped for any external release:
 
-- did `sbt test` pass?
+- did `./sbt test` pass?
+    To rerun a single test that failed, replace \<NameOfTest\> with the actual test name<br>
+    ./sbt<br>
+    netlogo/testOnly *\<NameOfTest\><br>
+
+    The names of the tests that failed can be found by searching backward in the .sbt output for FAILED, then looking back for the test name<br>
+    This is an excerpt from a failure of the test NetworkUtilsTest<br>
+    [info] NetworkUtilsTest:<br>
+    …<br>
+    [info] - findViableInterfaces does not return disabled interfaces *** FAILED ***<br>
 - add new team members if any to resources/system/about.txt
 - think: are there any legal issues around the release?  e.g. any
   new third party software? any updated third party software whose
   legal info might have changed? If you add something it goes in 3
   places readme, about box, and copyright.html
 
-===
-the rest of these checks are less critical and can often be
-skipped for non-high-stakes, non-public releases
-===
 
-checks on code:
+####  Less critical checks, can often be skipped for non-high-stakes, non-public releases
+
+##### Checks on code:
 - check that any classes that have serial version IDs have had
   those IDs changed if the classes have changed in ways that
   break serialization (note that you must check all superclasses
-  as well)
-  grep serialVersionUID src/**/*.java
+  as well).<br>
+  `grep serialVersionUID **/src/**/*.java`
+  to find any values that are not 0L or 1L<br>
+  `grep  serialVersionUID **/src/**/*.java | grep -v " = [01]L"` 
 - run bin/findbadmath.scala to see if any java files aren't
   doing strict floating point
 - run bin/findbadsource.scala to find various problems with Scala
@@ -171,33 +184,31 @@ checks on code:
   to the top of the list and run them all again to make sure
   your fixes didn't cause new problems
 
-checks on docs:
-- bin/findundocumentedprims.py
+##### Checks on docs:
 - bin/spellcheckdocs.scala
   (make false positives go away by adding to dist/docwords.txt)
-- bin/tidydocs.scala
+- bin/tidydocs.scala [currently fails]
 - generally make sure the docs are in sync with the software
 - check the model count in tutorial1.html ("over 200 models"); also
   see if the list of sections in the Models Library has changed
 
-checks on everything:
-- bin/findbadexecutebits.scala
+##### Checks on everything:
+- bin/findbadexecutebits.scala [currently fails]
   to see if any execute bits are mis-set.  if it finds any, remove
   the file and re-update.  if that doesn't fix it, then you'll need
   to ssh to the server and fix the execute bits in the repository.
   then locally you'll need to remove the files and re-update; only
   updating isn't enough.
 
-checks on software:
+##### Checks on software:
 - Have we regressed on speed since the last release?
-  (use "./bin/benches.scala" to check by running overnight)
+  (use "./bin/benches.scala" to check by running overnight) [currently fails]
 - Does everything work? even extras like shapes editor,
   BehaviorSpace, system dynamics modeler, 3D, sound...
 - build the jars (use `sbt package`)
 
-other:
-- newer Log4j, JOGL, asm, PicoContainer, others?
-```
+##### Other:
+- newer `Log4j`, `JOGL`, `asm`, `PicoContainer`, others?
 
 ## Building and Packaging
 
@@ -239,7 +250,17 @@ At this point you have built, packaged, and deployed a release.  If you're doing
 
 ## Notarize the macOS Package
 
-The below command will submit the generated macOS package for notarization to apple.  The password prompts for all of these are the "app-specific password for your Apple ID", which you'll need to have generated (see [Apple's documentation for more](https://developer.apple.com/documentation/xcode/notarizing_your_app_before_distribution/customizing_the_notarization_workflow)).  This can take a while to complete since the package is around 215 megabytes, so I highly recommend the `--verbose` option to get some status updates.
+The below command will submit the generated macOS package for notarization to apple.  The password prompts for all of these are the "app-specific password for your Apple ID" <ApplicationSpecificPassword>, which you'll need to have generated (see [Apple's documentation for more](https://developer.apple.com/documentation/xcode/notarizing_your_app_before_distribution/customizing_the_notarization_workflow)).  This can take a while to complete since the package is around 215 megabytes, so I highly recommend the `--verbose` option to get some status updates.
+
+Note: when following the Apple instructions if your [your Apple ID account page] (https://appleid.apple.com/account/home) does not have the option *APP-SPECIFIC PASSWORDS*, it may be because you have not turned on two-factor authentication.
+
+Note: to avoid having to enter your <ApplicationSpecificPassword> for each `xrun` command you can add it to password keychain as follows:
+
+```
+xcrun altool --store-password-in-keychain-item "AC_PASSWORD"  -u your.apple.user@northwestern.edu -p <ApplicationSpecificPassword>
+```
+
+Steps for notarization start here.
 
 ```
 xcrun altool -u your.apple.user@northwestern.edu --notarize-app --primary-bundle-id org.nlogo.NetLogo -f ./dist/target/downloadPages/NetLogo-#.#.#.dmg --verbose
@@ -276,6 +297,23 @@ And to check an app:
 ```
 spctl -a -vv /path/to/NetLogo\ #.#.#/NetLogo\ #.#.#.app
 ```
+### Handling Errors in macOS Package Notarization
+
+If notarization fails you can get specific failure information. The output of
+
+```
+xcrun altool -u your.apple.user@northwestern.edu --notarization-info <RequestUUID>
+```
+
+Will include output with a line<br>
+     LogFileURL: <LogFileURL><br>
+where <LogFileURL> may be over 300 characters long.  You can get this output by something like
+```
+wget -O your/path/notarization-log.json <LogFileURL>
+```
+This output will contain specific error messages such as  "message": "The binary is not signed.", with associate  "path": entries that locate the source of the error.
+
+
 
 ### Automating macOS Package Notarization
 
