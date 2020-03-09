@@ -306,8 +306,8 @@ xcrun altool -u your.apple.user@northwestern.edu --notarization-info <RequestUUI
 ```
 
 Will include output with a line<br>
-     LogFileURL: <LogFileURL><br>
-where <LogFileURL> may be over 300 characters long.  You can get this output by something like
+`LogFileURL: <LogFileURL>`
+where `<LogFileURL>` may be over 300 characters long.  You can get this output by something like
 ```
 wget -O your/path/notarization-log.json <LogFileURL>
 ```
