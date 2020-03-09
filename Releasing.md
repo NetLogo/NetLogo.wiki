@@ -259,6 +259,7 @@ Note: to avoid having to enter your <ApplicationSpecificPassword> for each `xrun
 ```
 xcrun altool --store-password-in-keychain-item "AC_PASSWORD"  -u your.apple.user@northwestern.edu -p <ApplicationSpecificPassword>
 ```
+Then for any of the steps below, add the option `-p "@keychain:AC_PASSWORD"` to include your password
 
 Steps for notarization start here.
 
