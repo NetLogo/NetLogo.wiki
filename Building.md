@@ -34,20 +34,21 @@ For details on all our development branches, see [[Branches]].
 
 ### Operating systems
 
-You must have JDK 1.8 (JDK 9 doesn't work). We test and build releases using only Oracle JDK. The build is not known to have any problems running under OpenJDK, but we do not guarantee that the build runs on OpenJDK either.
+You must have JDK 1.8 (JDK 9+ will not work). We test and build releases using only Oracle JDK. The build is not known to have any problems running under OpenJDK, but we do not guarantee that the build runs on OpenJDK either.
 
-Note: Some of the NetLogo code use JavaPackager, which is not included in OpenJDK only. Normally, JavaPackager is included in the OpenJFX package.
+Note: Some of the NetLogo code use JavaPackager, which is not included in OpenJDK. Normally JavaPackager is included in the OpenJFX package.
 
 #### Windows
 
-While not currently supported for 5.x, we hope to add Windows sbt support in hexy.
-The 5.x build runs on Windows using Cygwin, but you will need to ensure that Cygwin installs the necessary dependencies.
-
 Windows `sbt` support is available for NetLogo 6.0 and later.  See our detailed [[Windows Setup]] instructions for configuring a Windows development environment.
 
-#### Mac
+The 5.x build runs on Windows using Cygwin, but you will need to ensure that Cygwin installs the necessary dependencies.
 
-On a Mac, Mac OS X 10.8 or 10.9 is required (probably; at least, no effort is going into testing or maintaining the build on older OS versions).  You must install Xcode, a free download from Apple through the App Store. Once Xcode is installed, you must also run Xcode and install the optional Command Line Tools component.
+#### macOS
+
+On an Apple computer, macOS 10.8 or later is required.  You must install Xcode, a free download from Apple through the App Store. Once Xcode is installed, you must also run Xcode and install the optional Command Line Tools component.
+
+The `./sbt` script you use to run sbt with the NetLogo repo will run `/usr/libexec/java_home -F -v1.8` in order to find the correct version of Java 8 on macOS.  If you run that command and nothing turns up, or the incorrect install turns up, you'll either have to make sure to get the correct JDK installed, or you'll have to modify the `./sbt` shell script to run with your version of Java.
 
 #### Linux
 
@@ -68,7 +69,6 @@ To build NetLogo in openSUSE using OpenJDK:
 1. openjfx is not included in the official repository, you may need to install community package (https://software.opensuse.org/package/java-1_8_0-openjfx).
 2. Try `ping $HOSTNAME`. If there are errors, then you can do the following: get your hostname by `echo $HOSTNAME`, add `127.0.0.2 your-host-name` to /etc/hosts, you may also need to add your-host-name to the right of `::1`.
 3. Admin right is needed to run `update-alternatives --display` in NetLogo code. A quick fix to this is to modify all `update-alternatives` to `sudo update-alternatives` manually. To know where you need to modify, you can run `grep -r update-alternatives` at the root directory of NetLogo.
-
 
 ### Tools
 
@@ -91,8 +91,6 @@ You should run `git submodule update --init` and `./sbt all` once to get started
 After having run `./sbt all` once, often you can just work in SBT. `./sbt` to start it up, then `test`, `test-fast`, `package` (builds JARs), `run`, etc.
 
 `hexy` has several projects. See [[the wiki page on Hexy build architecture|Build-Architecture-(hexy)]]. In sbt you can run a particular command on a particular project by prefixing the command with the name of the project and a slash. So compiling the netlogo project (on the hexy branch) becomes `./sbt netlogo/compile`.
-
-
 
 ### Submodules
 
