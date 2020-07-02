@@ -34,9 +34,9 @@ For details on all our development branches, see [[Branches]].
 
 ### Operating systems
 
-You must have JDK 1.8 (JDK 9+ will not work). We test and build releases using only Oracle JDK. The build is not known to have any problems running under OpenJDK, but we do not guarantee that the build runs on OpenJDK either.
+You must have JDK 1.8 (JDK 9+ will not work).  As of July 2020 we are transitioning to [Liberica OpenJDK 8](https://bell-sw.com/pages/downloads/#/java-8-lts) for developing, testing, and releasing NetLogo, so it is officially supported.  The Oracle JDK releases should continue to work as well.
 
-Note: Some of the NetLogo code use JavaPackager, which is not included in OpenJDK. Normally JavaPackager is included in the OpenJFX package.
+Other OpenJDK 8 bundles should also work but not all of them include the OpenJFX package and the JavaPackager tool, which NetLogo's packaging process depends on.
 
 #### Windows
 
@@ -72,13 +72,13 @@ To build NetLogo in openSUSE using OpenJDK:
 
 ### Tools
 
-You'll need a Java 8 JDK and a Git client.
+You'll need [a Java 8 JDK](https://bell-sw.com/pages/downloads/#/java-8-lts) and a Git client.
 
 You don't need to install Scala or SBT.  The build will pull them down for you and use them, without needing to have them installed systemwide.
 
 ## Versions
 
-* Java 8
+* [Java 8](https://bell-sw.com/pages/downloads/#/java-8-lts)
 * Scala 2.12.4 (and will continue to upgrade within the 2.12 series)
   * If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
 
