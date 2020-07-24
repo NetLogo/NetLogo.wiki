@@ -252,13 +252,14 @@ At this point you have built, packaged, and deployed a release.  If you're doing
 
 The below command will submit the generated macOS package for notarization to apple.  The password prompts for all of these are the "app-specific password for your Apple ID" <ApplicationSpecificPassword>, which you'll need to have generated (see [Apple's documentation for more](https://developer.apple.com/documentation/xcode/notarizing_your_app_before_distribution/customizing_the_notarization_workflow)).  This can take a while to complete since the package is around 215 megabytes, so I highly recommend the `--verbose` option to get some status updates.
 
-Note: when following the Apple instructions if your [your Apple ID account page] (https://appleid.apple.com/account/home) does not have the option *APP-SPECIFIC PASSWORDS*, it may be because you have not turned on two-factor authentication.
+When following the Apple instructions if your [your Apple ID account page](https://appleid.apple.com/account/home) does not have the option *APP-SPECIFIC PASSWORDS*, it may be because you have not turned on two-factor authentication.
 
-Note: to avoid having to enter your <ApplicationSpecificPassword> for each `xrun` command you can add it to password keychain as follows:
+To avoid having to enter your <ApplicationSpecificPassword> for each `xrun` command you can add it to password keychain as follows:
 
 ```
 xcrun altool --store-password-in-keychain-item "AC_PASSWORD"  -u your.apple.user@northwestern.edu -p <ApplicationSpecificPassword>
 ```
+
 Then for any of the steps below, add the option `-p "@keychain:AC_PASSWORD"` to include your password
 
 Steps for notarization start here.
@@ -298,6 +299,7 @@ And to check an app:
 ```
 spctl -a -vv /path/to/NetLogo\ #.#.#/NetLogo\ #.#.#.app
 ```
+
 ### Handling Errors in macOS Package Notarization
 
 If notarization fails you can get specific failure information. The output of
@@ -306,15 +308,13 @@ If notarization fails you can get specific failure information. The output of
 xcrun altool -u your.apple.user@northwestern.edu --notarization-info <RequestUUID>
 ```
 
-Will include output with a line<br>
-`LogFileURL: <LogFileURL>`
-where `<LogFileURL>` may be over 300 characters long.  You can get this output by something like
+Will include output with a line `LogFileURL: <LogFileURL>` where `<LogFileURL>` may be over 300 characters long.  You can get this output by something like
+
 ```
 wget -O your/path/notarization-log.json <LogFileURL>
 ```
+
 This output will contain specific error messages such as  "message": "The binary is not signed.", with associate  "path": entries that locate the source of the error.
-
-
 
 ### Automating macOS Package Notarization
 
