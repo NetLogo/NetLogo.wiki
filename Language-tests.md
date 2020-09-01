@@ -22,7 +22,7 @@ To run all command or reporter or model or extension tests from sbt:
 
 You can run a single group of tests with, for example:
 
-    tc InCone 
+    tc InCone
     tr Numbers
     tm Fire
     te array
@@ -57,6 +57,18 @@ Or, if you expect a runtime error to occur, use `ERROR`, e.g.:
 For code that shouldn't even compile, say `COMPILER ERROR` instead, e.g.:
 
      O> __ignore value-from turtle 0 [color] => COMPILER ERROR Nothing named VALUE-FROM has been defined
+
+If you want to break a statement up over multiple lines, add a forward-slash (`/`) at the end of each line that you want to continue onto the next.  Do not put a slash on the last line of your statement, and do not put comments (`#`) inside your multi-line statement.
+
+```
+MultiLineTest
+  to-report setup-code /
+    create-turtles 100 [ fd 100 ] /
+    ask turtles [ set label "hello" ] /
+    report mean [pxcor] of turtles /
+  end
+  O> precision setup-code 0 => 0
+```
 
 Tests that end with `_2D` will be run in a 2D environment only, tests that end with `_3D` will be run in a 3D environment only, all other tests will be run in both environments.
 
