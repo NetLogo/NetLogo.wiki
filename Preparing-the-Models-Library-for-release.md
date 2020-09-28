@@ -190,17 +190,13 @@ From the main repo, do:
 ```text
 nl$ ./sbt netlogo/allChecksums
 nl$ ./sbt headless/allChecksums
+nl$ ./sbt threed netlogo/allChecksums
 ```
 Note, however that `allChecksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (and `test/checksums-headless.txt`, you can `echo "" > test/checksums.txt`) and let `allChecksums` regenerate the whole thing.
 
-**sbt** takes care of updating `test/checksums.txt` (and `test/checksums-headless.txt`). The only thing left for you to do is to make sure `./sbt netlogo/testOnly *TestChecksums` and `./sbt headless/testOnly *TestChecksums` pass.
+**sbt** takes care of updating the `test/checksums.txt`, `test/checksums-headless.txt`, and `test/checksums3d.txt` files. The only thing left for you to do is to make sure `./sbt netlogo/testOnly *TestChecksums`, `./sbt headless/testOnly *TestChecksums`, and `./sbt threed netlogo/testOnly *TestChecksums` pass.
 
 ### A note about previews and checksums for 3D models
-
-These have to be done separately (there is, in fact, a `checksums3d.txt` file). The process is the same, but you have to start sbt with:
-```text
-nl$ ./sbt -Dorg.nlogo.is3d=true
-```
 
 Note that the graphics checksums stored in `checksums3d.txt` are actually 2D checksums, because NetLogo cannot, [at the moment](https://github.com/NetLogo/NetLogo/pull/833), headlessly generate 3D previews. While this may seem a bit strange, it is still potentially useful for catching regressions.
 
