@@ -52,8 +52,6 @@ The `./sbt` script you use to run sbt with the NetLogo repo will run `/usr/libex
 
 #### Linux
 
-On Linux, the build has only been tested at Northwestern using a Sun JDK, not OpenJDK. OpenJDK works well too.
-
 Some extension builds may also require [curl](http://curl.haxx.se/), which might not be installed by default (on Ubuntu, you can `sudo apt-get install curl`; on Mac OS X, the same if you use Fink, or `brew install curl` if you use Homebrew).
 
 The following are needed to build hexy in Ubuntu:
