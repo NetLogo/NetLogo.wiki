@@ -337,6 +337,7 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
   - If you have the developer certificates installed on your machine you will never hit a Gatekeeper error as the disk image will be trusted; you'll need to remove them before opening the dmg to get a good test.
 - Are the version number (twice) and build date right in the readme?
 - Is the version number right in the app about box, in the HTML doc, in the PDF doc?
+- Is the version of Java used correct in the About > System tab?
 - Can the doc be opened from the Help menu in the app? With F1?
 - Are all the changes that the release announcement claims are there actually there?
 - Are the right models included? Are recent model changes included? Are models properly cross-referenced (Altruism is a good one to check)?
