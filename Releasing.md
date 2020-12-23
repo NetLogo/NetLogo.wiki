@@ -363,7 +363,7 @@ The folder setup on the NetLogo website uses a series of symbolic links to try t
     - `ln -s 6.1.1 6.1`
 - If you're doing a major or minor version update (say, 6.1 to 6.2):
     - `rm docs; rm models/models`
-    - `ln -s 6.2/docs docs; ln -s 6.2/models models/models`
+    - `ln -s 6.2/docs docs; cd models; ln -s ../6.2/models models`
 - You can then search (via `grep -R` or `git grep` or your text editor's search) for files containing the old version you are replacing.
     - However, don't blindly delete occurrences of the previous version number; some (such as in `oldversions.html`) are to coexist with the new version number.
 - Commit all your changes (including the symlink changes) and push them up to the server.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/d3546785c12042e5b20d95d4d5b0a9cc6aea967a) of some updates for a patch-version release.  There may be more changes for a minor or major version release.
