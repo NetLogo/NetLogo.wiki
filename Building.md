@@ -148,7 +148,21 @@ Pro Git (Apress, [available online](http://git-scm.com/book/)) is a good intro b
 
 ## Debugging
 
-You should be able to debug using the IntelliJ debugger.  It understands Scala, sort of.
+To use your IDE's remote debugger, add the following line to `build.sbt` at the end of the settings() section for whichever build you are debugging. At the time of writing, for `netlogo-gui`, that's line 180. 
+
+```
+180     javaOptions += "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=localhost:5005"
+```
+
+when you next `netlogo/run`, you should see the following message:
+
+```
+[info] Listening for transport dt_socket at address: 5005
+```
+
+You can now tell your IDE to connect its debugger to port 5005 and start debugging. If you're using IntelliJ, you can follow their [tutorial](https://www.jetbrains.com/help/idea/tutorial-remote-debug.html) and if you're using VSCode's Java extension, you can [create an "Attach" launch configuration](https://code.visualstudio.com/docs/java/java-debugging#_attach). 
+
+This is only really recommended for Java portions of the codebase. Remote debugging works at the JVM level, so it does technically work for both Java and Scala code, but at least in IntelliJ, remote debugging of Scala is an exercise in frustration. 
 
 When not using a debugger, the following three calls are your best friends:
 
