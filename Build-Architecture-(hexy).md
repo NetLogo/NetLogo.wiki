@@ -48,7 +48,7 @@ This project contains mac-specific code. It interacts with the NetLogo project t
 
 This is almost certainly the most difficult information on this page to derive from the code that makes the build run. This section will first discuss the history of the NetLogo build and then discuss why the build's current form serves a valuable function for the NetLogo team.
 
-Historically, NetLogo lived quite happily in one repository. There were various submodules (mostly for extensions), but it was essentially a monolithic desktop application. Sometime around 2012 the CCL began to develop NetLogo for the web. This led to a fork of NetLogo known as "NetLogo Headless" which had the goal of simplifying and improving the NetLogo code base. The idea behind NetLogo Headless was to keep NetLogo powerful enough to compile for the web and to verify a javascript implementation while removing any NetLogo components that were not needed. As this effort developed, the headless project was further split into a NetLogo parser and a barebones implementation of NetLogo used primarily (if not exclusively) to test the output of the NetLogo to JS compiler. With the introduction of scala.js in 2015, the parser underwent some fairly radical structural changes which would allow it to work in the browser as opposed to only on the server side. Once NetLogo Web was released the CCL development team wanted to reduce the number of different projects across which work needed to be ported (currently work was split between netlogo and netlogo-headless) as well as to get many of the enhancements and simplifications that headless had introduced to the NetLogo parser. The decision was made to combine the headless codebase with the rest of NetLogo in a single repository. At the moment, these two projects share very little code (just the `api` and `shape` packages) but the hope is that over time a great deal of code will be shared between these implementations. Additionally, the CCL made an effort at the end of 2015 to package NetLogo for Java 8, which led to an overhaul of the build process and produced both the Dist and Mac App projects. 
+Historically, NetLogo lived quite happily in one repository. There were various submodules (mostly for extensions), but it was essentially a monolithic desktop application. Sometime around 2012 the CCL began to develop NetLogo for the web. This led to a fork of NetLogo known as "NetLogo Headless" which had the goal of simplifying and improving the NetLogo code base. The idea behind NetLogo Headless was to keep NetLogo powerful enough to compile for the web and to verify a javascript implementation while removing any NetLogo components that were not needed. As this effort developed, the headless project was further split into a NetLogo parser and a barebones implementation of NetLogo used primarily (if not exclusively) to test the output of the NetLogo to JS compiler. With the introduction of scala.js in 2015, the parser underwent some fairly radical structural changes which would allow it to work in the browser as opposed to only on the server side. Once NetLogo Web was released the CCL development team wanted to reduce the number of different projects across which work needed to be ported (currently work was split between netlogo and netlogo-headless) as well as to get many of the enhancements and simplifications that headless had introduced to the NetLogo parser. The decision was made to combine the headless codebase with the rest of NetLogo in a single repository. At the moment, these two projects share very little code (just the `api` and `shape` packages) but the hope is that over time a great deal of code will be shared between these implementations. Additionally, the CCL made an effort at the end of 2015 to package NetLogo for Java 8, which led to an overhaul of the build process and produced both the Dist and Mac App projects.
 
 In the current build, each project serves a distinct purpose. This is easy to see with the Dist project, which manages packaging NetLogo releases across multiple platforms. The Mac App project also serves to bridge the gap between the mac-native java experience and the rest of the NetLogo codebase, which is general across OS platforms. The Headless project exists as a way to test NetLogo Web while NetLogo GUI negotiates the components necessary to make NetLogo run in a java GUI environment. The parser projects are similarly constrained by the various requirements of NetLogo Web and scala.js.
 
@@ -64,7 +64,7 @@ First, locate a package that is similar between netlogo-headless and netlogo-gui
 
 ### ...report a bug?
 
-If you find a bug in the build process, please open a github issue and tag it with the "devel" tag. If it's an OS-Specific bug, please attach the "mac" or "windows" tags accordingly. 
+If you find a bug in the build process, please open a github issue and tag it with the "devel" tag. If it's an OS-Specific bug, please attach the "mac" or "windows" tags accordingly.
 
 ### ...find the source file I'm looking for?
 
@@ -77,7 +77,7 @@ First, consider the size of the change. Updating a dependency or adding a resour
 
 ## File-by-file Project Breakdown
 
-Files in project directory: 
+Files in project directory:
 * AggregateLinuxBuild.scala: Builds linux application for distribution.
 * AggregateMacBuild.scala: Builds Mac application for distribution.
 * AggregateWindowsBuild.scala: Builds Windows application for distribution.
@@ -97,14 +97,14 @@ Files in project directory:
 * HarvestResources.scala: Replaces the [WiX Harvest Tool](http://wixtoolset.org/documentation/manual/v3/overview/heat.html) with a scala-native solution. This allows us to generate consistently-named components (I believe it also offers a slight speed improvement).
 * I18n.scala: Translates the UTF-8 properties files into ISO-8859-1 encoding used by Java. When the project is upgraded to Java 9 (which reads properties files as UTF-8 by default), the files should be moved to the correct location and this should be removed.
 * InfoTab.scala: Builds the info tab section of the user manual from the info tab model.
-* InfoTabGenerator.scala: Fetches the info section out of a given model (only used on InfoTab model at the moment). 
+* InfoTabGenerator.scala: Fetches the info section out of a given model (only used on InfoTab model at the moment).
 * JFlexRunner.scala: Runs jflex to generate the ImportLexer. Note that this lexer differs slightly from the lexer used by the NetLogo parser and has to be able to handle certain items which the parser-lexer isn't able to handle.
 * JavaPackager.scala: Abstraction over the JavaPackager tool. Used to build platform-specific binaries and bundle the JRE with them.
 * Markdown.scala: Renders the markdown pages of the NetLogo user manual.
 * ModelsLibrary.scala: Contains various models-library grooming tasks, such as index generation (rendering info tab markdown into a HOCON file for display in the models library dialog), and resaving models (done before each release to bring them up-to-date).
 * Mustache.scala: Renders mustache used in the NetLogo user manual.
-* NativeLibs.scala: Fetches the native libraries required by JOGL.
-* NetLogoDocs.scala: Actually does most of the work of documentation 
+* NativeLibs.scala: Fetches the native libraries required by [[JOGL]].
+* NetLogoDocs.scala: Actually does most of the work of documentation
 * NetLogoDocsTest.scala: Tests for broken links in the NetLogo docs
 * NetLogoPackaging.scala: Contains a number of tasks used to build NetLogo release packages.
 * NetLogoWebExport.scala: Updates the template file used to export NetLogo web based on the latest available online release.

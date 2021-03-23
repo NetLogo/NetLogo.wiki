@@ -172,7 +172,7 @@ The double-asterisk (**) syntax used throughout requires zsh or bash >= 4.0. In 
   as well).<br>
   `grep serialVersionUID **/src/**/*.java`
   to find any values that are not 0L or 1L<br>
-  `grep  serialVersionUID **/src/**/*.java | grep -v " = [01]L"` 
+  `grep  serialVersionUID **/src/**/*.java | grep -v " = [01]L"`
 - run bin/findbadmath.scala to see if any java files aren't
   doing strict floating point
 - run bin/findbadsource.scala to find various problems with Scala
@@ -208,7 +208,7 @@ The double-asterisk (**) syntax used throughout requires zsh or bash >= 4.0. In 
 - build the jars (use `sbt package`)
 
 ##### Other:
-- newer `Log4j`, `JOGL`, `asm`, `PicoContainer`, others?
+- newer Log4j, JOGL, asm, `PicoContainer`, others?  Note that [[JOGL]] has special update steps.
 
 ## Building and Packaging
 
