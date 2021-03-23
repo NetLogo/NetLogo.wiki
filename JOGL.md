@@ -7,7 +7,7 @@ These native libraries are posted on the `ccl-artifacts` Amazon S3 bucket so the
 ## Updating the JOGL Natives Package
 
 - From the JOGL repo in the `jar` folder of the version you want to use (like https://jogamp.org/deployment/archive/rc/v2.4.0-rc-20210111/jar/), download all of the `jogl-all-natives-*.jar` files for `linux-amd64`, `linux-i586`, `maxos-universal`, `windows-amd64`, and `windows-i586` (the 5 architectures desktop NetLogo runs on).  Then do the same for the `gluegen-rt-natives-*.jar` files.
-- Unzip all of those jar files.
+- Unzip all 10 of those jar files.
 - In the extracted folders for each, there should be a `natives` folder and inside that a folder with the "short" architecture name.  For example, `jogl-all-natives-linux-amd64.jar` has a folder `natives/linux-amd64/` once extracted.  Copy that folder out into a new folder for building the final zip file.  Then merge in the `gluegen-rt-natives-*.jar` version.  You should have `so`, `dylib` or `dll` files in each of the subfolders.  See the existing native libs bundle for comparison (like https://s3.amazonaws.com/ccl-artifacts/natives/jogl-2.4.0-natives-rc-20200307.zip).
 - Zip those folders together into the `jogl-#.#.#-natives-#EXTRA-VERSION.zip` file.
 - Upload that file to the `ccl-artifacts` bucket on Amazon S3, mark it read-only for the public.
