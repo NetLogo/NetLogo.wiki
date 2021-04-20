@@ -113,14 +113,15 @@ or by editing `dist/NetLogo.install4j` (Windows) or `dist/NetLogo.app/Contents/I
 
 Model checksums make sure that when we change NetLogo, we don't inadvertently change the results of model runs. 
 
- * The file `test/checksums.txt` has a list of models and checksums. The first column is the model name; the second column is the checksum of the world after running the model's preview commands, and the third column is the checksum of the contents of the 2D view after running the model's preview commands. 
+ * The file `test/checksums.txt` has a list of models and checksums. The first column is the model name; the second column is the checksum of the world after running the model's preview commands, and the third column is the checksum of the contents of the 2D view after running the model's preview commands.  There is also a file for 3D, `test/checksums3d.txt` and the `headless` project `test/checksums-headless.txt`.
 
- * To check current checksums against the values saved in `checksums.txt`, type `./sbt headless/testOnly *TestChecksums`
+ * Variants for a model can be defined in the `test/checksum-variants.txt` file.  Each model is defined on a line starting with `*` and then the relative model path.  The variants go the lines after, and are the raw NetLogo commands to setup the variant to checksum.  One variant is defined per line.
 
  * `./sbt netlogo/checksum` adds an entry for a new model, or updates the entry of a model in `checksums.txt`. It runs the preview commands for the model and calculates both a checksum of the world and of the contents of the view. Type, for example, in sbt, `checksum "models/Sample Models/Biology/Wolf Sheep Predation.nlogo"`
 
- * To generate new checksums for the entire library, type `./sbt netlogo/allChecksums`
- * And also for the headless engine `./sbt headless/allChecksums`
+ * To generate new checksums for the entire library, type `./sbt netlogo/allChecksums`.  For the headless engine `./sbt headless/allChecksums` and 3D would be `./sbt threed netlogo/allChecksums`. 
+
+ * To check current checksums against the values saved in `checksums.txt`, type `./sbt netlogo/testOnly *TestChecksums`, or `./sbt headless/testOnly *TestChecksums` for `checksums-headless.txt` or `./sbt threed netlogo/testOnly *TestChecksums` for `checksums3d.txt`.  This is mostly useful for the CI/build environment to catch unintended changes.  If you suspect there are changes or differences in the checksums, you're better off re-generating the checksums from scratch using `allChecksums` (see above), comparing the changes using `git diff`, and making sure the changes are expected and merging if so or reverting if not.  Running the `TestChecksums` will tell you that the checksums have changed, but won't update the files to commit the changes if the differences are intentional.
 
 ### HubNet stuff
 
