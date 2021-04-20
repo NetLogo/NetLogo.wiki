@@ -1,6 +1,6 @@
 The documentation for NetLogo is also contained in the NetLogo repository.  The current online version should always be located here:  http://ccl.northwestern.edu/netlogo/docs/
 
-There are three main sources for the docs, one is the templates in `autogen/docs`.  There are HTML and Markdown templates there, corresponding to the pages on the main docs site.  There are docs created from the bundled extensions.  These use the NetLogo extension documentation plugin to geenrate their README.md files which contain their info.  There is also developer API documentation made with Scaladoc.
+There are three main sources for the docs, one is [the templates in `autogen/docs`](https://github.com/NetLogo/NetLogo/tree/hexy/autogen/docs).  There are HTML and Markdown templates there, corresponding to the pages on the main docs site.  There are docs created from the bundled extensions.  These use the NetLogo extension documentation plugin to geenrate their README.md files which contain their info.  There is also developer API documentation made with Scaladoc.
 
 There are sbt tasks setup in the `project/Docs.scala` file to generate the HTML docs, pull in the extension docs, generate the PDF user manual, and copy it all into the `netlogo-gui/docs` folder so it can be referenced during development and deployment.
 
