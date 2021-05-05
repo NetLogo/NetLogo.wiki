@@ -29,6 +29,7 @@ For descriptions of the extensions bundled with NetLogo, see the Extensions sect
 - [Rnd](https://github.com/NetLogo/Rnd-Extension)
 - [Sound](https://github.com/NetLogo/Sound-Extension)
 - [Table](https://github.com/NetLogo/Table-Extension)
+- [Time](https://github.com/NetLogo/Time-Extension)
 - [Vid](https://github.com/NetLogo/vid)
 - [View2.5D](https://github.com/NetLogo/View2.5D)
 
