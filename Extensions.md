@@ -290,14 +290,6 @@ Requires
 
 * [info/downloads](https://github.com/mars0i/uneof) (for NetLogo 5.x)
 
-### time
-
-_by Colin Sheppard and Steve Railsback_
-
-The extension provides tools for common date and time operations, discrete event scheduling, and using time-series input data.
-
-* [info/downloads](https://github.com/colinsheppard/time/) (for NetLogo 6.x, 5.x)
-
 ### gs (GraphStream)
 
 _by Stefan Balev_
