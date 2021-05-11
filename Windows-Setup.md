@@ -7,7 +7,7 @@ Steps for setting up Windows 7/8/10 for NetLogo and NetLogo extensions developme
 The Scala Build Tool, abbreviated sbt, allows you to build NetLogo or NetLogo extensions.  The Java JDK contains the Java compiler, `javac.exe`, which turns NetLogo source code into code that Java can execute.  Git is a utility for managing source code in local and remote repositories; it enables tracking changes to a code repository and sharing changes between users (in our case, through Github).
 
 - Download and install `git`.  https://git-scm.com/download/win
-- Download and install a Java JDK from Oracle (currently desktop uses Java 8).  http://www.oracle.com/technetwork/java/javase/downloads/index.html
+- Download and install a Java JDK from Oracle (current desktop must use Java 8).  http://www.oracle.com/technetwork/java/javase/downloads/index.html
 - Download and install `sbt`.  https://www.scala-sbt.org/download.html
 - Open a console
   - Good console choices are PowerShell (usually pre-installed on Windows) or [ConEmu](https://conemu.github.io/).  I do not recommend Git Bash or any other MinGW or Cygwin-based alternative, as you'll probably have path issues.
@@ -23,7 +23,7 @@ To set a user's environment variable in Windows 7, right click on My Computer ->
 
 To set an environment variable in Windows 8 or 10 it should be the same steps.  You can search for "Environment Variables" in the search bar to open the editor.
 
-- Add a `JAVA_HOME` user environment variable to points to your JDK installation (not the `bin` folder, the root of the install), as well.
+- Add a `JAVA_HOME` user environment variable to points to your JDK8 installation (not the `bin` folder, the root of the install), as well.
   - If you see a "`native2ascii` not found" error when running `sbt`, this is probably the step you were missing.  Note you have to close and re-open your console to get the new value.
   - In ConEmu or the Command Prompt, use `echo %JAVA_HOME%` to confirm it is set correctly, in PowerShell use `$env:JAVA_HOME`.
 
