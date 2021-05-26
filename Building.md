@@ -118,11 +118,11 @@ All of our automated tests use the ScalaTest test framework.
 
 If you want to be more sure everything is built from scratch, you can do `./nightly.sh --clean` instead.
 
-Alternatively, pushing your commits will let travis build and test your code, instead of running the tests on your local machine.
+Alternatively, pushing your commits will let Jenkins build and test your code, instead of running the tests on your local machine.
 
 ### Which tests do I run?
 
-How can you be confident that your changes haven't broken anything? Our first line of defense is the compiler. A build that fails to compile is a broken build. Our last line of defense is Travis, which does some fairly exhaustive checking of the NetLogo internals to ensure that the build is good in corner cases that your tests may not cover. However, you can save a lot of time by testing the appropriate components before pushing to Travis.
+How can you be confident that your changes haven't broken anything? Our first line of defense is the compiler. A build that fails to compile is a broken build. Our last line of defense is Jenkins, which does some fairly exhaustive checking of the NetLogo internals to ensure that the build is good in corner cases that your tests may not cover. However, you can save a lot of time by testing the appropriate components before pushing to Jenkins.
 
 Ideally, the right way to get confidence in your changes is by writing a test that fails *before* you write any code, then write and/or change the code so that the test passes. This ensures that the test is correct and any future changes which break your code will result in a failing test. In general, when cleaning up or making small changes to existing code, you should run locally `test:fast` and all appropriate tests for the particular unit of code you changed with `testOnly`.
 
@@ -148,7 +148,7 @@ Pro Git (Apress, [available online](http://git-scm.com/book/)) is a good intro b
 
 ## Debugging
 
-To use your IDE's remote debugger, add the following line to `build.sbt` at the end of the settings() section for whichever build you are debugging. At the time of writing, for `netlogo-gui`, that's line 180. 
+To use your IDE's remote debugger, add the following line to `build.sbt` at the end of the settings() section for whichever build you are debugging. At the time of writing, for `netlogo-gui`, that's line 180.
 
 ```
 180     javaOptions += "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=localhost:5005"
@@ -160,9 +160,9 @@ when you next `netlogo/run`, you should see the following message:
 [info] Listening for transport dt_socket at address: 5005
 ```
 
-You can now tell your IDE to connect its debugger to port 5005 and start debugging. If you're using IntelliJ, you can follow their [tutorial](https://www.jetbrains.com/help/idea/tutorial-remote-debug.html) and if you're using VSCode's Java extension, you can [create an "Attach" launch configuration](https://code.visualstudio.com/docs/java/java-debugging#_attach). 
+You can now tell your IDE to connect its debugger to port 5005 and start debugging. If you're using IntelliJ, you can follow their [tutorial](https://www.jetbrains.com/help/idea/tutorial-remote-debug.html) and if you're using VSCode's Java extension, you can [create an "Attach" launch configuration](https://code.visualstudio.com/docs/java/java-debugging#_attach).
 
-This is only really recommended for Java portions of the codebase. Remote debugging works at the JVM level, so it does technically work for both Java and Scala code, but at least in IntelliJ, remote debugging of Scala is an exercise in frustration. 
+This is only really recommended for Java portions of the codebase. Remote debugging works at the JVM level, so it does technically work for both Java and Scala code, but at least in IntelliJ, remote debugging of Scala is an exercise in frustration.
 
 When not using a debugger, the following three calls are your best friends:
 

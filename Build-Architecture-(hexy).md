@@ -54,13 +54,13 @@ In the current build, each project serves a distinct purpose. This is easy to se
 
 None of this is to say that the component structure of NetLogo couldn't be improved. Ideally, NetLogo could be built as independently deployable jars for different functions, all of which are packaged together at runtime for easy use. While that goal is still a long way off, it's facilitated by our project dependency tests as well as good hygeine in the sbt structure of the build.
 
-## How Do I..
+## How Do I...
 
 Following are some common tasks one might have related to the build with some solutions. This list is woefully incomplete and please feel free to add questions if you need one answered.
 
 ### ...improve the codebase and reduce duplication?
 
-First, locate a package that is similar between netlogo-headless and netlogo-gui. The goal is to move the package into netlogo-core, while ensuring that the build doesn't break. You may need to modify the `api` package in order to abstract over differences or to modify various files to get them working in both builds. Verify that all tests pass in headless and netlogo-gui (travis will do this for you when you push up, but it can be helpful to do it locally).
+First, locate a package that is similar between netlogo-headless and netlogo-gui. The goal is to move the package into netlogo-core, while ensuring that the build doesn't break. You may need to modify the `api` package in order to abstract over differences or to modify various files to get them working in both builds. Verify that all tests pass in headless and netlogo-gui (Jenkins will do this for you when you push up, but it can be helpful to do it locally).
 
 ### ...report a bug?
 

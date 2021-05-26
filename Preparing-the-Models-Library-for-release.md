@@ -88,11 +88,11 @@ You should do a separate git commit for every change that you make, and every co
 
 The next check is to push your changes to GitHub and to let automated tests tell you if there is anything wrong with them.
 
-We used to have a bunch of scripts that needed to be run manually, but this is now taken care of by the Travis continuous integration server. To see the results of the most recent tests on the models repo, go to:
+We used to have a bunch of scripts that needed to be run manually, but this is now taken care of using GitHub Actions. To see the results of the most recent tests on the models repo, go to:
 
-https://travis-ci.org/NetLogo/models
+https://github.com/NetLogo/models/actions
 
-Travis will also send you an email if you push changes that fail the tests.
+Actions will also send you an email if you push changes that fail the tests.
 
 Error messages from the tests should be fairly explicit, but if anything is unclear, your best bet is probably to look at the test code:
 
