@@ -60,11 +60,11 @@ Following are some common tasks one might have related to the build with some so
 
 ### ...improve the codebase and reduce duplication?
 
-First, locate a package that is similar between netlogo-headless and netlogo-gui. The goal is to move the package into netlogo-core, while ensuring that the build doesn't break. You may need to modify the `api` package in order to abstract over differences or to modify various files to get them working in both builds. Verify that all tests pass in headless and netlogo-gui (Jenkins will do this for you when you push up, but it can be helpful to do it locally).
+First, locate a package that is similar between netlogo-headless and netlogo-gui. The goal is to move the package into netlogo-core, while ensuring that the build doesn't break. You may need to modify the `api` package in order to abstract over differences or to modify various files to get them working in both builds. Verify that all tests pass in headless and netlogo-gui (GitHub Actions will do this for you when you push up, but it can be helpful to do it locally).
 
 ### ...report a bug?
 
-If you find a bug in the build process, please open a github issue and tag it with the "devel" tag. If it's an OS-Specific bug, please attach the "mac" or "windows" tags accordingly.
+If you find a bug in the build process, please open a GitHub issue and tag it with the "devel" tag. If it's an OS-Specific bug, please attach the "mac" or "windows" tags accordingly.
 
 ### ...find the source file I'm looking for?
 

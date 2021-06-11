@@ -118,11 +118,11 @@ All of our automated tests use the ScalaTest test framework.
 
 If you want to be more sure everything is built from scratch, you can do `./nightly.sh --clean` instead.
 
-Alternatively, pushing your commits will let Jenkins build and test your code, instead of running the tests on your local machine.
+Alternatively, pushing your commits will let GitHub Actions build and test your code, instead of running the tests on your local machine.
 
 ### Which tests do I run?
 
-How can you be confident that your changes haven't broken anything? Our first line of defense is the compiler. A build that fails to compile is a broken build. Our last line of defense is Jenkins, which does some fairly exhaustive checking of the NetLogo internals to ensure that the build is good in corner cases that your tests may not cover. However, you can save a lot of time by testing the appropriate components before pushing to Jenkins.
+How can you be confident that your changes haven't broken anything? Our first line of defense is the compiler. A build that fails to compile is a broken build. Our last line of defense is GitHub Actions, which does some fairly exhaustive checking of the NetLogo internals to ensure that the build is good in corner cases that your tests may not cover. However, you can save a lot of time by testing the appropriate components before pushing to GitHub.
 
 Ideally, the right way to get confidence in your changes is by writing a test that fails *before* you write any code, then write and/or change the code so that the test passes. This ensures that the test is correct and any future changes which break your code will result in a failing test. In general, when cleaning up or making small changes to existing code, you should run locally `test:fast` and all appropriate tests for the particular unit of code you changed with `testOnly`.
 
