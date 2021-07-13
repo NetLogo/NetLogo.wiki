@@ -128,6 +128,11 @@ Notes:
 
 A `Command` is just like a `Reporter`, except that reporters implement `Object report(...)` while commands implement `void perform(...)`.
 
+Other useful links:
+-   [Arguments](https://ccl.northwestern.edu/netlogo/docs/scaladoc/org/nlogo/api/Argument.html)
+-   [Context](https://ccl.northwestern.edu/netlogo/docs/scaladoc/org/nlogo/api/Context.html)
+-   [SyntaxJ](https://ccl.northwestern.edu/netlogo/docs/scaladoc/org/nlogo/core/SyntaxJ$.html)
+
 #### 2. Write a ClassManager
 
 Each extension must include, in addition to any number of command and reporter classes, a class that implements the interface `org.nlogo.api.ClassManager`. The ClassManager tells NetLogo which primitives are part of this extension. In simple cases, extend the abstract class `org.nlogo.api.DefaultClassManager`, which provides empty implementations of the methods from `ClassManager` that you aren't likely to need.
