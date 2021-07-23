@@ -37,11 +37,9 @@ All of the language tests are run as part of the sbt commands `test` and `slow:t
 
 The tests for any extension can be run within the main NetLogo build just by putting the extension directory under `extensions` and using `te` from the NetLogo root directory.
 
-Some extensions have been updated so that the tests can be run within the extension's own build, without having to build NetLogo. As of March 2014, the two extensions that have this are `matrix` (Makefile-based) and `nw` (sbt-based). It would be nice if all the extension builds were updated in this way.
+Some extensions have been updated so that the tests can be run within the extension's own build, without having to build NetLogo. At least two extensions have this: `matrix` and `nw`. It would be nice if all the extension builds were updated in this way, probably by updating [the NetLogo extension plugin](https://github.com/NetLogo/NetLogo-Extension-Plugin) to make it automatic.
 
-If the extension build is make-based, the shell command to run the tests is `make test`.
-
-If the extension build is sbt-based, the shell command to run the tests is `sbt test`.
+The shell command to run the tests from within the extension repository is `sbt test`.
 
 ## Writing tests
 
