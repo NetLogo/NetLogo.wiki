@@ -185,16 +185,16 @@ You can also find a bit of info about checksums in the **Model checksums** secti
 
 Note there are two steps, since the NetLogo GUI project will generate `test/checksums.txt` and the headless project will generate `test/checksums-headless.txt`.
 
-From the main repo, do:
+From the main repo, run the below to wipe and regenerate all checksums:
 
-```text
-nl$ ./sbt netlogo/allChecksums
-nl$ ./sbt headless/allChecksums
-nl$ ./sbt threed netlogo/allChecksums
+```sh
+echo "" > test/checksums.txt; echo "" > test/checksums3d.txt; echo "" > test/checksums-headless.txt
+./sbt "netlogo/allChecksums; headless/allChecksums; threed; netlogo/allChecksums"
 ```
-Note, however that `allChecksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests. You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (and `test/checksums-headless.txt`, you can `echo "" > test/checksums.txt`) and let `allChecksums` regenerate the whole thing.
 
-**sbt** takes care of updating the `test/checksums.txt`, `test/checksums-headless.txt`, and `test/checksums3d.txt` files. The only thing left for you to do is to make sure `./sbt netlogo/testOnly *TestChecksums`, `./sbt headless/testOnly *TestChecksums`, and `./sbt threed netlogo/testOnly *TestChecksums` pass.
+Note that `allChecksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests.  You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (and `test/checksums-headless.txt`, you can `echo "" > test/checksums.txt`) and let `allChecksums` regenerate the whole thing.  Clearing the file each time the library is updated is best practice, as models are regularly moved around.  We want to keep them in the same order in the checksum files to minimize apparently unrelated changes when someone does decide to wipe the file for a new model.
+
+**sbt** takes care of updating the `test/checksums.txt`, `test/checksums-headless.txt`, and `test/checksums3d.txt` files.  It's best to compare this list to the changed models in the library to make sure only intended checksum changes are included.  In the models repo, try a command like `git diff --name-only HEAD 6.2.0` to get the change list.  The only things left for you to do is to make sure `./sbt netlogo/testOnly *TestChecksums`, `./sbt headless/testOnly *TestChecksums`, and `./sbt threed netlogo/testOnly *TestChecksums` pass.
 
 ### A note about previews and checksums for 3D models
 
@@ -229,9 +229,9 @@ nl$ cd models
 nl/models$ git log -1
 ```
 
-### Updating the multiply categorized models in `bin/release.sh`
+### Updating Model Cross-references
 
-Cross-referencing models is done by updating changes in crossReference.conf within the models library repository. The developer responsible for building the release may be asked to review this file. See [the models library wiki](https://github.com/NetLogo/models/wiki/Models-Cross-Referencing) for more information on updating this file.
+Cross-referencing models is done by updating changes in `crossReference.conf` within the models library repository. The developer responsible for building the release may be asked to review this file. See [the models library wiki](https://github.com/NetLogo/models/wiki/Models-Cross-Referencing) for more information on updating this file.
 
 ### Updating the credits
 
