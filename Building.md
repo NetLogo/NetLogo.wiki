@@ -68,6 +68,31 @@ To build NetLogo in openSUSE using OpenJDK:
 2. Try `ping $HOSTNAME`. If there are errors, then you can do the following: get your hostname by `echo $HOSTNAME`, add `127.0.0.2 your-host-name` to /etc/hosts, you may also need to add your-host-name to the right of `::1`.
 3. Admin right is needed to run `update-alternatives --display` in NetLogo code. A quick fix to this is to modify all `update-alternatives` to `sudo update-alternatives` manually. To know where you need to modify, you can run `grep -r update-alternatives` at the root directory of NetLogo.
 
+To build Netlogo in Arch Linux and it's derivatives:
+
+Install the following packages:
+1. dpkg
+2. jdk8-openjdk
+3. java8-openjfx
+
+You will get the following output when you run `./sbt`
+
+```bash
+./sbt
+[info] welcome to sbt 1.3.13 (Oracle Corporation Java 1.8.0_292)
+[info] loading settings for project root from plugins.sbt,build.sbt ...
+[info] loading project definition from /home/user/NetLogo/project
+[info] loading settings for project root from classycle.sbt,build.sbt ...
+[info] loading settings for project behaviorsearchProject from build.sbt ...
+[info] loading settings for project sharedResources from generators.sbt ...
+update-alternatives: error: no alternatives for javapackager
+[info] set current project to root (in build file:/user/git/NetLogo/)
+[info] sbt server started at local:///home/user/.sbt/1.0/server/e474e98947783d54f45d/sock
+sbt:root>
+```
+
+You can compile, run, etc. from this shell. Type in 'help' or refer to [About the build](#about-the-build) for more info.
+
 ### Tools
 
 You'll need [a Java 8 JDK](https://bell-sw.com/pages/downloads/#/java-8-lts) and a Git client.
