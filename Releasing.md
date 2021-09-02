@@ -210,6 +210,18 @@ The double-asterisk (**) syntax used throughout requires zsh or bash >= 4.0. In 
 ##### Other:
 - newer Log4j, JOGL, asm, `PicoContainer`, others?  Note that [[JOGL]] has special update steps.
 
+## Java Bundling Options
+
+NetLogo does some magic to show you which versions of the JDK can be used to bundle Java on the system.  The commands `dist/packageWindowsAggregate` and `dist/packageLinuxAggregate` try to be smart in showing you the options you can use with autocomplete, and will fail with any non-standard options.  
+
+**This info could be out of date!  Check the `JavaPackager.scala` file for the latest.  If that file doesn't exist, then this info is definitely out of date.**
+
+Windows:  Searches through the `Program Files` directories (regular and `(x86)` flavors) looking for a folder called `Java`, then for the `jdk` folder inside (to indicate it's a JDK not a JRE), then it looks for `javapackager.exe`, which it needs to do the packaging.  Any folder inside `Java` meeting those requirements is listed.
+
+Linux:  Runs `update-alternatives --list javapackager`, searches for anything with `jdk` in the path, then filters based on the containing folder name having a single `-` character followed by `32` or `64`.  So `liberica_openjdk_8u302+8-64` would work.
+
+MacOS:  Just uses whichever version of `javapackager` is on the path.  Usually this would be the same as whatever sbt picks up to use on startup, but always double-check.
+
 ## Building and Packaging
 
 These are the steps to actually get the full build complete and the installer packages generated and uploaded to the CCL website for a wider release (beta or final).
