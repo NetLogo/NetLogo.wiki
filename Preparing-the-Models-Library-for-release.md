@@ -194,7 +194,13 @@ echo "" > test/checksums.txt; echo "" > test/checksums3d.txt; echo "" > test/che
 
 Note that `allChecksums` does **not** automatically delete checksums for models that are no longer present in the library, so if you have moved a model, the old checksums will linger on, which will cause problems when running tests.  You could delete old checksums by hand, but the quick and dirty way is to wipe out `checksums.txt` (and `test/checksums-headless.txt`, you can `echo "" > test/checksums.txt`) and let `allChecksums` regenerate the whole thing.  Clearing the file each time the library is updated is best practice, as models are regularly moved around.  We want to keep them in the same order in the checksum files to minimize apparently unrelated changes when someone does decide to wipe the file for a new model.
 
-**sbt** takes care of updating the `test/checksums.txt`, `test/checksums-headless.txt`, and `test/checksums3d.txt` files.  It's best to compare this list to the changed models in the library to make sure only intended checksum changes are included.  In the models repo, try a command like `git diff --name-only HEAD 6.2.0` to get the change list.  The only things left for you to do is to make sure `./sbt netlogo/testOnly *TestChecksums`, `./sbt headless/testOnly *TestChecksums`, and `./sbt threed netlogo/testOnly *TestChecksums` pass.
+**sbt** takes care of updating the `test/checksums.txt`, `test/checksums-headless.txt`, and `test/checksums3d.txt` files.  It's best to compare this list to the changed models in the library to make sure only intended checksum changes are included.  In the models repo, try a command like `git diff --name-only HEAD 6.2.0` to get the change list.  The only things left for you to do is to make sure the new checksums pass:
+
+```sh
+./sbt "netlogo/testOnly *TestChecksums"
+./sbt "headless/testOnly *TestChecksums"
+./sbt "threed; netlogo/testOnly *TestChecksums"
+```
 
 ### A note about previews and checksums for 3D models
 
