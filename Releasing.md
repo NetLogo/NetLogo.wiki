@@ -212,7 +212,7 @@ The double-asterisk (**) syntax used throughout requires zsh or bash >= 4.0. In 
 
 ## Java Bundling Options
 
-NetLogo does some magic to show you which versions of the JDK can be used to bundle Java on the system.  The commands `dist/packageWindowsAggregate` and `dist/packageLinuxAggregate` try to be smart in showing you the options you can use with autocomplete, and will fail with any non-standard options.  
+NetLogo does some magic to show you which versions of the JDK can be used to bundle Java on the system.  The commands `dist/packageWindowsAggregate` and `dist/packageLinuxAggregate` try to be smart in showing you the options you can use with autocomplete, and will fail with any non-standard options.
 
 **This info could be out of date!  Check the `JavaPackager.scala` file for the latest.  If that file doesn't exist, then this info is definitely out of date.**
 
@@ -362,9 +362,21 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
 - Does Behaviorsearch work?
 - On Windows and Mac, after installing, does double clicking a model file open the new version?
 
-## Releasing
+## Releasing to the CCL Website
 
-A public release requires updating the NetLogo website with some links and HTML file changes so the lates documentation is presented, and the new version appears in the download options for users.
+For either testing releases or milestone releases, typically after upload to the CCL website, a direct link to the download page for the version is shared internally to the CCL to get extra smoke testing before the public download page is updated so anyone in the public can grab it.
+
+### Testing Releases (beta, release candidate, experimental feature preview, etc)
+
+Testing releases are added to the dropdown on the NetLogo download page, but not set as the default as milestone releases are.  As such users have to know to look for them there to find them, as indicated by a release announcement.
+
+The [`download.shtml` file needs to be updated with the new version in the dropdown](https://github.com/NetLogo/netlogo-site/commit/babd4c4e6f25df9b9fed9ef28641ec5bf6ba1a58), and [the `download.cgi` file needs to be updated with it as well](https://github.com/NetLogo/netlogo-site/commit/c76aac2d225106fca038d77a4bb61b0ba13bf122), for tracking in our version tracker.  These changes should be automatically pushed by Jenkins and can be tested before the release announcement is sent out.
+
+Once the final release is done, these edits can be changed to the milestone version instead.  Typically there is no need for a beta version to be referenced in either file.
+
+### Milestone Releases
+
+A public release requires updating the NetLogo website with some links and HTML file changes so the latest documentation is presented, and the new version appears in the download options for users.
 
 The folder setup on the NetLogo website uses a series of symbolic links to try to keep URL updates to a minimum.  It kind-of works.  For example, the `docs` link points to the latest minor version, so `docs -> ./6.1/docs`, but the minor version is just a symlink to the latest patch version, so really `docs -> ./6.1/docs -> ./6.1.1/docs`.
 
