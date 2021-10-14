@@ -358,7 +358,7 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
 - Does the 3D view work?  does the 3D app work?
 - Does the system dynamics modeler work?
 - Does the logging launcher work?
-- Does BehaviorSpace work?
+- Does BehaviorSpace work? (Req Queen has built-in experiments to run)
 - Does Behaviorsearch work?
 - On Windows and Mac, after installing, does double clicking a model file open the new version?
 
