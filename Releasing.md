@@ -353,13 +353,14 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
 - Can the doc be opened from the Help menu in the app? With F1?
 - Are all the changes that the release announcement claims are there actually there?
 - Are the right models included? Are recent model changes included? Are models properly cross-referenced (Altruism is a good one to check)?
-- Does the Extension Manager work?  Does it display a list of extensions?  Can you download and use new extensions?
+- Does the Extension Manager work?  Does it display a list of extensions?  Can you download and use new extensions?  Uninstall extensions?
 - Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `arduino`?
-- Does the 3D view work?  does the 3D app work?
-- Does the system dynamics modeler work?
-- Does the logging launcher work?
+- Does the 3D view work? 
+- Does the system dynamics modeler work?  (there is a Wolf Sheep (System Dynamics) model to try
 - Does BehaviorSpace work? (Req Queen has built-in experiments to run)
+- Does the logging launcher work?
 - Does Behaviorsearch work?
+- Does the 3D app work?
 - On Windows and Mac, after installing, does double clicking a model file open the new version?
 
 ## Releasing to the CCL Website
