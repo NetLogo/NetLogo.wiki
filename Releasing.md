@@ -258,7 +258,7 @@ Where `<java-version>` is something like `1.8.0_202`, depending on which JDK you
     - `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
     - `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
 
-At this point you have built, packaged, and deployed a release.  If you're doing a beta or release candidate, this might be all you need to do, other than tagging the release in the NetLogo repository and maybe publishing artifacts to BinTray.  If you're doing a final release, you have more work in the releasing section below.
+At this point you have built, packaged, and deployed a release.  If you're doing a beta or release candidate, this might be all you need to do, other than tagging the release in the NetLogo repository and maybe publishing artifacts to Cloudsmith.  If you're doing a final release, you have more work in the releasing section below.
 
 ## Notarize the macOS Package
 
@@ -402,7 +402,7 @@ There's probably a better way to do this stuff.  If so, do it!
 
 **DID YOU TAG THE RELEASE YET?**
 
-Publish by using `./sbt ';parserJS/publish;parserJVM/publish;netlogo/publish;headless/publish'`. Ensure that the tagged version is the version published. Releases after this point must be published under a different version number (I've used "-mk2" for that before, when a release has required last-minute fixes). If you publish before you meant to, Bintray *does* let you delete the artifact.
+Publish by using `./sbt ';parserJS/publish;parserJVM/publish;netlogo/publish;headless/publish'`. Ensure that the tagged version is the version published. Releases after this point must be published under a different version number (I've used "-mk2" for that before, when a release has required last-minute fixes). If you publish before you meant to, Cloudsmith *does* let you delete the artifact.
 
 ## Announcing
 
