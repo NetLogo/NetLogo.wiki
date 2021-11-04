@@ -353,6 +353,7 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
 - Can the doc be opened from the Help menu in the app? With F1?
 - Are all the changes that the release announcement claims are there actually there?
 - Are the right models included? Are recent model changes included? Are models properly cross-referenced (Altruism is a good one to check)?
+- Does exporting a model using **Save As NetLogo Web...** work?
 - Does the Extension Manager work?  Does it display a list of extensions?  Can you download and use new extensions?  Uninstall extensions?
 - Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `arduino`?
 - Does the 3D view work? 
