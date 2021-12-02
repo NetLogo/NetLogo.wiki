@@ -356,9 +356,11 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
 - Does exporting a model using **Save As NetLogo Web...** work?
 - Does the Extension Manager work?  Does it display a list of extensions?  Can you download and use new extensions?  Uninstall extensions?
 - Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `arduino`?
+- Do the empty agent monitors work?  **Tools > Globals / Patch / Turtle / Link**
+- Do regular agent monitors work?  `inspect one-of turtles`, `inspect one-of patches`, etc.
 - Does the 3D view work? 
-- Does the system dynamics modeler work?  (there is a Wolf Sheep (System Dynamics) model to try
-- Does BehaviorSpace work? (Req Queen has built-in experiments to run)
+- Does the system dynamics modeler work?  There is a **Wolf Sheep (System Dynamics)** model to try.
+- Does BehaviorSpace work? **Red Queen** has built-in experiments to edit and run.
 - Does the logging launcher work?
 - Does Behaviorsearch work?
 - Does the 3D app work?
