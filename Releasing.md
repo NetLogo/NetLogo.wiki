@@ -237,10 +237,10 @@ You may want to do a fresh checkout instead of using an old one (or use `git cle
     - You can submit the macOS package for notarization and continue building the other packages in parallel.
 - Exit sbt on macOS, open the Windows virtual machine.  Run `sbt` in the same directory you ran your macOS commands.
     - `; dist/packageWinAggregate <java-version>-32 ; dist/packageWinAggregate <java-version>-64`
-    - Once the packages are made, it is a good idea to immediately smoke-test them, installing on the system and running through basic testing (see the testing section below).
+    - Once the packages are made, it is a good idea to immediately smoke-test them, installing on the system and running through basic testing (see the [[Release Testing]] page).
 - Exit sbt on Windows, shut down the Windows virtual machine, and open the Linux virtual machine.  Run `./sbt` again in the same directory you ran your macOS commands.
     - `; dist/packageLinuxAggregate <java-version>-32 ; dist/packageLinuxAggregate <java-version>-64`
-    - Once the packages are made, it is a good idea to immediately smoke-test them, installing on the system and running through basic testing (see the testing section below).
+    - Once the packages are made, it is a good idea to immediately smoke-test them, installing on the system and running through basic testing (see the [[Release Testing]] page).
 - Exit sbt on Linux, shut down the Linux virtual machine, and return to the macOS system.
 
 Where `<java-version>` is something like `1.8.0_202`, depending on which JDK you are targeting.  The sbt console will auto-tab-complete those version numbers so you can see what's available.  If you don't see the version you want, you have to tweak your config settings for the OS.
@@ -344,7 +344,7 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
 
 ## Testing
 
-We do a full set of [[Release Testing]] manual "smoke tests" on each platform, as a final check that everything is working as expected and the build is worthwhile for users to download (even beta builds).
+We do a full set of [[Release Testing]] manual "smoke tests" on each platform, as a final check that everything is working as expected and the build is worthwhile for users to download (even beta/testing builds).
 
 ## Releasing to the CCL Website
 
