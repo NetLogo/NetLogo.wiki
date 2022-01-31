@@ -1,0 +1,1 @@
+The guide has moved to [[6.0-Extension-and-Controlling-API-Transition-Guide]].
