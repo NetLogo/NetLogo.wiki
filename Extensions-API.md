@@ -7,7 +7,7 @@ Many extensions developed by users are available for download from the [[Extensi
 To discuss NetLogo development, including usage of NetLogo APIs, browse or join the [netlogo-devel](http://groups.google.com/group/netlogo-devel) group, or come chat with us in [our gitter room](https://gitter.im/NetLogo/NetLogo).
 
 ## Compatibility
-This page covers writing extensions for the NetLogo 6.0 (Beta) and later releases. For authoring extensions for NetLogo 5.3.1 and earlier, please consult [this older version of this page](https://github.com/NetLogo/NetLogo/wiki/Extensions-API/4db23ca0bfd91a9bcfbaf18dbcd641b2506fd998).  For help converting an extension for NetLogo 5 to 6, see the [[https://github.com/NetLogo/NetLogo/wiki/6.0-Extension-and-Controlling-API-Transition-Guide]].
+This page covers writing extensions for the NetLogo 6.0 (Beta) and later releases. For authoring extensions for NetLogo 5.3.1 and earlier, please consult [this older version of this page](https://github.com/NetLogo/NetLogo/wiki/Extensions-API/4db23ca0bfd91a9bcfbaf18dbcd641b2506fd998).  For help converting an extension for NetLogo 5 to 6, see the [[6.0 Extension and Controlling API Transition Guide]].
 
 ## Writing Extensions
 
