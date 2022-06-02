@@ -32,7 +32,6 @@
  * [[Benchmarking]]
  * [[Releasing]]
  * [[Preparing the Models Library for Release]]
- * [[Publishing Artifacts]]
  * [[Documentation]]
  * [[NetLogo Bundled Java Versions]]
  * [[JOGL]]
