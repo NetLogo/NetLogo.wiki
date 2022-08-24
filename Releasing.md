@@ -133,7 +133,7 @@ Make sure any uncommitted changes have been committed and pushed (`git status`).
 
 `bundled-libraries.conf` needs to be updated to list *all* bundled libraries and their latest version numbers.
 
-If you are publishing a version of NetLogo with a new minor version (e.g. following up NetLogo 6.1.8 with NetLogo 6.2.0), ensure that the respective (e.g. 6.2) branch exists in the NetLogo/NetLogo-Libraries repository.  If it doesn't, the Extension Manager will break.  You must also update the `libraries.conf` file in that repository so that all of the `downloadURL` values point to files on the new branch.
+If you are publishing a version of NetLogo with a new minor **API** version (e.g. moving from 6.1 to 6.2), ensure that the respective (e.g. 6.2) branch exists in the NetLogo/NetLogo-Libraries repository.  If it doesn't, the Extension Manager will break.  You must also update the `libraries.conf` file in that repository so that all of the `downloadURL` values point to files on the new branch.  Note that this is [the **API** version](https://github.com/NetLogo/NetLogo/blob/hexy/netlogo-core/src/main/api/APIVersion.scala), not [the NetLogo application version](https://github.com/NetLogo/NetLogo/blob/hexy/netlogo-core/src/main/api/Version.scala).
 
 The location of the `libraries.conf` file is controlled by [a config file on the CCL server](https://ccl.northwestern.edu/netlogo/config/libraries-location.conf) that can be updated without a full re-release of the NetLogo desktop package.
 
