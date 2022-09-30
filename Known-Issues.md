@@ -6,7 +6,7 @@ We hope this will help users know whether or not their bug has been reported by 
 ## NetLogo Won't Start on Mac OS Catalina, Mojave, High Sierra, and Sierra
 
 * Reported in: [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302), and [1788](https://github.com/NetLogo/NetLogo/issues/1788)
-* Affects: NetLogo 5.3.1, NetLogo 6.0 (all), NetLogo 6.1 (all), NetLogo 6.3 (all)
+* Affects: NetLogo 5.3.1, NetLogo 6.0 (all), NetLogo 6.1 (all), NetLogo 6.2 (all), NetLogo 6.3 (all)
 * Fix Version: ???
 * Symptoms: NetLogo refuses to open on Mac OS Catalina, Mojave, High Sierra, and Sierra (10.12 - 10.15).
 * Additional information: 
