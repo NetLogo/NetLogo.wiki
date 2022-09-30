@@ -21,7 +21,7 @@ sudo xattr -dr com.apple.quarantine /Applications/NetLogo\ 6.3.0/NetLogo\ 6.3.0.
 
 Note that if you plan to run NetLogo 3D, HubNet Client, or NetLogo Logging, you may also need to re-run that command once for each of those applications. Additionally, if the workaround is not effective for you, please comment on [Issue 1302](https://github.com/NetLogo/NetLogo/issues/1302) with the versions of NetLogo and Mac OS you are running and let us know!
 
-Also note that the above fix only affects NetLogo 6.1.1. If you are trying to fix NetLogo 6.0 (or 5.3.1, or 6.2.2), change "6.3.0" in the above commands to "6.0" (or "5.3.1", or "6.2.2" respectively).
+Also note that the above fix only affects NetLogo 6.3.0. If you are trying to fix NetLogo 6.0 (or 5.3.1, or 6.2.2), change "6.3.0" in the above commands to "6.0" (or "5.3.1", or "6.2.2" respectively).
 
 ## NetLogo won't start on Ubuntu 16 (and various other Linux systems)
 
