@@ -374,7 +374,7 @@ The folder setup on the NetLogo website uses a series of symbolic links to try t
     - `ln -s 6.2/docs docs; cd models; ln -s ../6.2/models models`
 - You can then search (via `grep -R` or `git grep` or your text editor's search) for files containing the old version you are replacing.
     - However, don't blindly delete occurrences of the previous version number; some (such as in `oldversions.html`) are to coexist with the new version number.
-- Commit all your changes (including the symlink changes) and push them up to the server.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/d3546785c12042e5b20d95d4d5b0a9cc6aea967a) of some updates for a patch-version release.  There may be more changes for a minor or major version release.
+- Commit all your changes (including the symlink changes) and push them up to the server.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/d3546785c12042e5b20d95d4d5b0a9cc6aea967a) of some updates for a patch-version release.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/9a6ad3f2cb3dd973d6b718fe1d3a93415fb4970e) of some updates for a minor version release.  
 - Once the Jenkins deploy of the `netlogo-site` is done (you can kick it off early if you're impatient), everything should be updated on the server.
 - Browse the site and make sure the download links and documentation links are all correct.
 - Make sure the Models Library and Community Models pages are correct.
