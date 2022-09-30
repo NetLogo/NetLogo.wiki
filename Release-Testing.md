@@ -32,9 +32,9 @@ Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in
 
 ## System Language Change
 
-Once complete with tests, add these two lines to [the `NetLogo.cfg` file](http://ccl.northwestern.edu/netlogo/docs/faq.html#where-is-cfg-file) at the end of the `[JVMOptions]` section to tell Java the system language is Spanish and location is Mexico.  Then go back through a quick subset of the tests again in NetLogo (no need to test 3D or extensions):
+Once complete with tests, add these two lines to [the `NetLogo.cfg` file](http://ccl.northwestern.edu/netlogo/docs/faq.html#where-is-cfg-file) at the end of the `[JavaOptions]` section to tell Java the system language is Spanish and location is Mexico.  Then go back through a quick subset of the tests again in NetLogo (no need to test 3D or extensions):
 
 ```
--Duser.language=es
--Duser.country=MX
+java-options=-Duser.language=es
+java-options=-Duser.country=MX
 ```
