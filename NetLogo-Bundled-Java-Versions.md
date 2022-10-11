@@ -16,3 +16,6 @@ NetLogo bundles a Java runtime so users can get up and running very quickly, wit
 | NetLogo 6.2.0   | All platforms    | 1.8.0_275-b01 |
 | NetLogo 6.2.1   | All platforms    | 1.8.0_275-b01 |
 | NetLogo 6.2.2   | All platforms    | 1.8.0_275-b01 |
+| NetLogo 6.3.0   | macOS            | 17.0.4+8     |
+| NetLogo 6.3.0   | Linux            | 17.0.3       |
+| NetLogo 6.3.0   | Windows          | 17.0.3       |
