@@ -34,25 +34,25 @@ For details on all our development branches, see [[Branches]].
 
 ### Operating systems
 
-You must have JDK 1.8 (JDK 9+ will not work).  As of July 2020 we are transitioning to [Liberica OpenJDK 8](https://bell-sw.com/pages/downloads/#/java-8-lts) for developing, testing, and releasing NetLogo, so it is officially supported.  The Oracle JDK releases should continue to work as well.
+You must have JDK 17 (JDK 11- will not work).  As of September 2022 we are transitioning to [Liberica OpenJDK 17](https://bell-sw.com/pages/downloads) for developing, testing, and releasing NetLogo, so it is officially supported.  The Oracle JDK releases should continue to work as well.
 
-Other OpenJDK 8 bundles should also work but not all of them include the OpenJFX package and the JavaPackager tool, which NetLogo's packaging process depends on.
+Other OpenJDK 17 bundles should also work but not all of them include the OpenJFX package and the jpackager tool, which NetLogo's packaging process depends on. 
 
 #### Windows
 
 Windows `sbt` support is available for NetLogo 6.0 and later.  See our detailed [[Windows Setup]] instructions for configuring a Windows development environment.
 
-The 5.x build runs on Windows using Cygwin, but you will need to ensure that Cygwin installs the necessary dependencies.
-
 #### macOS
 
 On an Apple computer, macOS 10.8 or later is required.  You must install Xcode, a free download from Apple through the App Store. Once Xcode is installed, you must also run Xcode and install the optional Command Line Tools component.
 
-The `./sbt` script you use to run sbt with the NetLogo repo will run `/usr/libexec/java_home -F -v1.8` in order to find the correct version of Java 8 on macOS.  If you run that command and nothing turns up, or the incorrect install turns up, you'll either have to make sure to get the correct JDK installed, or you'll have to modify the `./sbt` shell script to run with your version of Java.
+The `./sbt` script you use to run sbt with the NetLogo repo will run `/usr/libexec/java_home -F -v17` in order to find the correct version of Java 17 on macOS.  If you run that command and nothing turns up, or the incorrect install turns up, you'll either have to make sure to get the correct JDK installed, or you'll have to modify the `./sbt` shell script to run with your version of Java.
 
 #### Linux
 
 Some extension builds may also require [curl](http://curl.haxx.se/), which might not be installed by default (on Ubuntu, you can `sudo apt-get install curl`; on Mac OS X, the same if you use Fink, or `brew install curl` if you use Homebrew).
+
+If you have a JDK that does not include OpenJFX, it can be installed on most Linux systems using snaps [OpenJDK](https://snapcraft.io/openjfx) 
 
 The following are needed to build hexy in Ubuntu:
 * `git`
@@ -61,33 +61,36 @@ The following are needed to build hexy in Ubuntu:
 * `pandoc`
 * `nodejs` (if building parserJS for tortoise)
 
-To build NetLogo in Fedora using OpenJDK, you need to install OpenJFX besides the previous dependencies: `dnf install java-1.8.0-openjdk-openjfx-devel`.
+To build NetLogo in Fedora install OpenJFX if your JDK does not include it.
 
-To build NetLogo in openSUSE using OpenJDK:
-1. openjfx is not included in the official repository, you may need to install community package (https://software.opensuse.org/package/java-1_8_0-openjfx).
+To build NetLogo in openSUSE:
+1. openjfx is not included in the official repository, you may need to install it.
 2. Try `ping $HOSTNAME`. If there are errors, then you can do the following: get your hostname by `echo $HOSTNAME`, add `127.0.0.2 your-host-name` to /etc/hosts, you may also need to add your-host-name to the right of `::1`.
 3. Admin right is needed to run `update-alternatives --display` in NetLogo code. A quick fix to this is to modify all `update-alternatives` to `sudo update-alternatives` manually. To know where you need to modify, you can run `grep -r update-alternatives` at the root directory of NetLogo.
 
-To build Netlogo in Arch Linux and it's derivatives:
+To build Netlogo in Arch Linux and its derivatives:
 
 Install the following packages:
 1. dpkg
-2. jdk8-openjdk
-3. java8-openjfx
+2. jdk17-openjdk
+3. java17-openjfx
 
 You will get the following output when you run `./sbt`
 
 ```bash
 ./sbt
-[info] welcome to sbt 1.3.13 (Oracle Corporation Java 1.8.0_292)
-[info] loading settings for project root from plugins.sbt,build.sbt ...
-[info] loading project definition from /home/user/NetLogo/project
+
+WARNING: A terminally deprecated method in java.lang.System has been called
+WARNING: System::setSecurityManager has been called by sbt.TrapExit$ (file:/Users/aab1638/.sbt/boot/scala-2.12.10/org.scala-sbt/sbt/1.3.13/run_2.12-1.3.13.jar)
+WARNING: Please consider reporting this to the maintainers of sbt.TrapExit$
+WARNING: System::setSecurityManager will be removed in a future release
+[info] welcome to sbt 1.3.13 (BellSoft Java 17.0.4)
+[info] loading settings for project netlogo-build from plugins.sbt,build.sbt ...
+[info] loading project definition from /Users/aab1638/NetLogo/project
 [info] loading settings for project root from classycle.sbt,build.sbt ...
 [info] loading settings for project behaviorsearchProject from build.sbt ...
-[info] loading settings for project sharedResources from generators.sbt ...
-update-alternatives: error: no alternatives for javapackager
-[info] set current project to root (in build file:/user/git/NetLogo/)
-[info] sbt server started at local:///home/user/.sbt/1.0/server/e474e98947783d54f45d/sock
+[info] set current project to root (in build file:/Users/aab1638/NetLogo/)
+[info] sbt server started at local:///Users/aab1638/.sbt/1.0/server/082ea6d6e6846d81f455/sock
 sbt:root>
 ```
 
@@ -95,14 +98,14 @@ You can compile, run, etc. from this shell. Type in 'help' or refer to [About th
 
 ### Tools
 
-You'll need [a Java 8 JDK](https://bell-sw.com/pages/downloads/#/java-8-lts) and a Git client.
+You'll need [a Java 17 JDK](https://bell-sw.com/pages/downloads) and a Git client.
 
 You don't need to install Scala or SBT.  The build will pull them down for you and use them, without needing to have them installed systemwide.
 
 ## Versions
 
-* [Java 8](https://bell-sw.com/pages/downloads/#/java-8-lts)
-* Scala 2.12.4 (and will continue to upgrade within the 2.12 series)
+* [Java 17](https://bell-sw.com/pages/downloads)
+* Scala 2.12.16 (and will continue to upgrade within the 2.12 series)
   * If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
 
 ## About the build
@@ -133,7 +136,6 @@ SBT supports incremental building. Run `./sbt` to enter the SBT shell, then issu
 | run slow tests only | `netlogo/test:slow` |
 | run a specific test | `netlogo/testOnly <test class> -- -z <test name>` |
 
-(If you're coming from 5.x development, the commands are generally the same as in 5.x but are prefixed with `netlogo/`)
 
 ## Tests
 
@@ -254,17 +256,6 @@ There are also some scripts in the `bin` directory that do useful things.
 this list isn't necessarily complete or up-to-date
 
 ## Miscellaneous
-
-### How to fix bintray warnings
-
-If you don't have bintray credentials setup, you will see errors like: "Missing bintray credentials /Users/yourname/.bintray/.credentials. Some bintray features depend on this." You can fix these errors by creating the file suggested and adding the following text to it:
-
-```
-realm = Bintray API Realm
-host = api.bintray.com
-user =
-password =
-```
 
 ### Git warnings on windows
 
