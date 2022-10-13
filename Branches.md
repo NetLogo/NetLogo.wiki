@@ -23,9 +23,9 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 
 ## hexy
 * **Active:** Yes
-* **Primary Maintainers:** Robert
+* **Primary Maintainers:** Aaron, Jeremy
 * **Trimmed:** No
-* **Purpose:** Continued feature development and enhancement for NetLogo. Will contain both the desktop and headless compiler changes when ready for release. Upgrades to Java 8 and Scala 2.11.
+* **Purpose:** Continued feature development and enhancement for NetLogo. Will contain both the desktop and headless compiler changes when ready for release. Currently uses Java 17 and Scala 2.13.
 
 ---------------------
 
