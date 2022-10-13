@@ -15,12 +15,6 @@ Below is an overview of the multitudinous branches in this repository.  The bran
 
 # Active
 
-## 5.x
-* **Active:** No
-* **Primary Maintainers:** Robert
-* **Trimmed:** No
-* **Purpose:** NetLogo bugfixes for 5.x releases (where `x` >= 3)
-
 ## hexy
 * **Active:** Yes
 * **Primary Maintainers:** Aaron, Jeremy
