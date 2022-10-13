@@ -19,10 +19,8 @@ We made a major reorganization of our wiki over summer 2017. Please pardon our d
 
 # Active Projects (Last Updated: 10/2022)
 
- * NetLogo Web and friends (Jason):
-  * [[NetLogo Web]]
-  * [Galapagos](https://github.com/NetLogo/Galapagos)
- * NetTango (Jeremy)
+* [[NetLogo Web]], which consists of the [Tortoise compiler and engine](https://github.com/NetLogo/Tortoise) and the [Galapagos user-interface and visualization environment](https://github.com/NetLogo/Galapagos).
+* [NetTango Web](https://github.com/NetLogo/NetTango)
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
 
