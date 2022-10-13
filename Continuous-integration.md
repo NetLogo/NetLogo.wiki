@@ -8,10 +8,6 @@ We use GitHub Actions for CI, and our builds are here:
 * https://github.com/NetLogo/Tortoise/actions
 * https://netlogobuild.northwestern.edu/job/Galapagos/ (still on Jenkins)
 
-## Compatibility
-
-We don't currently have a CI solution in places for the `5.x`-based branches; developers should run the `nightly.sh` script manually. (We used to use Jenkins for this, but it became time-consuming to maintain so, we decided, provisionally at least, to shut it down.)
-
 ## GitHub Actions details
 
 GitHub Actions builds all branches in the NetLogo repository automatically, as soon as you push the branch to GitHub. Feel free to use this to test experimental changes before merging them onto a shared branch, or before submitting a pull request.
