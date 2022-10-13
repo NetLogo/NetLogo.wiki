@@ -13,7 +13,7 @@ The release build process is currently split into three steps:
 
 ### General dependencies
 
-* `javapackager`: included with the JDK. Mac-specific packaging assumes it is the one at `JAVA_HOME`. On Windows, you will be prompted with `packageWindowsAggregate` to select which version of `javapackager` you use, this can be different than the version of java you compiled NetLogo with, but should be the same for both 32 and 64-bit and should be the same version as Mac and Linux.
+* `jpackage`: included with the JDK. Mac-specific packaging assumes it is the one at `JAVA_HOME`. On Windows, you will be prompted with `packageWindowsAggregate` to select which version of `jpackage` you use, this can be different than the version of java you compiled NetLogo with, but should be the same for both 32 and 64-bit and should be the same version as Mac and Linux.
 * `wkhtmltopdf`: must be in your path. Used to build the PDF version of the NetLogo manual. [Installation information](http://wkhtmltopdf.org/downloads.html).
 * `python3` and `numpy`: must be in your path Needed for the python extension test.
 * `aspell` : must be in your path. Needed for documentation spellchecking. On MacOS can `brew install aspell` in a terminal window if you have `Homebrew`.
@@ -25,7 +25,7 @@ The release build process is currently split into three steps:
 The windows build has been tested on Windows 10, but will probably work on other Windows platforms as well.
 To run the Windows packaging task, you will need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 3.10, but would probably work with 3.11 (and future 3.x versions).
 You will also need the JDK appropriate for the architecture and version of java for which you plan to build.
-You will be prompted for the version of `javapackager` to use, so the command you use will look something like `dist/packageWinAggregate 1.8.0_74-32`.
+You will be prompted for the version of `jpackage` to use, so the command you use will look something like `dist/packageWinAggregate java17-64-32`.
 The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
 When building a release, you should build both 32 and 64-bit packages.
 
@@ -39,9 +39,9 @@ Details on installing the proper signing certificates. Copy their folder (Curren
 
 ### Building for Linux
 
-The build uses the `alternatives` system to find the available versions of `javapackager`. Ensure any jdk you install makes `javapackager` available when running `update-alternatives --list javapackager`.
-You will be prompted for the version of `javapackager` to use, so the command you use will look something like
-`dist/packageLinuxAggregate 1.8.0_74-32`. The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
+The build uses the `alternatives` system to find the available versions of `jpackage`. Ensure any jdk you install makes `jpackage` available when running `update-alternatives --list jpackage`.
+You will be prompted for the version of `jpackage` to use, so the command you use will look something like
+`dist/packageLinuxAggregate java17-32`. The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
 When building a release, you should build both 32 and 64-bit packages.
 
 ### Building everything
@@ -69,7 +69,7 @@ Also add the release notes to `docs/versions.md`. For a long time, we only liste
 
 ### Bundling a Newer Java
 
-Decide if you need to upgrade the bundled Java. Consult http://www.oracle.com/technetwork/java/javase/8all-relnotes-2226344.html for details on Java 8 updates. Upgrades should be UI-tested on all platforms. A Java release may introduce new UI bugs (this has happened on Mac) or it may remove previously buggy behavior that had been worked around. You may also find it helpful to look through differences in the openjdk and javafx mercurial repositories as the Java release notes have not always included all changes in the repositories.
+Decide if you need to upgrade the bundled Java. Consult https://www.oracle.com/java/technologies/javase/17u-relnotes.html for details on Java 17 updates. Upgrades should be UI-tested on all platforms. A Java release may introduce new UI bugs (this has happened on Mac) or it may remove previously buggy behavior that had been worked around. You may also find it helpful to look through differences in the openjdk and javafx mercurial repositories as the Java release notes have not always included all changes in the repositories.
 
 If it's upgrade time, ensure you install identical JDK versions across all build machines. On Linux and Windows you should install both 32-bit and 64-bit JDKs.
 
@@ -216,11 +216,11 @@ NetLogo does some magic to show you which versions of the JDK can be used to bun
 
 **This info could be out of date!  Check the `JavaPackager.scala` file for the latest.  If that file doesn't exist, then this info is definitely out of date.**
 
-Windows:  Searches through the `Program Files` directories (regular and `(x86)` flavors) looking for a folder called `Java`, then for the `jdk` folder inside (to indicate it's a JDK not a JRE), then it looks for `javapackager.exe`, which it needs to do the packaging.  Any folder inside `Java` meeting those requirements is listed.
+Windows:  Searches through the `Program Files` directories (regular and `(x86)` flavors) looking for a folder called `Java`, then for the `jdk` folder inside (to indicate it's a JDK not a JRE), then it looks for `jpackage.exe`, which it needs to do the packaging.  Any folder inside `Java` meeting those requirements is listed.
 
-Linux:  Runs `update-alternatives --list javapackager`, searches for anything with `jdk` in the path, then filters based on the containing folder name having a single `-` character followed by `32` or `64`.  So `liberica_openjdk_8u302+8-64` would work.
+Linux:  Runs `update-alternatives --list jpackage`, searches for anything with `jdk` in the path, then filters based on the containing folder name having a single `-` character followed by `32` or `64`.  So `bellsoft-java17-full-amd64` or `zulu-fx-17-i386` would work.
 
-MacOS:  Just uses whichever version of `javapackager` is on the path.  Usually this would be the same as whatever sbt picks up to use on startup, but always double-check.
+MacOS:  Just uses whichever version of `jpackage` is on the path.  Usually this would be the same as whatever sbt picks up to use on startup, but always double-check.
 
 ## Building and Packaging
 
@@ -243,7 +243,7 @@ You may want to do a fresh checkout instead of using an old one (or use `git cle
     - Once the packages are made, it is a good idea to immediately smoke-test them, installing on the system and running through basic testing (see the [[Release Testing]] page).
 - Exit sbt on Linux, shut down the Linux virtual machine, and return to the macOS system.
 
-Where `<java-version>` is something like `1.8.0_202`, depending on which JDK you are targeting.  The sbt console will auto-tab-complete those version numbers so you can see what's available.  If you don't see the version you want, you have to tweak your config settings for the OS.
+Where `<java-version>` is something like `java17`, depending on which JDK you are targeting.  The sbt console will auto-tab-complete those version numbers so you can see what's available.  If you don't see the version you want, you have to tweak your config settings for the OS.
 
 - Check-in the generated windows `.properties` file.  See [this commit](https://github.com/NetLogo/NetLogo/commit/fe6027defb7e5a1197a0b4fbb05268b80f15ad36) for an example.
 - The version numbers of all models will be updated during the final build and packaging, so we'll nee to check-in those modifications for future reference.
