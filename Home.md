@@ -15,15 +15,14 @@ For live chat about NetLogo modeling, development, and API's, join the [`NetLogo
 [We're always looking for more talented people to add to our team!](https://groups.yahoo.com/neo/groups/netlogo-users/conversations/messages/17684)
 
 # A Brief Note
-We've been reorganizing our wiki over summer 2017. Please pardon our dust! If you run into problems while using the wiki, we encourage you to report them by editing the [[Wiki Issues, Questions, Comments]] page. After the reorganization, we hope the wiki will be even more helpful to you as you use NetLogo. A large number of pages were deleted on July 19. If you need information about those pages, please clone the wiki and check out c18e7ff5660b6c958afc1b7e05643b03fbf36a1c~1
+We made a major reorganization of our wiki over summer 2017. Please pardon our dust! If you run into problems while using the wiki, we encourage you to report them by editing the [[Wiki Issues, Questions, Comments]] page. After the reorganization, we hope the wiki will be even more helpful to you as you use NetLogo. A large number of pages were deleted on July 19 2017. If you need information about those pages, please clone the wiki and check out c18e7ff5660b6c958afc1b7e05643b03fbf36a1c~1
 
-# Active Projects (Last Updated: 01/2016)
+# Active Projects (Last Updated: 10/2022)
 
- * NetLogo Web and friends (Jason, Bryan):
+ * NetLogo Web and friends (Jason):
   * [[NetLogo Web]]
   * [Galapagos](https://github.com/NetLogo/Galapagos)
- * [New network extension](https://github.com/NetLogo/NW-Extension) (Bryan H.) (was: Nicolas)
- * LevelSpace (Arthur, Robert, Bryan)
+ * NetTango (Jeremy)
 
 ![core devel](https://github.com/NetLogo/NetLogo/raw/3d50bc1987c2d5cf90e6e5107815e4a050dd7046/devel/core.jpg)
 
