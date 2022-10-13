@@ -1,4 +1,4 @@
-In order to do development of NetLogo and NetLogo extensions on Windows 7/8/10, you'll need to have `git`, `sbt` and a Java 8 JDK installed.  You'll also need some environment variables set correctly.
+In order to do development of NetLogo and NetLogo extensions on Windows 7/8/10, you'll need to have `git`, `sbt` and a Java 17 JDK installed.  You'll also need some environment variables set correctly.
 
 Steps for setting up Windows 7/8/10 for NetLogo and NetLogo extensions development:
 
@@ -23,7 +23,7 @@ To set a user's environment variable in Windows 7, right click on My Computer ->
 
 To set an environment variable in Windows 8 or 10 it should be the same steps.  You can search for "Environment Variables" in the search bar to open the editor.
 
-- Add a `JAVA_HOME` user environment variable to points to your JDK8 installation (not the `bin` folder, the root of the install), as well.
+- Add a `JAVA_HOME` user environment variable to points to your JDK17 installation (not the `bin` folder, the root of the install), as well.
   - If you see a "`native2ascii` not found" error when running `sbt`, this is probably the step you were missing.  Note you have to close and re-open your console to get the new value.
   - In ConEmu or the Command Prompt, use `echo %JAVA_HOME%` to confirm it is set correctly, in PowerShell use `$env:JAVA_HOME`.
 
