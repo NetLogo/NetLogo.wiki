@@ -57,19 +57,7 @@ You should translate all of the file. However, this isn't 100% required, you can
 
 Once you're done translating, save the file in UTF-8. If you opened it in your text editor in UTF-8, then it will probably save in UTF-8 as well.
 
-### 4. Convert the files to ascii.
-
-Java's built in internationalization library won't read the files in UTF-8. First, they must be converted to ascii.  To do this, use Java's native2ascii tool at the command line, like so:
-
-```
-native2ascii -encoding UTF-8 GUI_Strings_ja.txt > GUI_Strings_ja.properties
-```
-
-This creates an ascii file called `GUI_Strings_ja.properties` that contains the same contents of the original file, except in an encoding that Java can read it in. 
-
-Do the same thing for the `Errors_ja.txt`
-
-### 5. Testing
+### 4. Testing
 
 Currently, to test the localization, you must:
 
@@ -82,7 +70,7 @@ See the attached script for the commands needed to do steps 1-3.
 
 If everything went well so far, you should be able to restart NetLogo as normal. If your OS is already set to the language you added, NetLogo should now use it. If the language you added isn't your OS's default language, then to test your changes, type `__change-language` into the command center. A dialog will open showing a list of the available languages. Your new language should appear in the list. Select it, and restart NetLogo again. NetLogo should open in your new language. 
 
-### 6. Automated support
+### 5. Automated support
 
 There is a script https://github.com/NetLogo/NetLogo/blob/5.x/bin/localize.sh to handle step 4 and and the first parts of step 5 (recreating the jar file) automatically. The script works on Mac OS X or Linux. (It might work on Windows if you run it under Cygwin.) Before running this script, you'll want to back up your NetLogo.jar file first. 
 
