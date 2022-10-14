@@ -197,7 +197,7 @@ The double-asterisk (**) syntax used throughout requires zsh or bash >= 4.0. In 
 - build the jars (use `sbt package`)
 
 ##### Other:
-- newer Log4j, JOGL, asm, `PicoContainer`, others?  Note that [[JOGL]] has special update steps.
+- newer JOGL, asm, `PicoContainer`, others?  Note that [[JOGL]] has special update steps.
 
 ## Java Bundling Options
 
