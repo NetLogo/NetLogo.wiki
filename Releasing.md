@@ -189,14 +189,6 @@ The double-asterisk (**) syntax used throughout requires zsh or bash >= 4.0. In 
 - check the model count in tutorial1.html ("over 200 models"); also
   see if the list of sections in the Models Library has changed
 
-##### Checks on everything:
-- bin/findbadexecutebits.scala [currently fails]
-  to see if any execute bits are mis-set.  if it finds any, remove
-  the file and re-update.  if that doesn't fix it, then you'll need
-  to ssh to the server and fix the execute bits in the repository.
-  then locally you'll need to remove the files and re-update; only
-  updating isn't enough.
-
 ##### Checks on software:
 - Have we regressed on speed since the last release?
   (use "./bin/benches.scala" to check by running overnight) [currently fails]
