@@ -10,13 +10,27 @@ We don't currently have any automated assistance for this.  As far as we know, a
 
 ## GUI localization
 
+Please note that the names and locations of the localization files changed in NetLogo 6.3.0
+
 ### 1. Copy the files
 
-Download `GUI_Strings_en.txt` and `Errors_en.txt` from https://github.com/NetLogo/NetLogo/tree/hexy/netlogo-gui/project/autogen/i18n, or get them from your clone of the NetLogo git repo, and copy them to `GUI_Strings_ja.txt` and `Errors_ja.txt`
+Download `GUI_Strings_en.properties` from https://github.com/NetLogo/NetLogo/tree/hexy/netlogo-gui/resources/i18n, and `Errors_en.properties` and `Shared_Strings_en.properties` from https://github.com/NetLogo/NetLogo/tree/hexy/shared/resources/main/i18n or get them from your clone of the NetLogo git repo.
 
-Notice that `en` is renamed to `ja`. `ja` is the language code for Japanese. Localizers will (instead of using `ja`) have to use the language code for their target language, obviously. Language codes can be found here: http://www.loc.gov/standards/iso639-2/php/code_list.php
+Next, find the language code for your target language. Language codes can be found here: http://www.loc.gov/standards/iso639-2/php/code_list.php.
 
-We also support adding a country code, for example: `GUI_Strings_ja_JP.txt`. However, the reasons for doing that are more complicated and I'm not ready to explain them just yet.
+For example the code for Yoruba is `yo`. To start the process for a language that currently has no translations copy the files you have downloaded to corresponding files in which `en` is replaced by `yo`, resulting in the files `GUI_Strings_yo.properties`, `Errors_yo.properties` and `Shared_Strings_yo.properties`. Localizers will (instead of using `yo`) have to use the language code for their target language, obviously. 
+
+We currently have partial translations for the following languages:
+
+| Language   | code |
+|:-----------|:---|
+| Chinese    | zh |
+| Japanese   | ja |
+| Portuguese | pt |
+| Russian    | ru |
+| Spanish    | es |
+
+If there is a non-empty translation file for your target language the non-translated english lines must be merged with the existing translations.
 
 ### 2. Open the files
 
