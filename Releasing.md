@@ -173,8 +173,6 @@ The double-asterisk (**) syntax used throughout requires zsh or bash >= 4.0. In 
   `grep serialVersionUID **/src/**/*.java`
   to find any values that are not 0L or 1L<br>
   `grep  serialVersionUID **/src/**/*.java | grep -v " = [01]L"`
-- run bin/findbadmath.scala to see if any java files aren't
-  doing strict floating point
 - run bin/findbadsource.scala to find various problems with Scala
   and Java source files
 - if you're really feeling ambitious, then
