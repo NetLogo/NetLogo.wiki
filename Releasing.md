@@ -185,7 +185,6 @@ The double-asterisk (**) syntax used throughout requires zsh or bash >= 4.0. In 
 ##### Checks on docs:
 - bin/spellcheckdocs.scala
   (make false positives go away by adding to dist/docwords.txt)
-- bin/tidydocs.scala [currently fails]
 - generally make sure the docs are in sync with the software
 - check the model count in tutorial1.html ("over 200 models"); also
   see if the list of sections in the Models Library has changed
