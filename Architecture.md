@@ -24,17 +24,6 @@ For jar size reasons we don't want the applet to depend on PicoContainer though,
 
 NetLogo can run as an application (`org.nlogo.app.App`), or as an embedded component (`org.nlogo.lite.InterfaceComponent`) or headlessly (`org.nlogo.headless.Main`, `org.nlogo.headless.Workspace`, and the undocumented `org.nlogo.headless.Shell`).
 
-The reduced set of classes needed by the applet are in `NetLogoLite.jar`
--- this is a subset of what's in `NetLogo.jar`. `NetLogoLite.jar` is what
-users must put on their web servers in order to publish NetLogo
-applets on the web.
-
-There are a number of places in the code where we need to do something
-special to decouple classes from each other so that the applet can
-run without the application classes. Two techniques are used:
- * interfaces and dependency injection (see Dependency Injection section above)
- * events (see Events section below)
-
 ## Events
 
 NetLogo has its own event system, which is totally separate from the
