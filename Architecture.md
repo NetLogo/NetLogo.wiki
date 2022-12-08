@@ -112,18 +112,6 @@ Most other code runs in the event thread. (There are various places
 in NetLogo that locally create other, temporary threads but these 
 usages are rare and localized.)
 
-## Strict math
-
-To ensure that floating point operations always give the same results,
- * never ever use `java.lang.Math`, always use `java.lang.StrictMath` instead
- * *every* new class and interface you write must be declared `strictfp`
-
-(It's admittedly overkill to follow these rules everywhere, and not just
-in the engine code, but it's easier to simply enforce these rules 100%
-[using a Scala script I wrote, `bin/findbadmath.scala`, which detects
-violations] than it is to have to decide on a case by case basis whether
-it's important to use strict math in that context or not.)
-
 ## Collections
 
 Don't use `java.util.Hashtable`, `java.util.Vector`, or
