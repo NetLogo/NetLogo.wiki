@@ -1,10 +1,10 @@
-NetLogo has three levels of functionality: headless, applet, and application.
+NetLogo has two levels of functionality: headless and application.
 
 ## Package structure
 
-NetLogo's package structure is shown in `dist/depend.graffle`, an OmniGraffle document. (OmniGraffle, a diagramming application for Mac OS X, has a free viewing mode. Editing costs money.) We call this diagram "the graffle" for short. It's our bible. There is a pdf version of this file(not automatically created) in `dist/depend.pdf`
+NetLogo's package structure is shown in `dist/depend.graffle`, an OmniGraffle document. (OmniGraffle, a diagramming application for Mac OS X, has a free viewing mode. Editing costs money.) We call this diagram "the graffle" for short. It has not been updated since March 2013 and does not reflect changes since then. There is a pdf version of this file in `dist/depend.pdf`
 
-The package structure also exists in textual form in `project/Depend.scala`, so that `sbt depend` can detect and report illegal dependencies using Classycle.
+The package structure also exists in textual form in `project/Depend.scala`, so that `sbt depend` can detect and report illegal dependencies using Classycle. This is up-to-date.
 
 The packages are arranged in ascending layers of increasing functionality. Lower packages may not have compile-time dependencies on higher packages.
 
@@ -22,7 +22,7 @@ For jar size reasons we don't want the applet to depend on PicoContainer though,
 
 ## Main classes
 
-NetLogo can run as an application (`org.nlogo.app.App`), or as an embedded component (`org.nlogo.lite.InterfaceComponent`), or in a saved applet (`org.nlogo.lite.Applet`), or headlessly (`org.nlogo.headless.Main`, `org.nlogo.headless.Workspace`, and the undocumented `org.nlogo.headless.Shell`).
+NetLogo can run as an application (`org.nlogo.app.App`), or as an embedded component (`org.nlogo.lite.InterfaceComponent`) or headlessly (`org.nlogo.headless.Main`, `org.nlogo.headless.Workspace`, and the undocumented `org.nlogo.headless.Shell`).
 
 The reduced set of classes needed by the applet are in `NetLogoLite.jar`
 -- this is a subset of what's in `NetLogo.jar`. `NetLogoLite.jar` is what
