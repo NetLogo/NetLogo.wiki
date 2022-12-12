@@ -167,10 +167,6 @@ the diagram, since it's only important when displaying or editing the
 diagram, which you can't do headless or in the applet. The custom
 deserialization code is in `org.nlogo.sdm.HeadlessAggregateManager`.
 
-## Logging
-
-We use log4j for logging. (`java.util.logging` was a possibility as well, but Reuven requested log4j.) The `log` package has a compile-time dependency on log4j, but does not have a runtime dependency on it unless logging is actually enabled.
-
 ## Renderer
 
 The renderer for the 2D view is the `org.nlogo.render` package.
