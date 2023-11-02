@@ -6,7 +6,7 @@ We use GitHub Actions for CI, and our builds are here:
 
 * https://github.com/NetLogo/NetLogo/actions
 * https://github.com/NetLogo/Tortoise/actions
-* https://netlogobuild.northwestern.edu/job/Galapagos/ (still on Jenkins)
+* https://github.com/NetLogo/Galapagos/actions
 
 ## GitHub Actions details
 
@@ -16,6 +16,6 @@ GitHub Actions results for pull requests are automatically added to the pull req
 
 ### Configuration
 
-The builds are configured by the `/.github/workflows/main.yml` files. (The contents of this file may differ from branch to branch, according to that branch's needs.)
+The builds are configured by the `./.github/workflows/main.yml` files. (The contents of this file may differ from branch to branch, according to that branch's needs.)
 
 Build results can be viewed by anyone.
