@@ -343,7 +343,7 @@ For either testing releases or milestone releases, typically after upload to the
 
 Testing releases are added to the dropdown on the NetLogo download page, but not set as the default as milestone releases are.  As such users have to know to look for them there to find them, as indicated by a release announcement.
 
-The [`download.shtml` file needs to be updated with the new version in the dropdown](https://github.com/NetLogo/netlogo-site/commit/babd4c4e6f25df9b9fed9ef28641ec5bf6ba1a58), and [the `download.cgi` file needs to be updated with it as well](https://github.com/NetLogo/netlogo-site/commit/c76aac2d225106fca038d77a4bb61b0ba13bf122), for tracking in our version tracker.  These changes should be automatically pushed by Jenkins and can be tested before the release announcement is sent out.
+The [`download.shtml` file needs to be updated with the new version in the dropdown](https://github.com/NetLogo/netlogo-site/commit/babd4c4e6f25df9b9fed9ef28641ec5bf6ba1a58), and [the `download.cgi` file needs to be updated with it as well](https://github.com/NetLogo/netlogo-site/commit/c76aac2d225106fca038d77a4bb61b0ba13bf122), for tracking in our version tracker.  These changes should be automatically pushed by GitHub Actions and can be tested before the release announcement is sent out.
 
 Once the final release is done, these edits can be changed to the milestone version instead.  Typically there is no need for a beta version to be referenced in either file.
 
@@ -364,7 +364,7 @@ The folder setup on the NetLogo website uses a series of symbolic links to try t
 - You can then search (via `grep -R` or `git grep` or your text editor's search) for files containing the old version you are replacing.
     - However, don't blindly delete occurrences of the previous version number; some (such as in `oldversions.html`) are to coexist with the new version number.
 - Commit all your changes (including the symlink changes) and push them up to the server.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/d3546785c12042e5b20d95d4d5b0a9cc6aea967a) of some updates for a patch-version release.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/9a6ad3f2cb3dd973d6b718fe1d3a93415fb4970e) of some updates for a minor version release.  
-- Once the Jenkins deploy of the `netlogo-site` is done (you can kick it off early if you're impatient), everything should be updated on the server.
+- Once the GitHub Actions deploy of the `netlogo-site` is done (you can kick it off early if you're impatient), everything should be updated on the server.
 - Browse the site and make sure the download links and documentation links are all correct.
 - Make sure the Models Library and Community Models pages are correct.
 
