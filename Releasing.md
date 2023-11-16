@@ -354,8 +354,8 @@ A public release requires updating the NetLogo website with some links and HTML 
 The folder setup on the NetLogo website uses a series of symbolic links to try to keep URL updates to a minimum.  It kind-of works.  For example, the `docs` link points to the latest minor version, so `docs -> ./6.1/docs`, but the minor version is just a symlink to the latest patch version, so really `docs -> ./6.1/docs -> ./6.1.1/docs`.
 
 - Pull down the latest version of the `netlogo-site` repository.
-- In your command shell in that repository (for a patch version update):
-    - `mkdir 6.1.1; mkdir 6.1.1/docs; mkdir 6.1.1/models`
+- Create the placeholder dirs:  `mkdir 6.1.1; mkdir 6.1.1/docs; mkdir 6.1.1/models`
+- If you're doing a patch version update (6.1.0 to 6.1.1):
     - `rm 6.1  # remove old minor-version symbolic link that was pointing to 6.1.0 -- check first`
     - `ln -s 6.1.1 6.1`
 - If you're doing a major or minor version update (say, 6.1 to 6.2):
