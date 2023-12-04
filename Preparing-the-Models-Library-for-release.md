@@ -141,7 +141,7 @@ A final step: if there are new models that will have automatically generated pre
 This step requires that the NetLogo version you just cloned be identified as the version we are about to release, not as the previous one. You can check that by running NetLogo (nl$ ./sbt run) and looking at the **About** item in the **Help** menu or by running:
 
 ```text
-nl$ head -1 resources/system/version.txt
+nl$ head -1 netlogo-gui/resources/system/version.txt
 ```
 
 If the version number is not updated yet, ask someone from the dev team.
