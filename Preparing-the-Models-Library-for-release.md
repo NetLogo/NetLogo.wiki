@@ -1,4 +1,5 @@
 Here are the steps that should be followed to prepare the Models Library for a new NetLogo release.
+Most of these steps should be done by the Models Czar. The final steps starting with Resave models in the library with the latest NetLogo version will be done by the dev team member doing the release.
 
 ## Setting up your local git repository
 
