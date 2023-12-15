@@ -255,11 +255,21 @@ At this point you have built, packaged, and deployed a release.  If you're doing
 
 ## Notarize the macOS Package
 
+There is a new [macOS notarization process](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution) as of November 2023. If you are familiar with the previous process you may find
+ https://developer.apple.com/documentation/technotes/tn3147-migrating-to-the-latest-notarization-tool helpful.
+
+The process requires the notarytool, which is available in recent versions of XCode. If you run 
+`xcrun notarytool` at a terminal prompt and documentation is printed out, notarytool is installed.
+
+
+```
+xcrun notarytool  -u your.apple.user@northwestern.edu --team-id E74ZKF37E6 --password "@keychain:AC_PASSWORD"
+```
 The below command will submit the generated macOS package for notarization to apple.  The password prompts for all of these are the "app-specific password for your Apple ID" <ApplicationSpecificPassword>, which you'll need to have generated (see [Apple's documentation for more](https://developer.apple.com/documentation/xcode/notarizing_your_app_before_distribution/customizing_the_notarization_workflow)).  This can take a while to complete since the package is around 215 megabytes, so I highly recommend the `--verbose` option to get some status updates.
 
 When following the Apple instructions if your [your Apple ID account page](https://appleid.apple.com/account/home) does not have the option *APP-SPECIFIC PASSWORDS*, it may be because you have not turned on two-factor authentication.
 
-To avoid having to enter your <ApplicationSpecificPassword> for each `xrun` command you can add it to password keychain as follows:
+To avoid having to enter your <ApplicationSpecificPassword> for each `xcrun` command you can add it to password keychain as follows:
 
 ```
 xcrun altool --store-password-in-keychain-item "AC_PASSWORD"  -u your.apple.user@northwestern.edu -p <ApplicationSpecificPassword>
@@ -270,7 +280,7 @@ Then for any of the steps below, add the option `-p "@keychain:AC_PASSWORD"` to 
 Steps for notarization start here.
 
 ```
-xcrun altool -u your.apple.user@northwestern.edu --notarize-app --primary-bundle-id org.nlogo.NetLogo -f ./dist/target/downloadPages/NetLogo-#.#.#.dmg --verbose
+xcrun notarytool submit ./dist/target/downloadPages/NetLogo-#.#.#.dmg --keychain-profile "your.apple.user@northwestern.edu"  --notarize-app --verbose --primary-bundle-id org.nlogo.NetLogo 
 ```
 
 That will return a `<RequestUUID>` you can use with other commands.  You can use that ID to check on the progress with this command:
