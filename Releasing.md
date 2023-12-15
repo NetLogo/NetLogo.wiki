@@ -255,17 +255,18 @@ At this point you have built, packaged, and deployed a release.  If you're doing
 
 ## Notarize the macOS Package
 
-There is a new [macOS notarization process](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution) as of November 2023. If you are familiar with the previous process you may find
- https://developer.apple.com/documentation/technotes/tn3147-migrating-to-the-latest-notarization-tool helpful.
+There is a new [macOS notarization process](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution) as of November 2023. If you are familiar with the previous process you may find [this](https://developer.apple.com/documentation/technotes/tn3147-migrating-to-the-latest-notarization-tool) helpful.
 
 The process requires the notarytool, which is available in recent versions of XCode. If you run 
 `xcrun notarytool` at a terminal prompt and documentation is printed out, notarytool is installed.
 
 
 ```
-xcrun notarytool  -u your.apple.user@northwestern.edu --team-id E74ZKF37E6 --password "@keychain:AC_PASSWORD"
+xcrun notarytool  -u your.apple.user@northwestern.edu --team-id E74ZKF37E6 --password <ApplicationSpecificPassword>
 ```
-The below command will submit the generated macOS package for notarization to apple.  The password prompts for all of these are the "app-specific password for your Apple ID" <ApplicationSpecificPassword>, which you'll need to have generated (see [Apple's documentation for more](https://developer.apple.com/documentation/xcode/notarizing_your_app_before_distribution/customizing_the_notarization_workflow)).  This can take a while to complete since the package is around 215 megabytes, so I highly recommend the `--verbose` option to get some status updates.
+The above command will submit the generated macOS package for notarization to apple.  The password prompts for all of these are the "app-specific password for your Apple ID" <ApplicationSpecificPassword>, which you'll need to have generated (see [Apple's documentation for more](https://developer.apple.com/documentation/xcode/notarizing_your_app_before_distribution/customizing_the_notarization_workflow)). The team-id comes from the signing certificates and is Northwestern specific.
+
+This can take a while to complete since the package is around 215 megabytes, so I highly recommend the `--verbose` option to get some status updates.
 
 When following the Apple instructions if your [your Apple ID account page](https://appleid.apple.com/account/home) does not have the option *APP-SPECIFIC PASSWORDS*, it may be because you have not turned on two-factor authentication.
 
@@ -275,29 +276,46 @@ To avoid having to enter your <ApplicationSpecificPassword> for each `xcrun` com
 xcrun altool --store-password-in-keychain-item "AC_PASSWORD"  -u your.apple.user@northwestern.edu -p <ApplicationSpecificPassword>
 ```
 
-Then for any of the steps below, add the option `-p "@keychain:AC_PASSWORD"` to include your password
-
-Steps for notarization start here.
+Then for many xcrun commands you can add the option `-p "@keychain:AC_PASSWORD"` to include your password. However this can not be used with notarytool submit. For that you need to create a keychain profile using the command
 
 ```
-xcrun notarytool submit ./dist/target/downloadPages/NetLogo-#.#.#.dmg --keychain-profile "your.apple.user@northwestern.edu"  --notarize-app --verbose --primary-bundle-id org.nlogo.NetLogo 
+xcrun notarytool  -u your.apple.user@northwestern.edu --team-id E74ZKF37E6 --password <ApplicationSpecificPassword>
+```
+or
+```
+xcrun notarytool  -u your.apple.user@northwestern.edu --team-id E74ZKF37E6 --password "@keychain:AC_PASSWORD"
 ```
 
-That will return a `<RequestUUID>` you can use with other commands.  You can use that ID to check on the progress with this command:
+If this is successful you should get a message
+
+> Success. Credentials validated.
+
+> Credentials saved to Keychain.
+
+> To use them, specify `--keychain-profile "your.apple.user@northwestern.edu"`
+
+Steps for notarization using the keychain profile start here.
 
 ```
-xcrun altool -u your.apple.user@northwestern.edu --notarization-info <RequestUUID>
+xcrun notarytool history --keychain-profile "aaron.brandes@northwestern.edu" ./dist/target/downloadPages/NetLogo-#.#.#.dmg  --verbose --wait
+xcrun stapler staple ./dist/target/downloadPages/NetLogo-#.#.#.dmg
+```
+
+The --wait option will not return until notarization is complete (or fails). This approach ensures that the staple step is included. Without the --wait option the submit command will return right away and will return a `<RequestUUID>` you can use with other commands.  You can use that ID to check on the progress with this command:
+
+```
+xcrun notarytool info --keychain-profile "aaron.brandes@northwestern.edu" <RequestUUID>
 ```
 
 If you lose the `<RequestUUID>` you can get it through your history:
 
 ```
-xcrun altool -u your.apple.user@northwestern.edu --notarization-history 0
+xcrun notarytool history
 ```
 
 Once the notarization is complete, you should get an email alert.  Otherwise, you'll see the status in the `--notarization-info` command output.
 
-Then you can staple the disk image with the notarization.  It's weird that we don't have to give any kind of request ID or whatever, but the command goes out and verifies the notarization somehow.
+If you haven't already done it should can staple the disk image with the notarization. 
 
 ```
 xcrun stapler staple ./dist/target/downloadPages/NetLogo-#.#.#.dmg
@@ -320,7 +338,7 @@ spctl -a -vv /path/to/NetLogo\ #.#.#/NetLogo\ #.#.#.app
 If notarization fails you can get specific failure information. The output of
 
 ```
-xcrun altool -u your.apple.user@northwestern.edu --notarization-info <RequestUUID>
+xcrun notarytool info --keychain-profile "aaron.brandes@northwestern.edu" <RequestUUID>
 ```
 
 Will include output with a line `LogFileURL: <LogFileURL>` where `<LogFileURL>` may be over 300 characters long.  You can get this output by something like
@@ -333,7 +351,7 @@ This output will contain specific error messages such as  "message": "The binary
 
 ### Automating macOS Package Notarization
 
-In theory the notarization submission could be automated, but many times when we generate macOS packages, we're not doing it for release.  Also, if we put in the effort to automate submission, it'd be even better to automate stapling after notarizing.  Unfortunately that would be harder as notarization takes an unknown amount of time.  It supposed to be very fast, but I've seen it take 2+ hours.  The service has also been down for maintenance.
+In theory the notarization submission could be automated, but many times when we generate macOS packages, we're not doing it for release.  Also, if we put in the effort to automate submission, it'd be even better to automate stapling after notarizing.  As noted above using the --wait option with notarytool submit makes it possible to 'automate' stapling.
 
 ## Tagging
 
