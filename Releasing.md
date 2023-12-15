@@ -104,6 +104,8 @@ If you plan to do a Windows build, UUIDs will be added for your version number o
 
 If needed, update the copyright year in `shared/resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
 
+If needed, bump the version and release date in `CITATION.cff`.
+
 If you're updating a minor version (6.0 to 6.1), also consider these updates:
 
 - If the major or minor version number has changed, update the transition guide URL (stored under key  `file.open.transitionGuide.url` in GUI_Strings). Note this doesn't need to track the complete specific version number either.
