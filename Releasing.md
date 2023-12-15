@@ -35,13 +35,13 @@ You will need the XCode command line tools for codesigning and notarization.
 
 The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.10+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  If you can't find anyone who has the certificates you need, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).  You will also need your Apple developer account added to the Northwestern University organization in order to submit the package for notarization.
 
-Details on installing the proper signing certificates. Copy their folder (Currently “MacOS - generated on 2018-03-05”) to your hard drive. Open the app `Keychain Access.` In the upper left corner of the App Window under `Keychains` select `login.` Unlock the item if necessary. From `File Menu` select `Import Items…` Use the `Chooser` to select one of the files and enter the required password (available from dev-core). Repeat for the second file. These files are currently “MacOs - Application ID.p12” and “MacOS - Installer.p12”
+Details on installing the proper signing certificates. Copy their folder (Currently “MacOS-keys-2023-09-28”) to your hard drive. Open the app `Keychain Access.` In the upper left corner of the App Window under `Keychains` select `login.` Unlock the item if necessary. From `File Menu` select `Import Items…` Use the `Chooser` to select one of the files and enter the required password (available from dev-core). Repeat for the second file. These files are currently “MacOs - Application ID.p12” and “MacOS - Installer.p12”
 
 ### Building for Linux
 
 The build uses the `alternatives` system to find the available versions of `jpackage`. Ensure any jdk you install makes `jpackage` available when running `update-alternatives --list jpackage`.
 You will be prompted for the version of `jpackage` to use, so the command you use will look something like
-`dist/packageLinuxAggregate java17-32`. The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
+`dist/packageLinuxAggregate java17-64` and `dist/packageLinuxAggregate fx-32`. The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
 When building a release, you should build both 32 and 64-bit packages.
 
 ### Building everything
@@ -71,7 +71,7 @@ Also add the release notes to `docs/versions.md`. For a long time, we only liste
 
 ### Bundling a Newer Java
 
-Decide if you need to upgrade the bundled Java. Consult https://www.oracle.com/java/technologies/javase/17u-relnotes.html for details on Java 17 updates. Upgrades should be UI-tested on all platforms. A Java release may introduce new UI bugs (this has happened on Mac) or it may remove previously buggy behavior that had been worked around. You may also find it helpful to look through differences in the openjdk and javafx mercurial repositories as the Java release notes have not always included all changes in the repositories.
+Decide if you need to upgrade the bundled Java. Consult https://www.oracle.com/java/technologies/javase/17u-relnotes.html for details on Java 17 updates. Upgrades should be UI-tested on all platforms. A Java release may introduce new UI bugs (this has happened on Mac) or it may remove previously buggy behavior that had been worked around. You may also find it helpful to look through differences in the openjdk and javafx mercurial repositories as the Java release notes have not always included all changes in the repositories. Currently (2023) we get Java JDKs for almost all platforms from /Library/Java/JavaVirtualMachines/liberica-jdk-17-full.jdk/Contents/Home with the exception of 32-bit Linux plus Java FX, which is available at https://www.azul.com/downloads/?package=jdk#zulu. Java 17 is a an LTS (Long-Term-Support) release with Extended Support until September 2029. Java 21 is the most recent LTS release. Using it is dependent on updating some Java code that is no longer supported.
 
 If it's upgrade time, ensure you install identical JDK versions across all build machines. On Linux and Windows you should install both 32-bit and 64-bit JDKs.
 
