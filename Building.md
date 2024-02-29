@@ -1,28 +1,27 @@
 To hack on NetLogo, you'll need to know the following.
 
+## Tools
+
+You will need a Git client, [the `sbt` build tool](https://www.scala-sbt.org/download/), and a JDK 17 install.
+
+The `sbt` tool handles getting the correct versions of itself as well as the Scala compiler and libraries needed by NetLogo.
+
+We use [Liberica OpenJDK 17](https://bell-sw.com/pages/downloads) for developing, testing, and releasing NetLogo, so it is officially supported.  The Oracle JDK releases should continue to work as well.  Other OpenJDK 17 bundles should also work but not all of them include the OpenJFX package and the `jpackager` tool, which NetLogo's packaging process depends on.
+
+That should be enough for basic hacking and running tests, but if you want to do a full release build you'll need a few more dependencies; see the [[Releasing]] page for info on that.
+
 ## Quick start
 
 ```text
 git clone https://github.com/NetLogo/NetLogo.git
 cd NetLogo
 git submodule update --init
-./sbt all
-```
-
-If this works, it will download stuff and build jars and other build products.
-
-To run our automated test suites (takes about 20 minutes):
-
-```text
-./nightly.sh
-```
-
-If it fails with a bunch of errors about missing extensions and/or models, you probably forgot to do `git submodule update --init`.
-
-To run the GUI (on branches where there is one):
-```text
 ./sbt netlogo/run
 ```
+
+If this works, it will download stuff and build jars and other build products.  If it fails with a bunch of errors about missing extensions and/or models, you probably forgot to do `git submodule update --init`.
+
+You can also just run `./sbt` to start an interactive sbt session, which is preferrable when making changes so you can compile and [[run tests]].
 
 ### Which branch?
 
@@ -33,10 +32,6 @@ For details on all our development branches, see [[Branches]].
 ## Prerequisites
 
 ### Operating systems
-
-You must have JDK 17 (JDK 11- will not work).  As of September 2022 we are transitioning to [Liberica OpenJDK 17](https://bell-sw.com/pages/downloads) for developing, testing, and releasing NetLogo, so it is officially supported.  The Oracle JDK releases should continue to work as well.
-
-Other OpenJDK 17 bundles should also work but not all of them include the OpenJFX package and the jpackager tool, which NetLogo's packaging process depends on. 
 
 #### Windows
 
@@ -52,7 +47,7 @@ The `./sbt` script you use to run sbt with the NetLogo repo will run `/usr/libex
 
 Some extension builds may also require [curl](http://curl.haxx.se/), which might not be installed by default (on Ubuntu, you can `sudo apt-get install curl`; on Mac OS X, the same if you use Fink, or `brew install curl` if you use Homebrew).
 
-If you have a JDK that does not include OpenJFX, it can be installed on most Linux systems using snaps [OpenJDK](https://snapcraft.io/openjfx) 
+If you have a JDK that does not include OpenJFX, it can be installed on most Linux systems using snaps [OpenJDK](https://snapcraft.io/openjfx)
 
 The following are needed to build hexy in Ubuntu:
 * `git`
@@ -96,18 +91,6 @@ sbt:root>
 
 You can compile, run, etc. from this shell. Type in 'help' or refer to [About the build](#about-the-build) for more info.
 
-### Tools
-
-You'll need [a Java 17 JDK](https://bell-sw.com/pages/downloads) and a Git client.
-
-You don't need to install Scala or SBT.  The build will pull them down for you and use them, without needing to have them installed systemwide.
-
-## Versions
-
-* [Java 17](https://bell-sw.com/pages/downloads)
-* Scala 2.12.16 (and will continue to upgrade within the 2.12 series)
-  * If you want to double-check, look for the `scalaVersion` property in `build.sbt`.
-
 ## About the build
 
 Our main build tool is SBT (Scala Build Tool) version 1.x.  SBT itself is written in Scala and is popular in the Scala community. SBT build files are themselves written in Scala (in `build.sbt` and `project/*.scala`).
@@ -136,28 +119,9 @@ SBT supports incremental building. Run `./sbt` to enter the SBT shell, then issu
 | run slow tests only | `netlogo/test:slow` |
 | run a specific test | `netlogo/testOnly <test class> -- -z <test name>` |
 
-
 ## Tests
 
-All of our automated tests use the ScalaTest test framework.
-
-`./nightly.sh` runs the whole test suite in several different ways (2D and 3D, bytecode generator on and off).  Note that running all of the tests takes a long time (20-30 minutes).
-
-If you want to be more sure everything is built from scratch, you can do `./nightly.sh --clean` instead.
-
-Alternatively, pushing your commits will let GitHub Actions build and test your code, instead of running the tests on your local machine.
-
-### Which tests do I run?
-
-How can you be confident that your changes haven't broken anything? Our first line of defense is the compiler. A build that fails to compile is a broken build. Our last line of defense is GitHub Actions, which does some fairly exhaustive checking of the NetLogo internals to ensure that the build is good in corner cases that your tests may not cover. However, you can save a lot of time by testing the appropriate components before pushing to GitHub.
-
-Ideally, the right way to get confidence in your changes is by writing a test that fails *before* you write any code, then write and/or change the code so that the test passes. This ensures that the test is correct and any future changes which break your code will result in a failing test. In general, when cleaning up or making small changes to existing code, you should run locally `test:fast` and all appropriate tests for the particular unit of code you changed with `testOnly`.
-
-The exceptions to this rule are changes which alter NetLogo primitives or the operation of the NetLogo engine. These have a bit more testing around them to ensure they work correctly. They are tested in three primary ways:
-
-1. They are tested by a suite of language tests (`tc`, `tr`, etc.)
-2. They are tested by model checksums, which ensure that each model produces the same output. These can be updated by running `netlogo/dump all`. Note that (unless the models library has been updated) changes to the benchmarks file usually mean that you have broken something. There are exceptions, but you should understand why the benchmarks are changing and have confidence about why they're being changed.
-3. They are tested to make sure the generated source for them is suitable for use in automatically generated primitives. This is done by dumping the JVM-generated source of a few benchmark files into `test/benchdumps`. These benchdumps can be updated with `netlogo/dump bench` for the GUI and `headless/dump bench` for headless.  You can use `netlogo/testOnly *TestCompileBenchmarks` to check the GUI results and `headless/testOnly *TestCompileBenchmarks` to check headless. Only changes to primitives or the code generator should result in changes to the benchdump files, and these changes should be checked with caution to ensure correctness and performance.
+See the [[Tests]] page for more information on which tests to run.
 
 ## IDEs
 

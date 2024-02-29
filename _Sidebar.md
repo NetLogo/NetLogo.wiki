@@ -18,6 +18,7 @@
 [Contributors](https://github.com/NetLogo/NetLogo/wiki/Contributing)
  * [[Branches]]
  * [[Building]]
+ * [[Tests]]
  * [[Windows Setup]]
  * [[Continuous Integration]]
  * [[Draft: How to Help]]

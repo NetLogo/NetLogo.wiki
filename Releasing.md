@@ -19,7 +19,6 @@ The release build process is currently split into three steps:
 * `aspell` : must be in your path. Needed for documentation spellchecking. On MacOS can `brew install aspell` in a terminal window if you have `Homebrew`.
 * `Mathematica` installation (or a copy of the file JLink.jar in the directory /Applications/Mathematica.app/Contents/SystemFiles/Links/JLink.) Northwestern students, faculty and staff can obtain `Mathematica` version 12.0.0.0 by following the [Installation information](https://www.it.northwestern.edu/software/mathematica-fac/index.html)
 
-
 ### Building for Windows
 
 The windows build has been tested on Windows 10, but will probably work on other Windows platforms as well.
@@ -257,7 +256,7 @@ At this point you have built, packaged, and deployed a release.  If you're doing
 
 There is a new [macOS notarization process](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution) as of November 2023. If you are familiar with the previous process you may find [this](https://developer.apple.com/documentation/technotes/tn3147-migrating-to-the-latest-notarization-tool) helpful.
 
-The process requires the notarytool, which is available in recent versions of XCode. If you run 
+The process requires the notarytool, which is available in recent versions of XCode. If you run
 `xcrun notarytool` at a terminal prompt and documentation is printed out, notarytool is installed.
 
 
@@ -315,7 +314,7 @@ xcrun notarytool history
 
 Once the notarization is complete, you should get an email alert.  Otherwise, you'll see the status in the `--notarization-info` command output.
 
-If you haven't already done it should can staple the disk image with the notarization. 
+If you haven't already done it should can staple the disk image with the notarization.
 
 ```
 xcrun stapler staple ./dist/target/downloadPages/NetLogo-#.#.#.dmg
@@ -395,7 +394,7 @@ The folder setup on the NetLogo website uses a series of symbolic links to try t
     - `ln -s 6.2/docs docs; cd models; ln -s ../6.2/models models`
 - You can then search (via `grep -R` or `git grep` or your text editor's search) for files containing the old version you are replacing.
     - However, don't blindly delete occurrences of the previous version number; some (such as in `oldversions.html`) are to coexist with the new version number.
-- Commit all your changes (including the symlink changes) and push them up to the server on a branch.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/d3546785c12042e5b20d95d4d5b0a9cc6aea967a) of some updates for a patch-version release.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/9a6ad3f2cb3dd973d6b718fe1d3a93415fb4970e) of some updates for a minor version release.  
+- Commit all your changes (including the symlink changes) and push them up to the server on a branch.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/d3546785c12042e5b20d95d4d5b0a9cc6aea967a) of some updates for a patch-version release.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/9a6ad3f2cb3dd973d6b718fe1d3a93415fb4970e) of some updates for a minor version release.
 - Once everything looks good, merge to `master` and push again (or merge via pull request)
 - Once the GitHub Actions deploy of the `netlogo-site` is done (you can kick it off early if you're impatient), everything should be updated on the server.
 - Browse the site and make sure the download links and documentation links are all correct.
