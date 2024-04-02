@@ -172,8 +172,6 @@ Rewriting them could be a nice project someday.
 
 Early loop exit:
 
-* `_any(_breedon)` => `_anybreedon`
-* `_any(_turtleson)` => `_anyturtleson`
 * `_equal(_count,_constdouble:0)` => `_not(_any)`
 * `_greatherthan(_count,_constdouble:0)` => `_any`
 * `_notequal(_count,_constdouble:0)` => `_any`
