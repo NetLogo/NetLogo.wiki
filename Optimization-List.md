@@ -1,5 +1,3 @@
-# Optimization List
-
 This page lists all optimized primitives in NetLogo and includes a summary of which constructs are captured, how they are transformed, and the performance benefits of these transformations.
 
 ## Forward 1
@@ -91,6 +89,18 @@ This page lists all optimized primitives in NetLogo and includes a summary of wh
 * Sample Netlogo Code: `any? other turtles-here with [color = red]`
 * Transformation: Changes to an optimized `_anyotherwith` which performs a single iteration through the agentset.
 * Performance Changes: Can substantially improve performance due to 1) permitting only partial iteration through the agentset, 2) iterating through the agentset at most one time, 3) avoiding the overhead of constructing an intermediate agentset.
+
+## Any turtles on
+
+* Sample Netlogo Code: `any? turtles-on patch 1 1`
+* Transformation: Changes to an optimized `_anyturtleson` which iterates through the agents only until a turtle is found.
+* Performance Changes: Can substantially improve performance due to reduced iteration through agentset.
+
+## Any breed on
+
+* Sample NetLogo Code: `any? breeds-on patch 1 1`
+* Transformation: Changes to an optimized `_anybreedon` which iterates through the agents only until a turtle of breed is found.
+* Performance Changes: Can substantially improve performance due to reduced iteration through agentset.
 
 ## Count other
 
