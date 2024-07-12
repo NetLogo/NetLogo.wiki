@@ -30,6 +30,8 @@ When building a release, you should build both 32 and 64-bit packages.
 
 ### Building for Mac OS X
 
+You will need an [Apple ID account](https://appleid.apple.com/account/home) which is represented below as `your.apple.user@northwestern.edu`.
+
 You will need the XCode command line tools for codesigning and notarization.
 
 The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.10+.  In order to sign the applications to get past Gatekeeper or into the App Store, you'll also need the proper signing certificates.  If you can't find anyone who has the certificates you need, get in touch with Rodolfo Vieira or Harlan Wallach at NUAMPS (hint: the certificate you get _must_ be a "Developer ID Application" certificate in order to work).  You will also need your Apple developer account added to the Northwestern University organization in order to submit the package for notarization.
