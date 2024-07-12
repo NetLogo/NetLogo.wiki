@@ -296,14 +296,14 @@ If this is successful you should get a message
 Steps for notarization using the keychain profile start here.
 
 ```
-xcrun notarytool history --keychain-profile "aaron.brandes@northwestern.edu" ./dist/target/downloadPages/NetLogo-#.#.#.dmg  --verbose --wait
+xcrun notarytool history --keychain-profile "your.apple.user@northwestern.edu" ./dist/target/downloadPages/NetLogo-#.#.#.dmg  --verbose --wait
 xcrun stapler staple ./dist/target/downloadPages/NetLogo-#.#.#.dmg
 ```
 
 The --wait option will not return until notarization is complete (or fails). This approach ensures that the staple step is included. Without the --wait option the submit command will return right away and will return a `<RequestUUID>` you can use with other commands.  You can use that ID to check on the progress with this command:
 
 ```
-xcrun notarytool info --keychain-profile "aaron.brandes@northwestern.edu" <RequestUUID>
+xcrun notarytool info --keychain-profile "your.apple.user@northwestern.edu" <RequestUUID>
 ```
 
 If you lose the `<RequestUUID>` you can get it through your history:
@@ -337,7 +337,7 @@ spctl -a -vv /path/to/NetLogo\ #.#.#/NetLogo\ #.#.#.app
 If notarization fails you can get specific failure information. The output of
 
 ```
-xcrun notarytool info --keychain-profile "aaron.brandes@northwestern.edu" <RequestUUID>
+xcrun notarytool info --keychain-profile "your.apple.user@northwestern.edu" <RequestUUID>
 ```
 
 Will include output with a line `LogFileURL: <LogFileURL>` where `<LogFileURL>` may be over 300 characters long.  You can get this output by something like
