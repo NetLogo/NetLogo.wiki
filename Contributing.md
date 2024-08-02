@@ -6,7 +6,7 @@ New to open source? This article might help you to better understand how a rogue
  * [[Building]]
  * [[Continuous Integration]]
  * [[Draft: How to Help]]
- * [[Google Summer of Code Ideas List]]
+ * [[NetLogo Project Ideas]]
  * [[Syntax Highlighting]]
  * [[Building with IntelliJ]]
  * [[Code Formatting]]
