@@ -1,8 +1,8 @@
 # Welcome
 
-To jump directly to the proposals, **[click here](https://github.com/NetLogo/NetLogo/wiki/Google-Summer-of-Code-Ideas-List#project-ideas)**.
+To jump directly to the proposals, **[click here](https://github.com/NetLogo/NetLogo/wiki/NetLogo-Project-Ideas#project-ideas)**.
 
-# Why choose us?
+# Why contribute to our open source project?
 
 This might interest you if you want to:
  * make things for __kids__, __teachers__, and __scientists__
@@ -66,8 +66,6 @@ More information on NetLogo Web (development status, architecture, source code, 
  * https://github.com/NetLogo/NetLogo/wiki/NetLogo%20Web
 
 # Project Ideas
-
-The main point of contact for projects will be [Jeremy](https://github.com/LaCuneta).  Additional support will be offered by [Charly](https://github.com/charlesres).
 
 ## Web: Engine Performance
 
