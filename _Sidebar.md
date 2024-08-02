@@ -22,7 +22,7 @@
  * [[Windows Setup]]
  * [[Continuous Integration]]
  * [[Draft: How to Help]]
- * [[Google Summer of Code Ideas List]]
+ * [[NetLogo Project Ideas]]
  * [[Syntax Highlighting]]
  * [[Building with IntelliJ]]
  * [[Code Formatting]]
