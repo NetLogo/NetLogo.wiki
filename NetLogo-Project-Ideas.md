@@ -134,7 +134,6 @@ When modelling in NetLogo, our users have often expressed the desire to be able 
 * Support widget "default values"
 * Add model control widget - [Issue](https://github.com/NetLogo/NetLogo/issues/534)
 * Add a "multi-chooser" widget - [Issue](https://github.com/NetLogo/NetLogo/issues/824)
-* Add widget alignment/snapping lines - [Issue](https://github.com/NetLogo/NetLogo/issues/793)
 
 **Expected Results**:
 
