@@ -89,7 +89,7 @@ All of the text that goes in the Info tab.  This tab uses markdown for display. 
 
 ## Turtle shapes
 
-Turtle shapes go here. If empty, netlogo provides with the default shapes.  However, once you specify a shape, it includes them all.
+Turtle shapes go here. If empty, NetLogo provides the default shapes.  However, once you specify a shape, it includes them all.
 
 ```text
 name-of-shape
