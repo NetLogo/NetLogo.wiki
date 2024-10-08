@@ -23,6 +23,37 @@ Note that if you plan to run NetLogo 3D, HubNet Client, or NetLogo Logging, you 
 
 Also note that the above fix only affects NetLogo 6.3.0. If you are trying to fix NetLogo 6.0 (or 5.3.1, or 6.2.2), change "6.3.0" in the above commands to "6.0" (or "5.3.1", or "6.2.2" respectively).
 
+## NetLogo slow start up behind proxy
+* Reported in: [Issue 2298](https://github.com/NetLogo/NetLogo/issues/2298)
+* Affects:  NetLogo 6.34 (Linux) May affect other versions.
+* Fix Version: 
+* Symptoms: NetLogo startup takes several minutes when behind a proxy.
+* Additional information: This happens when NetLogo makes a request over the network to update information about
+extensions and their latest versions and there is a problem getting the response.
+
+There is a workaround for fixing this. Turn off the request to update the extensions information by setting the java preference netlogo.libraries.disabled=true by editing the NetLogo configuration file. There is one
+configuration file for each sub-application (NetLogo, NetLogo 3D, HubNet Client, etc.) Add the 
+following line to the section with java-options (order doesn’t matter)
+```
+    java-options=-Dnetlogo.libraries.disabled=true
+```
+If you want to allow the updates again, you can set the value to false, or remove that preference.
+
+Platform specific information for locating the NetLogo configuration files:
+
+- **Windows:** The file will typically be in `C:\Program Files\NetLogo 6.4.0\app`,
+  unless you are running 32 bit NetLogo on a 64 bit Windows, then it will be
+  in `C:\Program Files (x86)\NetLogo 6.4.0\app`.
+- **Mac OS X:** The file for NetLogo will be located at:
+  `/Applications/NetLogo 6.4.0/NetLogo 6.4.0.app/Contents/app/NetLogo 6.4.0.cfg` For
+  NetLogo 3D and the other applications, you will find the file in the
+  corresponding location for each application package. You can reach the configuration
+  file by control-clicking the application in the Finder and choosing "Show
+  Package Contents" from the popup menu.
+- **Linux:** The configuration files will be located in the `lib/app`
+   directory of your NetLogo installation.
+
+
 ## NetLogo won't start on Ubuntu 16 (and various other Linux systems)
 
 * Reported in: [Issue 1427](https://github.com/NetLogo/NetLogo/issues/1427)
