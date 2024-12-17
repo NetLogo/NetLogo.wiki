@@ -1,66 +1,299 @@
 This page details the XML file format (.nlogox?) first introduced in NetLogo 7.0.
 
+Note: all `CDATA` sections referenced in this page are modified to escape any instances of the closing `CDATA` tag `]]>` before saving, to ensure that the `CDATA` section does not end earlier than it should.
+
 # File Format
 
-The NetLogo XML file format is a standard XML document, using UTF-8 encoding and conforming to the XML 1.0 standard. The root element is `model`, which contains the attributes `version: String` and `snapToGrid: Boolean`. The children of the `model` element correspond to the sections in the original [.nlogo format](https://github.com/NetLogo/NetLogo/wiki/File-%28.nlogo%29-and-Widget-Format).
+The NetLogo XML file format is a standard XML document, using UTF-8 encoding and conforming to the XML 1.0 standard. The root element is `model`, which is defined as follows:
 
-Note: all `CDATA` sections referenced in this page are modified to escape any instances of the closing `CDATA` tag `]]>` before saving, to ensure that the `CDATA` section does not end earlier than it should.
+```
+<model>
+  attributes
+    version    :: String
+    snapToGrid :: Boolean
+  children
+    <code>
+    <widgets>
+    <info>
+    <turtleShapes>
+    <linkShapes>
+    <previewCommands>
+    <experiments>
+    <hubNetClient>
+    <systemDynamics>
+    <openTempFiles>
+    <resources>
+```
+
+The `model` element can have any number of children, but if a section is specified more than once, only the last occurrence in the file will be used to load the model.
 
 ## Code
 
-The first section element is `code`, which contains the text from the Code Tab as a child, enclosed in a `CDATA` section.
+The `code` element contains the text from the Code Tab, and is defined as follows:
+
+```
+<code>
+  attributes
+    None
+  children
+    source :: CDATA
+```
 
 ## Widgets
 
-The second section element is `widgets`, which contains the widgets on the Interface Tab. Each widget is represented by a named element that contains attributes and children to represent its editable properties. Each widget element contains `left: Integer`, `top: Integer`, `right: Integer`, and `bottom: Integer` attributes, to represent its position and size. All other attributes and children are specific to each widget, detailed in the following sections:
+The `widgets` element contains the widgets on the Interface Tab, and is defined as follows:
 
-### Button
+```
+<widgets>
+  attributes
+    None
+  children
+    <button>
+    <slider>
+    <view>
+    <view3d>
+    <monitor>
+    <switch>
+    <plot>
+    <chooser>
+    <output>
+    <input>
+    <note>
+```
 
-The `button` element contains the additional attributes `forever: Boolean`, `kind: AgentKind`, and `disableUntilTicks: Boolean`. It also contains the attributes `display: String` and `actionKey: Char`, if they are defined. The `button` element contains its source code as a child, enclosed in a `CDATA` section.
+The `widgets` element must contain at least a `view` or `view3d` widget, but it can have any number of other widgets with any number of repetitions. The widget elements are defined as follows:
 
-### Slider
+```
+<button>
+  attributes
+    x                    :: Integer
+    y                    :: Integer
+    width                :: Integer
+    height               :: Integer
+    forever              :: Boolean
+    kind                 :: "observer" | "turtle" | "patch" | "link"
+    disableUntilTicks    :: Boolean
+    (optional) display   :: String
+    (optional) actionKey :: Char
+  children
+    source :: CDATA
+```
+```
+<slider>
+  attributes
+    x                   :: Integer
+    y                   :: Integer
+    width               :: Integer
+    height              :: Integer
+    min                 :: String
+    max                 :: String
+    default             :: Double
+    step                :: String
+    direction           :: "horizontal" | "vertical"
+    (optional) display  :: String
+    (optional) variable :: String
+    (optional) units    :: String
+  children
+    None
+```
+```
+<view>
+  attributes
+    x                           :: Integer
+    y                           :: Integer
+    width                       :: Integer
+    height                      :: Integer
+    minPxcor                    :: Integer
+    maxPxcor                    :: Integer
+    minPycor                    :: Integer
+    maxPycor                    :: Integer
+    patchSize                   :: Double
+    wrappingAllowedX            :: Boolean
+    wrappingAllowedY            :: Boolean
+    fontSize                    :: Integer
+    updateMode                  :: Integer
+    showTickCounter             :: Boolean
+    frameRate                   :: Double
+    (optional) tickCounterLabel :: String
+  children
+    None
+```
+```
+<view3d>
+  attributes
+    x                           :: Integer
+    y                           :: Integer
+    width                       :: Integer
+    height                      :: Integer
+    minPxcor                    :: Integer
+    maxPxcor                    :: Integer
+    minPycor                    :: Integer
+    maxPycor                    :: Integer
+    minPzcor                    :: Integer
+    maxPzcor                    :: Integer
+    patchSize                   :: Double
+    wrappingAllowedX            :: Boolean
+    wrappingAllowedY            :: Boolean
+    wrappingAllowedZ            :: Boolean
+    fontSize                    :: Integer
+    updateMode                  :: Integer
+    showTickCounter             :: Boolean
+    frameRate                   :: Double
+    (optional) tickCounterLabel :: String
+  children
+    None
+```
+```
+<monitor>
+  attributes
+    x                  :: Integer
+    y                  :: Integer
+    width              :: Integer
+    height             :: Integer
+    precision          :: Integer
+    fontSize           :: Integer
+    (optional) display :: String
+  children
+    None
+```
+```
+<switch>
+  attributes
+    x                   :: Integer
+    y                   :: Integer
+    width               :: Integer
+    height              :: Integer
+    on                  :: Boolean
+    (optional) display  :: String
+    (optional) variable :: String
+  children
+    None
+```
+```
+<plot>
+  attributes
+    x                  :: Integer
+    y                  :: Integer
+    width              :: Integer
+    height             :: Integer
+    xMin               :: Double
+    xMax               :: Double
+    yMin               :: Double
+    yMax               :: Double
+    autoplot           :: Boolean
+    legend             :: Boolean
+    (optional) display :: String
+    (optional) xAxis   :: String
+    (optional) yAxis   :: String
+  children
+    <setupCode>
+    <updateCode>
+    <pen>
 
-The `slider` element contains the additional attributes `min: String`, `max: String`, `default: Double`, `step: String`, and `direction: Direction`. It also contains the attributes `display: String`, `variable: String`, and `units: String`, if they are defined.
+<setupCode>
+  attributes
+    None
+  children
+    source :: CDATA
 
-### View
+<updateCode>
+  attributes
+    None
+  children
+    source :: CDATA
 
-The `view` element contains the additional attributes `minPxcor: Integer`, `maxPxcor: Integer`, `minPycor: Integer`, `maxPycor: Integer`, `patchSize: Double`, `wrappingAllowedX: Boolean`, `wrappingAllowedY: Boolean`, `fontSize: Integer`, `updateMode: UpdateMode`, `showTickCounter: Boolean`, and `frameRate: Double`. It also contains the attribute `tickCounterLabel: String`, if it is defined.
+<pen>
+  attributes
+    display  :: String
+    interval :: Double
+    mode     :: Integer
+    color    :: Integer
+    legend   :: Boolean
+  children
+    <setupCode>
+    <updateCode>
+```
+```
+<chooser>
+  attributes
+    x                   :: Integer
+    y                   :: Integer
+    width               :: Integer
+    height              :: Integer
+    current             :: Integer
+    (optional) display  :: String
+    (optional) variable :: String
+  children
+    <choice>
 
-### 3D View
+<choice>
+  attributes
+    type  :: String
+    value :: Any
+  children
+    None
 
-The `view3d` element is the same as the `view` element, with the addition of the attributes `minPzcor: Integer`, `maxPzcor: Integer`, and `wrappingAllowedZ: Boolean`.
+<choice> (if type == "list")
+  attributes
+    type :: "list"
+  children
+    <value>
 
-### Monitor
-
-The `monitor` element contains the additional attributes `precision: Integer` and `fontSize: Integer`. It also contains the attribute `display: String`, if it is defined.
-
-### Switch
-
-The `switch` element contains the additional attribute `on: Boolean`. It also contains the attributes `display: String` and `variable: String`, if they are defined.
-
-### Plot
-
-The `plot` element contains the additional attributes `xMin: Double`, `xMax: Double`, `yMin: Double`, `yMax: Double`, `autoplot: Boolean`, and `legend: Boolean`. It also contains the attributes `display: String`, `xAxis: String`, and `yAxis: String`, if they are defined. Its setup code and update code are contained in its child elements `setupCode` and `updateCode` respectively, each of which contains the source code as a child, enclosed in a `CDATA` section. The `plot` element also contains its pens as child elements, each of which is represented by a `pen` element. The `pen` element has the attributes `display: String`, `interval: Double`, `mode: Integer`, `color: Integer`, and `legend: Boolean`. Its setup code and update code are contained its child elements, defined identically to the `plot` element.
-
-### Chooser
-
-The `chooser` element contains the additional attribute `current: Integer`. It also contains the attributes `display: String` and `variable: String`, if they are defined. Its choices are contained in its children, each represented by a `choice` element. The `choice` element contains the attributes `type: String` and `value: AnyRef`. If `type` is `list`, the `choice` element instead contains its values as children, each represented by a `value` element, which contains the attribute `value: AnyRef`.
-
-### Output
-
-The `output` element contains the additional attribute `fontSize: Integer`.
-
-### Input
-
-The `input` element contains the additional attributes `multiline: Boolean` and `type: String`. It also contains the attribute `variable: String`, if it is defined. It has one child element, which is a string representation of its value, enclosed in a `CDATA` section.
-
-### Note
-
-The `note` element contains the additional attributes `fontSize: Integer`, `color: Double`, and `transparent: Boolean`. It has one child element, which is its text, enclosed in a `CDATA` section.
+<value>
+  attributes
+    value :: Any
+  children
+    None
+```
+```
+<output>
+  attributes
+    x        :: Integer
+    y        :: Integer
+    width    :: Integer
+    height   :: Integer
+    fontSize :: Integer
+  children
+    None
+```
+```
+<input>
+  attributes
+    x                   :: Integer
+    y                   :: Integer
+    width               :: Integer
+    height              :: Integer
+    multiline           :: Boolean
+    type                :: String
+    (optional) variable :: String
+  children
+    value :: CDATA
+```
+```
+<note>
+  attributes
+    x           :: Integer
+    y           :: Integer
+    width       :: Integer
+    height      :: Integer
+    fontSize    :: Integer
+    color       :: Double
+    transparent :: Boolean
+  children
+    text :: CDATA
+```
 
 ## Info
 
-The third section element is `info`, which contains the text from the Info Tab as a child, enclosed in a `CDATA` section.
+The `info` element contains the text from the Info Tab, and is defined as follows:
+
+```
+<info>
+  attributes
+    None
+  children
+    text :: CDATA
+```
 
 ## Turtle Shapes
 
