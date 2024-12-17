@@ -63,6 +63,8 @@ The `widgets` element contains the widgets on the Interface Tab, and is defined 
 
 The `widgets` element must contain at least a `view` or `view3d` widget, but it can have any number of other widgets with any number of repetitions. The widget elements are defined as follows:
 
+### Button
+
 ```
 <button>
   attributes
@@ -78,6 +80,9 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   children
     source :: CDATA
 ```
+
+### Slider
+
 ```
 <slider>
   attributes
@@ -96,6 +101,9 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   children
     None
 ```
+
+### View
+
 ```
 <view>
   attributes
@@ -118,6 +126,9 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   children
     None
 ```
+
+### 3D View
+
 ```
 <view3d>
   attributes
@@ -143,6 +154,9 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   children
     None
 ```
+
+### Monitor
+
 ```
 <monitor>
   attributes
@@ -156,6 +170,9 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   children
     None
 ```
+
+### Switch
+
 ```
 <switch>
   attributes
@@ -169,6 +186,9 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   children
     None
 ```
+
+### Plot
+
 ```
 <plot>
   attributes
@@ -213,6 +233,9 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     <setupCode>
     <updateCode>
 ```
+
+### Chooser
+
 ```
 <chooser>
   attributes
@@ -245,6 +268,9 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   children
     None
 ```
+
+### Output
+
 ```
 <output>
   attributes
@@ -256,6 +282,9 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   children
     None
 ```
+
+### Input
+
 ```
 <input>
   attributes
@@ -269,6 +298,9 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   children
     value :: CDATA
 ```
+
+### Note
+
 ```
 <note>
   attributes
