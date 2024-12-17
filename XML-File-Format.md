@@ -329,88 +329,468 @@ The `info` element contains the text from the Info Tab, and is defined as follow
 
 ## Turtle Shapes
 
-The fourth section element is `turtleShapes`, which contains the shapes defined in the Turtle Shapes Editor. Each is defined by a `shape` element, which contains the attributes `name: String`, `rotatable: Boolean`, and `editableColorIndex: Integer`. The children of a `shape` element represent the specific sub-shapes that make up a compound shape. The sub-shape options are as follows:
+The `turtleShapes` element contains the shapes created in the Turtle Shapes Editor, and is defined as follows:
+
+```
+<turtleShapes>
+  attributes
+    None
+  children
+    <shape>
+
+<shape>
+  attributes
+    name               :: String
+    rotatable          :: Boolean
+    editableColorIndex :: Integer
+  children
+    <circle>
+    <line>
+    <polygon>
+    <rectangle>
+```
+
+Each compound shape can contain any number of simpler shapes, which are defined as follows:
 
 ### Circle
 
-The `circle` element contains the attributes `color: RgbColor`, `filled: Boolean`, `marked: Boolean`, `x: Integer`, `y: Integer`, and `diameter: Integer`.
+```
+<circle>
+  attributes
+    color    :: 32-bit packed RGBA
+    filled   :: Boolean
+    marked   :: Boolean
+    x        :: Integer
+    y        :: Integer
+    diameter :: Integer
+  children
+    None
+```
 
 ### Line
 
-The `line` element contains the attributes `color: RgbColor`, `marked: Boolean`, `startX: Integer`, `startY: Integer`, `endX: Integer`, and `endY: Integer`.
+```
+<line>
+  attributes
+    color  :: 32-bit packed RGBA
+    marked :: Boolean
+    startX :: Integer
+    startY :: Integer
+    endX   :: Integer
+    endY   :: Integer
+  children
+    None
+```
 
 ### Polygon
 
-The `polygon` element contains the attributes `color: RgbColor`, `filled: Boolean`, and `marked: Boolean`. Its child elements are its points, each represented by a `point` element with the attributes `x: Integer` and `y: Integer`.
+```
+<polygon>
+  attributes
+    color  :: 32-bit packed RGBA
+    filled :: Boolean
+    marked :: Boolean
+  children
+    <point>
+
+<point>
+  attributes
+    x :: Integer
+    y :: Integer
+  children
+    None
+```
 
 ### Rectangle
 
-The `rectangle` element contains the attributes `color: RgbColor`, `filled: Boolean`, `marked: Boolean`, `startX: Integer`, `startY: Integer`, `endX: Integer`, and `endY: Integer`.
+```
+<rectangle>
+  attributes
+    color  :: 32-bit packed RGBA
+    filled :: Boolean
+    marked :: Boolean
+    startX :: Integer
+    startY :: Integer
+    endX   :: Integer
+    endY   :: Integer
+  children
+    None
+```
 
 ## Link Shapes
 
-The fifth section element is `linkShapes`, which contains the shapes defined in the Link Shapes Editor. Each is defined by a `shape` element, which contains the attributes `name: String` and `curviness: Double`. Its link lines are contained in its children, each represented by a `line` element. The `line` element contains the attributes `x: Double` and `visible: Boolean`. The `line` element's dash choices are contained in its children, each represented by a `dash` element with the attribute `value: Float`. A `shape` element has one additional child, its indicator shape, which is represented by an `indicator` element. The `indicator` element has one child, which is a `shape` element identical to that of a turtle shape (see Turtle Shapes section).
+The `linkShapes` element contains the shapes created in the Link Shapes Editor, and is defined as follows:
+
+```
+<linkShapes>
+  attributes
+    None
+  children
+    <shape>
+
+<shape>
+  attributes
+    name      :: String
+    curviness :: Double
+  children
+    <line>
+    <indicator>
+
+<line>
+  attributes
+    x       :: Double
+    visible :: Boolean
+  children
+    <dash>
+
+<dash>
+  attributes
+    value :: Float
+  children
+    None
+
+<indicator>
+  attributes
+    None
+  children
+    <shape> ; this refers to a turtle shape, see section "Turtle Shapes"
+```
 
 ## Preview Commands
 
-The sixth section element is `previewCommands`, which contains the text from the Preview Commands Editor as a child, enclosed in a `CDATA` section.
+The `previewCommands` element contains the text from the Preview Commands Editor, and is defined as follows:
+
+```
+<previewCommands>
+  attributes
+    None
+  children
+    text :: CDATA
+```
 
 ## BehaviorSpace Experiments
 
-The seventh section element is `experiments`, which contains the BehaviorSpace experiments defined in the model, each represented by an `experiment` element. The `experiment` element contains the attributes `name: String`, `repetitions: Integer`, `sequentialRunOrder: Boolean`, and `runMetricsEveryStep: Boolean`. It also contains the attribute `timeLimit: Integer`, if it is not 0. The `experiment` element contains the following child elements, if they have been defined in the model:
+The `experiments` element contains the BehaviorSpace experiments created in the model, and is defined as follows:
+
+```
+<experiments>
+  attributes
+    None
+  children
+    <experiment>
+
+<experiment>
+  attributes
+    name                 :: String
+    repetitions          :: Integer
+    sequentialRunOrder   :: Boolean
+    runMetricsEveryStep  :: Boolean
+    (optional) timeLimit :: Integer
+  children
+    <preExperiment>
+    <setup>
+    <go>
+    <postRun>
+    <postExperiment>
+    <exitCondition>
+    <runMetricsCondition>
+    <metrics>
+    <constants>
+    <subExperiments>
+```
+
+The `experiment` element can contain any number of children, but if an element is specified more than once, only the last occurrence in the file will be used to load the experiment.
 
 ### Pre-experiment Commands
 
-The `preExperiment` element contains the pre-experiment commands as a child, enclosed in a `CDATA` section.
+```
+<preExperiment>
+  attributes
+    None
+  children
+    source :: CDATA
+```
 
 ### Setup Commands
 
-The `setup` element contains the setup commands as a child, enclosed in a `CDATA` section.
+```
+<setup>
+  attributes
+    None
+  children
+    source :: CDATA
+```
 
 ### Go Commands
 
-The `go` element contains the go commands as a child, enclosed in a `CDATA` section.
+```
+<go>
+  attributes
+    None
+  children
+    source :: CDATA
+```
 
 ### Post-run Commands
 
-The `postRun` element contains the post-run commands as a child, enclosed in a `CDATA` section.
+```
+<postRun>
+  attributes
+    None
+  children
+    source :: CDATA
+```
 
 ### Post-experiment Commands
 
-The `postExperiment` element contains the post-experiment commands as a child, enclosed in a `CDATA` section.
+```
+<postExperiment>
+  attributes
+    None
+  children
+    source :: CDATA
+```
 
 ### Exit Condition
 
-The `exitCondition` element contains the exit condition as a child, enclosed in a `CDATA` section.
+```
+<exitCondition>
+  attributes
+    None
+  children
+    source :: CDATA
+```
 
 ### Run Metrics Condition
 
-The `runMetricsCondition` element contains the run metrics condition as a child, enclosed in a `CDATA` section.
+```
+<runMetricsCondition>
+  attributes
+    None
+  children
+    source :: CDATA
+```
 
 ### Metrics
 
-The `metrics` element contains the output metrics reporters as children, each represented by a `metric` element. The `metric` element contains its source code as a child, enclosed in a `CDATA` section.
+```
+<metrics>
+  attributes
+    None
+  children
+    <metric>
+
+<metric>
+  attributes
+    None
+  children
+    source :: CDATA
+```
 
 ### Constants
 
-The `constants` element contains the constant variables as children, each represented by a value set element. The value set element options are as follows:
+```
+<constants>
+  attributes
+    None
+  children
+    <steppedValueSet>
+    <enumeratedValueSet>
 
-#### Stepped Value Set
+<steppedValueSet>
+  attributes
+    variable :: String
+    first    :: Decimal
+    step     :: Decimal
+    last     :: Decimal
+  children
+    None
 
-The `steppedValueSet` element contains the attributes `variable: String`, `first: BigDecimal`, `step: BigDecimal`, and `last: BigDecimal`.
+<enumeratedValueSet
+  attributes
+    variable :: String
+  children
+    <value>
 
-#### Enumerated Value Set
-
-The `enumeratedValueSet` element contains the attribute `variable: String` and its values as children, each represented by a `value` element, which contains the attribute `value: AnyRef`.
+<value>
+  attributes
+    value :: Any
+  children
+    None
+```
 
 ### Sub-experiments
 
-The `subExperiments` element contains the sub-experiments as children, each represented by a `subExperiment` element. The `subExperiment` contains a list of value sets as children, each represented by one of the two value set options mentioned in the Constants section.
+```
+<subExperiments>
+  attributes
+    None
+  children
+    <subExperiment>
+
+<subExperiment>
+  attributes
+    None
+  children
+    <steppedValueSet>
+    <enumeratedValueSet>
+```
 
 ## HubNet Client
 
-The eighth section element is `hubNetClient`, which contains the widgets defined in the HubNet Client Editor. Each widget is defined in the same way as an Interface Tab widget (see Widgets section).
+The `hubNetClient` element contains the widgets created in the HubNet Client Editor, and is defined as follows:
+
+```
+<hubNetClient>
+  attributes
+    None
+  children
+    <button>
+    <slider>
+    <view>
+    <view3d>
+    <monitor>
+    <switch>
+    <plot>
+    <chooser>
+    <output>
+    <input>
+    <note>
+```
 
 ## System Dynamics
 
-_This section is unfinished, fill it out once it's ready_
+The `systemDynamics` element contains the figures created in the System Dynamics Modeler, and is defined as follows:
+
+```
+<systemDynamics>
+  attributes
+    dt :: Double
+  children
+    <stock>
+    <converter>
+    <reservoir>
+    <binding>
+    <rate>
+```
+
+The `systemDynamics` element can contain any number of figures, which are defined as follows:
+
+### Stock
+
+```
+<stock>
+  attributes
+    name          :: String
+    initialValue  :: String
+    allowNegative :: Boolean
+    centerX       :: Integer
+    centerY       :: Integer
+    startX        :: Integer
+    startY        :: Integer
+  children
+    None
+```
+
+### Converter
+
+```
+<converter>
+  attributes
+    name       :: String
+    expression :: String
+    centerX    :: Integer
+    centerY    :: Integer
+    startX     :: Integer
+    startY     :: Integer
+  children
+    None
+```
+
+### Reservoir
+
+```
+<reservoir>
+  attributes
+    centerX :: Integer
+    centerY :: Integer
+    startX  :: Integer
+    startY  :: Integer
+  children
+    None
+```
+
+### Binding Connection
+
+```
+<binding>
+  attributes
+    startX      :: Integer
+    startY      :: Integer
+    endX        :: Integer
+    endY        :: Integer
+    startFigure :: Integer
+    endFigure   :: Integer
+  children
+    None
+```
+
+### Rate Connection
+
+```
+<rate>
+  attributes
+    name                     :: String
+    expression               :: String
+    bivalent                 :: Boolean
+    startX                   :: Integer
+    startY                   :: Integer
+    endX                     :: Integer
+    endY                     :: Integer
+    startFigure              :: Integer
+    endFigure                :: Integer
+    (if points == 3) middleX :: Integer
+    (if points == 3) middleY :: Integer
+  children
+    None
+```
+
+## Open Temporary Files
+
+The `openTempFiles` element contains a list of temporary files that were open when the model was last saved, and is defined as follows:
+
+```
+<openTempFiles>
+  attributes
+    None
+  children
+    <file>
+
+<file>
+  attributes
+    path :: String
+  children
+    None
+
+```
+
+## Resources
+
+The `resources` element contains the external files bundled with a model, and is defined as follows:
+
+```
+<resources>
+  attributes
+    None
+  children
+    <resource>
+
+<resource>
+  attributes
+    name      :: String
+    extension :: String
+  children
+    data :: CDATA
+```
+
+All resource data is stored as Base64-encoded strings.
