@@ -684,10 +684,8 @@ The `systemDynamics` element can contain any number of figures, which are define
     name          :: String
     initialValue  :: String
     allowNegative :: Boolean
-    centerX       :: Integer
-    centerY       :: Integer
-    startX        :: Integer
-    startY        :: Integer
+    x             :: Integer
+    y             :: Integer
   children
     None
 ```
@@ -699,10 +697,8 @@ The `systemDynamics` element can contain any number of figures, which are define
   attributes
     name       :: String
     expression :: String
-    centerX    :: Integer
-    centerY    :: Integer
-    startX     :: Integer
-    startY     :: Integer
+    x          :: Integer
+    y          :: Integer
   children
     None
 ```
@@ -712,10 +708,8 @@ The `systemDynamics` element can contain any number of figures, which are define
 ```
 <reservoir>
   attributes
-    centerX :: Integer
-    centerY :: Integer
-    startX  :: Integer
-    startY  :: Integer
+    x :: Integer
+    y :: Integer
   children
     None
 ```
@@ -725,10 +719,6 @@ The `systemDynamics` element can contain any number of figures, which are define
 ```
 <binding>
   attributes
-    startX      :: Integer
-    startY      :: Integer
-    endX        :: Integer
-    endY        :: Integer
     startFigure :: Integer
     endFigure   :: Integer
   children
@@ -743,14 +733,8 @@ The `systemDynamics` element can contain any number of figures, which are define
     name                     :: String
     expression               :: String
     bivalent                 :: Boolean
-    startX                   :: Integer
-    startY                   :: Integer
-    endX                     :: Integer
-    endY                     :: Integer
     startFigure              :: Integer
     endFigure                :: Integer
-    (if points == 3) middleX :: Integer
-    (if points == 3) middleY :: Integer
   children
     None
 ```
