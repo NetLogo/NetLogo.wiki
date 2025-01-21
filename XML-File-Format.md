@@ -21,7 +21,6 @@ The NetLogo XML file format is a standard XML document, using UTF-8 encoding and
     <experiments>
     <hubNetClient>
     <systemDynamics>
-    <openTempFiles>
     <resources>
 ```
 
@@ -737,25 +736,6 @@ The `systemDynamics` element can contain any number of figures, which are define
     endFigure                :: Integer
   children
     None
-```
-
-## Open Temporary Files
-
-The `openTempFiles` element contains a list of temporary files that were open when the model was last saved, and is defined as follows:
-
-```
-<openTempFiles>
-  attributes
-    None
-  children
-    <file>
-
-<file>
-  attributes
-    path :: String
-  children
-    None
-
 ```
 
 ## Resources
