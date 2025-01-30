@@ -1,6 +1,6 @@
 This page details the XML file format (.nlogox?) first introduced in NetLogo 7.0.
 
-Note: all `CDATA` sections referenced in this page are modified to escape any instances of the closing `CDATA` tag `]]>` before saving, to ensure that the `CDATA` section does not end earlier than it should.
+Note: all `TEXT` sections referenced in this page are modified to escape any instances of the reserved XML characters before saving. This includes `<`, `>`, and `&`, which are escaped as `&lt;`, `&gt;`, and `&amp;`, respectively.
 
 # File Format
 
@@ -35,7 +35,7 @@ The `code` element contains the text from the Code Tab, and is defined as follow
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 ```
 
 ## Widgets
@@ -77,7 +77,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     (optional) display   :: String
     (optional) actionKey :: Char
   children
-    source :: CDATA
+    source :: TEXT
 ```
 
 ### Slider
@@ -213,13 +213,13 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 
 <updateCode>
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 
 <pen>
   attributes
@@ -295,7 +295,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     type                :: String
     (optional) variable :: String
   children
-    value :: CDATA
+    value :: TEXT
 ```
 
 ### Note
@@ -311,7 +311,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     color       :: Double
     transparent :: Boolean
   children
-    text :: CDATA
+    text :: TEXT
 ```
 
 ## Info
@@ -323,7 +323,7 @@ The `info` element contains the text from the Info Tab, and is defined as follow
   attributes
     None
   children
-    text :: CDATA
+    text :: TEXT
 ```
 
 ## Turtle Shapes
@@ -464,7 +464,7 @@ The `previewCommands` element contains the text from the Preview Commands Editor
   attributes
     None
   children
-    text :: CDATA
+    text :: TEXT
 ```
 
 ## BehaviorSpace Experiments
@@ -507,7 +507,7 @@ The `experiment` element can contain any number of children, but if an element i
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 ```
 
 ### Setup Commands
@@ -517,7 +517,7 @@ The `experiment` element can contain any number of children, but if an element i
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 ```
 
 ### Go Commands
@@ -527,7 +527,7 @@ The `experiment` element can contain any number of children, but if an element i
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 ```
 
 ### Post-run Commands
@@ -537,7 +537,7 @@ The `experiment` element can contain any number of children, but if an element i
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 ```
 
 ### Post-experiment Commands
@@ -547,7 +547,7 @@ The `experiment` element can contain any number of children, but if an element i
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 ```
 
 ### Exit Condition
@@ -557,7 +557,7 @@ The `experiment` element can contain any number of children, but if an element i
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 ```
 
 ### Run Metrics Condition
@@ -567,7 +567,7 @@ The `experiment` element can contain any number of children, but if an element i
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 ```
 
 ### Metrics
@@ -583,7 +583,7 @@ The `experiment` element can contain any number of children, but if an element i
   attributes
     None
   children
-    source :: CDATA
+    source :: TEXT
 ```
 
 ### Constants
@@ -754,7 +754,7 @@ The `resources` element contains the external files bundled with a model, and is
     name      :: String
     extension :: String
   children
-    data :: CDATA
+    data :: TEXT
 ```
 
 All resource data is stored as Base64-encoded strings.
