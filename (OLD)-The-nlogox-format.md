@@ -1,3 +1,5 @@
+Note: this page will remain here for archival purposes, but the final version of the XML format specification (first implemented in NetLogo 7.0.0) can be found [here](https://github.com/NetLogo/NetLogo/wiki/XML-File-Format).
+
 This page is documentation about how the nlogox file format works as a part of the NetLogo application. At the time of authorship, the code described on this page has not yet been released and is still being tweaked. As always: the code is the truth. This document is a sort of general outline on where to look for things and how to use them.
 
 ## General Aims of .nlogox 
