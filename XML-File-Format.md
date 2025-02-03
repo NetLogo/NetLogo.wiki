@@ -1,6 +1,6 @@
-This page details the XML file format (.nlogox?) first introduced in NetLogo 7.0.
+This page details the XML file format (.nlogox/.nlogox3d) first introduced in NetLogo 7.0.0.
 
-Note: all `TEXT` sections referenced in this page are modified to escape any instances of the reserved XML characters before saving. This includes `<`, `>`, and `&`, which are escaped as `&lt;`, `&gt;`, and `&amp;`, respectively.
+Note: all `TEXT` sections referenced in this page are conditionally modified to escape instances of reserved XML characters before saving. If a section includes `<`, `>`, or `&`, it will be wrapped in a CDATA tag, and any instances of the closing CDATA tag `]]>` will be escaped. If it does not contain any of these characters, it will be stored as plain text.
 
 # File Format
 
@@ -681,12 +681,11 @@ The `systemDynamics` element can contain any number of figures, which are define
 <stock>
   attributes
     name          :: String
-    initialValue  :: String
     allowNegative :: Boolean
     x             :: Integer
     y             :: Integer
   children
-    None
+    initialValue :: TEXT
 ```
 
 ### Converter
@@ -694,12 +693,11 @@ The `systemDynamics` element can contain any number of figures, which are define
 ```
 <converter>
   attributes
-    name       :: String
-    expression :: String
-    x          :: Integer
-    y          :: Integer
+    name :: String
+    x    :: Integer
+    y    :: Integer
   children
-    None
+    expression :: TEXT
 ```
 
 ### Reservoir
@@ -729,13 +727,12 @@ The `systemDynamics` element can contain any number of figures, which are define
 ```
 <rate>
   attributes
-    name                     :: String
-    expression               :: String
-    bivalent                 :: Boolean
-    startFigure              :: Integer
-    endFigure                :: Integer
+    name        :: String
+    bivalent    :: Boolean
+    startFigure :: Integer
+    endFigure   :: Integer
   children
-    None
+    expression :: TEXT
 ```
 
 ## Resources
