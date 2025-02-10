@@ -2,7 +2,7 @@
 NetLogo has a "modeling commons" where people can upload NetLogo models to share with community and discuss (https://modelingcommons.org/). It is very out of date and needs to be rebuilt. For this project, the GSoC contributor would work with a mentor on a full-stack web development project project to contribute to part of the next generation modeling commons. 
 
 ## NetLogo module system
-NetLogo currently has an extension system, but extensions must be written in Scala/Javascript. NetLogo needs a proper module system so that users and write and share modules/libraries written in NetLogo code itself. 
+NetLogo currently has an extension system, but extensions must be written in Scala/Javascript. NetLogo needs a proper module system so that users and write and share modules/libraries written in NetLogo code itself. This project would involve working to build such a system. 
 
 ## NetLogo Web in Rust/WASM project
 NetLogo Web is currently implemented in Javascript and has significant performance limitations compared to the desktop version. This project would involved implementing parts of the NetLogo Web engine in Rust/WASM to improve performance. 
