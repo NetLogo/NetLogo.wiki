@@ -10,3 +10,6 @@ NetLogo Web is currently implemented in Javascript and has significant performan
 ## Enhancements to NetLogo Web
 [NetLogo Web](https://www.netlogoweb.org/) is the browser based version of NetLogo. There are still various ways it is not as fully featured as the desktop version. This project would entail further enhancing NetLogo Web to bring to feature parity with the desktop version of NetLogo. 
 
+## System Dynamics modernization and expansion
+NetLogo is primarily an agent-based modeling language, but there is also a simple System Dynamics modeler built in. This allows for hybrid models that use agent-based modeling at once scale and System Dynamics at another. Currently, the NetLogo System Dynamics modeler lacks important features for advanced System Dynamics modeling, such as dimensional consistency checks. This project would involve enhancing the System Dynamics modeler and perhaps porting it to NetLogo Web. 
+
