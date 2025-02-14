@@ -303,13 +303,15 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
 ```
 <note>
   attributes
-    x           :: Integer
-    y           :: Integer
-    width       :: Integer
-    height      :: Integer
-    fontSize    :: Integer
-    color       :: Double
-    transparent :: Boolean
+    x               :: Integer
+    y               :: Integer
+    width           :: Integer
+    height          :: Integer
+    fontSize        :: Integer
+    textColorLight  :: Integer
+    textColorDark   :: Integer
+    backgroundLight :: Integer
+    backgroundDark  :: Integer
   children
     text :: TEXT
 ```
