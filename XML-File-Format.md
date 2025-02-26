@@ -97,6 +97,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     (optional) display  :: String
     (optional) variable :: String
     (optional) units    :: String
+    (optional) oldSize  :: Boolean
   children
     None
 ```
@@ -166,6 +167,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     precision          :: Integer
     fontSize           :: Integer
     (optional) display :: String
+    (optional) oldSize :: Boolean
   children
     None
 ```
@@ -182,6 +184,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     on                  :: Boolean
     (optional) display  :: String
     (optional) variable :: String
+    (optional) oldSize  :: Boolean
   children
     None
 ```
@@ -204,6 +207,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     (optional) display :: String
     (optional) xAxis   :: String
     (optional) yAxis   :: String
+    (optional) oldSize :: Boolean
   children
     <setupCode>
     <updateCode>
@@ -245,6 +249,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     current             :: Integer
     (optional) display  :: String
     (optional) variable :: String
+    (optional) oldSize  :: Boolean
   children
     <choice>
 
@@ -294,6 +299,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     multiline           :: Boolean
     type                :: String
     (optional) variable :: String
+    (optional) oldSize  :: Boolean
   children
     value :: TEXT
 ```
