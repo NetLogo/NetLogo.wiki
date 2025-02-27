@@ -85,19 +85,19 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
 ```
 <slider>
   attributes
-    x                   :: Integer
-    y                   :: Integer
-    width               :: Integer
-    height              :: Integer
-    min                 :: String
-    max                 :: String
-    default             :: Double
-    step                :: String
-    direction           :: "horizontal" | "vertical"
-    (optional) display  :: String
-    (optional) variable :: String
-    (optional) units    :: String
-    (optional) oldSize  :: Boolean
+    x                       :: Integer
+    y                       :: Integer
+    width                   :: Integer
+    height                  :: Integer
+    min                     :: String
+    max                     :: String
+    default                 :: Double
+    step                    :: String
+    direction               :: "horizontal" | "vertical"
+    (optional) display      :: String
+    (optional) variable     :: String
+    (optional) units        :: String
+    (optional) sizeVersion  :: Integer
   children
     None
 ```
@@ -160,14 +160,14 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
 ```
 <monitor>
   attributes
-    x                  :: Integer
-    y                  :: Integer
-    width              :: Integer
-    height             :: Integer
-    precision          :: Integer
-    fontSize           :: Integer
-    (optional) display :: String
-    (optional) oldSize :: Boolean
+    x                      :: Integer
+    y                      :: Integer
+    width                  :: Integer
+    height                 :: Integer
+    precision              :: Integer
+    fontSize               :: Integer
+    (optional) display     :: String
+    (optional) sizeVersion :: Integer
   children
     None
 ```
@@ -177,14 +177,14 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
 ```
 <switch>
   attributes
-    x                   :: Integer
-    y                   :: Integer
-    width               :: Integer
-    height              :: Integer
-    on                  :: Boolean
-    (optional) display  :: String
-    (optional) variable :: String
-    (optional) oldSize  :: Boolean
+    x                       :: Integer
+    y                       :: Integer
+    width                   :: Integer
+    height                  :: Integer
+    on                      :: Boolean
+    (optional) display      :: String
+    (optional) variable     :: String
+    (optional) sizeVersion  :: Integer
   children
     None
 ```
@@ -194,20 +194,20 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
 ```
 <plot>
   attributes
-    x                  :: Integer
-    y                  :: Integer
-    width              :: Integer
-    height             :: Integer
-    xMin               :: Double
-    xMax               :: Double
-    yMin               :: Double
-    yMax               :: Double
-    autoplot           :: Boolean
-    legend             :: Boolean
-    (optional) display :: String
-    (optional) xAxis   :: String
-    (optional) yAxis   :: String
-    (optional) oldSize :: Boolean
+    x                      :: Integer
+    y                      :: Integer
+    width                  :: Integer
+    height                 :: Integer
+    xMin                   :: Double
+    xMax                   :: Double
+    yMin                   :: Double
+    yMax                   :: Double
+    autoplot               :: Boolean
+    legend                 :: Boolean
+    (optional) display     :: String
+    (optional) xAxis       :: String
+    (optional) yAxis       :: String
+    (optional) sizeVersion :: Integer
   children
     <setupCode>
     <updateCode>
@@ -242,14 +242,14 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
 ```
 <chooser>
   attributes
-    x                   :: Integer
-    y                   :: Integer
-    width               :: Integer
-    height              :: Integer
-    current             :: Integer
-    (optional) display  :: String
-    (optional) variable :: String
-    (optional) oldSize  :: Boolean
+    x                       :: Integer
+    y                       :: Integer
+    width                   :: Integer
+    height                  :: Integer
+    current                 :: Integer
+    (optional) display      :: String
+    (optional) variable     :: String
+    (optional) sizeVersion  :: Integer
   children
     <choice>
 
@@ -292,14 +292,14 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
 ```
 <input>
   attributes
-    x                   :: Integer
-    y                   :: Integer
-    width               :: Integer
-    height              :: Integer
-    multiline           :: Boolean
-    type                :: String
-    (optional) variable :: String
-    (optional) oldSize  :: Boolean
+    x                       :: Integer
+    y                       :: Integer
+    width                   :: Integer
+    height                  :: Integer
+    multiline               :: Boolean
+    type                    :: String
+    (optional) variable     :: String
+    (optional) sizeVersion  :: Integer
   children
     value :: TEXT
 ```
