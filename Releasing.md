@@ -21,8 +21,8 @@ The release build process is currently split into three steps:
 
 ### Building for Windows
 
-The windows build has been tested on Windows 10, but will probably work on other Windows platforms as well.
-To run the Windows packaging task, you will need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 3.10, but would probably work with 3.11 (and future 3.x versions).
+The windows build has been tested on Windows 10 and 11, but will probably work on other Windows platforms as well.
+To run the Windows packaging task, you will need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 5.0.2, but will probably work with any 5.x or 4.x version. It will no longer work with any 3.x versions due to lack of backwards compatibility between version 3 and version 4.
 You will also need the JDK appropriate for the architecture and version of java for which you plan to build.
 You will be prompted for the version of `jpackage` to use, so the command you use will look something like `dist/packageWinAggregate java17-64-32`.
 The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
