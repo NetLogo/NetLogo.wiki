@@ -109,6 +109,8 @@ If needed, update the copyright year in `shared/resources/system/about.txt`. If 
 
 If needed, bump the version and release date in `CITATION.cff`.
 
+For testing purposes, also update the default version number specified in the `org.nlogo.core.Model` class.
+
 If you're updating a minor version (6.0 to 6.1), also consider these updates:
 
 - If the major or minor version number has changed, update the transition guide URL (stored under key  `file.open.transitionGuide.url` in GUI_Strings). Note this doesn't need to track the complete specific version number either.
