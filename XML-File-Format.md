@@ -202,7 +202,8 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     xMax                   :: Double
     yMin                   :: Double
     yMax                   :: Double
-    autoplot               :: Boolean
+    autoPlotX              :: Boolean
+    autoPlotY              :: Boolean
     legend                 :: Boolean
     (optional) display     :: String
     (optional) xAxis       :: String
