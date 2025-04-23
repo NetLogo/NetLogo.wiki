@@ -319,6 +319,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     textColorDark   :: Integer
     backgroundLight :: Integer
     backgroundDark  :: Integer
+    markdown        :: Boolean
   children
     text :: TEXT
 ```
