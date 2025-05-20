@@ -33,6 +33,7 @@ The format of a JDK entry in the file will look something like this:
 ```
 
 Valid values for `architecture` are `"32"`, `"64"`, and `"universal"`.
+  * @ERSUCC says: "universal should never be used, and for mac it’s `x86_64` and `aarch64` rather than `32` and `64`"
 
 The `path` should be the value that you would otherwise use for a `JAVA_HOME` value, such that the expected executables are all present relative to `path` (e.g. `bin/java`, `bin/javac`, `bin/jpackage` (and with `.exe` at the ends of the names of those executables, on Windows)).
 
