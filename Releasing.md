@@ -13,19 +13,47 @@ The release build process is currently split into three steps:
 
 ### General dependencies
 
-* `jpackage`: included with the JDK. Mac-specific packaging assumes it is the one at `JAVA_HOME`. On Windows, you will be prompted with `packageWindowsAggregate` to select which version of `jpackage` you use, this can be different than the version of java you compiled NetLogo with, but should be the same for both 32 and 64-bit and should be the same version as Mac and Linux.
+* `jpackage`: included with the JDK.
 * `wkhtmltopdf`: must be in your path. Used to build the PDF version of the NetLogo manual. [Installation information](http://wkhtmltopdf.org/downloads.html).
 * `python3` and `numpy`: must be in your path Needed for the python extension test.
 * `aspell` : must be in your path. Needed for documentation spellchecking. On MacOS can `brew install aspell` in a terminal window if you have `Homebrew`.
 * `Mathematica` installation (or a copy of the file JLink.jar in the directory /Applications/Mathematica.app/Contents/SystemFiles/Links/JLink.) Northwestern students, faculty and staff can obtain `Mathematica` version 12.0.0.0 by following the [Installation information](https://www.it.northwestern.edu/software/mathematica-fac/index.html)
+
+### Setting Up JDKs
+
+The pre-2025/NL7 release system tried to do all sorts of "clever" sorcery, in a vain attempt to automatically find JDKs based on the operating system.  For NetLogo 7, that was discarded and replaced with build-makers just explicitly stating the JDKs that they want to use for their build, as described in their `.jdks.yaml` file in the root of the repository.
+
+The format of a JDK entry in the file will look something like this:
+
+```yaml
+- vendor:       "OpenJDK"
+  version:      "17.0.2"
+  architecture: "64"
+  path:         "/my/favorite/jdk-store/jdk-17.0.2/"
+```
+
+Valid values for `architecture` are `"32"`, `"64"`, and `"universal"`.
+
+The `path` should be the value that you would otherwise use for a `JAVA_HOME` value, such that the expected executables are all present relative to `path` (e.g. `bin/java`, `bin/javac`, `bin/jpackage` (and with `.exe` at the ends of the names of those executables, on Windows)).
+
+### Building Overview
+
+Once your JDK has been entered into `.jdks.yaml`, you just need to run a few commands.
+
+  * `nativeLibs` will acquire the requisite JOGL libraries
+  * `dist/buildNetLogo` will do the actual build
+  * `dist/package<platform>Aggregate <jdk>` will bundle up the relevant files for distributing to the public, and drop them into `dist/target/downloadPages`
+    * `<platform>` will be `Win`, `Mac`, or `Linux` depending on which platform you're building for at the moment (likely constrained by which operating system is running on the machine that you're running this command on)
+    * `<jdk>` is the name of a JDK, as computed from the information describing it in `.jdks.yaml`
+      * For example, the JDK described in the example above would go by the name `OpenJDK_17.0.2_64`
+      * **You can simply press `Tab` to get a list of valid options**, as pulled from `.jdks.yaml`
 
 ### Building for Windows
 
 The windows build has been tested on Windows 10 and 11, but will probably work on other Windows platforms as well.
 To run the Windows packaging task, you will need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 5.0.2, but will probably work with any 5.x or 4.x version. It will no longer work with any 3.x versions due to lack of backwards compatibility between version 3 and version 4.
 You will also need the JDK appropriate for the architecture and version of java for which you plan to build.
-You will be prompted for the version of `jpackage` to use, so the command you use will look something like `dist/packageWinAggregate java17-64-32`.
-The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
+The command you use will look something like `dist/packageWinAggregate OpenJDK_17.0.2_64`.
 When building a release, you should build both 32 and 64-bit packages.
 
 ### Building for Mac OS X
@@ -38,12 +66,23 @@ The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.10+.  In or
 
 Details on installing the proper signing certificates. Copy their folder (Currently “MacOS-keys-2023-09-28”) to your hard drive. Open the app `Keychain Access.` In the upper left corner of the App Window under `Keychains` select `login.` Unlock the item if necessary. From `File Menu` select `Import Items…` Use the `Chooser` to select one of the files and enter the required password (available from dev-core). Repeat for the second file. These files are currently “MacOs - Application ID.p12” and “MacOS - Installer.p12”
 
+The command you use will look something like `dist/packageMacAggregate OpenJDK_17.0.2_64`.  Starting in NetLogo 7, we are producing one Mac Intel build (for machines that cannot run a Silicon build) and one Mac Silicon build (which shows much better performance on Silicon machines than Intel/universal builds have).  An Intel-based machine must be used for the Intel build, and a Silicon-based machine must be used for the Silicon build.
+
 ### Building for Linux
 
-The build uses the `alternatives` system to find the available versions of `jpackage`. Ensure any jdk you install makes `jpackage` available when running `update-alternatives --list jpackage`.
-You will be prompted for the version of `jpackage` to use, so the command you use will look something like
-`dist/packageLinuxAggregate java17-64` and `dist/packageLinuxAggregate fx-32`. The number after the space and before the hyphen is the jdk version, the number after the hyphen is the architecture.
-When building a release, you should build both 32 and 64-bit packages.
+The Linux build no longer uses the digital pox that is `update-alternatives`.
+
+Your command will look something like `dist/packageLinuxAggregate OpenJDK_17.0.2_64`.  You need to produce both 32-bit and 64-bit builds, and that can be done using a single machine, but requires using a 32-bit and a 64-bit JDK, respectively.  OpenJDK is cool, but they don't provide 32-bit JDKs anymore, so you have to get your 32-bit JDK from elsewhere (e.g. Liberica).
+
+You won't be able to run a 32-bit executable on a 64-bit Linux operating system.  So one quick test that your build was a success is to try to launch the 32-bit NetLogo executable.  If it actually launches, you messed up.  Additionally, you should extract each build and run `stat lib/runtime/lib/libawt.so` on its contents.  For a 32-bit build, the output will look something like:
+
+> ELF 32-bit LSB shared object, Intel 80386 [...]
+
+On a 64-bit build, the output will be more like:
+
+> ELF 64-bit LSB shared object, x86-64 [...]
+
+This is a quick way to verify that the builds are for the architectures that they claim to be.  The best way, however, is to run them.
 
 ### Building everything
 
