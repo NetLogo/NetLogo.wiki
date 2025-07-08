@@ -17,7 +17,6 @@ This page is for developers working on NetLogo. If you aren't a developer but ar
    * [[HubNet Internals]]
    * [[How to Add a Primitive]]
    * [[How to Optimize a Primitive]]
-   * [[(WIP)   Optimization List]]
 
 ## Proposals
  * [[LazyAgentset]]
