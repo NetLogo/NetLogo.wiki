@@ -30,7 +30,7 @@
 
 [Internal Home](https://github.com/NetLogo/NetLogo/wiki/Internal-Home)
  * [[XML File Format]]
- * [[Pre-7.0.0 File Format (.nlogo) and Widget Format]]
+ * [[Pre‐7.0.0 File Format (.nlogo) and Widget Format]]
  * [[Benchmarking]]
  * [[Releasing]]
  * [[Preparing the Models Library for Release]]
