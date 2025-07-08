@@ -1,7 +1,8 @@
 This page is for developers working on NetLogo. If you aren't a developer but are interested in contributing to NetLogo, check out the [[Contributing]] page for more information on how you can help.
 
 ## Developer Communication
- * [[File (.nlogo) and Widget Format]]
+ * [[XML File Format]]
+ * [[Pre‐7.0.0 File Format (.nlogo) and Widget Format]]
  * [[Benchmarking]]
  * Releasing/Publishing
    * [[Releasing]]
