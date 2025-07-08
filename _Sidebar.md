@@ -29,8 +29,8 @@
  * [[Localization]]
 
 [Internal Home](https://github.com/NetLogo/NetLogo/wiki/Internal-Home)
- * [[File (.nlogo) and Widget Format]]
  * [[XML File Format]]
+ * [[Pre-7.0.0 File Format (.nlogo) and Widget Format]]
  * [[Benchmarking]]
  * [[Releasing]]
  * [[Preparing the Models Library for Release]]
@@ -52,8 +52,6 @@
  * [[Model Runs: To Do and Code Overview]]
  * [[Notes on in Radius]]
  * [[Archived Branches]]
- * [[The nlogox format]]
-   * [[Details on NLogoX format with Model Loader Update]]
  * [[Touch API Proposal]]
  * [[Why isn't NetLogo "Parallel"?]]
  * [[Potential Speedups]]
