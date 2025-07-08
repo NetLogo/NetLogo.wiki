@@ -764,4 +764,4 @@ The `resources` element contains the external files bundled with a model, and is
     data :: TEXT
 ```
 
-All resource data is stored as Base64-encoded strings.
+Resource data that can be interpreted as plain text will be stored as such. All other resource data will be stored as Base64-encoded strings.
