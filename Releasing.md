@@ -41,7 +41,6 @@ The `path` should be the value that you would otherwise use for a `JAVA_HOME` va
 
 Once your JDK has been entered into `.jdks.yaml`, you just need to run a few commands.
 
-  * `nativeLibs` will acquire the requisite JOGL libraries
   * `dist/buildNetLogo` will do the actual build
   * `dist/package<platform>Aggregate <jdk>` will bundle up the relevant files for distributing to the public, and drop them into `dist/target/downloadPages`
     * `<platform>` will be `Win`, `Mac`, or `Linux` depending on which platform you're building for at the moment (likely constrained by which operating system is running on the machine that you're running this command on)
