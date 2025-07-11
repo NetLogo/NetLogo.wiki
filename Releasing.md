@@ -74,7 +74,9 @@ The Linux build no longer uses the digital pox that is `update-alternatives`.
 
 Your command will look something like `dist/packageLinuxAggregate OpenJDK_17.0.2_64`.  You need to produce both 32-bit and 64-bit builds, and that can be done using a single machine, but requires using a 32-bit and a 64-bit JDK, respectively.  OpenJDK is cool, but they don't provide 32-bit JDKs anymore, so you have to get your 32-bit JDK from elsewhere (e.g. Liberica).
 
-You won't be able to run a 32-bit executable on a 64-bit Linux operating system.  So one quick test that your build was a success is to try to launch the 32-bit NetLogo executable.  If it actually launches, you messed up.  Additionally, you should extract each build and run `stat lib/runtime/lib/libawt.so` on its contents.  For a 32-bit build, the output will look something like:
+32-bit is a bit of an issue, with Ubuntu 24+.  In order to run Liberica's `jpackage`, your system needs to be able to run i386 binaries, and it's not clear how to achieve that on a modern Ubuntu installation.  You may need to use a VM for that.
+
+Even if you build it for 32-bit, you won't be able to run a 32-bit executable on a 64-bit Linux operating system.  So one quick test that your build was a success is to try to launch the 32-bit NetLogo executable.  If it actually launches, you messed up.  Additionally, you should extract each build and run `stat lib/runtime/lib/libawt.so` on its contents.  For a 32-bit build, the output will look something like:
 
 > ELF 32-bit LSB shared object, Intel 80386 [...]
 
