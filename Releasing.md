@@ -79,8 +79,10 @@ In order to run Liberica's `jpackage`, your system needs to be able to run i386 
 ```sh
 dpkg --add-architecture i386
 apt update
-apt install -y libc6:i386 libncurses5:i386 libstdc++6:i386 zlib1g-dev:i386
+apt install libc6:i386 libncurses6:i386 libstdc++6:i386 zlib1g-dev:i386
 ```
+
+(I've had to do `libcurses5` or `libcurses6`, depending on the OS version.  The versions of the other libraries are, naturally, also subject to change.)
 
 Even once you have a 32-bit NetLogo build, you won't be able to run it on a 64-bit Linux operating system.  So one quick test that your build was a success is to try to launch the 32-bit NetLogo executable.  If it actually launches, you messed up.  Additionally, you should extract each build and run `stat lib/runtime/lib/libawt.so` on its contents.  For a 32-bit build, the output will look something like:
 
