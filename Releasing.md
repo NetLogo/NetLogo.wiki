@@ -19,6 +19,21 @@ The release build process is currently split into three steps:
 * `aspell` : must be in your path. Needed for documentation spellchecking. On MacOS can `brew install aspell` in a terminal window if you have `Homebrew`.
 * `Mathematica` installation (or a copy of the file JLink.jar in the directory /Applications/Mathematica.app/Contents/SystemFiles/Links/JLink.) Northwestern students, faculty and staff can obtain `Mathematica` version 12.0.0.0 by following the [Installation information](https://www.it.northwestern.edu/software/mathematica-fac/index.html)
 
+### Release Speedrun (Linux build only)
+
+The process of making a build for Linux can be done with just a few commands:
+
+```sh
+export JLINK=# the path to `JLink.jar`
+export NL_BUILD_VERSION=# some version number; for example: 7.0.0-beta2
+cd dist/docker/linux/
+sudo -E ./host.sh
+```
+
+The bulk of the magic happens within a Docker container, where a development environment is constructed from a clean image of Ubuntu, and, after about 15-20 minutes, produces a pair of 32-bit and 64-bit `.tgz` files that can be shipped for a release.
+
+`host.sh` is written with the assumption that it is being run in `bash`, with access to `apt`, but the sibling script (`container.sh`) just requires Docker and an image of a particular version of Ubuntu (see `host.sh` for *which* version).
+
 ### Setting Up JDKs
 
 The pre-2025/NL7 release system tried to do all sorts of "clever" sorcery, in a vain attempt to automatically find JDKs based on the operating system.  For NetLogo 7, that was discarded and replaced with build-makers just explicitly stating the JDKs that they want to use for their build, as described in their `.jdks.yaml` file in the root of the repository.
