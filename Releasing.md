@@ -32,7 +32,7 @@ sudo -E ./host.sh
 
 The bulk of the magic happens within a Docker container, where a development environment is constructed from a clean image of Ubuntu, and, after about 15-20 minutes, produces a pair of 32-bit and 64-bit `.tgz` files that can be shipped for a release.
 
-`host.sh` is written with the assumption that it is being run in `bash`, with access to `apt`, but the sibling script (`container.sh`) just requires Docker and an image of a particular version of Ubuntu (see `host.sh` for *which* version).
+`host.sh` is written with the assumption that it is being run in `dash`, with access to `apt`, but the sibling script (`container.sh`) just requires Docker and an image of a particular version of Ubuntu (see `host.sh` for *which* version), so `host.sh` equivalents for other platforms are welcome and can be made with relatively little effort (compared to the work that `container.sh` is doing).
 
 ### Setting Up JDKs
 
