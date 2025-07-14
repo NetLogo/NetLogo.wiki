@@ -1,3 +1,5 @@
+Note: The development branch of NetLogo has been renamed to "main" from "hexy" as of NetLogo 7.0.0.
+
 ## Description of builds
 
 This diagram presents a wide-angle view of the NetLogo project. Each circle represents an `sbt` subproject. The circles with dashed borders indicate projects which aren't build on their own but are rather shared sources for each of their dependencies. Following the image, you will find a description of each build.
