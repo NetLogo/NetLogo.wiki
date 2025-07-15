@@ -113,14 +113,12 @@ This is a quick way to verify that the builds are for the architectures that the
 
 The current setup assumes that the entire build lives in one directory.
 This is actually quite tricky when you consider that there are three operating systems the build must run under.
-It isn't a problem to build under just one OS, but if you would like to build for all three at once, the easiest approach is to use virtual machines with shared/networked folders.
-Robert uses Virtualbox with Windows 10 and Ubuntu running on a Mac OS X host as a build platform.
+It isn't a problem to build under just one OS, but if you would like to build for all three at once, the easiest approach is to use virtual machines with shared/networked folders.  For Linux, you can just use the Docker-based script in `dist/docker/linux/` (instructions [here](https://github.com/NetLogo/NetLogo/wiki/Releasing#release-speedrun-linux-build-only)).
+Robert previously used Virtualbox with Windows 10 and Ubuntu running on a Mac OS X host as a build platform.
 Similar approaches are recommended if you don't have three computers laying around.
 As of 2017, Robert recommend using NFS to share files between Mac OS and Linux as it's much faster than Virtualbox shared folders.
 
 Aaron (2023) has run into issues using VirtualBox shared folders from a MacOS host to Linux and Windows guest machines. Specifically there was a failure at the packaging step. He uses the shared folders to copy the NetLogo directory and then builds and packages on the guest machines and copies the .msi and .tgz files back to the host.
-
-See the [[releasing Linux VM setup]] page for more info on configuring shared folders and the JDK on a Linux VM for NetLogo packaging purposes.
 
 ## Preparing
 
