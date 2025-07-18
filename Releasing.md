@@ -34,6 +34,30 @@ The bulk of the magic happens within a Docker container, where a development env
 
 `host.sh` is written with the assumption that it is being run in `dash`, with access to `apt`, but the sibling script (`container.sh`) just requires Docker and an image of a particular version of Ubuntu (see `host.sh` for *which* version), so `host.sh` equivalents for other platforms are welcome and can be made with relatively little effort (compared to the work that `container.sh` is doing).
 
+#### Upgrading Ubuntu versions
+
+As of 2025, the Docker version uses Ubuntu 20.  In switching from `wkhtmltopdf` to Chrome run through Puppeteer, it tries to run Chrome in a sandbox, in a way that violates a security policy for AppArmor, present in Ubuntu 23.10+.  See [here](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md) for instructions of how to deal with this.  One developer solved the problem locally by running the below script to add a security policy exception:
+
+```
+#! /bin/bash
+
+export CHROMIUM_BUILD_PATH=<USER HOME>/.cache/puppeteer/chrome/**/chrome
+
+cat | sudo tee /etc/apparmor.d/chrome-dev-builds <<EOF
+abi <abi/4.0>,
+include <tunables/global>
+
+profile chrome $CHROMIUM_BUILD_PATH flags=(unconfined) {
+  userns,
+  include if exists <local/chrome>
+}
+EOF
+
+sudo service apparmor reload
+```
+
+Plug in your own value for `<USER HOME>`; in the Docker container, it would probably be `/root`.
+
 ### Setting Up JDKs
 
 The pre-2025/NL7 release system tried to do all sorts of "clever" sorcery, in a vain attempt to automatically find JDKs based on the operating system.  For NetLogo 7, that was discarded and replaced with build-makers just explicitly stating the JDKs that they want to use for their build, as described in their `.jdks.yaml` file in the root of the repository.
