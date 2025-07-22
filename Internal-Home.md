@@ -13,7 +13,7 @@ This page is for developers working on NetLogo. If you aren't a developer but ar
    * [[Language Tests]]
    * [[Engine Architecture and Package Guide]]
    * [[Compiler Architecture]]
-   * [[Build Architecture (hexy)]]
+   * [[Build Architecture (main)]]
    * [[HubNet Internals]]
    * [[How to Add a Primitive]]
    * [[How to Optimize a Primitive]]
