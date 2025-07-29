@@ -4,7 +4,6 @@ ___sometext <cr> in the command center will open a dialog with all the model nam
 
 The examples below are useful for smoke testing.
 
-
 ```text
 Each line has
 - __<model-text>
@@ -17,11 +16,7 @@ Each line has
 - ___breeds (breeds)
 - ___User (User Interaction)
 - ___3D (3D View) 3D Shapes Example
-
-    ```text
-    to enter 3D View ctl/cmd-shift T
-    ```
-
+    - to enter 3D View ctl/cmd-shift T
 - ___wolf (BehaviorSpace)  Wolf Sheep Predation
     - cmd/ctl-shift-B for behaviorspace
     - pick experiment (e.g. New BehaviorSpace Features)
@@ -57,23 +52,27 @@ Each line has
 - ___2.5d (view2.5d extension)
 
 
-##NetLogo 3D
-```txt
+## NetLogo 3D
+
 Try all the buttons at bottom of the 3D view window.
 Pick a model directly from the Models library or open one from command line.
-```
+
 - ___Bouncing
 - ___Trails
 - ___Turtle
 - ___Network (nw extension)
 
+## Hubnet Client
+See the [documentation](https://ccl.northwestern.edu/netlogo/docs/hubnet.html) for details.
 
 
-
-Hubnet Client
-Open NetLogo application, open one of the Hubnet models
-Open Hubnet client application, fill in User name, click the activity, click Enter
-In NetLogo application click setup, go
+- Open NetLogo application
+- Open one of the Hubnet models
+- Open Hubnet client application
+- Fill in User name
+- Click the activity
+- Click Enter
+- In the NetLogo application click setup, go
 
 BehaviorSearch (File->Examples select file, click Open, Click Run BehaviorSearch, Click Start Search
 
