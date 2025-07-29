@@ -375,6 +375,7 @@ Where `<java-version>` is something like `java17`, depending on which JDK you ar
     - `dist/generateLocalWebsite`
     - `dist/buildDownloadPages`
     - `dist/uploadWebsite`
+- (Optional) Check local version of download pages $HOME/NetLogo/dist/target/downloadPages/index.html for date and size of downloads 
 - Check permissions on the server (they are usually wrong)
     - `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
     - `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
