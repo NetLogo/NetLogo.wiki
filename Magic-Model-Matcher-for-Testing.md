@@ -81,7 +81,7 @@ See the [documentation](https://www.behaviorsearch.org) for details.
 - Click Start Search
 
 ## Notes
-- For more info on smoke testing [see](https://github.com/NetLogo/NetLogo/wiki/Release-Testing)
+- For more info on smoke testing see [documentation](https://github.com/NetLogo/NetLogo/wiki/Release-Testing)
 - Don't try vid extension on MacOs
 - array extension has no models
 - bitmap - current example uses camera - does not work on MacOS, someone should create a better one
