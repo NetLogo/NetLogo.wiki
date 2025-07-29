@@ -52,7 +52,6 @@ Each line has
 - ___discrete (time extension 
 - ___2.5d (view2.5d extension)
 
-
 ## NetLogo 3D
 
 Try all the buttons at bottom of the 3D view window.
@@ -80,3 +79,12 @@ See the [documentation](https://www.behaviorsearch.org) for details.
 - Click Open
 - Click Run BehaviorSearch
 - Click Start Search
+
+## Notes
+- For more info on smoke testing [see](https://github.com/NetLogo/NetLogo/wiki/Release-Testing)
+- Don't try vid extension on MacOs
+- array extension has no models
+- bitmap - current example uses camera - does not work on MacOS, someone should create a better one
+- gogo - requires gogo board for full testing
+- sr - no example
+- vid - currently broken
