@@ -116,7 +116,7 @@ xmllint --xpath "//turtleShapes/shape/@name" mymodel.nlogox
 ```
 
 ## Exploring the file
-You can explore the file using a shell with special commands
+You can explore the file using a shell with [special commands](https://gnome.pages.gitlab.gnome.org/libxml2/xmllint.html#shell)
 
 ```bash
 xmllint --shell mymodel.nlogox
