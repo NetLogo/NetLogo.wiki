@@ -148,13 +148,42 @@ Aaron (2023) has run into issues using VirtualBox shared folders from a MacOS ho
 
 ### Writing release bullets
 
-If this is for public release, construct the base release notes from GitHub Issues / Pull Requests. If you like, you may be able to use the `bin/issues.scala` script. We maintain a private [release notes repository](https://github.com/NetLogo/ccl-devel-internal/wiki/) with a wiki page maintaining historical release notes. Copy one of those and add bullets to get a draft of the release announcement that will be negotiated with Uri.
+If this is for public release, construct the base release notes from GitHub Issues / Pull Requests. If you like, you may be able to use the `bin/issues.scala` script. We maintain a private [release notes repository](https://github.com/NetLogo/ccl-devel-internal/wiki/) with a wiki page maintaining historical release notes. Copy one of those (for example, the most recent) and add bullets to get a draft of the release announcement that will be negotiated with Uri. Note that indented lists require either a four space or tab indent. When editing the markdown document there is an option to the right that allows you to select space or tab, and number of spaces for an indent. (We are currently using 4 spaces, earlier documents used 2 spaces, and sublists were not indented as intended.)
 
 <b><u>Note</u></b>: Leveraging `bin/issues.scala` depends on having issues that are complete and accurate. Developers are very strongly encouraged to make a ticket for every bullet-worthy change, associated with the right milestone, so this method of writing release bullets will work.
 
+
 Then, add any changes to the Models Library. You can probably get the Model Czar to supply you with this information.
 
-Also add the release notes to `docs/versions.md`. For a long time, we only listed the most significant changes, since roughly 6.0 we've listed all changes. Prior to 6.0, we listed all the gory details in the wiki, since then we've just included them in the User Manual.
+Also add the release notes to `docs/versions.md.mustache`. For a long time, we only listed the most significant changes, since roughly 6.0 we've listed all changes. Prior to 6.0, we listed all the gory details in the wiki, since then we've just included them in the User Manual. For Uri's release notes we may only include the most important bug fixes.
+
+#### Converting release-notes.md to versions.md.mustache
+Don't keep parts of the introduction that are addressed to users about how to download NetLogo, the NetLogo community, making donations etc., and omit "## Known Issues", and "## Credits."
+
+Because the versions.md.mustache section will start with a line like
+```markdown
+## Version 7.0.0-beta3 (July 2025)
+```
+all headers from release-notes.md will need to be indented one level, so change "### " to "#### ", "## " to "### " etc.. 
+
+Here's one way to do the indenting, if your editor doesn't make this easy. Put the relevant text in a file such as indentme.md, you can do this at a linux command line like so (the installed sed in MacOS is different from that on linux, so I recommend using homebrew (https://brew.sh) to install gsed, you can use sed if you are on linux.)
+
+```bash
+gsed -i -E -e 's/^### /#### /'  -e 's/^## /### /' indentme.md
+```
+Then insert indentme.md into versions.md.mustache.
+
+To check the formatting, 
+
+```bash
+sbt htmlDocs  # or use current sbt session
+open ~/NetLogo/netlogo-gui/docs/versions.html # or paste URL in browser
+```
+
+After the notes for the initial build (e.g. beta1) have been made it may be simpler to update the release-notes.md and the versions.md.mustache simultaneously.
+
+#### Uri's release notes
+Current practice as of NetLogo 7.0.0 is to create a google doc for Uri's release notes based on release-notes.md. Since any changes he makes will have to be propagated back to release-notes.md this should wait until the release contents are stable. Since Uri needs time to review, discuss and edit the google doc he should get it about a week before the release.
 
 ### Bundling a Newer Java
 
