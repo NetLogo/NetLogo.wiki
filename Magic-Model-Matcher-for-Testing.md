@@ -18,6 +18,7 @@ Each line has
 - ___3D (3D View) 3D Shapes Example
     - to enter 3D View ctl/cmd-shift T
 - ___wolf (BehaviorSpace)  Wolf Sheep Predation
+    - See [documentation](https://ccl.northwestern.edu/netlogo/docs/behaviorspace.html) for more information.
     - cmd/ctl-shift-B for behaviorspace
     - pick experiment (e.g. New BehaviorSpace Features)
     - specify output options
@@ -65,7 +66,6 @@ Pick a model directly from the Models library or open one from command line.
 ## Hubnet Client
 See the [documentation](https://ccl.northwestern.edu/netlogo/docs/hubnet.html) for details.
 
-
 - Open NetLogo application
 - Open one of the Hubnet models
 - Open Hubnet client application
@@ -74,29 +74,9 @@ See the [documentation](https://ccl.northwestern.edu/netlogo/docs/hubnet.html) f
 - Click Enter
 - In the NetLogo application click setup, go
 
-BehaviorSearch (File->Examples select file, click Open, Click Run BehaviorSearch, Click Start Search
-
-
-extra for LevelSpace
-___parent
-Parent Model Example
-setup
-create a child model
-  choose a child model - such as Sample Models -> Biology -> Ants - needs to have a setup and a go procedure
-                                 Code Examples -> Bounce Example
-repeat if desired
-setup child models
-go
-Use the menu such as LevelSpace -> Edit Open Models
-
-
-Known issue: error if you use level space before profiler
-Extension exception: The profiler extension requires the NetLogo bytecode generator, which is currently turned off. See the org.nlogo.noGenerator property.
-error while observer running PROFILER:START
-  called by Button 'profiler:start'
-
-for any model: preview commands editor cmd-shift-P
-Known issue: Opening doc from app in Linux
-https://github.com/NetLogo/NetLogo/issues/1718 (edited)
-
-We were unable to open a browser on your system. This error can be reported to bugs@ccl.northwestern.edu
+## BehaviorSearch
+See the [documentation](https://www.behaviorsearch.org) for details.
+- From menu File->Examples select a file
+- Click Open
+- Click Run BehaviorSearch
+- Click Start Search
