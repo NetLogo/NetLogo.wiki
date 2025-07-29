@@ -361,6 +361,16 @@ Where `<java-version>` is something like `java17`, depending on which JDK you ar
     - Just add all the changed models and commit them on a separate branch from the models library's `master` branch.
     - Tag the branch with a name matching the release and then push the branch and tags up.
     - You can then delete the branch from the models library repository, since this release is just for posterity, we don't ever merge it back to `master`.
+
+- If multiple people have built installers do the following:
+    - Download the six installers from Google drive
+    - copy or move them to $HOME/NetLogo/dist/target/downloadPages
+    - Clean up old directories if you have done a previous build
+        ```bash
+        rm -fr $HOME/NetLogo/target/downloadPages/
+        rm -f $HOME/NetLogo/dist/target/downloadPages/*
+        rm -fr $HOME/NetLogo/dist/target/<release-name>
+        rm -fr /Applications/NetLogo\ <release-name>
 - Open `./sbt` again on your macOS system.
     - `dist/generateLocalWebsite`
     - `dist/buildDownloadPages`
