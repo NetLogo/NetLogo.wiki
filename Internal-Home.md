@@ -6,6 +6,8 @@ This page is for developers working on NetLogo. If you aren't a developer but ar
  * [[Benchmarking]]
  * Releasing/Publishing
    * [[Releasing]]
+   * [[Release Testing]]
+   * [[Magic Model Matcher for Testing]]
    * [[Preparing the Models Library for Release]]
    * [[Publishing Artifacts]]
  * [[Plugins API]]
