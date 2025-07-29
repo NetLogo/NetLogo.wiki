@@ -82,9 +82,10 @@ See the [documentation](https://www.behaviorsearch.org) for details.
 
 ## Notes
 - For more info on smoke testing see [documentation](https://github.com/NetLogo/NetLogo/wiki/Release-Testing)
-- Don't try vid extension on MacOs
-- array extension has no models
+- Don't try vid extension on MacOs - it may hang NetLogo
+- the following extensions have no models in the library
+    - array
+    - resource
+    - sr
 - bitmap - current example uses camera - does not work on MacOS, someone should create a better one
 - gogo - requires gogo board for full testing
-- sr - no example
-- vid - currently broken
