@@ -1,26 +1,23 @@
-[xmllint](https://gnome.pages.gitlab.gnome.org/libxml2/xmllint.html) comes with the MacOS terminal, and is easily installed in Linux if needed.
-
-It can validate and do other great things with xml files.
+[xmllint](https://gnome.pages.gitlab.gnome.org/libxml2/xmllint.html) comes with the MacOS terminal, and is easily installed in Linux if needed. It can validate and do other great things with xml files.
 
 This document shows you some of the ways it can be used to extract info from an nlogox file.
 
 ## Extracting single nodes
 
-the --xpath option can be used to extract path data
+the --xpath option can be used to extract path data, the following outputs the the code tag
+
 ```bash
 xmllint --xpath '/model/code' mymodel.nlogox 
-outputs the the code tag
 ```
 
- "//tag-name" is a shortcut indicating all nodes with the said tag, wherever they are.
-
-So the previous command can be simplified to
+ "//tag-name" is a shortcut indicating all nodes with the said tag, wherever they are. So the previous command can be simplified to
 
 ```bash
 xmllint --xpath '//code' mymodel.nlogox
 ```
 
 You can extract the text of a node using the text() command
+
 ```bash
 xmllint --xpath "//previewCommands/text()" mymodel.nlogox
 ```
@@ -46,4 +43,71 @@ alias minfo=" xmllint --xpath '/model/info' "
 alias mturtles=" xmllint --xpath '/model/turtleShapes' "
 alias mlinks=" xmllint --xpath '/model/linkShapes' "
 alias mpreview=" xmllint --xpath '/model/previewCommands' "
+```
+## Extracting with multiple nodes
+
+--xpath can return more than one node of a certain type
+
+```bash
+xmllint --xpath '/model/widgets/slider' mymodel.nlogox 
+```
+
+```output
+<slider x="50" step="1" y="45" max="2000" width="266" display="num-turtles" height="50" min="1" direction="Horizontal" default="1500.0" variable="num-turtles"/>
+<slider x="48" step="1" y="189" max="50" width="266" display="conic-constant" height="50" min="5" direction="Horizontal" default="40.0" variable="conic-constant"/>
+```
+
+Or just count the nodes
+```bash
+xmllint --xpath "count(//slider)" mymodel.nlogox
+```
+
+```output
+2
+```
+
+You can  specify the value of an attribute to narrow the output
+```bash
+xmllint --xpath "/model/widgets/slider[@variable='conic-constant']" mymodel.nlogox 
+```
+
+```output
+<slider x="48" step="1" y="189" max="50" width="266" display="conic-constant" height="50" min="5" direction="Horizontal" default="40.0" variable="conic-constant"/>
+```
+
+You can select nodes by index, starting at 1
+```bash
+xmllint --xpath "/slider[1]" mymodel.nlogox
+```
+
+```output
+<slider x="50" step="1" y="45" max="2000" width="266" display="num-turtles" height="50" min="1" direction="Horizontal" default="1500.0" variable="num-turtles"/>
+```
+
+You can get all the values of an attribute
+```bash
+xmllint --xpath "//slider/@variable" mymodel.nlogox
+```
+
+```output
+ variable="num-turtles"
+ variable="conic-constant"
+```
+
+```bash
+xmllint --xpath "//turtleShapes/shape/@name" mymodel.nlogox
+```
+
+```output
+ name="default"
+ name="airplane"
+ name="arrow"
+ name="box"
+ name="bug"
+ name="butterfly"
+ name="car"
+ name="circle"
+ name="circle 2"
+ name="cow
+ ...
 ```
