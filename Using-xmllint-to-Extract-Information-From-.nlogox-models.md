@@ -44,7 +44,7 @@ alias mturtles=" xmllint --xpath '/model/turtleShapes' "
 alias mlinks=" xmllint --xpath '/model/linkShapes' "
 alias mpreview=" xmllint --xpath '/model/previewCommands' "
 ```
-## Extracting with multiple nodes
+## Handling multiple nodes
 
 --xpath can return more than one node of a certain type
 
@@ -110,4 +110,37 @@ xmllint --xpath "//turtleShapes/shape/@name" mymodel.nlogox
  name="circle 2"
  name="cow
  ...
+```
+
+## Exploring the file
+You can explore the file using a shell with special commands
+
+```bash
+xmllint --shell mymodel.nlogox
+```
+
+--shell can also be used with "here" documents
+
+List the widget nodes in order
+
+```bash
+xmllint --shell mymodel.nlogox <<EOF
+du //widgets
+exit
+EOF
+```
+
+```output
+/ > widgets
+  view
+  slider
+  slider
+  button
+  button
+  note
+  monitor
+  button
+  button
+  button
+/ >
 ```
