@@ -2,8 +2,8 @@ This page is for developers working on NetLogo. If you aren't a developer but ar
 
 ## Developer Communication
  * [[XML File Format]]
- * [[Pre‐7.0.0 File Format (.nlogo) and Widget Format]]
    * [[Using xmllint to Extract Information From .nlogox model]]
+ * [[Pre‐7.0.0 File Format (.nlogo) and Widget Format]]
  * [[Benchmarking]]
  * Releasing/Publishing
    * [[Releasing]]
