@@ -30,9 +30,13 @@
 
 [Internal Home](https://github.com/NetLogo/NetLogo/wiki/Internal-Home)
  * [[XML File Format]]
+   * [[Using xmllint to Extract Information From .nlogox model]]
  * [[Pre‐7.0.0 File Format (.nlogo) and Widget Format]]
  * [[Benchmarking]]
- * [[Releasing]]
+ * Releasing/Publishing
+   * [[Releasing]]
+   * [[Release Testing]]
+   * [[Magic Model Matcher for Testing]]
  * [[Preparing the Models Library for Release]]
  * [[Documentation]]
  * [[NetLogo Bundled Java Versions]]
