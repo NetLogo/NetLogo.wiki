@@ -37,6 +37,8 @@
    * [[Releasing]]
    * [[Release Testing]]
    * [[Magic Model Matcher for Testing]]
+   * [[Preparing the Models Library for Release]]
+   * [[Publishing Artifacts]]
  * [[Preparing the Models Library for Release]]
  * [[Documentation]]
  * [[NetLogo Bundled Java Versions]]
