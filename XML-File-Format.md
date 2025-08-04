@@ -265,7 +265,7 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
   attributes
     type :: "list"
   children
-    <value>
+    value :: TEXT
 
 <value>
   attributes
