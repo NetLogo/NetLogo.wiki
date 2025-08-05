@@ -18,7 +18,7 @@ The release build process is currently split into three steps:
 * `python3` and `numpy`: must be in your path Needed for the python extension test.
 * `aspell` : must be in your path. Needed for documentation spellchecking. On MacOS can `brew install aspell` in a terminal window if you have `Homebrew`.
 * `Mathematica` installation (or a copy of the file JLink.jar in the directory /Applications/Mathematica.app/Contents/SystemFiles/Links/JLink.) Northwestern students, faculty and staff can obtain `Mathematica` version 12.0.0.0 by following the [Installation information](https://www.it.northwestern.edu/software/mathematica-fac/index.html)
-* `ImageMagick`: must be in your path (command is called `magick`). Required for app icon creation on Windows and Mac.
+* `ImageMagick`: must be in your path (command is called `magick`). Required for app icon creation on Windows and Mac. [Installation information](https://imagemagick.org/script/download.php).
 
 ### Release Speedrun (Linux build only)
 
