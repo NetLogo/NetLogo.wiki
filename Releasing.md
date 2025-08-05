@@ -18,6 +18,7 @@ The release build process is currently split into three steps:
 * `python3` and `numpy`: must be in your path Needed for the python extension test.
 * `aspell` : must be in your path. Needed for documentation spellchecking. On MacOS can `brew install aspell` in a terminal window if you have `Homebrew`.
 * `Mathematica` installation (or a copy of the file JLink.jar in the directory /Applications/Mathematica.app/Contents/SystemFiles/Links/JLink.) Northwestern students, faculty and staff can obtain `Mathematica` version 12.0.0.0 by following the [Installation information](https://www.it.northwestern.edu/software/mathematica-fac/index.html)
+* `ImageMagick`: must be in your path (command is called `magick`). Required for app icon creation on Windows and Mac.
 
 ### Release Speedrun (Linux build only)
 
@@ -238,6 +239,19 @@ If you're updating a major version (6.1 to 7.0), also consider these updates:
 Update `docs/versions.md` (and consider: if the release is on a branch, do other branches need to be updated as well?).
 
 Update `docs/requirements.md` if system requirements have changed.
+
+### Icons
+
+The app and model file icons are stored in `dist/configuration`, and are used during the final packaging step to create the required app icons for each platform. These should include the following images:
+
+- NetLogo.png
+- NetLogo3D.png
+- HubNetClient.png
+- Behaviorsearch.png
+- Model.png
+- BehaviorsearchModel.png
+
+All provided images must be square, and should ideally be 1024x1024px to ensure maximum fidelity on the largest screens.
 
 ### Release announcement
 
