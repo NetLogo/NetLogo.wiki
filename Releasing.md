@@ -159,6 +159,9 @@ Then, add any changes to the Models Library. You can probably get the Model Czar
 Also add the release notes to `docs/versions.md.mustache`. For a long time, we only listed the most significant changes, since roughly 6.0 we've listed all changes. Prior to 6.0, we listed all the gory details in the wiki, since then we've just included them in the User Manual. For Uri's release notes we may only include the most important bug fixes.
 
 #### Converting release-notes.md to versions.md.mustache
+
+`release-notes.md` refers to files kept in the CCL Devel internal wiki repository.  Usually, a new copy of said file is made for each version of NetLogo that's slated to be released.
+
 Don't keep parts of the introduction that are addressed to users about how to download NetLogo, the NetLogo community, making donations etc., and omit "## Known Issues", and "## Credits."
 
 Because the versions.md.mustache section will start with a line like
@@ -188,7 +191,7 @@ Current practice as of NetLogo 7.0.0 is to create a google doc for Uri's release
 
 ### Bundling a Newer Java
 
-Decide if you need to upgrade the bundled Java. Consult https://www.oracle.com/java/technologies/javase/17u-relnotes.html for details on Java 17 updates. Upgrades should be UI-tested on all platforms. A Java release may introduce new UI bugs (this has happened on Mac) or it may remove previously buggy behavior that had been worked around. You may also find it helpful to look through differences in the openjdk and javafx mercurial repositories as the Java release notes have not always included all changes in the repositories. Currently (2023) we get Java JDKs for almost all platforms from /Library/Java/JavaVirtualMachines/liberica-jdk-17-full.jdk/Contents/Home with the exception of 32-bit Linux plus Java FX, which is available at https://www.azul.com/downloads/?package=jdk#zulu. Be sure to download the Full JDK, which may not be the default option. Java 17 is a an LTS (Long-Term-Support) release with Extended Support until September 2029. Java 21 is the most recent LTS release. Using it is dependent on updating some Java code that is no longer supported.
+Decide if you need to upgrade the bundled Java. Consult https://www.oracle.com/java/technologies/javase/17u-relnotes.html for details on Java 17 updates. Upgrades should be UI-tested on all platforms. A Java release may introduce new UI bugs (this has happened on Mac) or it may remove previously buggy behavior that had been worked around. You may also find it helpful to look through differences in the openjdk and javafx mercurial repositories as the Java release notes have not always included all changes in the repositories. As of 2025, we use OpenJDK for 64-bit builds and Liberica for 32-bit builds.  Be sure to download the Full JDK, which may not be the default option. Java 17 is an LTS release with Extended Support until September 2029. Java 21 is the most recent LTS release. Using it is dependent on updating some Java code that is no longer supported.
 
 If it's upgrade time, ensure you install identical JDK versions across all build machines. On Linux and Windows you should install both 32-bit and 64-bit JDKs.
 
@@ -200,6 +203,7 @@ NetLogo desktop includes [a standalone version of the NetLogo Web simulation pag
 - Rename and replace the existing `net-logo-web.html` file in the NetLogo repository
 - Open the file, find the `<script>` element with `id="nlogo-code"`.
 - Delete and replace the empty model code that was inserted into the the element with a couple of special tags, like so:  `<script type="text/nlogo" id="nlogo-code" data-filename="<NetLogoModelName />"><NetLogoModel /></script>`
+- Use this modified file as a replacement for `netlogo-gui/resources/system/net-logo-web.html`
 - Test it out with `File > Save As NetLogo Web...` from the GUI.
 - This step creates a lot of differences with the previous version, so you might want to make a separate commit for it.
 
@@ -335,18 +339,6 @@ The double-asterisk (**) syntax used throughout requires zsh or bash >= 4.0. In 
 ##### Other:
 - newer JOGL, asm, `PicoContainer`, others?  Note that [[JOGL]] has special update steps.
 
-## Java Bundling Options
-
-NetLogo does some magic to show you which versions of the JDK can be used to bundle Java on the system.  The commands `dist/packageWindowsAggregate` and `dist/packageLinuxAggregate` try to be smart in showing you the options you can use with autocomplete, and will fail with any non-standard options.
-
-**This info could be out of date!  Check the `JavaPackager.scala` file for the latest.  If that file doesn't exist, then this info is definitely out of date.**
-
-Windows:  Searches through the `Program Files` directories (regular and `(x86)` flavors) looking for a folder called `Java`, then for the `jdk` folder inside (to indicate it's a JDK not a JRE), then it looks for `jpackage.exe`, which it needs to do the packaging.  Any folder inside `Java` meeting those requirements is listed.
-
-Linux:  Runs `update-alternatives --list jpackage`, searches for anything with `jdk` in the path, then filters based on the containing folder name having a single `-` character followed by `32` or `64`.  So `bellsoft-java17-full-amd64` or `zulu-fx-17-i386` would work.
-
-MacOS:  Just uses whichever version of `jpackage` is on the path.  Usually this would be the same as whatever sbt picks up to use on startup, but always double-check.
-
 ## Building and Packaging
 
 These are the steps to actually get the full build complete and the installer packages generated and uploaded to the CCL website for a wider release (beta or final).
@@ -371,7 +363,7 @@ You may want to do a fresh checkout instead of using an old one (or use `git cle
 Where `<java-version>` is something like `java17`, depending on which JDK you are targeting.  The sbt console will auto-tab-complete those version numbers so you can see what's available.  If you don't see the version you want, you have to tweak your config settings for the OS.
 
 - Check-in the generated windows `.properties` file.  See [this commit](https://github.com/NetLogo/NetLogo/commit/fe6027defb7e5a1197a0b4fbb05268b80f15ad36) for an example.
-- The version numbers of all models will be updated during the final build and packaging, so we'll nee to check-in those modifications for future reference.
+- The version numbers of all models will be updated during the final build and packaging, so we'll need to check-in those modifications for future reference.
     - Just add all the changed models and commit them on a separate branch from the models library's `master` branch.
     - Tag the branch with a name matching the release and then push the branch and tags up.
     - You can then delete the branch from the models library repository, since this release is just for posterity, we don't ever merge it back to `master`.
@@ -521,6 +513,8 @@ Testing releases are added to the dropdown on the NetLogo download page, but not
 The [`download.shtml` file needs to be updated with the new version in the dropdown](https://github.com/NetLogo/netlogo-site/commit/babd4c4e6f25df9b9fed9ef28641ec5bf6ba1a58), and [the `download.cgi` file needs to be updated with it as well](https://github.com/NetLogo/netlogo-site/commit/c76aac2d225106fca038d77a4bb61b0ba13bf122), for tracking in our version tracker.  These changes should be automatically pushed by GitHub Actions and can be tested before the release announcement is sent out.
 
 Once the final release is done, these edits can be changed to the milestone version instead.  Typically there is no need for a beta version to be referenced in either file.
+
+A release should usually be accompanied by an in-app announcement to let users know about it.  Draft an announcement (possibly in coordination with others), log in to [the Directus-based CRM](https://backend.netlogo.org/admin/content/announcements), and add it to the list of announcements.
 
 ### Milestone Releases
 
