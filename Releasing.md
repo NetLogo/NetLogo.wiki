@@ -223,6 +223,8 @@ For any externally released builds, you will also want to update version numbers
 
 [Here is a sample version update commit](https://github.com/NetLogo/NetLogo/commit/bbdb2479257efd37921a1e1d400f2e40c2618f06) for reference.  Note that it sets the version snapshot values to false in `build.sbt`.  This is for release purposes only, and the snapshot should be [reset immediately after the build and package are complete](https://github.com/NetLogo/NetLogo/commit/7d3e2a1e128f43c122c6e6551b020a727a77cf0c).
 
+Once you have the version number chosen, run `resaveModels` in SBT to re-save all of the models with the new version number.  Then, run `netlogo/allChecksums` and `headless/allChecksums` to generate new checksums, since the models were all changed by `resaveModels`.
+
 If you plan to do a Windows build, UUIDs will be added for your version number on Windows. These are non-secret and should be checked into GitHub for builds that go out to more than a few users.
 
 If needed, update the copyright year in `shared/resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
