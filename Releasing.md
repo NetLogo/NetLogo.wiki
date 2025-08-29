@@ -516,8 +516,6 @@ The [`download.shtml` file needs to be updated with the new version in the dropd
 
 Once the final release is done, these edits can be changed to the milestone version instead.  Typically there is no need for a beta version to be referenced in either file.
 
-A release should usually be accompanied by an in-app announcement to let users know about it.  Draft an announcement (possibly in coordination with others), log in to [the Directus-based CRM](https://backend.netlogo.org/admin/content/announcements), and add it to the list of announcements.
-
 ### Milestone Releases
 
 A public release requires updating the NetLogo website with some links and HTML file changes so the latest documentation is presented, and the new version appears in the download options for users.
@@ -557,6 +555,8 @@ Check that the milestone is marked as closed on GitHub, by reassigning any remai
 Update the NetLogo pages, including the download forms; be sure to actually grep for the old version number, because if you don't, you're almost certain to miss some.  Also the what's new notice on the Models Library page. The NetLogo website is a git repository, so you can use git commands to see what changes took place when previous versions were released. You can also use git to undo mistakes.
 
 Send the public release announcement to Uri for him to send out.
+
+A release should also be accompanied by an in-app announcement to let users know about it.  Draft an announcement (possibly in coordination with others), log in to [the Directus-based CRM](https://backend.netlogo.org/admin/content/announcements), and add it to the list of announcements.
 
 **DID YOU TAG THE RELEASE YET?**
 
