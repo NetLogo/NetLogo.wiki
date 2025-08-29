@@ -23,12 +23,12 @@ Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in
 - Do the empty agent monitors work?  **Tools > Globals / Patch / Turtle / Link**
 - Do regular agent monitors work?  `inspect one-of turtles`, `inspect one-of patches`, etc.
 - Does the 3D view work?
-- Does the HubNet Client application work?
 - Does the system dynamics modeler work?  There is a **Wolf Sheep (System Dynamics)** model to try.
 - Does BehaviorSpace work? **Red Queen** has built-in experiments to edit and run.
 - Does the logging launcher work?  It's in the preferences now.
 - Does Behaviorsearch work?  **File > Open Example**, but make sure to change the output directory to something writable (default is the app dir).
 - Does the 3D app work?
+- Does the HubNet Client application work?
 - On Windows and Mac, after installing, does double clicking a model file open the new version?
 
 ## System Language Change
