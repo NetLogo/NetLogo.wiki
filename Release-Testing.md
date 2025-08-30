@@ -26,16 +26,8 @@ Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in
 - Does the system dynamics modeler work?  There is a **Wolf Sheep (System Dynamics)** model to try.
 - Does BehaviorSpace work? **Red Queen** has built-in experiments to edit and run.
 - Does the logging launcher work?  It's in the preferences now.
+- Does changing your language (in the "Preferences" dialog) work?
 - Does the HubNet Client application work?
 - Does Behaviorsearch work?  **File > Open Example**, but make sure to change the output directory to something writable (default is the app dir).
 - Does the 3D app work?
 - On Windows and Mac, after installing, does double clicking a model file open the new version?
-
-## System Language Change
-
-Once complete with tests, add these two lines to [the `NetLogo.cfg` file](http://ccl.northwestern.edu/netlogo/docs/faq.html#where-is-cfg-file) at the end of the `[JavaOptions]` section to tell Java the system language is Spanish and location is Mexico.  Then go back through a quick subset of the tests again in NetLogo (no need to test 3D or extensions):
-
-```
-java-options=-Duser.language=es
-java-options=-Duser.country=MX
-```
