@@ -107,7 +107,9 @@ wix extension add --global WixToolset.UI.wixext/5.0.2
 
 The NetLogo build looks for WiX in `Program Files`, so find it (usually at `~\.dotnet\tools\`), and copy `.store` and `wix.exe` into `Program Files\WiX\`.
 
-You'll also need JDKs.  You can get [a 64-bit JDK from OpenJDK](https://jdk.java.net/archive/), and [a 32-bit JDK from Liberica](https://bell-sw.com/pages/downloads/#jdk-17-lts).  Make sure to get the appropriate JDK onto your `PATH` (or `PATH`s), so SBT will use them.  And then make sure you have SBT [downloaded](https://www.scala-sbt.org/1.x/docs/Installing-sbt-on-Windows.html) and installed.  Once you have the JDKs in place, modify the `.jdks.yaml` file at the root of the NetLogo repository to add in listings for your JDKs.  When doing so, make sure to use `/` as the directory separator instead of the normal (for Windows) `\` separator.
+You'll also need JDKs.  You can get [a 64-bit JDK from OpenJDK](https://jdk.java.net/archive/), and [a 32-bit JDK from Liberica](https://bell-sw.com/pages/downloads/#jdk-17-lts).  When it comes to Liberica, be certain that you're downloading the option titled "Full JDK", which is not the default option in the dropdown.  Without the full JDK, you won't have JavaFX, and the NetLogo installation won't be able to launch.
+
+Once you have JDKs downloaded, make sure to get the appropriate JDK (probably the 64-bit one) onto your `PATH` (or `PATH`s), so SBT will use it.  And then make sure you have SBT [downloaded](https://www.scala-sbt.org/1.x/docs/Installing-sbt-on-Windows.html) and installed.  With the JDKs in place, modify the `.jdks.yaml` file at the root of the NetLogo repository to add in listings for your JDKs.  When doing so, make sure to use `/` as the directory separator instead of the normal (for Windows) `\` separator.
 
 `jpackage` can also generate warnings about being interfered with by Windows Defender.  You can press `Windows`, type `virus`, select "Virus & Threat Protection", and then disable "Real-time protection" for the duration of the build, in order to stave off Windows Defender's interference.
 
