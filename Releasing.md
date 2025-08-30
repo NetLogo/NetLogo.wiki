@@ -389,26 +389,6 @@ Where `<java-version>` is something like `java17`, depending on which JDK you ar
     - Tag the branch with a name matching the release and then push the branch and tags up.
     - You can then delete the branch from the models library repository, since this release is just for posterity, we don't ever merge it back to `master`.
 
-- If multiple people have built installers do the following:
-    - Download the six installers from Google drive
-    - copy or move them to $HOME/NetLogo/dist/target/downloadPages
-    - Clean up old directories if you have done a previous build
-        ```bash
-        rm -fr $HOME/NetLogo/target/downloadPages/
-        rm -f $HOME/NetLogo/dist/target/downloadPages/*
-        rm -fr $HOME/NetLogo/dist/target/<release-name>
-        rm -fr /Applications/NetLogo\ <release-name>
-- Open `./sbt` again on your macOS system.
-    - `dist/generateLocalWebsite`
-    - `dist/buildDownloadPages`
-    - `dist/uploadWebsite`
-- (Optional) Check local version of download pages $HOME/NetLogo/dist/target/downloadPages/index.html for date and size of downloads 
-- Check permissions on the server (they are usually wrong)
-    - `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
-    - `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
-
-At this point you have built, packaged, and deployed a release.  If you're doing a beta or release candidate, this might be all you need to do, other than tagging the release in the NetLogo repository and maybe publishing artifacts to Cloudsmith.  If you're doing a final release, you have more work in the releasing section below.
-
 ## Notarize the macOS Package
 
 There is a new [macOS notarization process](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution) as of November 2023. If you are familiar with the previous process you may find [this](https://developer.apple.com/documentation/technotes/tn3147-migrating-to-the-latest-notarization-tool) helpful.
@@ -523,19 +503,35 @@ If you don't feel the release is ready to tag, send yourself an email reminder o
 
 We do a full set of [[Release Testing]] manual "smoke tests" on each platform, as a final check that everything is working as expected and the build is worthwhile for users to download (even beta/testing builds).
 
-## Releasing to the CCL Website
+## Deploying to the CCL Website
 
-For either testing releases or milestone releases, typically after upload to the CCL website, a direct link to the download page for the version is shared internally to the CCL to get extra smoke testing before the public download page is updated so anyone in the public can grab it.
+For either testing releases or official releases, typically after upload to the CCL website, a direct link to the download page for the version is shared internally to the CCL to get extra smoke testing before the public download page is updated so anyone in the public can grab it.
+
+  * If multiple people have built installers do the following:
+    * Before doing the build, clear out the residue from any past deploy by running `rm -rf target/downloadPages/ dist/target/downloadPages/ dist/target/<release_name>`
+    * Once all builds are completed, get the six of them into your possession (Linux 32, Linux 64, Windows 32, Windows 64, Mac Intel, Mac Silicon) (possibly from a shared folder on Dropbox or Drive or something), ultimately placing them all into `dist/target/downloadPages`
+    * If you were the sort of cool guy who runs his builds inside a Docker container, you won't have the docs generated outside of the container, so generate them with the `manualPDF` command in SBT, or you can set up your test build and take the `NetLogo User Manual.pdf` and `docs/` files from the root of the installed build, and copy them into `netlogo-gui`.
+    * Before too long here, we'll be uploading the builds to the CCL server.  The `uploadWebsite` task in `project/NetLogoPackaging.scala` is of the persuasion that your username on the CCL server will be the same as your username on the machine that you're uploading from—a bad assumption.  Instead, make sure that your CCL server user name gets into the `user` variable in that task somehow.  Run `reload` in SBT (or open it anew), if you made any changes to `NetLogoPackaging.scala`.  
+    * Then, in `sbt` run the following:
+      * `dist/generateLocalWebsite`
+      * `dist/buildDownloadPages`
+        * Feel free to pause here and check `dist/target/downloadPages.index.html`, to ensure that the date and size of the downloads seem correct
+      * `dist/uploadWebsite`
+    * Finally, check permissions on the server (they are usually wrong) (or so some claim; they seemed correct to me last time)
+      * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
+      * `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
+
+At this point you have built, packaged, and deployed a release.  If you're doing a beta or release candidate, this might be all you need to do, other than tagging the release in the NetLogo repository and maybe publishing artifacts to Cloudsmith.  If you're doing a final release, you have more work in the releasing section below.
 
 ### Testing Releases (beta, release candidate, experimental feature preview, etc)
 
-Testing releases are added to the dropdown on the NetLogo download page, but not set as the default as milestone releases are.  As such users have to know to look for them there to find them, as indicated by a release announcement.
+Testing releases are added to the dropdown on the NetLogo download page, but not set as the default as official releases are.  As such users have to know to look for them there to find them, as indicated by a release announcement.
 
 The [`download.shtml` file needs to be updated with the new version in the dropdown](https://github.com/NetLogo/netlogo-site/commit/babd4c4e6f25df9b9fed9ef28641ec5bf6ba1a58), and [the `download.cgi` file needs to be updated with it as well](https://github.com/NetLogo/netlogo-site/commit/c76aac2d225106fca038d77a4bb61b0ba13bf122), for tracking in our version tracker.  These changes should be automatically pushed by GitHub Actions and can be tested before the release announcement is sent out.
 
-Once the final release is done, these edits can be changed to the milestone version instead.  Typically there is no need for a beta version to be referenced in either file.
+Once the final release is done, these edits can be changed to the official version instead.  Typically there is no need for a beta version to be referenced in either file.
 
-### Milestone Releases
+### Official Releases
 
 A public release requires updating the NetLogo website with some links and HTML file changes so the latest documentation is presented, and the new version appears in the download options for users.
 
