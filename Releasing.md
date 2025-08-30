@@ -90,11 +90,28 @@ Once your JDK has been entered into `.jdks.yaml`, you just need to run a few com
 
 ### Building for Windows
 
-The windows build has been tested on Windows 10 and 11, but will probably work on other Windows platforms as well.
-To run the Windows packaging task, you will need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 5.0.2, but will probably work with any 5.x or 4.x version. It will no longer work with any 3.x versions due to lack of backwards compatibility between version 3 and version 4.
-You will also need the JDK appropriate for the architecture and version of java for which you plan to build.
-The command you use will look something like `dist/packageWinAggregate OpenJDK_17.0.2_64`.
-When building a release, you should build both 32 and 64-bit packages.
+The Windows build has been tested on Windows 10 and 11, but will probably work on other Windows platforms as well.
+
+On Windows, there are two `PATH` variables that get used for locating executables.  One common source of problems is for executables to be on one `PATH`, but not on the other.  So, whenever an executable is mentioned here, if your system tells you that it's unfindable, try adding it to the `PATH` variable(s) that it's not currently on and then restarting that terminal window.
+
+At some point, you might end up with some script errors about line endings.  If you do, you need to convert the `CRLF`s to mere `LF`s.  One way to do this is to open WSL, run `sudo apt install dos2unix`, and then run `dos2unix` on the offending files.  The problematic ones will be `netlogo-gui/colorpicker/stage.sh` and `autogen/generate-manual/npm-install.sh`.
+
+Next, make sure you have Git for Windows, which can be obtained [here](https://git-scm.com/downloads/win).  You'll also need NPM.  Windows seems to come with NPM, but maybe not the version that you need.  Check the `package.json` of the color picker for which version is needed, but, if it's still v10.8, you can install that on Windows by running `npm install -g npm@10.8`.  After building the color picker once (e.g. by running its `stage.sh`), copy the `out` directory to your clipboard, go to `../resources` (from the color picker), delete the `colorpicker` symlink in `resources`, paste `out` into `resources`, and rename it `colorpicker`.
+
+You will also need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 5.0.2, but will probably work with any 5.x or 4.x version. It will no longer work with any 3.x versions due to lack of backwards compatibility between version 3 and version 4.  To install WiX, run:
+
+```cmd
+dotnet tool install --global wix --version 5.0.2
+wix extension add --global WixToolset.UI.wixext/5.0.2
+```
+
+The NetLogo build looks for WiX in `Program Files`, so find it (usually at `~\.dotnet\tools\`), and copy `.store` and `wix.exe` into `Program Files (x86)\WiX\`.
+
+You'll also need JDKs.  You can get [a 64-bit JDK from OpenJDK](https://jdk.java.net/archive/), and [a 32-bit JDK from Liberica](https://bell-sw.com/pages/downloads/#jdk-17-lts).  Make sure to get the appropriate JDK onto your `PATH` (or `PATH`s), so SBT will use them.  And then make sure you have SBT [downloaded](https://www.scala-sbt.org/1.x/docs/Installing-sbt-on-Windows.html) and installed.  Once you have the JDKs in place, modify the `.jdks.yaml` file at the root of the NetLogo repository to add in listings for your JDKs.  When doing so, make sure to use `/` as the directory separator instead of the normal (for Windows) `\` separator.
+
+`jpackage` can also generate warnings about being interfered with by Windows Defender.  You can press `Windows`, type `virus`, select "Virus & Threat Protection", and then disable "Real-time protection" for the duration of the build, in order to stave off Windows Defender's interference.
+
+Eventually, once everything's set up, you can run `sbt` followed by `dist/buildNetLogo` and then something like `dist/packageWinAggregate OpenJDK_17.0.2_64`.  You should build both 32- and 64-bit packages.  At the end of it all, if everything went well, you'll be able to find the `.msi` files in `dist/target/downloadPages/`.
 
 ### Building for Mac OS X
 
