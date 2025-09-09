@@ -228,7 +228,7 @@ NetLogo desktop includes [a standalone version of the NetLogo Web simulation pag
 
 ### Model previews
 
-This step can be skipped if it's not a real release.
+This step can be skipped if it's not a real release.  Also, you don't really need to worry about it, since it happens as a part of `dist/buildNetLogo`.
 
 To build all of the model previews—it takes a while!—run `./sbt netlogo/allPreviews`.
 
