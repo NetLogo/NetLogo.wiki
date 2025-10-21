@@ -10,7 +10,7 @@ At some point, you might end up with some script errors about line endings.  If 
 
 Note that `jpackage` can generate warnings about being interfered with by Windows Defender.  You can press `Windows`, type `virus`, select "Virus & Threat Protection", and then disable "Real-time protection" for the duration of the build, in order to stave off Windows Defender's interference.
 
-## Required Tools
+## Tooling
 
 Next, make sure you have Git for Windows, which can be obtained [here](https://git-scm.com/downloads/win).  You'll also need NPM.  Windows seems to come with NPM, but maybe not the version that you need.  Check the `package.json` of the color picker for which version is needed, but, if it's still v10.8, you can install that on Windows by running `npm install -g npm@10.8`.  After building the color picker once (e.g. by running its `stage.sh`), copy the `out` directory to your clipboard, go to `../resources` (from the color picker), delete the `colorpicker` symlink in `resources`, paste `out` into `resources`, and rename it `colorpicker`.
 
