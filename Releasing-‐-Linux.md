@@ -1,5 +1,3 @@
-# Releasing - Linux
-
 ## Protips
 
 The Linux build no longer uses the digital pox that is `update-alternatives`.  This is very good news.  Use `.jdks.yaml` instead.
