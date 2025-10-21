@@ -1,5 +1,3 @@
-# Release Speedrun - Linux (via Docker)
-
 ## Instructions
 
 The process of making a build for Linux can be done with just a few commands:
