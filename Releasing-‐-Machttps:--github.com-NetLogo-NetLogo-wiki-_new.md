@@ -1,5 +1,3 @@
-# Releasing - Mac
-
 ## Protips
 
 You will need an [Apple ID account](https://appleid.apple.com/account/home) which is represented below as `your.apple.user@northwestern.edu`.
