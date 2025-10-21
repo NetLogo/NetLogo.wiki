@@ -21,15 +21,14 @@ If needed, update the version number and build date in the appropriate `version.
 
 ### Summary
 
-* `resaveModels` in SBT
-* `netlogo/allChecksums` in SBT
-* `headless/allChecksums` in SBT
-* Copyright year in `shared/resources/system/about.txt`
+* Run `resaveModels` in SBT
+* Run `netlogo/allChecksums` in SBT
+* Run `headless/allChecksums` in SBT
+* Team members and copyright year in `shared/resources/system/about.txt`
 * Version and date in `CITATION.cff`
 * Version in `org.nlogo.core.Model`
 * Version in `file.open.transitionGuide.url` GUI string
 * Version in  `org.nlogo.api.VersionTests`
-* Update team members in `resources/system/about.txt`
 
 ### Non-summarized
 
