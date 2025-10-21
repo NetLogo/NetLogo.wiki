@@ -36,7 +36,7 @@
  * Releasing/Publishing
    * [[Releasing]]
      * [[Releasing - Pre-release tasks]]
-     * [[Releasing - Windows]]
+     * [[Releasing %E2%80%90 Windows]]
      * [[Releasing - Mac]]
      * [[Releasing - Linux]]
      * [[Releasing - Linux (via Docker)]]
