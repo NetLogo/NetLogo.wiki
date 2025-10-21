@@ -32,3 +32,5 @@ Once you have JDKs downloaded, make sure to get the appropriate JDK (probably th
 With the JDKs in place, modify the `.jdks.yaml` file at the root of the NetLogo repository to add in listings for your JDKs.  When doing so, make sure to use `/` as the directory separator instead of the normal (for Windows) `\` separator.
 
 Eventually, once everything's set up, you can run `sbt` followed by `dist/buildNetLogo` and then something like `dist/packageWinAggregate OpenJDK_17.0.2_64`.  You should build both 32- and 64-bit packages.  At the end of it all, if everything went well, you'll be able to find the `.msi` files in `dist/target/downloadPages/`.
+
+Obtained the generated Windows `.properties` file, and check it into version control.  See [this commit](https://github.com/NetLogo/NetLogo/commit/fe6027defb7e5a1197a0b4fbb05268b80f15ad36) for an example.
