@@ -1,5 +1,3 @@
-# Releasing - Windows
-
 ## Protips
 
 The Windows build has been tested on Windows 10 and 11, but will probably work on other Windows platforms as well.
