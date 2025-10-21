@@ -10,9 +10,9 @@ The `.dmg`-building stuff is Mac-only, so you must be on Mac OS X 10.10+.  In or
 
 You will need the XCode command line tools for codesigning and notarization.
 
-## Setting up code signing
+## Enabling code signing
 
-  * Copy their folder (Currently “MacOS-keys-2023-09-28”) to your hard drive
+  * Copy their folder (currently `MacOS-keys-2023-09-28`) to your hard drive
   * Open the app `Keychain Access`
   * In the upper left corner of the App Window under `Keychains` select `login`
   * Unlock the item if necessary
