@@ -1,0 +1,126 @@
+## Version number
+
+### Summary of places to update
+
+* `netlogo-gui/resources/version.txt`
+* `parser-jvm/src/main/resources/version.txt`
+* `build.sbt`
+  * Set all instances of `isSnapshot` to `false`, while you're at it
+* `project/Build.scala`
+* Mathematica Link (only if major release)
+
+### Example commit
+
+[Here is a sample version update commit](https://github.com/NetLogo/NetLogo/commit/bbdb2479257efd37921a1e1d400f2e40c2618f06) for reference.  This is for release purposes only, and the snapshot should be [reset immediately after the build and package are complete](https://github.com/NetLogo/NetLogo/commit/7d3e2a1e128f43c122c6e6551b020a727a77cf0c).
+
+### `version.txt`
+
+If needed, update the version number and build date in the appropriate `version.txt` file. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`). For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
+
+## Other simple bumps
+
+### Summary
+
+* `resaveModels` in SBT
+* `netlogo/allChecksums` in SBT
+* `headless/allChecksums` in SBT
+* Copyright year in `shared/resources/system/about.txt`
+* Version and date in `CITATION.cff`
+* Version in `org.nlogo.core.Model`
+* Version in `file.open.transitionGuide.url` GUI string
+* Version in  `org.nlogo.api.VersionTests`
+* Update team members in `resources/system/about.txt`
+
+### Non-summarized
+
+Once you have the version number chosen, run `resaveModels` in SBT to re-save all of the models with the new version number.  Then, run `netlogo/allChecksums` and `headless/allChecksums` to generate new checksums, since the models were all changed by `resaveModels`.
+
+If needed, update the copyright year in `shared/resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
+
+If needed, bump the version and release date in `CITATION.cff`.
+
+For testing purposes, also update the default version number specified in the `org.nlogo.core.Model` class.
+
+If you're updating a minor version (6.0 to 6.1), also consider these updates:
+
+* If the major or minor version number has changed, update the transition guide URL (stored under key  `file.open.transitionGuide.url` in GUI_Strings). Note this doesn't need to track the complete specific version number either.
+* Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  Here is [an example commit](https://github.com/NetLogo/NetLogo/commit/46b87594ecef16ea18f4ac9de42eb46db53c7b92) with minor version test changes.  Potentially these tests could be completely automated to handle these minor (and major) version updates.
+
+## Updating libraries
+
+Check for newer versions of JOGL, asm, `PicoContainer`, and others.
+
+Note that [[JOGL]] has special update steps.
+
+## Deprecations (major version releases only)
+
+Check all deprecated API functions and remove them entirely.  Make sure to document these removals in the appropriate wiki locations, like the [[Controlling API]] and the [[Extensions API]].
+
+## Bundling a newer version of Java
+
+Check to see if you should update Java—just kidding, though, because the time to make that change is **not** *right before a big release*.  Updating Java versions can introduce bugs, and the application needs to be UI-tested on all platforms to verify that things are still good.  So updating to a bugfix release of the JDK might be passable, but you should do major Java version changes far earlier in the release cycle.
+
+While you're at it, update `docs/requirements.md`, if system requirements have changed.
+
+## Extensions
+
+`bundled-libraries.conf` needs to be updated to list *all* bundled libraries and their latest version numbers.
+
+If you are publishing a version of NetLogo with a new minor **API** version (e.g. moving from 6.1 to 6.2), ensure that the respective (e.g. 6.2) branch exists in the NetLogo/NetLogo-Libraries repository.  If it doesn't, the Extension Manager will break.  You must also update the `libraries.conf` file in that repository so that all of the `downloadURL` values point to files on the new branch.  Note that this is [the **API** version](https://github.com/NetLogo/NetLogo/blob/hexy/netlogo-core/src/main/api/APIVersion.scala), not [the NetLogo application version](https://github.com/NetLogo/NetLogo/blob/hexy/netlogo-core/src/main/api/Version.scala).
+
+Note that the location of the `libraries.conf` file is controlled by [a config file on the CCL server](https://ccl.northwestern.edu/netlogo/config/libraries-location.conf) that can be updated without a full re-release of the NetLogo desktop package.
+
+## Updating the NetLogo Web export page
+
+NetLogo desktop includes [a standalone version of the NetLogo Web simulation page](https://github.com/NetLogo/NetLogo/blob/hexy/netlogo-gui/resources/system/net-logo-web.html).  This needs to be periodically re-updated to include the latest work on NetLogo Web.  To update:
+
+* Browse to http://www.netlogoweb.org/web, then click the HTML export button to get a static copy of the page
+* Rename and replace the existing `net-logo-web.html` file in the NetLogo repository
+* Open the file, find the `<script>` element with `id="nlogo-code"`
+* Delete and replace the empty model code that was inserted into the the element with a couple of special tags, like so:  `<script type="text/nlogo" id="nlogo-code" data-filename="<NetLogoModelName />"><NetLogoModel /></script>`
+* Use this modified file as a replacement for `netlogo-gui/resources/system/net-logo-web.html`
+* Test it out with `File > Save As NetLogo Web...` from the GUI
+* This step creates a lot of differences with the previous version, so give it its own commit
+
+## App icons
+
+The app and model file icons are stored in `dist/configuration`, and are used during the final packaging step to create the required app icons for each platform. These should include the following images:
+
+* `NetLogo.png`
+* `NetLogo3D.png`
+* `HubNetClient.png`
+* `Behaviorsearch.png`
+* `Model.png`
+* `BehaviorsearchModel.png`
+
+All provided images must be square, and should ideally be 1024x1024px to ensure maximum fidelity on the largest screens.
+
+## Pre-release checklist
+
+### Legal issues?
+
+Think: Are there any legal issues around the release?  For example, did we add any new third-party software?  Did we update any third-party software whose legal info might have changed?
+
+If you legal info needs to get updated, it goes in 3 places:
+
+* `README.md`
+* "About"
+* `copyright.html`
+
+### Checks on code
+
+* Check that any classes that have serial version IDs have had those IDs changed if the classes have changed in ways that break serialization (note that you must check all superclasses as well). `grep serialVersionUID **/src/**/*.java` to find any values that are not 0L or 1L<br> `grep  serialVersionUID **/src/**/*.java | grep -v " = [01]L"`
+* Run `bin/findbadsource.scala` to find various problems with Scala and Java source files
+* If you're really feeling ambitious, then in Eclipse, turn on more compiler warnings, then see if any of them catch stuff
+* If any of the above checks failed & you fixed it, return to the top of the list and run them all again to make sure your fixes didn't cause new problems
+
+### Checks on docs
+
+* `bin/spellcheckdocs.scala` (make false positives go away by adding to `dist/docwords.txt`)
+* Are docs are in-sync with the software?
+* Check the model count in `tutorial1.html` ("over 200 models")
+* See if the list of sections in the Models Library has changed
+
+### Benchmarks
+
+Use `./bin/benches.scala` to check for performance regressions. [currently fails]
