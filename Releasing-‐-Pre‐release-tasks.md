@@ -119,7 +119,6 @@ If you legal info needs to get updated, it goes in 3 places:
 
 * `bin/spellcheckdocs.scala` (make false positives go away by adding to `dist/docwords.txt`)
 * Are docs are in-sync with the software?
-* Check the model count in `tutorial1.html` ("over 200 models")
 * See if the list of sections in the Models Library has changed
 
 ### Benchmarks
