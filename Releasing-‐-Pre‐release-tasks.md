@@ -5,8 +5,10 @@
 * `netlogo-gui/resources/version.txt`
 * `parser-jvm/src/main/resources/version.txt`
 * `build.sbt`
-  * Set all instances of `isSnapshot` to `false`, while you're at it
+  * `version`
+  * `isSnapshot := false`
 * `project/Build.scala`
+  * `marketingVersion`
 * Mathematica Link (only if major release)
 
 ### Example commit
