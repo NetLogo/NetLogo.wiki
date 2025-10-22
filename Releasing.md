@@ -171,7 +171,7 @@ A release should be accompanied by an in-app announcement to let users know abou
 
 Share a download link with everyone who want to have test it.
 
-Ensure that Uri is ready to send out the public release announcement.
+Ensure that The Powers That Be are ready to send out the public release announcement.
 
 Announce the release on NetLogo social media accounts.
 
