@@ -35,7 +35,6 @@
  * [[Benchmarking]]
  * Releasing/Publishing
    * [[Releasing]]
-     * [[Releasing-%E2%80%90-Windows]]
    * [[Release Testing]]
    * [[Magic Model Matcher for Testing]]
    * [[Preparing the Models Library for Release]]
