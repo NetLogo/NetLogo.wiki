@@ -48,7 +48,6 @@
    * [[Language Tests]]
    * [[Engine Architecture and Package Guide]]
    * [[Compiler Architecture]]
-   * [[Build Architecture (hexy)]]
    * [[HubNet Internals]]
    * [[How to Add a Primitive]]
    * [[How to Optimize a Primitive]]
