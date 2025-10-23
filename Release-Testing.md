@@ -7,7 +7,6 @@ Ideally this would all be automated.
 Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in the other mode?
 
 - You need to download the generated image file from an external source so macOS will flag the dmg as quarantined to get a realistic test.  You can post to a local host web site or use Air Drop to transfer the file out and back, or maybe figure out how to manually set the quarantine flag via a command-line tool.
-- If you have the developer certificates installed on your machine you will never hit a Gatekeeper error as the disk image will be trusted; you'll need to remove them before opening the dmg to get a good test.
 
 ## All Platforms
 
