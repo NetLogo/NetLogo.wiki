@@ -122,7 +122,7 @@ publishVersioned parserJVM
 
 Note that the Cloudsmith GUI allows you to delete unwanted uploads, if necessary.
 
-### Deploying to the NetLogo site
+### Staging to the NetLogo site
 
 (These instructions might be obsolete, now that we're hosting files on AWS.  How to that will be added soon.)
 
@@ -159,6 +159,8 @@ The folder setup on the NetLogo website uses a series of symbolic links to try t
 * Once the GitHub Actions deploy of the `netlogo-site` is done (you can kick it off early if you're impatient), everything should be updated on the server.
 * Browse the site and make sure the download links and documentation links are all correct.
 * Make sure the Models Library and Community Models pages are correct.
+
+### Staging elsewhere
 
 Then, since we're transitioning away from having docs on the CCL site, you need to add them to [the Docs repo](https://github.com/NetLogo/docs).
 
