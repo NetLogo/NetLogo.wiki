@@ -126,6 +126,8 @@ Note that the Cloudsmith GUI allows you to delete unwanted uploads, if necessary
 
 (These instructions might be obsolete, now that we're hosting files on AWS.  How to that will be added soon.)
 
+Set aside some time for this step.  It takes about 30 minutes just to upload the files to the server.
+
   * If multiple people have built installers do the following:
     * Before doing the build, clear out the residue from any past deploy by running `rm -rf target/downloadPages/ dist/target/downloadPages/ dist/target/<release_name>`
     * Once all builds are completed, get the six of them into your possession (Linux 32, Linux 64, Windows 32, Windows 64, Mac Intel, Mac Silicon) (possibly from a shared folder on Dropbox or Drive or something), ultimately placing them all into `dist/target/downloadPages`
