@@ -135,7 +135,7 @@ Note that the Cloudsmith GUI allows you to delete unwanted uploads, if necessary
     * Then, in `sbt` run the following:
       * `dist/generateLocalWebsite`
       * `dist/buildDownloadPages`
-        * Feel free to pause here and check `dist/target/downloadPages.index.html`, to ensure that the date and size of the downloads seem correct
+        * Feel free to pause here and check `dist/target/downloadPages/index.html`, to ensure that the date and size of the downloads seem correct
       * `dist/uploadWebsite`
     * Finally, check permissions on the server (they are usually wrong) (or so some claim; they seemed correct to me last time)
       * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
