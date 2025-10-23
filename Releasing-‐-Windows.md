@@ -6,7 +6,7 @@ On Windows, there are two `PATH` variables that get used for locating executable
 
 At some point, you might end up with some script errors about line endings.  If you do, you need to convert the `CRLF`s to mere `LF`s. If you are using VS Code, you can change this by opening the problematic script, clicking the `CRLF` text in the bottom right, and selecting `LF` instead. Another way to do this is to open WSL, run `sudo apt install dos2unix`, and then run `dos2unix` on the offending files.  The problematic ones will be `netlogo-gui/colorpicker/stage.sh` and `autogen/generate-manual/npm-install.sh`.
 
-Note that `jpackage` can generate warnings about being interfered with by Windows Defender.  You can press `Windows`, type `virus`, select "Virus & Threat Protection", and then disable "Real-time protection" for the duration of the build, in order to stave off Windows Defender's interference.
+Note that `jpackage` can generate warnings about being interfered with by Windows Defender. These can safely be ignored.
 
 ## Tooling
 
