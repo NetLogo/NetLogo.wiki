@@ -4,6 +4,7 @@
 
 * `netlogo-gui/resources/version.txt`
 * `parser-jvm/src/main/resources/version.txt`
+* `test/reporters/Version.txt` (only if major or minor release)
 * `build.sbt`
   * `version`
   * `isSnapshot := false`
@@ -26,6 +27,7 @@ If needed, update the version number and build date in the appropriate `version.
 * Run `resaveModels` in SBT
 * Run `netlogo/allChecksums` in SBT
 * Run `headless/allChecksums` in SBT
+* Run `threed;netlogo/allChecksums` in SBT
 * Team members and copyright year in `shared/resources/system/about.txt`
 * Version and date in `CITATION.cff`
 * Version in `org.nlogo.core.Model`
@@ -34,7 +36,7 @@ If needed, update the version number and build date in the appropriate `version.
 
 ### Non-summarized
 
-Once you have the version number chosen, run `resaveModels` in SBT to re-save all of the models with the new version number.  Then, run `netlogo/allChecksums` and `headless/allChecksums` to generate new checksums, since the models were all changed by `resaveModels`.
+Once you have the version number chosen, run `resaveModels` in SBT to re-save all of the models with the new version number.  Then, run `netlogo/allChecksums`, `headless/allChecksums`, and `threed;netlogo/allChecksums` to generate new checksums, since the models were all changed by `resaveModels`.
 
 If needed, update the copyright year in `shared/resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
 
@@ -92,6 +94,7 @@ The app and model file icons are stored in `dist/configuration`, and are used du
 * `HubNetClient.png`
 * `Behaviorsearch.png`
 * `Model.png`
+* `ModelOld.png`
 * `BehaviorsearchModel.png`
 
 All provided images must be square, and should ideally be 1024x1024px to ensure maximum fidelity on the largest screens.
@@ -102,17 +105,16 @@ All provided images must be square, and should ideally be 1024x1024px to ensure 
 
 Think: Are there any legal issues around the release?  For example, did we add any new third-party software?  Did we update any third-party software whose legal info might have changed?
 
-If you legal info needs to get updated, it goes in 3 places:
+If any legal info needs to get updated, it goes in 3 places:
 
 * `README.md`
-* "About"
-* `copyright.html`
+* `about.txt`
+* `copyright.html.mustache`
 
 ### Checks on code
 
 * Check that any classes that have serial version IDs have had those IDs changed if the classes have changed in ways that break serialization (note that you must check all superclasses as well). `grep serialVersionUID **/src/**/*.java` to find any values that are not 0L or 1L<br> `grep  serialVersionUID **/src/**/*.java | grep -v " = [01]L"`
 * Run `bin/findbadsource.scala` to find various problems with Scala and Java source files
-* If you're really feeling ambitious, then in Eclipse, turn on more compiler warnings, then see if any of them catch stuff
 * If any of the above checks failed & you fixed it, return to the top of the list and run them all again to make sure your fixes didn't cause new problems
 
 ### Checks on docs
@@ -123,4 +125,4 @@ If you legal info needs to get updated, it goes in 3 places:
 
 ### Benchmarks
 
-Use `./bin/benches.scala` to check for performance regressions. [currently fails]
+Use the `benchmark` and `benchmarkGUI` tasks in SBT to check for performance regressions.
