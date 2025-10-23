@@ -24,7 +24,7 @@ The release build process is currently split into three steps:
 
 * `jpackage`: included with the JDK.
 * `npm`: must be in your path. Used to build the PDF version of the NetLogo manual.
-* `python3` and `numpy`: must be in your path Needed for the python extension test.
+* `python3` and `numpy`: Python must be in your path, and numpy must be installed with pip. Needed for the python extension test.
 * `aspell` : must be in your path. Needed for documentation spellchecking. On MacOS can `brew install aspell` in a terminal window if you have `Homebrew`.
 * `ImageMagick`: must be in your path (command is called `magick`). Required for app icon creation on Windows and Mac. [Installation information](https://imagemagick.org/script/download.php).
 
@@ -41,8 +41,7 @@ The format of a JDK entry in the file will look something like this:
   path:         "/my/favorite/jdk-store/jdk-17.0.2/"
 ```
 
-Valid values for `architecture` are `"32"`, `"64"`, and `"universal"`.
-  * @ERSUCC says: "universal should never be used, and for mac it’s `x86_64` and `aarch64` rather than `32` and `64`"
+Valid values for `architecture` are `"32"` or `"64"` for Windows and Linux, and `"x86_64"` or `"aarch64"` for Mac.
 
 The `path` should be the value that you would otherwise use for a `JAVA_HOME` value, such that the expected executables are all present relative to `path` (e.g. `bin/java`, `bin/javac`, `bin/jpackage` (and with `.exe` at the ends of the names of those executables, on Windows)).
 
