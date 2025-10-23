@@ -136,25 +136,11 @@ Note that the Cloudsmith GUI allows you to delete unwanted uploads, if necessary
       * `dist/buildDownloadPages`
         * Feel free to pause here and check `dist/target/downloadPages/index.html`, to ensure that the date and size of the downloads seem correct
       * `dist/uploadWebsite`
-    * Finally, check permissions on the server (they are usually wrong) (or so some claim; they seemed correct to me last time)
+    * Finally, check permissions on the server (they are usually wrong) (or so some claim; Jason's 2 for 2 on not needing to do this)
       * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
       * `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
 
-### Informal Releases (beta, release candidate, experimental feature preview, etc)
-
-(The old NetLogo site might now be obsoleted–in which case, just add the installer files to the list in Directus.  Search "NetLogo versions" to find said list.)
-
-Testing releases are added to the dropdown on the NetLogo download page, but not set as the default as official releases are.  As such users have to know to look for them there to find them, as indicated by a release announcement.
-
-The [`download.shtml` file needs to be updated with the new version in the dropdown](https://github.com/NetLogo/netlogo-site/commit/babd4c4e6f25df9b9fed9ef28641ec5bf6ba1a58), and [the `download.cgi` file needs to be updated with it as well](https://github.com/NetLogo/netlogo-site/commit/c76aac2d225106fca038d77a4bb61b0ba13bf122), for tracking in our version tracker.  These changes should be automatically pushed by GitHub Actions and can be tested before the release announcement is sent out.
-
-Once the final release is done, these edits can be changed to the official version instead.  Typically there is no need for a beta version to be referenced in either file.
-
-### Official Releases
-
-(This is probably obsoleted.  To update the docs, take the relevant files and drop them into a folder [in the Docs repo](https://github.com/NetLogo/docs), naming the folder after the NetLogo version.  Then, update the `latest` symlink in that repo.)
-
-A public release requires updating the NetLogo website with some links and HTML file changes so the latest documentation is presented, and the new version appears in the download options for users.
+Next, we'll SSH into the server and get everything set up, without making it show up on the main download page (`download.shtml`).
 
 The folder setup on the NetLogo website uses a series of symbolic links to try to keep URL updates to a minimum.  It kind-of works.  For example, the `docs` link points to the latest minor version, so `docs -> ./6.1/docs`, but the minor version is just a symlink to the latest patch version, so really `docs -> ./6.1/docs -> ./6.1.1/docs`.
 
@@ -174,24 +160,48 @@ The folder setup on the NetLogo website uses a series of symbolic links to try t
 * Browse the site and make sure the download links and documentation links are all correct.
 * Make sure the Models Library and Community Models pages are correct.
 
-There's probably a better way to do this stuff.  If so, do it!
+Then, since we're transitioning away from having docs on the CCL site, you need to add them to [the Docs repo](https://github.com/NetLogo/docs).
 
-## Announcing
+* Add a folder to the root of the Docs repo, named after the new NetLogo version
+* Drop the contents of `netlogo-gui/docs` into said folder
+* Drop the user manual PDF into said folder
+* Push to `main`
+* Verify that it deploys to docs.netlogo.org/<version_number>
 
-A release should be accompanied by an in-app announcement to let users know about it.  Draft an announcement (possibly in coordination with others), log in to [the Directus-based CRM](https://backend.netlogo.org/admin/content/announcements), and add it to the list of announcements.
+Then, get it staged in Directus
+
+* Note the `netlogo_versions` bin
+* Go into the `download_urls` bin that's a child of it
+* Make copies of the existing downloads, but pointing to the URLs where the installers are actually being hosted
+* Don't deploy them yet or hook them up to any entry in `netlogo_versions`; we'll do that when we're ready to make it public
+
+Also, a release should be accompanied by an in-app announcement to let users know about it.  Draft an announcement (possibly in coordination with others), log in to [the Directus-based CRM](https://backend.netlogo.org/admin/content/announcements), and add it to the list of announcements.
 
 Share a download link with everyone who want to have test it.
 
-Ensure that The Powers That Be are ready to send out the public release announcement.
+And then wait until The Powers That Be are ready to send out the public release announcement.
 
-Announce the release on NetLogo social media accounts.
+## Making it public
 
-Update [Wikipedia](https://en.wikipedia.org/wiki/NetLogo) with the latest version number and date.
+Once we're ready to announce it, we need to make everything public.  To do that:
+
+* Push any pending updates for the [the Extension Manager listing](https://github.com/NetLogo/NetLogo-Libraries)
+* Docs ([example](https://github.com/NetLogo/docs/commit/1c99a13574b19d6d8d5f281560f6ed8b455382c6), [other instructions](https://github.com/NetLogo/docs?tab=readme-ov-file#adding-a-new-version))
+  * Update the `latest` symlink
+  * Add the new version to the `versions.json` file 
+* CCL Site: List it in the "versions" dropdown on `download.shtml` ([example](https://github.com/NetLogo/netlogo-site/commit/62f229c9ae3d0bf650dd8935e34c0d6d62473ced))
+* Directus
+  * Add a new version in the `netlogo_versions` bin
+  * Connect it to all of the `download_urls` entries that you pre-staged
+  * Delete the previous version from `netlogo_versions`
+  * Delete all of the `download_urls` entries that were connected to the old version
+  * Deploy it from [here](https://github.com/NetLogo/foundation-website-frontend/actions/workflows/deploy.yml)
+* Tell The Powers That Be that we're now live, and wait for them to announce it
 
 ## Post-release cleanup
 
-Bump the version number again in version.txt and change the build date back to `INTERIM DEVEL BUILD`.
+Update [Wikipedia](https://en.wikipedia.org/wiki/NetLogo) with the latest version number and date.
 
 Revert everything back to `isSnapshot := true`.
 
-Update the architecture page, devel requirements page, and others on the GitHub wiki.
+Update this page, the architecture page, devel requirements page, and others on the GitHub wiki.
