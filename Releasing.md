@@ -204,6 +204,7 @@ Once we're ready to announce it, we need to make everything public.  To do that:
 ## Post-release cleanup
 
 * Update [Wikipedia](https://en.wikipedia.org/wiki/NetLogo) with the latest version number and date ([actual link](https://www.wikidata.org/wiki/Q672307?uselang=en#P348))
+  * Make sure to mark the latest release with the :arrow_up: (preferred rank), and remove the preferred rank from the previous release
 * Revert everything back to `isSnapshot := true`
 * Update wiki pages:
   * This page
