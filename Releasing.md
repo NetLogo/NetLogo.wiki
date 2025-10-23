@@ -196,12 +196,15 @@ Once we're ready to announce it, we need to make everything public.  To do that:
   * Delete the previous version from `netlogo_versions`
   * Delete all of the `download_urls` entries that were connected to the old version
   * Deploy it from [here](https://github.com/NetLogo/foundation-website-frontend/actions/workflows/deploy.yml)
+* GitHub: List the release [here](https://github.com/NetLogo/NetLogo/releases/new)
 * Tell The Powers That Be that we're now live, and wait for them to announce it
 
 ## Post-release cleanup
 
-Update [Wikipedia](https://en.wikipedia.org/wiki/NetLogo) with the latest version number and date.
-
-Revert everything back to `isSnapshot := true`.
-
-Update this page, the architecture page, devel requirements page, and others on the GitHub wiki.
+* Update [Wikipedia](https://en.wikipedia.org/wiki/NetLogo) with the latest version number and date
+* Revert everything back to `isSnapshot := true`
+* Update wiki pages:
+  * This page
+  * Architecture
+  * Devel requirements
+  * Others
