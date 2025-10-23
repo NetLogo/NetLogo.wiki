@@ -107,7 +107,19 @@ git push origin main --tags # root being your current branch
 
 ### Uploading artifacts to Cloudsmith
 
-Ensure that your copy of the repo is pointing to the tagged commit.  Then, run `./sbt ';parserJS/publish;parserJVM/publish;netlogo/publish;headless/publish'`.
+Ensure that your copy of the repo is pointing to the tagged commit.  Then, in SBT, run
+
+```
+publishVersioned headless
+publishVersioned netlogo
+```
+
+and, if the parser version number increased, because of changes to the parser, also run:
+
+```
+publishVersioned parserJS
+publishVersioned parserJVM
+```
 
 Note that the Cloudsmith GUI allows you to delete unwanted uploads, if necessary.
 
