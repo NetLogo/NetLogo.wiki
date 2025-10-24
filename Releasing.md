@@ -124,14 +124,14 @@ Note that the Cloudsmith GUI allows you to delete unwanted uploads, if necessary
 
 ### Staging to the NetLogo site
 
-(These instructions might be obsolete, now that we're hosting files on AWS.  How to that will be added soon.)
+(These instructions might be obsolete, since we'll soon be hosting files in a better place.  How to do that will be added in a future update to this page.)
 
 Set aside some time for this step.  It takes about 30 minutes just to upload the files to the server.
 
   * If multiple people have built installers do the following:
     * Before doing the build, clear out the residue from any past deploy by running `rm -rf target/downloadPages/ dist/target/downloadPages/ dist/target/<release_name>`
     * Once all builds are completed, get the six of them into your possession (Linux 32, Linux 64, Windows 32, Windows 64, Mac Intel, Mac Silicon) (possibly from a shared folder on Dropbox or Drive or something), ultimately placing them all into `dist/target/downloadPages`
-    * If you're the sort of cool guy who runs his builds inside a Docker container, you won't have the docs generated outside of the container, so generate them with `htmlDocs`, `doc`, and then the `manualPDF` command in SBT, or you can set up your test build and take the `NetLogo User Manual.pdf` and `docs/` files from the root of the installed build, and copy them into `netlogo-gui`.
+    * If you're the sort of cool guy who runs his builds inside a Docker container, you won't have the docs generated outside of the container, so generate them with the `allDocs` command in SBT, or you can set up your test build and take the `NetLogo User Manual.pdf` and `docs/` files from the root of the installed build, and copy them into `netlogo-gui`.
     * Before too long here, we'll be uploading the builds to the CCL server.  The `uploadWebsite` task in `project/NetLogoPackaging.scala` is of the persuasion that your username on the CCL server will be the same as your username on the machine that you're uploading from—a bad assumption.  Instead, make sure that your CCL server user name gets into the `user` variable in that task somehow.  Run `reload` in SBT (or open it anew), if you made any changes to `NetLogoPackaging.scala`.
     * Then, in `sbt` run the following:
       * `dist/generateLocalWebsite`
