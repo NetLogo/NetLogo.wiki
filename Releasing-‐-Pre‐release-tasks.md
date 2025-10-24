@@ -8,7 +8,7 @@
 * `netlogo-gui/src/main/app/HelpActions.scala`
 * `netlogo-gui/src/main/window/EditDialog.scala`
 * `netlogo-gui/src/main/window/QuickHelp.scala`
-* `netlogo-gui/src/test/workspace/OpenModelTests.scala`
+* `netlogo-gui/src/test/workspace/OpenModelTests.scala` (in 4 places)
 * `parser-core/src/main/core/model/ModelXMLLoader.scala`
 * `parser-core/src/main/core/Model.scala`
 * `models/src/test/scala/org/nlogo/models/VersionTests.scala`
