@@ -26,9 +26,9 @@ If needed, update the version number and build date in the appropriate `version.
 
 * Team members and copyright year in `shared/resources/system/about.txt`
 * Version and date in `CITATION.cff`
-* Version in `org.nlogo.core.Model`
-* Version in `file.open.transitionGuide.url` GUI string
-* Version in  `org.nlogo.api.VersionTests`
+* Version in `parser-core/src/main/core/Model.scala`
+* Version in  `models/src/test/scala/org/nlogo/models/VersionTests.scala`
+* Version in `file.open.transitionGuide.url` GUI string (in for all languages)
 * Run `resaveModels` in SBT
 * Run `netlogo/allChecksums` in SBT
 * Run `headless/allChecksums` in SBT
