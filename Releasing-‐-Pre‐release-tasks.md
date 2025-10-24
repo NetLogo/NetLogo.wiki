@@ -4,12 +4,12 @@
 
 * `netlogo-gui/resources/version.txt`
 * `parser-jvm/src/main/resources/version.txt`
-* `test/reporters/Version.txt` (only if major or minor release)
 * `build.sbt`
   * `version`
   * `isSnapshot := false`
 * `project/Build.scala`
   * `marketingVersion`
+* `test/reporters/Version.txt` (only if major or minor release)
 * Mathematica Link (only if major release)
 
 ### Example commit
