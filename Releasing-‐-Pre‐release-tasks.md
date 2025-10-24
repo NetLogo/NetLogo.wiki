@@ -5,8 +5,8 @@
 * `netlogo-gui/resources/version.txt`
 * `parser-jvm/src/main/resources/version.txt`
 * `build.sbt`
-  * `version`
-  * `isSnapshot := false`
+  * `version` (twice)
+  * `isSnapshot := false` (thrice)
 * `project/Build.scala`
   * `marketingVersion`
 * `test/reporters/Version.txt` (only if major or minor release)
