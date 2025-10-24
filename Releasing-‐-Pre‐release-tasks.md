@@ -2,8 +2,17 @@
 
 ### Summary of places to update
 
-* `netlogo-gui/resources/version.txt`
-* `parser-jvm/src/main/resources/version.txt`
+* `netlogo-gui/resources/version.txt` (the date, too)
+* `parser-jvm/src/main/resources/version.txt` (the date, too)
+* `CITATION.cff` (the date, too)
+* `netlogo-gui/src/main/app/HelpActions.scala`
+* `netlogo-gui/src/main/window/EditDialog.scala`
+* `netlogo-gui/src/main/window/QuickHelp.scala`
+* `netlogo-gui/src/test/workspace/OpenModelTests.scala`
+* `parser-core/src/main/core/model/ModelXMLLoader.scala`
+* `parser-core/src/main/core/Model.scala`
+* `models/src/test/scala/org/nlogo/models/VersionTests.scala`
+* `file.open.transitionGuide.url` GUI strings (for all languages)
 * `build.sbt`
   * `version` (twice)
   * `isSnapshot := false` (thrice)
@@ -20,15 +29,11 @@
 
 If needed, update the version number and build date in the appropriate `version.txt` file. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`). For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
 
-## Other simple bumps
+## Other things to update
 
 ### Summary
 
 * Team members and copyright year in `shared/resources/system/about.txt`
-* Version and date in `CITATION.cff`
-* Version in `parser-core/src/main/core/Model.scala`
-* Version in  `models/src/test/scala/org/nlogo/models/VersionTests.scala`
-* Version in `file.open.transitionGuide.url` GUI string (in for all languages)
 * Run `resaveModels` in SBT
 * Run `netlogo/allChecksums` in SBT
 * Run `headless/allChecksums` in SBT
