@@ -2,6 +2,7 @@
 
 ### Summary of places to update
 
+* Generate new copies of the light mode and dark mode banners (details below)
 * `netlogo-gui/resources/version.txt` (the date, too)
 * `parser-jvm/src/main/resources/version.txt` (the date, too)
 * `CITATION.cff` (the date, too)
@@ -28,6 +29,15 @@
 ### `version.txt`
 
 If needed, update the version number and build date in the appropriate `version.txt` file. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`). For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
+
+### Updating banners on Figma
+
+  * To find the banners in Figma, open the "NetLogo Design 2025 (New)" document
+  * Go to the "GUI Design: Prototype" page
+  * Find it in the section labeled "Color Picker" at the bottom
+  * Export them
+  * Extract them locally
+  * Place them at `netlogo-gui/resources/images/banner{,-dark}.png`
 
 ## Other things to update
 
