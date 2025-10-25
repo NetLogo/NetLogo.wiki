@@ -126,7 +126,7 @@ Note that the Cloudsmith GUI allows you to delete unwanted uploads, if necessary
 
 (These instructions might be obsolete, since we'll soon be hosting files in a better place.  How to do that will be added in a future update to this page.)
 
-Set aside some time for this step.  It takes about 30 minutes just to upload the files to the server.
+Set aside some time for this step.  I've seen this take ~7 minutes; I've seen it take ~40 minutes.
 
   * If multiple people have built installers do the following:
     * Before doing the build, clear out the residue from any past deploy by running `rm -rf target/downloadPages/ dist/target/downloadPages/ dist/target/<release_name>`
