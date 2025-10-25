@@ -39,21 +39,7 @@ If needed, update the version number and build date in the appropriate `version.
   * Extract them locally
   * Place them at `netlogo-gui/resources/images/banner{,-dark}.png`
 
-## Other things to update
-
-### Summary
-
-* Team members and copyright year in `shared/resources/system/about.txt`
-* Run `resaveModels` in SBT
-* Run `netlogo/allChecksums` in SBT
-* Run `headless/allChecksums` in SBT
-* Run `threed;netlogo/allChecksums` in SBT
-
-### Non-summarized
-
-Once you have the version number chosen, run `resaveModels` in SBT to re-save all of the models with the new version number.  Then, run `netlogo/allChecksums`, `headless/allChecksums`, and `threed;netlogo/allChecksums` to generate new checksums, since the models were all changed by `resaveModels`.
-
-If needed, update the copyright year in `shared/resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
+### Other
 
 If needed, bump the version and release date in `CITATION.cff`.
 
@@ -64,21 +50,33 @@ If you're updating a minor version (6.0 to 6.1), also consider these updates:
 * If the major or minor version number has changed, update the transition guide URL (stored under key  `file.open.transitionGuide.url` in GUI_Strings). Note this doesn't need to track the complete specific version number either.
 * Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  Here is [an example commit](https://github.com/NetLogo/NetLogo/commit/46b87594ecef16ea18f4ac9de42eb46db53c7b92) with minor version test changes.  Potentially these tests could be completely automated to handle these minor (and major) version updates.
 
-## Updating libraries
+## Other things to update
 
-Check for newer versions of JOGL, asm, `PicoContainer`, and others.
+### Summary
 
-Note that [[JOGL]] has special update steps.
+* Team members and copyright year in `shared/resources/system/about.txt`
+* In SBT, run `resaveModels;netlogo/allChecksums;headless/allChecksums;threed;netlogo/allChecksums;twod`
+  * This will resave all models with the new version number, and update all of the checksums to be based off of that version number
+
+### Non-summarized
+
+Once you have the version number chosen, run `resaveModels` in SBT to re-save all of the models with the new version number.  Then, run `netlogo/allChecksums`, `headless/allChecksums`, and `threed;netlogo/allChecksums` to generate new checksums, since the models were all changed by `resaveModels`.
+
+If needed, update the copyright year in `shared/resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
 
 ## Deprecations (major version releases only)
 
 Check all deprecated API functions and remove them entirely.  Make sure to document these removals in the appropriate wiki locations, like the [[Controlling API]] and the [[Extensions API]].
 
-## Bundling a newer version of Java
+## Updating libraries and Java versions
 
-Check to see if you should update Java—just kidding, though, because the time to make that change is **not** *right before a big release*.  Updating Java versions can introduce bugs, and the application needs to be UI-tested on all platforms to verify that things are still good.  So updating to a bugfix release of the JDK might be passable, but you should do major Java version changes far earlier in the release cycle.
+Check for newer versions of Java, Scala, JOGL (which has special steps: [[JOGL]]), asm, `PicoContainer`, and others—just kidding, though, because the time to make that change is **not** *right before a big release*.
 
-While you're at it, update `docs/requirements.md`, if system requirements have changed.
+But if you're first looking to do this as you're making the release, @TheBizzle would say that you're just kind of clowning. 🤡  Changing out libraries introduces new risks, and creates additional work for you (in terms of testing, potential bugfixing, and updating licensing documentation), when you're already doing something fairly burdensome (i.e. making a release).  If you want to update a library now, you are advised to instead make note of it and do it earlier in the next release cycle.
+
+The same logic applies to updating Java versions, which can introduce bugs, and the application needs to be UI-tested on all platforms to verify that things are still good (as this has created very real problems in the past).  In light of this, updating to a bugfix release of the JDK at this point might be passable, but you should do major Java version changes far earlier in the release cycle.
+
+Anyway, while you're at it, update `docs/requirements.md`, if system requirements have changed.
 
 ## Extensions
 
