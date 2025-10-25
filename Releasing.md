@@ -16,7 +16,7 @@ If you only care about obtaining a Linux build, you can do skip all of this othe
 
 The release build process is currently split into three steps:
 
-1. A full build of NetLogo and various components which *must* be done on the target OS
+1. A full build of NetLogo and various components that must each be done in the target OS
 2. OS-specific packager generation which *must* be done on the target OS
 3. The NetLogo page generator and uploader, which can be done on any OS
 
