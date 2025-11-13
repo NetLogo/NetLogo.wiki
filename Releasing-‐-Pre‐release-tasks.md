@@ -3,22 +3,11 @@
 ### Summary of places to update
 
 * Generate new copies of the light mode and dark mode banners (details below)
-* `netlogo-gui/resources/version.txt` (the date, too)
-* `parser-jvm/src/main/resources/version.txt` (the date, too)
+* `shared/resources/version.txt` (the date, too)
 * `CITATION.cff` (the date, too)
-* `netlogo-gui/src/main/app/HelpActions.scala`
-* `netlogo-gui/src/main/window/EditDialog.scala`
-* `netlogo-gui/src/main/window/QuickHelp.scala`
-* `netlogo-gui/src/test/workspace/OpenModelTests.scala` (in 4 places)
-* `parser-core/src/main/core/model/ModelXMLLoader.scala`
-* `parser-core/src/main/core/Model.scala`
-* `models/src/test/scala/org/nlogo/models/VersionTests.scala`
-* `file.open.transitionGuide.url` GUI strings (for all languages)
 * `build.sbt`
-  * `version` (twice)
+  * `version`
   * `isSnapshot := false` (thrice)
-* `project/Build.scala`
-  * `marketingVersion`
 * `test/reporters/Version.txt` (only if major or minor release)
 * Mathematica Link (only if major release)
 
