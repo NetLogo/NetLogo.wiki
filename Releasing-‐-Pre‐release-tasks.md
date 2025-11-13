@@ -105,12 +105,12 @@ If any legal info needs to get updated, it goes in 3 places:
 ### Checks on code
 
 * Check that any classes that have serial version IDs have had those IDs changed if the classes have changed in ways that break serialization (note that you must check all superclasses as well). `grep serialVersionUID **/src/**/*.java` to find any values that are not 0L or 1L<br> `grep  serialVersionUID **/src/**/*.java | grep -v " = [01]L"`
-* Run `bin/findbadsource.scala` to find various problems with Scala and Java source files
+* Run `findBadSource` in SBT to find various problems with relevant source files
 * If any of the above checks failed & you fixed it, return to the top of the list and run them all again to make sure your fixes didn't cause new problems
 
 ### Checks on docs
 
-* `bin/spellcheckdocs.scala` (make false positives go away by adding to `dist/docwords.txt`)
+* Run `spellCheck` in SBT (make false positives go away by adding to `dist/docwords.txt`)
 * Are docs are in-sync with the software?
 * See if the list of sections in the Models Library has changed
 
