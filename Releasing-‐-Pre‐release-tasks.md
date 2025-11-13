@@ -28,17 +28,6 @@ If needed, update the version number and build date in the appropriate `version.
   * Extract them locally
   * Place them at `netlogo-gui/resources/images/banner{,-dark}.png`
 
-### Other
-
-If needed, bump the version and release date in `CITATION.cff`.
-
-For testing purposes, also update the default version number specified in the `org.nlogo.core.Model` class.
-
-If you're updating a minor version (6.0 to 6.1), also consider these updates:
-
-* If the major or minor version number has changed, update the transition guide URL (stored under key  `file.open.transitionGuide.url` in GUI_Strings). Note this doesn't need to track the complete specific version number either.
-* Consider updating the version compatibility tests in `org.nlogo.api.VersionTests`.  Here is [an example commit](https://github.com/NetLogo/NetLogo/commit/46b87594ecef16ea18f4ac9de42eb46db53c7b92) with minor version test changes.  Potentially these tests could be completely automated to handle these minor (and major) version updates.
-
 ## Other things to update
 
 ### Summary
