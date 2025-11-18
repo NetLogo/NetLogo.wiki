@@ -55,6 +55,10 @@ If you are publishing a version of NetLogo with a new minor **API** version (e.g
 
 Note that the location of the `libraries.conf` file is controlled by [a config file on the CCL server](https://ccl.northwestern.edu/netlogo/config/libraries-location.conf) that can be updated without a full re-release of the NetLogo desktop package.
 
+## NetLogo Web Export Template
+
+This task is now performed automatically during the build, but it typically creates a lot of differences with the previous version that need to be committed. Depending on the desired commit order, you can choose to do this manually before the build by running the `nlwUpdateExportFile` task in SBT.
+
 ## Banner Images
 
 The base banner images (without version numbers) are stored in `autogen/images`. The version number is rendered onto these images during the initial build steps and the resulting images are stored in the managed resources directory. Because of this process, no action needs to be taken to update the repo with new banner images for each release, unless the base image is changed.
