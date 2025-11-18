@@ -26,7 +26,7 @@ The release build process is currently split into three steps:
 * `npm`: must be in your path. Used to build the PDF version of the NetLogo manual.
 * `python3` and `numpy`: Python must be in your path, and numpy must be installed with pip. Needed for the python extension test.
 * `aspell` : must be in your path. Needed for documentation spellchecking. On MacOS can `brew install aspell` in a terminal window if you have `Homebrew`.
-* `ImageMagick`: must be in your path (command is called `magick`). Required for app icon creation on Windows and Mac. [Installation information](https://imagemagick.org/script/download.php).
+* `ImageMagick`: must be in your path (command is called `magick`). Required for banner image creation on all platforms, as well as app icon creation on Windows and Mac. [Installation information](https://imagemagick.org/script/download.php).
 
 ### Setting up JDKs
 
