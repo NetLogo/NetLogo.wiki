@@ -19,15 +19,6 @@
 
 If needed, update the version number and build date in the appropriate `version.txt` file. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`). For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
 
-### Updating banners on Figma
-
-  * To find the banners in Figma, open the "NetLogo Design 2025 (New)" document
-  * Go to the "GUI Design: Prototype" page
-  * Find it in the section labeled "Color Picker" at the bottom
-  * Export them
-  * Extract them locally
-  * Place them at `netlogo-gui/resources/images/banner{,-dark}.png`
-
 ## Other things to update
 
 ### Summary
@@ -64,17 +55,9 @@ If you are publishing a version of NetLogo with a new minor **API** version (e.g
 
 Note that the location of the `libraries.conf` file is controlled by [a config file on the CCL server](https://ccl.northwestern.edu/netlogo/config/libraries-location.conf) that can be updated without a full re-release of the NetLogo desktop package.
 
-## Updating the NetLogo Web export page
+## Banner Images
 
-NetLogo desktop includes [a standalone version of the NetLogo Web simulation page](https://github.com/NetLogo/NetLogo/blob/hexy/netlogo-gui/resources/system/net-logo-web.html).  This needs to be periodically re-updated to include the latest work on NetLogo Web.  To update:
-
-* Browse to http://www.netlogoweb.org/web, then click the HTML export button to get a static copy of the page
-* Rename and replace the existing `net-logo-web.html` file in the NetLogo repository
-* Open the file, find the `<script>` element with `id="nlogo-code"`
-* Delete and replace the empty model code that was inserted into the the element with a couple of special tags, like so:  `<script type="text/nlogo" id="nlogo-code" data-filename="<NetLogoModelName />"><NetLogoModel /></script>`
-* Use this modified file as a replacement for `netlogo-gui/resources/system/net-logo-web.html`
-* Test it out with `File > Save As NetLogo Web...` from the GUI
-* This step creates a lot of differences with the previous version, so give it its own commit
+The base banner images (without version numbers) are stored in `autogen/images`. The version number is rendered onto these images during the initial build steps and the resulting images are stored in the managed resources directory. Because of this process, no action needs to be taken to update the repo with new banner images for each release, unless the base image is changed.
 
 ## App icons
 
