@@ -7,7 +7,6 @@ These features are **not officially supported**. They are (mostly) not in the Us
  * `__pwd` will print the working directory
  * `__check-syntax <string>` reports a string result indicating whether <string> was successfully parsed as a NetLogo statement. Either the result is the empty string "", indicating that string will not result in a compiler error if immediately passed to run, or it is an error message indicating the compile error that occurred.
  * `__set-line-thickness` sets the thickness of lines in the shape ( if any are contained in the turtles current shape). it takes a double measured in patches. So 1.0 means one patch wide, zero will always be 1 pixel wide regardless of patch size. (This one is actually in the User Manual.)
- * `__change-topology` sets the wrapping in x and y directions
  * `__export-drawing` exports only the drawing layer to an image file
 
 ## Narrowcast plotting
