@@ -27,6 +27,8 @@ Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in
 - Does the logging launcher work?  It's in the preferences now.
 - Does changing your language (in the "Preferences" dialog) work?
 - Does the HubNet Client application work?
+  - Does plot mirroring work?  (Try "Oil Cartel Alternate", and check the checkbox)
+  - Does narrowcast plotting work?  (Try "Oil Cartel")
 - Does Behaviorsearch work?  **File > Open Example**, but make sure to change the output directory to something writable (default is the app dir).
 - Does the 3D app work?
 - On Windows and Mac, after installing, does double clicking a model file open the new version?
