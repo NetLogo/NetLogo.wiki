@@ -61,19 +61,9 @@ If a model needs a hand-generated preview (for example, a model that requires us
 
 Note that custom preview commands are also used to generate model checksums, for use in regression testing the compiler and engine.
 
-## Applets
-
- * Right-clicking the white background of saved applet will tell you what version of NetLogo the applet was created in, what OS and VM you're running under, etc
-
 ## Devel-only
 
 The features that follow are probably only of interest to Scala/Java developers.
-
-### Applets/embedding
-
-You can test `org.nlogo.lite.AppletPanel` (used in applets and embedding) by double clicking `NetLogoLite.jar` or running `sbt run-main org.nlogo.lite.AppletPanel`; you'll get a file chooser dialog to pick a model; of course this doesn't catch all bugs that might occur when actually embedded in an applet or application, but it's helpful for some kinds of testing.
-
-If you pass a model path (relative or absolute) on the command line, that model will be opened.
 
 ### Primitives
  
