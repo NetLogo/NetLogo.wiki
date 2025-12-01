@@ -138,9 +138,10 @@ Set aside some time for this step.  I've seen this take ~7 minutes; I've seen it
       * `dist/buildDownloadPages`
         * Feel free to pause here and check `dist/target/downloadPages/index.html`, to ensure that the date and size of the downloads seem correct
       * `dist/uploadWebsite`
-    * Finally, check permissions on the server (they are usually wrong) (or so some claim; Jason's 2 for 2 on not needing to do this)
-      * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
-      * `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
+    * Finally, ensure that you can download at least one of the installers
+      * Some claim that there are "usually" permissions issues with files uploaded to the server, but Jason has never had an issue with it.  If you feel like you've run into permissions issues, try to remedy the problem with these commands:
+        * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
+        * `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
 
 Next, we'll SSH into the server and get everything set up, without making it show up on the main download page (`download.shtml`).
 
