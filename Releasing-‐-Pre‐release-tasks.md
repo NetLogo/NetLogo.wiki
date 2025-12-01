@@ -21,9 +21,8 @@ If needed, update the version number and build date in the appropriate `version.
 
 ## Other things to update
 
-### Summary
-
 * Team members and copyright year in `shared/resources/system/about.txt`
+
 * In SBT, run `resaveModels;threed;resaveModels;twod`
   * This will resave all models with the new version number
 * Now, go into the `models` submodule, and add all of these model changes to a new commit on `main`, and then stage or commit the update to `models`, back in the root of the NetLogo repository
@@ -31,11 +30,7 @@ If needed, update the version number and build date in the appropriate `version.
 * Back in SBT, run the following: `netlogo/allChecksums;headless/allChecksums;threed;netlogo/allChecksums;twod`
   * This will update all of the checksums to be based off of the new version number
 
-### Non-summarized
-
 Once you have the version number chosen, run `resaveModels` in SBT to re-save all of the models with the new version number.  Then, run `netlogo/allChecksums`, `headless/allChecksums`, and `threed;netlogo/allChecksums` to generate new checksums, since the models were all changed by `resaveModels`.
-
-If needed, update the copyright year in `shared/resources/system/about.txt`. If the year changed, it's also an opportune time to make sure all source files have the GitHub link at the top. (This should be automated, but presently isn't.)
 
 ## Deprecations (major version releases only)
 
