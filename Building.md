@@ -16,7 +16,7 @@ That should be enough for basic hacking and running tests, but if you want to do
 git clone https://github.com/NetLogo/NetLogo.git
 cd NetLogo
 git submodule update --init
-./sbt netlogo/run
+sbt netlogo/run
 ```
 
 If this works, it will download stuff and build jars and other build products.  If it fails with a bunch of errors about missing extensions and/or models, you probably forgot to do `git submodule update --init`.
