@@ -17,6 +17,7 @@ This page is for developers working on NetLogo. If you aren't a developer but ar
    * [[Engine Architecture and Package Guide]]
    * [[Compiler Architecture]]
    * [[Build Architecture (main)]]
+   * [[NetLogo Headless]]
    * [[HubNet Internals]]
    * [[How to Add a Primitive]]
    * [[How to Optimize a Primitive]]
