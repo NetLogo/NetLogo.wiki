@@ -1,0 +1,17 @@
+## What is NetLogo Headless?
+
+NetLogo Desktop has two separate modes of output, both of which build on top of `netlogo-core`. The GUI app provides interactive controls and draws directly to a renderer, whereas Headless simply outputs abstract view updates. The following sections explain the reasoning behind this separation, as well as the benefits of maintaining Headless currently.
+
+## Why can't we test Tortoise (NetLogo Web) with the NetLogo GUI compiler?
+
+A major part of verifying the behavior of an implementation of NetLogo is checking the visual state, which is not realistically testable within our current GUI app. Desktop NetLogo's drawings follow a very poor standard of "testability", as it mutates the graphics data structures in-place. Ideally, both Desktop and Web would pass the same test for correctness. But making Desktop testable in that way would be a large amount of work, and would likely decrease performance by generating a bunch of needless abstract values and littering the code with checks for which output format we're supposed to be choosing.
+
+Generally, when you run continuous integration tests on code to verify its behavior, the machine that does this is "headless". We shouldn't (and don't) need a machine with graphics capabilities in order to test that `pen-down forward 1` does what it's supposed to do, if we can represent that behavior in a more abstract form that isn't dependent on the specific platform (i.e. Java, JavaScript) where the behavior was performed.
+
+Being able to test and verify NetLogo Web's correctness was a major consideration during the planning of the architecture, and so we separated it into an engine and a compiler (Tortoise) and a front-end (Galapagos). Tortoise is intentionally designed to not be dependent on a particular renderer, and to just generate abstract values that represent graphical state, so that they can be easily tested for correctness and adapted to any renderer in the future. In comparison, NetLogo Desktop is burdened by the history of its codebase and its tight coupling to Swing, leading to a way of thinking about visual state that is not even comparable to NLW, let alone testable.
+
+## Why don't we also compare the output of Headless against the output of the Desktop GUI?
+
+They're not equivalent, and so we cannot prove that they are. But what we can do is prove that they have an enormous amount of overlap in their behavior, by testing them against the same suite of tests where reasonably possible (e.g. where Swing isn't involved). These tests are included in the continuous integration tests for NetLogo (example [here](https://github.com/NetLogo/NetLogo/actions/runs/21015633902), where you can see, by exploring the green checkmarks on the left, that many thousands of overlapping tests are being run on Headless, Desktop NetLogo, Desktop NetLogo without compiler optimizations, 3D, etc.).
+
+NetLogo Web does the same, but it also has a suite of tests where it says, "Okay, I load this model, set a particular random seed, do setup, and run go for X-many ticks.  Did that produce the same abstract visual state from the Tortoise engine that it does from Headless?" That is not a test that can be realistically performed, Tortoise vs. GUI. And, if it could be done, Headless vs. GUI, there would just not be a point of having Headless at all. Headless (which, again, is built upon the same core code as GUI) exists for this test.
