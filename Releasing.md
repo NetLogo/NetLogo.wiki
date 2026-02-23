@@ -28,6 +28,7 @@ The release build process is currently split into three steps:
 * `aspell` : must be in your path. Needed for documentation spellchecking. On MacOS can `brew install aspell` in a terminal window if you have `Homebrew`.
 * `ImageMagick`: must be in your path (command is called `magick`). Required for banner image creation on all platforms, as well as app icon creation on Windows and Mac. [Installation information](https://imagemagick.org/script/download.php).
 * `create-dmg`: required for installer creation on Mac. Can be installed with `homebrew` or from the [GitHub page](https://github.com/create-dmg/create-dmg).
+* `yarn`: required for building the docs and user manual PDF. [Installation information](https://classic.yarnpkg.com/lang/en/docs/install).
 
 ### Setting up JDKs
 
