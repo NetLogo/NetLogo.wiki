@@ -3,7 +3,7 @@
 ### Summary of places to update
 
 * Generate new copies of the light mode and dark mode banners (details below)
-* `shared/resources/version.txt` (the date, too)
+* `shared/resources/main/version.txt` (the date, too)
 * `CITATION.cff` (the date, too)
 * `build.sbt`
   * `version`
