@@ -10,12 +10,26 @@ Note that `jpackage` can generate warnings about being interfered with by Window
 
 ## Tooling
 
-Next, make sure you have Git for Windows, which can be obtained [here](https://git-scm.com/downloads/win).  You'll also need NPM.  Windows seems to come with NPM, but maybe not the version that you need.  Check the `package.json` of the color picker for which version is needed, but, if it's still v10.8, you can install that on Windows by running `npm install -g npm@10.8`.
+Next, make sure you have Git for Windows, which can be obtained [here](https://git-scm.com/downloads/win).  After installing it, you'll need to get `sh.exe` onto your `PATH`.  To do that:
+
+* Press Windows key
+* Type "environment variables"
+* Select "Edit System Environment Variables"
+* Click the "Environment Variables..." button
+* Select `Path` under "System variables"
+* Click the "Edit..." button
+* Click "New"
+* Enter the name of the folder that contains `sh.exe` (by default: `C:\Program Files\Git\bin`)
+* Click "OK"
+* Click "OK"
+* Click "OK"
+
+You'll also need NPM.  Windows seems to come with NPM, but maybe not the version that you need.  Check the `package.json` of the color picker for which version is needed, but, if it's still v10.8, you can install that on Windows by running `npm install -g npm@10.8`.
 
 The color picker build relies on a symlink that does not work on Windows by default, so before building for the first time, execute the following steps:
 
 1. Delete the default symlink, located at `netlogo-gui/resources/colorpicker` relative to the root of the repository.
-2. Open the Command Prompt (not PowerShell!) and navigate to the root of the repository.
+2. Open the Command Prompt (not PowerShell!) (and you probably need admin privileges) and navigate to the root of the repository.
 3. Run the following command: `mklink /D netlogo-gui\resources\colorpicker ..\colorpicker\out`
 
 You will also need to install the [WiX toolset](http://wixtoolset.org/). The build has been tested to use WiX 5.0.2, but will probably work with any 5.x or 4.x version. It will no longer work with any 3.x versions due to lack of backwards compatibility between version 3 and version 4.  To install WiX, run:
