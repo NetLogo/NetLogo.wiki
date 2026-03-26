@@ -4,7 +4,7 @@ The Windows build has been tested on Windows 10 and 11, but will probably work o
 
 On Windows, there are two `PATH` variables that get used for locating executables, a System `PATH` and a User `PATH`.  One common source of problems is for executables to be on one `PATH`, but not on the other.  So, whenever an executable is mentioned here, if your system tells you that it's unfindable, try adding it to the `PATH` variable(s) that it's not currently on and then restarting that terminal window.
 
-At some point, you might end up with some script errors about line endings.  If you do, you need to convert the `CRLF`s to mere `LF`s. If you are using VS Code, you can change this by opening the problematic script, clicking the `CRLF` text in the bottom right, and selecting `LF` instead. Another way to do this is to open WSL, run `sudo apt install dos2unix`, and then run `dos2unix` on the offending files.  The problematic ones will be `netlogo-gui/colorpicker/stage.sh` and `autogen/generate-manual/npm-install.sh`.
+At some point, you might end up with some script errors about line endings.  If you do, you need to convert the `CRLF`s to mere `LF`s. If you are using VS Code, you can change this by opening the problematic script, clicking the `CRLF` text in the bottom right, and selecting `LF` instead. Another way to do this is to open WSL, run `sudo apt install dos2unix`, and then run `dos2unix` on the offending files.  The problematic ones will be `netlogo-gui/colorpicker/stage.sh`, `helio/scripts/.*`, `helio/**/*.sh`, `helio/apps/docs/.env`, and `helio/apps/docs/scripts/generate-manual/.help`.
 
 Note that `jpackage` can generate warnings about being interfered with by Windows Defender. These can safely be ignored.
 
