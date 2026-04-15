@@ -31,7 +31,7 @@ If needed, update the version number and build date in the appropriate `version.
   * This will update all of the checksums to be based off of the new version number
 
 * Make sure there are no missing I18N strings for bundles that you care about
-  * `checkTranslations de` in SBT will check this for German
+  * `dist/checkTranslations de` in SBT will check this for German
   * Whatever we have `GUI_Strings` files for, you can look at the suffixes of those files to figure out other things to input than `de`, for example:
     * `de`
     * `es`
