@@ -11,7 +11,7 @@ Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in
 ## All Platforms
 
 - Are the version number (twice) and build date right in the readme?
-- Is the version number right in the app about box, in the HTML doc, in the PDF doc?
+- Is the version number right in the app about box and the PDF doc?
 - Is the version of Java used correct in the About > System tab?
 - Can the doc be opened from the Help menu in the app? With F1?
 - Are all the changes that the release announcement claims are there actually there?
