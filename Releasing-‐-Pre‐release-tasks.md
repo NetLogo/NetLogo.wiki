@@ -23,13 +23,6 @@ If needed, update the version number and build date in the appropriate `version.
 
 * Team members and copyright year in `shared/resources/system/about.txt`
 
-* In SBT, run `resaveModels;threed;resaveModels;twod`
-  * This will resave all models with the new version number
-* Now, go into the `models` submodule, and add all of these model changes to a new commit on `main`, and then stage or commit the update to `models`, back in the root of the NetLogo repository
-  * If you don't do this, your model version changes will be discarded when we go to generate the checksums
-* Back in SBT, run the following: `netlogo/allChecksums;headless/allChecksums;threed;netlogo/allChecksums;twod`
-  * This will update all of the checksums to be based off of the new version number
-
 * Make sure there are no missing I18N strings for bundles that you care about
   * `dist/checkTranslations de` in SBT will check this for German
   * Whatever we have `GUI_Strings` files for, you can look at the suffixes of those files to figure out other things to input than `de`, for example:
@@ -39,6 +32,13 @@ If needed, update the version number and build date in the appropriate `version.
     * `pt`
     * `ru`
     * `zh`
+
+* In SBT, run `resaveModels;threed;resaveModels;twod`
+  * This will resave all models with the new version number
+* Now, go into the `models` submodule, and add all of these model changes to a new commit on `main`, and then stage or commit the update to `models`, back in the root of the NetLogo repository
+  * If you don't do this, your model version changes will be discarded when we go to generate the checksums
+* Back in SBT, run the following: `netlogo/allChecksums;headless/allChecksums;threed;netlogo/allChecksums;twod`
+  * This will update all of the checksums to be based off of the new version number
 
 ## Deprecations (major version releases only)
 
