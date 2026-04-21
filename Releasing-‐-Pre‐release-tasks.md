@@ -23,6 +23,9 @@ If needed, update the version number and build date in the appropriate `version.
 
 * Team members and copyright year in `shared/resources/system/about.txt`
 
+* In SBT, run `nlwUpdateExportFile`, and check the updated file into version control
+  * The temptation may be there to get this file out of version control, since it's automatically generated.  But, for the sake of reproducible builds, we need to snapshot the version of this file that we're using with each release.
+
 * Make sure there are no missing I18N strings for bundles that you care about
   * `dist/checkTranslations de` in SBT will check this for German
   * Whatever we have `GUI_Strings` files for, you can look at the suffixes of those files to figure out other things to input than `de`, for example:
