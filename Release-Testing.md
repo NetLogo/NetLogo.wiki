@@ -19,6 +19,7 @@ Does Gatekeeper refuse the apps when in "App Store only" mode and accept them in
 - Does exporting a model using **Save As NetLogo Web...** work?
 - Does the Extension Manager work?  Does it display a list of extensions?  Can you download and use new extensions?  Uninstall extensions?
 - Do all extensions work? Especially the ones that use extra jars and/or native libraries, such as `sound`, `arduino`? For information about how to use to speed up testing see [Magic Model Matcher for Testing](https://github.com/NetLogo/NetLogo/wiki/Magic-Model-Matcher-for-Testing).
+- Specifically, do models that use LevelSpace work?  That extension is the most troublesome of them all.
 - Do the empty agent monitors work?  **Tools > Globals / Patch / Turtle / Link**
 - Do regular agent monitors work?  `inspect one-of turtles`, `inspect one-of patches`, etc.
 - Does the 3D view work?
