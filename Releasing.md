@@ -99,16 +99,26 @@ In order to be sure that the build is good, perform the "smoke tests" described 
 
 ### Tagging
 
-Tag the release in Git—even release candidates:
+Once you're confident enough in the release to deploy it, tag the commit in Git.  Even release candidates should get tagged.
+
+To tag the release, run the following:
 
 ```bash
 git tag v<version number>
 git push origin main --tags # root being your current branch
 ```
 
+### Deploying the installers for use on netlogo.org
+
+* Go to the Cloudflare dashboard for NetLogo
+* Search for "R2 object storage" and select it the respective search result
+* Choose the "netlogo-download" bucket
+* Create a new folder for the release
+* Upload the installers into it
+
 ### Uploading artifacts to Cloudsmith
 
-Ensure that your copy of the repo is pointing to the tagged commit.  Then, in SBT, run
+Ensure that your copy of the repo is pointing to the tagged commit.  Then, in SBT, run:
 
 ```
 publishVersioned headless
@@ -124,93 +134,67 @@ publishVersioned parserJVM
 
 Note that the Cloudsmith GUI allows you to delete unwanted uploads, if necessary.
 
-### Staging to the NetLogo site
+### Uploading docs
 
-(These instructions might be obsolete, since we'll soon be hosting files in a better place.  How to do that will be added in a future update to this page.)
+Even though docs live in [the NetLogo/docs repo](https://github.com/NetLogo/docs), we don't push them directly there.  Instead, we push to Helio, and then tell Helio to deploy to the docs repo.
 
-Set aside some time for this step.  I've seen this take ~7 minutes; I've seen it take ~40 minutes.
+So, leading up to the release, things should go like this:
 
-  * If multiple people have built installers do the following:
-    * Before doing the build, clear out the residue from any past deploy by running `rm -rf target/downloadPages/ dist/target/downloadPages/ dist/target/<release_name>`
-    * Once all builds are completed, get the six of them into your possession (Linux 32, Linux 64, Windows 32, Windows 64, Mac Intel, Mac Silicon) (possibly from a shared folder on Dropbox or Drive or something), ultimately placing them all into `dist/target/downloadPages`
-    * If you're the sort of cool guy who runs his builds inside a Docker container, you won't have the docs generated outside of the container, so generate them with the `allDocs` command in SBT, or you can set up your test build and take the `NetLogo User Manual.pdf` and `docs/` files from the root of the installed build, and copy them into `netlogo-gui`.
-    * Before too long here, we'll be uploading the builds to the CCL server.  The `uploadWebsite` task in `project/NetLogoPackaging.scala` is of the persuasion that your username on the CCL server will be the same as your username on the machine that you're uploading from—a bad assumption.  Instead, make sure that your CCL server user name gets into the `user` variable in that task somehow.  Run `reload` in SBT (or open it anew), if you made any changes to `NetLogoPackaging.scala`.
-    * Then, in `sbt` run the following:
-      * `dist/generateLocalWebsite`
-      * `dist/buildDownloadPages`
-        * Feel free to pause here and check `dist/target/downloadPages/index.html`, to ensure that the date and size of the downloads seem correct
-      * `dist/uploadWebsite`
-    * Finally, ensure that you can download at least one of the installers
-      * Some claim that there are "usually" permissions issues with files uploaded to the server, but Jason has never had an issue with it.  If you feel like you've run into permissions issues, try to remedy the problem with these commands:
-        * `ssh ccl.northwestern.edu chmod -R go+rX /usr/local/www/netlogo/<version>`
-        * `ssh ccl.northwestern.edu chgrp -R apache /usr/local/www/netlogo/<version>`
+* Throughout the release cycle, you should have your own branch of Helio (e.g. `7.0.5`) that you're pushing doc changes to
+  * Update the `PRODUCT_VERSION` and `PRODUCT_DISPLAY_NAME` values to match, in `apps/docs/.env.example`
+  * You should not be pushing to Helio's `main`, because `main` gets periodically deployed for other purposes
+  * The Helio submodule in `NetLogo/NetLogo` should be tracking this branch
+* When you're ready to build the release, make sure that it has all of your preferred doc changes
+* Get the approved changelog into `apps/docs/autogen/versions.md`
 
-Next, we'll SSH into the server and get everything set up, without making it show up on the main download page (`download.shtml`).
+When everything seems good, and you're ready to deploy the docs, you then:
 
-The folder setup on the NetLogo website uses a series of symbolic links to try to keep URL updates to a minimum.  It kind-of works.  For example, the `docs` link points to the latest minor version, so `docs -> ./6.1/docs`, but the minor version is just a symlink to the latest patch version, so really `docs -> ./6.1/docs -> ./6.1.1/docs`.
-
-* Pull down the latest version of the `netlogo-site` repository.
-* Create the placeholder dirs:  `mkdir 6.1.1; mkdir 6.1.1/docs; mkdir 6.1.1/models`
-* If you're doing a patch version update (6.1.0 to 6.1.1):
-    * `rm 6.1  # remove old minor-version symbolic link that was pointing to 6.1.0 -- check first`
-    * `ln -s 6.1.1 6.1`
-* If you're doing a major or minor version update (say, 6.1 to 6.2):
-    * `rm docs; rm models/models`
-    * `ln -s 6.2/docs docs; cd models; ln -s ../6.2/models models`
-* You can then search (via `grep -R` or `git grep` or your text editor's search) for files containing the old version you are replacing.
-    * However, don't blindly delete occurrences of the previous version number; some (such as in `oldversions.html`) are to coexist with the new version number.
-* Commit all your changes (including the symlink changes) and push them up to the server on a branch.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/d3546785c12042e5b20d95d4d5b0a9cc6aea967a) of some updates for a patch-version release.  [Here is an example](https://github.com/NetLogo/netlogo-site/commit/9a6ad3f2cb3dd973d6b718fe1d3a93415fb4970e) of some updates for a minor version release.
-* Once everything looks good, merge to `master` and push again (or merge via pull request)
-* Once the GitHub Actions deploy of the `netlogo-site` is done (you can kick it off early if you're impatient), everything should be updated on the server.
-* Browse the site and make sure the download links and documentation links are all correct.
-* Make sure the Models Library and Community Models pages are correct.
-
-### Staging elsewhere
-
-Then, since we're transitioning away from having docs on the CCL site, you need to add them to [the Docs repo](https://github.com/NetLogo/docs).
-
-* Add a folder to the root of the Docs repo, named after the new NetLogo version
-* Drop the contents of `netlogo-gui/docs` into said folder
-* Drop the user manual PDF into said folder
-* Push to `main`
+* Merge your branch into Helio's `main`
+* Go [here](https://github.com/NetLogo/Helio/actions/workflows/deploy-docs.yml) and click "Run workflow" to deploy the appropriate content to docs.netlogo.org
+  * Be aware that this process can take 20ish minutes, so be prepared to wait
+  * Hopefully this situation changes for the better, but, either way, can you estimate how long it will take by checking the duration of recent, successful runs
+  * Even after it completes, it can still take up to 5 minutes before the deployed files start getting served
+  * Before complaining that it didn't update, make sure that you're hard-refreshing the page
 * Verify that it deploys to docs.netlogo.org/<version_number>
 
-Then, get it staged in Directus
+### Uploading artifacts to GitHub
 
-* Note the `netlogo_versions` bin
-* Go into the `download_urls` bin that's a child of it
-* Make copies of the existing downloads, but pointing to the URLs where the installers are actually being hosted
-* Don't deploy them yet or hook them up to any entry in `netlogo_versions`; we'll do that when we're ready to make it public
+Once the tag is on GitHub, the changelog is visible on docs.netlogo.org, and the artifacts are on Cloudsmith, you have everything you need to create a new release on GitHub.  You can copy-and-paste the text of the previous GitHub-based releases, with the version numbers/URLs updated.
 
-Also, a release should be accompanied by an in-app announcement to let users know about it.  Draft an announcement (possibly in coordination with others), log in to [the Directus-based CRM](https://backend.netlogo.org/admin/content/announcements), and add it to the list of announcements.
+Then, just upload the latest files into the release, and mark it as the latest.
 
-Share a download link with everyone who want to have test it.
+### Deploying download links from Directus to netlogo.org
 
-And then wait until The Powers That Be are ready to send out the public release announcement.
+At this point, the main thing we need to do is update the website to point its links to the installers on Cloudflare.  To do that:
+
+* Go to the `netlogo_versions` bin
+* Click the purple `+` button to add a new version
+* Name it accordingly and click "Add existing"
+* Add all of the existing downloads to this version
+* Delete the old version
+* Go to the `download_urls` bin that's a child of `netlogo_versions`
+* Update the "Download URL" for each of the 6 downloads to point to what you just uploaded to Cloudflare
+* Deploy it from [this GitHub Actions workflow](https://github.com/NetLogo/foundation-website-frontend/actions/workflows/deploy.yml)
+
+### Return to being a snapshot
+
+If all has gone well, this branch should no longer be viewed as a release, so revert everything back to `isSnapshot := true`.
 
 ## Making it public
 
-Once we're ready to announce it, we need to make everything public.  To do that:
+Once we're ready to announce it:
 
 * Push any pending updates for the [the Extension Manager listing](https://github.com/NetLogo/NetLogo-Libraries)
-* Docs ([example](https://github.com/NetLogo/docs/commit/1c99a13574b19d6d8d5f281560f6ed8b455382c6), [other instructions](https://github.com/NetLogo/docs?tab=readme-ov-file#adding-a-new-version))
-  * Update the `latest` symlink
-  * Add the new version to the `versions.json` file 
-* CCL Site: List it in the "versions" dropdown on `download.shtml` ([example](https://github.com/NetLogo/netlogo-site/commit/62f229c9ae3d0bf650dd8935e34c0d6d62473ced))
-* Directus
-  * Add a new version in the `netlogo_versions` bin
-  * Connect it to all of the `download_urls` entries that you pre-staged
-  * Delete the previous version from `netlogo_versions`
-  * Delete all of the `download_urls` entries that were connected to the old version
-  * Deploy it from [here](https://github.com/NetLogo/foundation-website-frontend/actions/workflows/deploy.yml)
-* GitHub: Upload the artifacts for the release [here](https://github.com/NetLogo/NetLogo/releases/new) and mark it as the latest release
-* Tell The Powers That Be that we're now live, and wait for them to announce it
+* Tell The Powers That Be that we're now live, and wait for them to announce it to:
+  * netlogo-users
+  * The NetLogo Forum
+  * An in-app announcement
+    * You can find old announcements to base a new one off of, in the `announcements` bin on Directus
 
 ## Post-release cleanup
 
 * Update [Wikipedia](https://en.wikipedia.org/wiki/NetLogo) with the latest version number and date ([actual link](https://www.wikidata.org/wiki/Q672307?uselang=en#P348))
   * Make sure to mark the latest release with the :arrow_up: (preferred rank), and remove the preferred rank from the previous release
-* Revert everything back to `isSnapshot := true`
 * Update wiki pages:
   * This page
   * Architecture
