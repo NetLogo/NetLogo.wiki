@@ -55,7 +55,7 @@ For the list of things that you should update, check, and verify before making a
 
 As a developer, you're not responsible for writing the release notes, but you need to make a change log that will serve as the skeleton for the release notes, and get that change log approved by The Powers That Be, and then into the `versions.md.mustache` file.
 
-Before embarking on this quest, check out the relevant milestone on GitHub.  Re-assign any remaining issues, and close the milestone.
+Before embarking on this quest, check out the relevant milestone on GitHub.  Re-assign any remaining issues.
 
 Then, there are many strategies that can be used for building the change log.  One is the `bin/issues.scala` script, but that requires that everything in GitHub be mega-well-organized.  It's not very realistic.  Another is [the private wiki](https://github.com/NetLogo/ccl-devel-internal/wiki/), where you can accumulate release notes as you go along, but that requires constantly updating that document.  What's more, everything needs to end up in Google Docs eventually, anyway, so that it's accessible to The Powers That Be, so using the internal wiki isn't advisable, either.
 
@@ -162,6 +162,8 @@ When everything seems good, and you're ready to deploy the docs, you then:
 Once the tag is on GitHub, the changelog is visible on docs.netlogo.org, and the artifacts are on Cloudsmith, you have everything you need to create a new release on GitHub.  You can copy-and-paste the text of the previous GitHub-based releases, with the version numbers/URLs updated.
 
 Then, just upload the latest files into the release, and mark it as the latest.
+
+Find the relevant milestone for this release [here](https://github.com/NetLogo/NetLogo/milestones) and close it.
 
 ### Deploying download links from Directus to netlogo.org
 
