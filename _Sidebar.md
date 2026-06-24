@@ -28,6 +28,9 @@
  * [[Code Formatting]]
  * [[Localization]]
 
+[Extension Authoring](https://github.com/NetLogo/NetLogo/wiki/Extension-Authoring)
+ * [[Basic Setup]]
+
 [Internal Home](https://github.com/NetLogo/NetLogo/wiki/Internal-Home)
  * [[XML File Format]]
    * [[Using xmllint to Extract Information From .nlogox model]]
