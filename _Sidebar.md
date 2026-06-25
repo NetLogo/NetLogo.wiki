@@ -28,7 +28,7 @@
  * [[Code Formatting]]
  * [[Localization]]
 
-[Extension Authoring](https://github.com/NetLogo/NetLogo/wiki/Extension-Authoring)
+[[Extension Authoring]]
  * [[Environment Setup]]
 
 [Internal Home](https://github.com/NetLogo/NetLogo/wiki/Internal-Home)
