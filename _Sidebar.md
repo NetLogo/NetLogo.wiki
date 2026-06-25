@@ -29,7 +29,7 @@
  * [[Localization]]
 
 [Extension Authoring](https://github.com/NetLogo/NetLogo/wiki/Extension-Authoring)
- * [[Basic Setup]]
+ * [[Environment Setup]]
 
 [Internal Home](https://github.com/NetLogo/NetLogo/wiki/Internal-Home)
  * [[XML File Format]]
