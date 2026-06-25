@@ -30,6 +30,7 @@
 
 [[Extension Authoring]]
  * [[Environment Setup]]
+ * [[Building Sample]]
  * [[Useful Links]]
 
 [Internal Home](https://github.com/NetLogo/NetLogo/wiki/Internal-Home)
