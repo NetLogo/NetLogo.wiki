@@ -1,12 +1,18 @@
-This page provides a variety of links to useful resources for NetLogo Desktop extension authoring.
+## Useful for Building NetLogo Extensions
 
-- [Extensions Documentation](https://docs.netlogo.org/extensions)
 - [Extensions API](https://github.com/NetLogo/NetLogo/wiki/Extensions-API)
 - [NetLogo Scaladoc](https://docs.netlogo.org/7.0.4/scaladoc)
+- [Language Tests](https://github.com/NetLogo/NetLogo/wiki/Language-tests)
+- [Extensions Repository](https://github.com/NetLogo/NetLogo-Libraries)
+
+## About NetLogo
+
+- [NetLogo Repository](https://github.com/NetLogo/NetLogo)
 - [NetLogo Dictionary](https://docs.netlogo.org/dictionary)
+- [Extensions Documentation](https://docs.netlogo.org/extensions)
 - [NetLogo Resources](https://www.netlogo.org/resources/)
+
+## Technologies Used by NetLogo
+
 - [Java Documentation](https://docs.oracle.com/en/java/javase/17/docs/api/)
 - [SBT Documentation](https://www.scala-sbt.org/1.x/docs/)
-- [NetLogo Repository](https://github.com/NetLogo/NetLogo)
-- [Extensions Repository](https://github.com/NetLogo/NetLogo-Libraries)
-- [Language Tests](https://github.com/NetLogo/NetLogo/wiki/Language-tests)
