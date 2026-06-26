@@ -2,8 +2,8 @@
 
 - [Basics of writing a NetLogo extension](https://github.com/NetLogo/NetLogo/wiki/Extensions-API)
 - [NetLogo API Scaladocs](https://docs.netlogo.org/7.0.4/scaladoc)
-- [Language Tests](https://github.com/NetLogo/NetLogo/wiki/Language-tests)
-- [Extension Manager registry](https://github.com/NetLogo/NetLogo-Libraries)
+- [On writing language tests](https://github.com/NetLogo/NetLogo/wiki/Language-tests)
+- [NetLogo in-app extension registry](https://github.com/NetLogo/NetLogo-Libraries)
 
 ## About NetLogo
 
