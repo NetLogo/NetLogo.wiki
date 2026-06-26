@@ -1,6 +1,6 @@
 This page details the process of building an extension from source and running it in the NetLogo desktop application. If you have not set up your development environment, refer to [[Environment Setup]] before continuing.
 
-## Copying Sample
+## Copying "Sample"
 
 A good starting point for most extensions is the Sample extension, which can be found at [this link](https://github.com/NetLogo/Sample-Extension). If you are comfortable with Git, you can check out the extension using this link. Otherwise, open the link in your browser, click the green "Code" button, and click "Download ZIP" at the bottom of the popup. You can place the folder at any location of your choosing.
 
