@@ -11,19 +11,19 @@ NetLogo runs on Java 17, which can be found at one of the following links, based
 - [Mac (Silicon)](https://download.java.net/java/GA/jdk17.0.2/dfd4a8d0985749f896bed50d7138ee7f/8/GPL/openjdk-17.0.2_macos-aarch64_bin.tar.gz)
 - [Linux](https://download.java.net/java/GA/jdk17.0.2/dfd4a8d0985749f896bed50d7138ee7f/8/GPL/openjdk-17.0.2_linux-x64_bin.tar.gz)
 
-After downloading, extract the archive and move it to any location of your choosing. To ensure that SBT can find your installation of Java, you'll need to set the JAVA_HOME environment variable. To do this, follow the steps below for your operating system:
+After downloading, extract the archive and move it to any location of your choosing. To ensure that SBT can find your installation of Java, you'll need to add it to your system PATH. To do this, follow the steps below for your operating system:
 
 <u>Windows</u>
 
-Follow the steps in the previous section until you get to the Environment Variables dialog. Under the section titled "System variables", click the "New" button to create a new environment variable. Name it JAVA_HOME, and set its value to the path to your Java 17 installation. For example, if you chose to place Java in Program Files, the value would look like `C:\Program Files\jdk-17.0.2`.
+Open the Start menu and search for "environment variables". You should see an option that reads "Edit the system environment variables". Click on it, then click on "Environment variables" at the bottom right of the dialog. Under the section titled "System variables", search for the entry called "Path", and double-click on it to edit it. Click the "New" button at the top right of the dialog to add a new entry, then enter the full path to the `bin` directory inside of your Java installation. For example, if you chose to place SBT in Program Files, the entry would look like `C:\Program Files\jdk-17.0.2\bin`. Make sure to use backslashes as path separators here, per Windows convention.
 
 <u>Mac</u>
 
-As in the previous section, open your shell profile. Add the following line at the bottom of the file: `export JAVA_HOME=<java>/Contents/Home`, where `<java>` is the path to your Java installation. For example, if you chose to place Java in your home directory, this line would look like `export JAVA_HOME=~/jdk-17.0.2.jdk/Contents/Home`.
+Using your preferred text editor, open your shell profile (eg. `~/.bashrc` for Bash, `~/.zshrc` for Zsh). Add the following line at the bottom of the file: `export PATH=$PATH:<java>/Contents/Home/bin`, where `<java>` is the path to your Java installation. For example, if you chose to place Java in your home directory, this line would look like `export PATH=$PATH:~/jdk-17.0.2.jdk/Contents/Home/bin`.
 
 <u>Linux</u>
 
-As in the previous section, open your shell profile. Add the following line at the bottom of the file: `export JAVA_HOME=<java>`, where `<java>` is the path to your Java installation. For example, if you choose to place Java in your home directory, this line would look like `export JAVA_HOME=~/jdk-17.0.2`.
+As in the previous section, open your shell profile. Add the following line at the bottom of the file: `export PATH=$PATH:<java>/bin`, where `<java>` is the path to your Java installation. For example, if you choose to place Java in your home directory, this line would look like `export PATH=$PATH:~/jdk-17.0.2/bin`.
 
 ### SBT
 
@@ -33,11 +33,11 @@ You can download SBT using [this link](https://github.com/sbt/sbt/releases/downl
 
 <u>Windows</u>
 
-Open the Start menu and search for "environment variables". You should see an option that reads "Edit the system environment variables". Click on it, then click on "Environment variables" at the bottom right of the dialog. Under the section titled "System variables", search for the entry called "Path", and double-click on it to edit it. Click the "New" button at the top right of the dialog to add a new entry, then enter the full path to the `bin` directory inside of your SBT installation. For example, if you chose to place SBT in Program Files, the entry would look like `C:\Program Files\sbt\bin`. Make sure to use backslashes as path separators here, per Windows convention.
+Follow the steps in the section above until you get to the system PATH dialog. Click the "New" button at the top right of the dialog to add a new entry, then enter the full path to the `bin` directory inside of your SBT installation. For example, if you chose to place SBT in Program Files, the entry would look like `C:\Program Files\sbt\bin`.
 
 <u>Mac/Linux</u>
 
-Using your preferred text editor, open your shell profile (eg. `~/.bashrc` for Bash, `~/.zshrc` for Zsh). Add the following line at the bottom of the file: `export PATH=$PATH:<sbt>/bin`, where `<sbt>` is the path to your SBT installation. For example, if you chose to place SBT in your home directory, this line would look like `export PATH=$PATH:~/sbt/bin`.
+As in the previous section, open your shell profile. Add the following line at the bottom of the file: `export PATH=$PATH:<sbt>/bin`, where `<sbt>` is the path to your SBT installation. For example, if you chose to place SBT in your home directory, this line would look like `export PATH=$PATH:~/sbt/bin`.
 
 ### NetLogo
 
