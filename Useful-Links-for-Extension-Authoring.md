@@ -1,9 +1,9 @@
 ## Useful for Building NetLogo Extensions
 
 - [Extensions API](https://github.com/NetLogo/NetLogo/wiki/Extensions-API)
-- [NetLogo Scaladoc](https://docs.netlogo.org/7.0.4/scaladoc)
+- [NetLogo API Scaladocs](https://docs.netlogo.org/7.0.4/scaladoc)
 - [Language Tests](https://github.com/NetLogo/NetLogo/wiki/Language-tests)
-- [Extensions Repository](https://github.com/NetLogo/NetLogo-Libraries)
+- [Extension Manager registry](https://github.com/NetLogo/NetLogo-Libraries)
 
 ## About NetLogo
 
