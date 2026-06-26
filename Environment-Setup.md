@@ -15,7 +15,7 @@ After downloading, extract the archive and move it to any location of your choos
 
 <u>Windows</u>
 
-Open the Start menu and search for "environment variables". You should see an option that reads "Edit the system environment variables". Click on it, then click on "Environment variables" at the bottom right of the dialog. Under the section titled "System variables", search for the entry called "Path", and double-click on it to edit it. Click the "New" button at the top right of the dialog to add a new entry, then enter the full path to the `bin` directory inside of your Java installation. For example, if you chose to place SBT in Program Files, the entry would look like `C:\Program Files\jdk-17.0.2\bin`. Make sure to use backslashes as path separators here, per Windows convention.
+Open the Start menu and search for "environment variables". You should see an option that reads "Edit the system environment variables". Click on it, then click on "Environment variables" at the bottom right of the dialog. Under the section titled "System variables", search for the entry called "Path", and double-click on it to edit it. Click the "New" button at the top right of the dialog to add a new entry, then enter the full path to the `bin` directory inside of your Java installation. For example, if you chose to place Java in Program Files, the entry would look like `C:\Program Files\jdk-17.0.2\bin`. Make sure to use backslashes as path separators here, per Windows convention.
 
 <u>Mac</u>
 
