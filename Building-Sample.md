@@ -1,4 +1,4 @@
-This page details the process of building an extension from source and running it in NetLogo Desktop. If you have not set up your development environment, refer to [[Environment Setup]] before continuing.
+This page details the process of building an extension from source and running it in the NetLogo desktop application. If you have not set up your development environment, refer to [[Environment Setup]] before continuing.
 
 ## Copying Sample
 
