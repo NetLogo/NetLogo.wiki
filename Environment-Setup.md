@@ -25,6 +25,16 @@ Using your preferred text editor, open your shell profile (eg. `~/.bashrc` for B
 
 As in the previous section, open your shell profile. Add the following line at the bottom of the file: `export PATH=$PATH:<java>/bin`, where `<java>` is the path to your Java installation. For example, if you choose to place Java in your home directory, this line would look like `export PATH=$PATH:~/jdk-17.0.2/bin`.
 
+#### Test Java
+
+To ensure that you installed Java correctly, run the command `java --version` in the command line. You should see something along the lines of the following message:
+
+```
+openjdk 17.0.2 2022-01-18
+OpenJDK Runtime Environment (build 17.0.2+8-86)
+OpenJDK 64-Bit Server VM (build 17.0.2+8-86, mixed mode, sharing)
+```
+
 ### SBT
 
 NetLogo uses SBT to manage dependencies and build the source code, so for compatibility and ease of setup we recommend that extension authors use SBT as well. If you are already familiar with an equivalent build tool such as Maven or Gradle, you are welcome to use it instead, but you won't be able to reuse any of the build code from existing extensions.
@@ -38,6 +48,17 @@ Follow the steps in the section above until you get to the system PATH dialog. C
 <u>Mac/Linux</u>
 
 As in the previous section, open your shell profile. Add the following line at the bottom of the file: `export PATH=$PATH:<sbt>/bin`, where `<sbt>` is the path to your SBT installation. For example, if you chose to place SBT in your home directory, this line would look like `export PATH=$PATH:~/sbt/bin`.
+
+#### Test SBT
+
+To ensure that you installed SBT correctly, run the command `sbt --version` in the command line. You should see something along the lines of the following message:
+
+```
+sbt runner version: 1.12.12
+
+[info] sbt runner (sbt-the-shell-script) is a runner to run any declared version of sbt.
+[info] Actual version of the sbt is declared using project/build.properties for each build.
+```
 
 ### NetLogo
 
