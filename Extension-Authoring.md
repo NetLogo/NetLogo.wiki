@@ -17,8 +17,10 @@ The pages linked below provide the latest documentation for authoring NetLogo De
 
 ## Things you'll refer to
 
+- [NetLogo API Scaladocs](https://docs.netlogo.org/7.0.4/scaladoc)
 - [Stanford NLP library](https://mvnrepository.com/artifact/edu.stanford.nlp/stanford-corenlp)
 - [NetLogo artifacts](https://cloudsmith.io/~netlogo/repos/netlogo/packages/)
+- [NetLogo in-app extension registry](https://github.com/NetLogo/NetLogo-Libraries)
 
 ## Other Pages
 
