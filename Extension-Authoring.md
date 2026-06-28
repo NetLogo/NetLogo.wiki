@@ -10,11 +10,16 @@ The pages linked below provide the latest documentation for authoring NetLogo De
 - [SBT](https://github.com/sbt/sbt/releases/download/v1.12.12/sbt-1.12.12.zip)
 - [NetLogo](https://www.netlogo.org/download)
 
-## Things you'll edit
+## Things you'll download
 
 - [Sample extension source code](https://github.com/NetLogo/Sample-Extension/archive/refs/heads/main.zip)
+- [A model for testing our extension](https://gist.githubusercontent.com/TheBizzle/c801758967142013f52b31154796ab42/raw/4b7e88dd16680e2b04342f205972c50d068a4486/Optimists_and_Pessimists.nlogox) (right-click this link and save)
 
-## Pages
+## Things you'll refer to
+
+- [Stanford NLP library](https://mvnrepository.com/artifact/edu.stanford.nlp/stanford-corenlp)
+
+## Other Pages
 
 - [[Environment Setup]]
 - [[Building the "Sample" Extension]]
