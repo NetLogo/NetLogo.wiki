@@ -18,6 +18,7 @@ The pages linked below provide the latest documentation for authoring NetLogo De
 ## Things you'll refer to
 
 - [Stanford NLP library](https://mvnrepository.com/artifact/edu.stanford.nlp/stanford-corenlp)
+- [NetLogo artifacts](https://cloudsmith.io/~netlogo/repos/netlogo/packages/)
 
 ## Other Pages
 
