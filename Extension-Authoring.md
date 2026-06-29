@@ -3,7 +3,7 @@ The pages linked below provide the latest documentation for authoring NetLogo De
 ## Things you need to have installed
 
 - Java
-  - [Windows](https://download.java.net/java/GA/jdk17.0.2/dfd4a8d0985749f896bed50d7138ee7f/8/GPL/openjdk-17.0.2_windows-x64_bin.zip)
+  - [Windows](https://download.bell-sw.com/java/17.0.19+11/bellsoft-jdk17.0.19+11-windows-amd64.msi)
   - [Mac (Intel)](https://download.java.net/java/GA/jdk17.0.2/dfd4a8d0985749f896bed50d7138ee7f/8/GPL/openjdk-17.0.2_macos-x64_bin.tar.gz)
   - [Mac (Silicon)](https://download.java.net/java/GA/jdk17.0.2/dfd4a8d0985749f896bed50d7138ee7f/8/GPL/openjdk-17.0.2_macos-aarch64_bin.tar.gz)
   - [Linux](https://download.java.net/java/GA/jdk17.0.2/dfd4a8d0985749f896bed50d7138ee7f/8/GPL/openjdk-17.0.2_linux-x64_bin.tar.gz)
