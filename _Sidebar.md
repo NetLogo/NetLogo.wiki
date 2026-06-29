@@ -30,8 +30,8 @@
 
 [[Extension Authoring]]
  * [[Environment Setup]]
- * [[Building Sample]]
- * [[Useful Links]]
+ * [[Building the "Sample" Extension]]
+ * [[Useful Links for Extension Authoring]]
 
 [Internal Home](https://github.com/NetLogo/NetLogo/wiki/Internal-Home)
  * [[XML File Format]]
