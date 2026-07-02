@@ -27,7 +27,7 @@ The pages linked below provide the latest documentation for authoring NetLogo De
 - [NetLogo artifacts](https://cloudsmith.io/~netlogo/repos/netlogo/packages/)
 - [NetLogo in-app extension registry](https://github.com/NetLogo/NetLogo-Libraries)
 
-## Other Pages
+## Related pages
 
 - [[Environment Setup]]
 - [[Building the "Sample" Extension]]
