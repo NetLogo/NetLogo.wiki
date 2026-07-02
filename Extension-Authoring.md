@@ -3,7 +3,7 @@ The pages linked below provide the latest documentation for authoring NetLogo De
 ## Big Picture
 
 * [Slide deck](https://docs.google.com/presentation/d/1eDZTmkvQ8-V5GpvDu0CuIIpqa2mnZG7aD24bYmvj0po/edit?usp=sharing)
-* [A completed reference implementation of the extension](https://github.com/user-attachments/files/29480279/Completed.Extension.zip)
+* [A completed reference implementation of the extension](https://github.com/user-attachments/files/29604493/Completed.Extension.zip)
 
 ## Things you need to have installed
 
