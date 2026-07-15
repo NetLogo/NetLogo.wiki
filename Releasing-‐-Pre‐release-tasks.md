@@ -21,7 +21,7 @@ If needed, update the version number and build date in the appropriate `version.
 
 ## Other things to update
 
-* Team members and copyright year in `shared/resources/system/about.txt`
+* Team members and copyright year in `shared/resources/main/system/about.txt`
 
 * In SBT, run `nlwUpdateExportFile`, and check the updated `net-logo-web.html` file into version control
   * The temptation may be there to get this file out of version control, since it's automatically generated.  But, for the sake of reproducible builds, we need to snapshot the version of this file that we're using with each release.
