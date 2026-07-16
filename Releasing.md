@@ -168,7 +168,7 @@ When everything seems good, and you're ready to deploy the docs, you then...
   * Before complaining that it didn't update, make sure that you're hard-refreshing the page
 * Verify that it deploys to docs.netlogo.org/<version_number>
 
-#### For a secondary release (e.g. v1.1.2-beta2):
+#### For a secondary release (e.g. v1.1.1-beta3):
 
 From the root of your NetLogo repository, do the following:
 
