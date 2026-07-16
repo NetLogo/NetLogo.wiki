@@ -111,7 +111,7 @@ git push origin main --tags # root being your current branch
 ### Deploying the installers for use on netlogo.org
 
 * Go to the Cloudflare dashboard for NetLogo
-* Search for "R2 object storage" and select it the respective search result
+* Search for "R2 object storage" and select the respective search result
 * Choose the "netlogo-download" bucket
 * Create a new folder for the release
 * Upload the installers into it
