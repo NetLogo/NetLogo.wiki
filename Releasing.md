@@ -105,7 +105,7 @@ To tag the release, run the following:
 
 ```bash
 git tag v<version number>
-git push origin main --tags # root being your current branch
+git push origin --tags # root being your current branch
 ```
 
 ### Deploying the installers for use on netlogo.org
