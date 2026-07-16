@@ -156,7 +156,9 @@ So, leading up to the release, things should go like this:
 * When you're ready to build the release, make sure that it has all of your preferred doc changes
 * Get the approved changelog into `apps/docs/autogen/versions.md`
 
-When everything seems good, and you're ready to deploy the docs, you then:
+When everything seems good, and you're ready to deploy the docs, you then...
+
+#### For a full release (e.g. v1.1.2)
 
 * Merge your branch into Helio's `main`
 * Go [here](https://github.com/NetLogo/Helio/actions/workflows/deploy-docs.yml) and click "Run workflow" to deploy the appropriate content to docs.netlogo.org
@@ -165,6 +167,23 @@ When everything seems good, and you're ready to deploy the docs, you then:
   * Even after it completes, it can still take up to 5 minutes before the deployed files start getting served
   * Before complaining that it didn't update, make sure that you're hard-refreshing the page
 * Verify that it deploys to docs.netlogo.org/<version_number>
+
+#### For a secondary release (e.g. v1.1.2-beta2):
+
+From the root of your NetLogo repository, do the following:
+
+```sh
+cd helio
+git clean -fdX
+yarn run init
+cd apps/docs
+yarn run init # This one's probably not needed
+HELIO_HEADLESS=1 BUILD_LATEST=false yarn run docs:all
+```
+
+This will build the docs afresh and upload them to the **docs** repo (not **Helio**).  That will kick off a workflow to publish a new version of the **docs** site, with this as the main version of NetLogo.  It's kind of bad, and the bad parts can be worked around.
+
+First, go [here](https://github.com/NetLogo/docs/actions) and stop any workflows that are threatening to push to the site.  Then, edit [this file](https://github.com/NetLogo/docs/blob/main/versions.json) to remove the new version that was just added to the top of the file.  Once you've committed that change, Helio will build and deploy your new docs, without putting them into the version dropdown or making them the primary version that people see on the site.
 
 ### Uploading artifacts to GitHub
 
