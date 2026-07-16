@@ -53,19 +53,19 @@ For the list of things that you should update, check, and verify before making a
 
 ## Release notes
 
-As a developer, you're not responsible for writing the release notes, but you need to make a change log that will serve as the skeleton for the release notes, and get that change log approved by The Powers That Be, and then into the `versions.md.mustache` file.
+As a developer, you're not responsible for writing the full release notes, but you need to make a change log that will serve as the skeleton for the release notes, and get that change log approved by The Powers That Be, and then into [the change log file](https://github.com/NetLogo/Helio/blob/main/apps/docs/autogen/versions.md).
 
 Before embarking on this quest, check out the relevant milestone on GitHub.  Re-assign any remaining issues.
 
 Then, there are many strategies that can be used for building the change log.  One is the `bin/issues.scala` script, but that requires that everything in GitHub be mega-well-organized.  It's not very realistic.  Another is [the private wiki](https://github.com/NetLogo/ccl-devel-internal/wiki/), where you can accumulate release notes as you go along, but that requires constantly updating that document.  What's more, everything needs to end up in Google Docs eventually, anyway, so that it's accessible to The Powers That Be, so using the internal wiki isn't advisable, either.
 
-Here's Jason's preferred strategy: When you're about ready to build, just read through the Git log since the tag of the last release.  It won't be fun or quick, but it will be accurate.  Also, make sure to check the Git logs of the submodules (e.g. Models Library, extensions, Mathematica Link, BehaviorSearch).  You can probably get the Model Czar to supply you with a summary of the changes to the Models Library.
+Here's @TheBizzle's preferred strategy: When you're about ready to build, just read through the Git log since the tag of the last release.  It won't be fun or quick, but it will be accurate.  Also, make sure to check the Git logs of the submodules (e.g. Models Library, extensions, Mathematica Link, BehaviorSearch).  You can probably get the Model Czar to supply you with a summary of the changes to the Models Library.
 
 Also, make sure that you note any known regressions for inclusion in the release notes.  If stuff that people would ordinarily expect to work is broken, we typically remind them about it in every release.
 
 Once you have a change log assembled, get it into a Google Doc that's shared with The Powers That Be.
 
-After they eventually give you a finalized version of the release notes, copy the change log from that document and add it to `docs/versions.md.mustache`.
+After they eventually give you a finalized version of the release notes, copy the change log from that document and add it to change log file in Helio (`versions.md`).
 
 ## Building
 
