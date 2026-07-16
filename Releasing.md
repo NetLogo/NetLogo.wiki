@@ -115,6 +115,15 @@ git push origin main --tags # root being your current branch
 * Choose the "netlogo-download" bucket
 * Create a new folder for the release
 * Upload the installers into it
+  * Your first inclination for this will be to upload them in your browser, but Cloudflare has a 300MB limit on individual files, and all of our installers are usually bigger than that, so you need to use the Amazon AWS CLI tool to do the uploads.  Obtain that.
+  * Then, in Cloudflare, search for "R2 API" and
+    * If you don't already have one, make yourself an API key with "Object Read & Write" permissions in the "netlogo-download" bucket
+    * If you *do* already have one, and it's expired, click the context menu and select "Roll" to refresh it
+  * The resultant page will tell you an **Access Key ID** and **Secret Access Key**
+  * Use `aws configure --profile R2`, and fill in the access key and secret access key; region can be `auto` and format can be `json`
+    * Be careful of casing in profile names: `R2` and `r2` are treated as two different profiles
+    * If you want to verify or manually modify your profile info, it gets stored in `~/.aws/credentials`
+  * Now, you should be ready to upload, so navigate into a folder containing just the six installers and run this command, filling in for `<VERSION_NUMBER>`: `aws s3 cp . s3://netlogo-download/<VERSION_NUMBER> --recursive --profile=R2 --endpoint-url https://43721b444a2353a651eaa30f6c31adf0.r2.cloudflarestorage.com`
 
 ### Uploading artifacts to Cloudsmith
 
