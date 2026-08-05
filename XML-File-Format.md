@@ -210,17 +210,17 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     (optional) yAxis       :: String
     (optional) sizeVersion :: Integer
   children
-    <setupCode>
-    <updateCode>
+    <setup>
+    <update>
     <pen>
 
-<setupCode>
+<setup>
   attributes
     None
   children
     source :: TEXT
 
-<updateCode>
+<update>
   attributes
     None
   children
@@ -234,8 +234,8 @@ The `widgets` element must contain at least a `view` or `view3d` widget, but it 
     color    :: Integer
     legend   :: Boolean
   children
-    <setupCode>
-    <updateCode>
+    <setup>
+    <update>
 ```
 
 ### Chooser
