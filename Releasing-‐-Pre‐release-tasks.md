@@ -21,7 +21,7 @@ If needed, update the version number and build date in the appropriate `version.
 
 ### Helio and the NetLogo user manual
 
-So, leading up to the release, things should go like this:
+Leading up to the release, things should go like this:
 
 * Throughout the release cycle, you should have your own branch of Helio (e.g. `7.0.5`) that you're pushing doc changes to
   * Update the `PRODUCT_VERSION` and `PRODUCT_DISPLAY_NAME` values to match, in `apps/docs/.env.example`
