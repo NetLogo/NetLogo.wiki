@@ -76,7 +76,7 @@ Note that the location of the `libraries.conf` file is controlled by [a config f
 
 ## NetLogo Web Export Template
 
-This task is now performed automatically during the build, but it typically creates a lot of differences with the previous version of `net-logo-web.html` that need to be committed. Depending on the desired commit order, you can choose to do this manually before the build by running the `nlwUpdateExportFile` task in SBT.
+Run `nlwUpdateExportFile` to get the latest version of the standalone `net-logo-web.html` file, and then check it into version control.  The desktop application uses this file for the "Save as NetLogo Web" functionality, and the particular version of the file used should be snapshotted to the release.
 
 ## Banner Images
 
