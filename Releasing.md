@@ -145,19 +145,6 @@ Note that the Cloudsmith GUI allows you to delete unwanted uploads, if necessary
 
 ### Uploading docs
 
-Even though docs live in [the NetLogo/docs repo](https://github.com/NetLogo/docs), we don't push them directly there.  Instead, we push to Helio, and then tell Helio to deploy to the docs repo.
-
-So, leading up to the release, things should go like this:
-
-* Throughout the release cycle, you should have your own branch of Helio (e.g. `7.0.5`) that you're pushing doc changes to
-  * Update the `PRODUCT_VERSION` and `PRODUCT_DISPLAY_NAME` values to match, in `apps/docs/.env.example`
-  * You should not be pushing to Helio's `main`, because `main` gets periodically deployed for other purposes
-  * The Helio submodule in `NetLogo/NetLogo` should be tracking this branch
-* When you're ready to build the release, make sure that it has all of your preferred doc changes
-* Get the approved changelog into `apps/docs/autogen/versions.md`
-
-When everything seems good, and you're ready to deploy the docs, you then...
-
 #### For a full release (e.g. v1.1.2)
 
 * Merge your branch into Helio's `main`
