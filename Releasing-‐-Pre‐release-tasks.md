@@ -19,6 +19,18 @@
 
 If needed, update the version number and build date in the appropriate `version.txt` file. For any serious release, the date should be of format `<month> <day of month>, <year>` (i.e. `Octember 42, 2525`).  For internal test releases, it's good to give the version name `<version number>-RC<release candidate number>` (i.e. `5.6.3-RC27`). For non-serious builds, simply put `INTERIM DEVEL BUILD` as the date.
 
+### Helio and the NetLogo user manual
+
+So, leading up to the release, things should go like this:
+
+* Throughout the release cycle, you should have your own branch of Helio (e.g. `7.0.5`) that you're pushing doc changes to
+  * Update the `PRODUCT_VERSION` and `PRODUCT_DISPLAY_NAME` values to match, in `apps/docs/.env.example`
+    * **Since you're preparing for a release, make sure that this has the correct version number**
+  * You should not be pushing to Helio's `main`, because `main` gets periodically deployed for other purposes
+  * The Helio submodule in `NetLogo/NetLogo` should be tracking this branch
+* When you're ready to build the release, make sure that it has all of your preferred doc changes
+* Get the approved changelog into `apps/docs/autogen/versions.md`
+
 ## Other things to update
 
 * Team members and copyright year in `shared/resources/main/system/about.txt`
