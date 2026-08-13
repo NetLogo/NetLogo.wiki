@@ -145,6 +145,8 @@ Note that the Cloudsmith GUI allows you to delete unwanted uploads, if necessary
 
 ### Uploading docs
 
+Even though docs live in [the NetLogo/docs repo](https://github.com/NetLogo/docs), we don't push them directly there.  Instead, we push to Helio, and then tell Helio to deploy to the docs repo.  Here's how to go about it:
+
 #### For a full release (e.g. v1.1.2)
 
 * Merge your branch into Helio's `main`
