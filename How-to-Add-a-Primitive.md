@@ -12,7 +12,7 @@ drop your prim into the `headless/src/main/org/nlogo/prim/etc` directory and add
 `parser-jvm/src/test/parse/TestAllSyntaxes.scala` and
 `netlogo-gui/src/test/compile/TestAllSyntaxes.scala`.
 Don't forget to add it to the User Manual, too!
-Dictionary entries belong in `autogen/docs/dictionary.html.mustache`.
+Dictionary entries belong in `helio/apps/docs/autogen/data/dictionary.yaml`.
 And add tests to `test/commands` or `test/reporters`.
 
 ## Creating the file
