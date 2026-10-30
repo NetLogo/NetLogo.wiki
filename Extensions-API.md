@@ -321,6 +321,10 @@ Your class manager is instantiated in a fresh JVM classloader at the time a mode
 
 This is done so that extensions are unloadable, so that when you open a new model, the extensions used by the previous model can be unloaded and the memory they used reclaimed. (The JVM does not allow unloading particular classes; you can only unload an entire classloader at once.)
 
+#### Loading native libraries
+
+Note that loading native libraries directly from your extension's `lib` directory will prevent your extension from being used with BehaviorSpace. To resolve this issue, ensure that you copy each library to a unique temporary location before loading it.
+
 #### Classpath
 
 Don't forget to include NetLogo.jar in your class path when compiling. This is the most common mistake made by new extension authors. (If the compiler can't find NetLogo.jar, you'll get error messages about classes in the org.nlogo.api package not being found. If the lib directory isn't in the same location as NetLogo.jar, you'll get errors about other classes not being found.)
