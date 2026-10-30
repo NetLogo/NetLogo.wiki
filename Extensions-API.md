@@ -323,7 +323,7 @@ This is done so that extensions are unloadable, so that when you open a new mode
 
 #### Loading native libraries
 
-Note that loading native libraries directly from your extension's `lib` directory will prevent your extension from being used with BehaviorSpace. To resolve this issue, ensure that you copy each library to a unique temporary location before loading it.
+Note that loading native libraries directly from your extension's `lib` directory or from a hard-coded temporary location will prevent your extension from being used with BehaviorSpace. To resolve this issue, ensure that you copy each library to a unique temporary location before loading it.
 
 #### Classpath
 
