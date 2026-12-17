@@ -36,14 +36,8 @@ Leading up to the release, things should go like this:
 * Team members and copyright year in `shared/resources/main/system/about.txt`
 
 * Make sure there are no missing I18N strings for bundles that you care about
-  * `dist/checkTranslations de` in SBT will check this for German
-  * Whatever we have `GUI_Strings` files for, you can look at the suffixes of those files to figure out other things to input than `de`, for example:
-    * `de`
-    * `es`
-    * `ja`
-    * `pt`
-    * `ru`
-    * `zh`
+  * `dist/extractStrings` in SBT will update the PO template files and the English PO files with the latest translation keys from the source
+  * `dist/checkTranslations de` in SBT will check missing translations for German
 
 * In SBT, run `resaveModels;threed;resaveModels;twod`
   * This will resave all models with the new version number
